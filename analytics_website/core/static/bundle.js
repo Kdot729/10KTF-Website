@@ -25,7 +25,7 @@ eval("console.log(\"Hello\");\n\n//# sourceURL=webpack://django-typescript/./ass
   \***********************************/
 /***/ (() => {
 
-eval("console.log(\"World\");\r\nconsole.log(\"adfsfsd\")\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/helper2.js?");
+eval("console.log(\"World\");\r\nconsole.log(\"ok\")\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/helper2.js?");
 
 /***/ }),
 
