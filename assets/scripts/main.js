@@ -1,8 +1,8 @@
 import './helper1';
 import './helper2';
+import '../styles/main.css'
+import $ from 'jquery';
 import * as d3 from 'd3';
-import $ from "jquery";
-import "../styles/main.css"
 
 $(document).ready(function() 
 {

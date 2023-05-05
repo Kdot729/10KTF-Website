@@ -1,26 +1,4 @@
-*
-{
-  padding: 0px;
-  margin: 0px;
-  border: none;
-  background: none;
-  box-sizing: border-box;
-
-  /*Note Hide the scroll wheel */
-  overflow: hidden;
-}
-
-p
-{
-  color: blue;
-  font-size: 100px;
-
-}
-
-.test
-{
-  color: rgb(28, 173, 45);
-  font-size: 100px;
-  background: blue;
-
+.test {
+    font-size: 99px;
+    color: rgb(34, 237, 156);
 }

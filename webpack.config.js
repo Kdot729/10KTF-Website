@@ -12,26 +12,20 @@ module.exports = {
 
         //Note Store the file in the file path. Use an absolute path
         'path': path.resolve(__dirname, 'analytics_website/core/static')
-        
-        // module: {
-        //     rules: [
-        //         {
-        //             //Note Apply the loaders to any files with .css. 
-        //             //Note "\ (backslash)" is used to escape the "."
-        //             //Note "$" is used to indicate the end of the file name
-        //             //Note "/ (fowardslach)" is a regular expression
-        //             //Questionable i is the index? Used for loop, to loop through all the css files?
-        //             test: /\.css$/i,
-                    
-        //             //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
-        //             use: [
-        //                 'style-loader',
-        //                 'css-loader'
-        //             ]
-        //         }
-        //     ]
-        // }
+    },
+    module: {
+        rules: [
+            {
+                //Note Apply the loaders to any files with .css. 
+                //Note "\ (backslash)" is used to escape the "."
+                //Note "$" is used to indicate the end of the file name
+                //Note "/ (fowardslach)" is a regular expression
+                test: /\.css$/i,
 
+                //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
+                use: ["style-loader", "css-loader"]
+            }
+        ]
     }
 
 }
