@@ -7,5 +7,6 @@ import "../styles/main.css"
 $(document).ready(function() 
 {
     let rare = "string"
-    console.log( "ready!" );
+    console.log("ready!");
+    console.log(rare);
 });

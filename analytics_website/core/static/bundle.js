@@ -36,7 +36,17 @@ eval("console.log(\"World\");\n\n//# sourceURL=webpack://django-typescript/./ass
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helper1 */ \"./assets/scripts/helper1.js\");\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_helper1__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helper2 */ \"./assets/scripts/helper2.js\");\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_helper2__WEBPACK_IMPORTED_MODULE_1__);\n/* harmony import */ var d3__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! d3 */ \"./node_modules/d3/src/index.js\");\n/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! jquery */ \"./node_modules/jquery/dist/jquery.js\");\n/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_3__);\n\r\n\r\n\r\n\r\n\r\njquery__WEBPACK_IMPORTED_MODULE_3___default()(document).ready(function() \r\n{\r\n    let rare = \"string\"\r\n    console.log( \"ready!\" );\r\n});\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/main.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helper1 */ \"./assets/scripts/helper1.js\");\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_helper1__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helper2 */ \"./assets/scripts/helper2.js\");\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_helper2__WEBPACK_IMPORTED_MODULE_1__);\n/* harmony import */ var d3__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! d3 */ \"./node_modules/d3/src/index.js\");\n/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! jquery */ \"./node_modules/jquery/dist/jquery.js\");\n/* harmony import */ var jquery__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(jquery__WEBPACK_IMPORTED_MODULE_3__);\n/* harmony import */ var _styles_main_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../styles/main.css */ \"./assets/styles/main.css\");\n/* harmony import */ var _styles_main_css__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_styles_main_css__WEBPACK_IMPORTED_MODULE_4__);\n\r\n\r\n\r\n\r\n\r\n\r\njquery__WEBPACK_IMPORTED_MODULE_3___default()(document).ready(function() \r\n{\r\n    let rare = \"string\"\r\n    console.log(\"ready!\");\r\n    console.log(rare);\r\n});\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/main.js?");
+
+/***/ }),
+
+/***/ "./assets/styles/main.css":
+/*!********************************!*\
+  !*** ./assets/styles/main.css ***!
+  \********************************/
+/***/ (() => {
+
+eval("throw new Error(\"Module parse failed: Unexpected token (1:0)\\nYou may need an appropriate loader to handle this file type, currently no loaders are configured to process this file. See https://webpack.js.org/concepts#loaders\\n> *\\n| {\\n|   padding: 0px;\");\n\n//# sourceURL=webpack://django-typescript/./assets/styles/main.css?");
 
 /***/ }),
 
