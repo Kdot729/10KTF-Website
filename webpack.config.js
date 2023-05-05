@@ -13,8 +13,17 @@ module.exports = {
 
         //Note Store the file in the file path. Use an absolute path
         'path': path.resolve(__dirname, 'analytics_website/core/static')
-
-
+    },
+    module: {
+        rules: [
+            {
+                test: /\.css$/,
+                use: [
+                    'style-loader',
+                    'css-loader'
+                ]
+            }
+        ]
     }
 
 }
