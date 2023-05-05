@@ -6,14 +6,27 @@ module.exports = {
     entry: './assets/scripts/main.js',
 
     //Note Tells webpack where to store the output files
-    output: {
+    output: 
+    {
 
         //Note Name the output file "bundle.js"
         'filename': 'bundle.js',
 
         //Note Store the file in the file path. Use an absolute path
         'path': path.resolve(__dirname, 'analytics_website/core/static')
-
+        
+        module: 
+        {
+            rules: [
+                {
+                    test: /\.css$/i,
+                    use: [
+                        'style-loader',
+                        'css-loader'
+                    ]
+                }
+            ]
+        }
 
     }
 
