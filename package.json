@@ -12,5 +12,8 @@
   "devDependencies": {
     "webpack": "^5.82.0",
     "webpack-cli": "^5.0.2"
+  },
+  "dependencies": {
+    "jquery": "^3.6.4"
   }
 }
