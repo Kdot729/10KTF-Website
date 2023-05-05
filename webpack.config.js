@@ -7,12 +7,14 @@ module.exports = {
 
     //Note Tells webpack where to store the output files
     output: {
-        
-        //Note Store the file in the folder "core" under the "static" folder
-        'path': path.resolve(__dirname, 'core', 'static'),
 
         //Note Name the output file "bundle.js"
-        'filename': 'bundle.js'
+        'filename': 'bundle.js',
+
+        //Note Store the file in the file path. Use an absolute path
+        'path': path.resolve(__dirname, 'analytics_website/core/static')
+
+
     }
 
 }
