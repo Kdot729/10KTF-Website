@@ -17,7 +17,13 @@ module.exports = {
     module: {
         rules: [
             {
+                //Note Apply the loaders to any files with .css. 
+                //Note "\ (backslash)" is used to escape the "."
+                //Note "$" is used to indicate the end of the file name
+                //Note "/ (fowardslach)" is a regular expression
                 test: /\.css$/i,
+
+                //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
                 use: ["style-loader", "css-loader"]
             }
         ]
