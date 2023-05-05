@@ -19,9 +19,9 @@ module.exports = {
         {
             rules: [
                 {
-                    //Note Look for any files with .css
+                    //Note Apply the loaders to any files with .css
                     test: /\.css$/i,
-                    //Note Evaluated from bottom-to-top. So 'css-loader' first
+                    //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
                     use: [
                         'style-loader',
                         'css-loader'
