@@ -25,7 +25,7 @@ eval("console.log(\"Hello\");\n\n//# sourceURL=webpack://django-typescript/./ass
   \***********************************/
 /***/ (() => {
 
-eval("console.log(\"World\");\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/helper2.js?");
+eval("console.log(\"World\");\r\nconsole.log(\"adfsfsd\")\n\n//# sourceURL=webpack://django-typescript/./assets/scripts/helper2.js?");
 
 /***/ }),
 
@@ -36,7 +36,7 @@ eval("console.log(\"World\");\n\n//# sourceURL=webpack://django-typescript/./ass
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helper1 */ \"./assets/scripts/helper1.js\");\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_helper1__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helper2 */ \"./assets/scripts/helper2.js\");\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_helper2__WEBPACK_IMPORTED_MODULE_1__);\n\r\n\r\n\r\nwindow.addEventListener('load', () => {\r\n    document.getElementById('message').textContent = 'FROM JAVASCRIPT!';\r\n}); \n\n//# sourceURL=webpack://django-typescript/./assets/scripts/main.js?");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./helper1 */ \"./assets/scripts/helper1.js\");\n/* harmony import */ var _helper1__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_helper1__WEBPACK_IMPORTED_MODULE_0__);\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./helper2 */ \"./assets/scripts/helper2.js\");\n/* harmony import */ var _helper2__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_helper2__WEBPACK_IMPORTED_MODULE_1__);\n\r\n\r\n\r\nwindow.addEventListener('load', () => {\r\n    document.getElementById('message').textContent = 'Hello';\r\n}); \n\n//# sourceURL=webpack://django-typescript/./assets/scripts/main.js?");
 
 /***/ })
 
