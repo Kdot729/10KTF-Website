@@ -5,5 +5,6 @@ import $ from "jquery";
 
 $(document).ready(function() 
 {
+    let rare = "string"
     console.log( "ready!" );
 });
