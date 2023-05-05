@@ -1,10 +1,3 @@
-@import "/styles/sidebar/import-sidebar.css";
-@import "/styles/content/content.css";
-@import "/styles/svg/graph.css";
-
-/*TODO Look at all z-index */
-/*TODO Need to look at CSS. Positiong is shit for the button and icon */
-/*FIXME CSS is garbage need to relook over */
 *
 {
   padding: 0px;
@@ -15,4 +8,19 @@
 
   /*Note Hide the scroll wheel */
   overflow: hidden;
+}
+
+p
+{
+  color: blue;
+  font-size: 100px;
+
+}
+
+.test
+{
+  color: rgb(28, 173, 45);
+  font-size: 100px;
+  background: blue;
+
 }

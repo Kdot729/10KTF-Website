@@ -8,7 +8,6 @@ module.exports = {
     //Note Tells webpack where to store the output files
     output: 
     {
-
         //Note Name the output file "bundle.js"
         'filename': 'bundle.js',
 
@@ -25,6 +24,7 @@ module.exports = {
                     //Note "/ (fowardslach)" is a regular expression
                     //Questionable i is the index? Used for loop, to loop through all the css files?
                     test: /\.css$/i,
+                    
                     //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
                     use: [
                         'style-loader',
