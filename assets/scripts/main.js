@@ -1,6 +1,9 @@
 import './helper1';
 import './helper2';
+import * as d3 from 'd3';
+import $ from "jquery";
 
-window.addEventListener('load', () => {
-    document.getElementById('message').textContent = 'FROM JAVASCRIPT!';
-}); 
+$(document).ready(function() 
+{
+    console.log( "ready!" );
+});
