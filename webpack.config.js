@@ -30,7 +30,7 @@ module.exports = {
                 use: ["style-loader", "css-loader"]
             }
         ]
-    },
+    },     
     optimization: 
     {
         //Note Compressed the output file
