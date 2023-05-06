@@ -53,7 +53,13 @@ module.exports = {
                     presets: ['@babel/preset-env']
                   }
                 }
-              }
+              },
+
+            //Organization Any images loader
+            {
+                test: /\.(png|svg|jpg|jpeg|gif)$/i,
+                type: 'asset/resource',
+            },
         ]
     },     
     optimization: 
