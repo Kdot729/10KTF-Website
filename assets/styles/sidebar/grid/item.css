@@ -1,0 +1,55 @@
+.first-stockroom-item
+{
+    display: grid;
+    grid-column: 1 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.second-stockroom-item
+{
+    display: grid;
+    grid-column: 2 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.third-stockroom-item
+{
+    display: grid;
+    grid-column: 3 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.fourth-stockroom-item
+{
+    display: grid;
+    grid-column: 4 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.fifth-stockroom-item
+{
+    display: grid;
+    grid-column: 5 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.sixth-stockroom-item
+{
+    display: grid;
+    grid-column: 6 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}
+
+.seventh-stockroom-item
+{
+    display: grid;
+    grid-column: 7 / span 1;
+    grid-row: 1 / span 1;
+    grid-template-columns: repeat(3, 50px);
+}

@@ -1,3 +1,5 @@
+@import "./sidebar/import-sidebar.css";
+
 .test {
     font-size: 99px;
     color: rgb(34, 237, 156);
