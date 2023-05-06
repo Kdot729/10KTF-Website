@@ -3,6 +3,7 @@ import './helper2';
 import '../styles/main.css'
 import $ from 'jquery';
 import * as d3 from 'd3';
+import './calculator.ts';
 
 $(document).ready(function() 
 {

@@ -15,6 +15,12 @@ module.exports = {
         //Note Store the file in the file path. Use an absolute path
         'path': path.resolve(__dirname, 'analytics_website/core/static')
     },
+
+    //Note Resolve ".ts" file first, then everything. "..." is the spread operator
+    resolve: {
+        extensions: ['.ts', '...'],
+    },
+
     module: 
     {
         rules: 
@@ -28,6 +34,13 @@ module.exports = {
 
                 //Note The loaders that will be applied to the files. Evaluated from bottom-to-top. So 'css-loader' first
                 use: ["style-loader", "css-loader"]
+            },
+
+            //Note Convert ".js" files to ".ts"
+            {
+                test: /\.ts$/i,
+                use: 'ts-loader',
+                exclude: '/node_modules/'
             }
         ]
     },     
