@@ -2,7 +2,7 @@
 let path = require('path');
 
 module.exports = {
-    
+
     //Note Build the "bundle" off "main.js"
     entry: './assets/scripts/main.js',
 
@@ -30,6 +30,11 @@ module.exports = {
                 use: ["style-loader", "css-loader"]
             }
         ]
+    },
+    optimization: 
+    {
+        //Note Compressed the output file
+        minimize: true
     }
 
 }
