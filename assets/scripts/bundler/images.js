@@ -10,13 +10,11 @@ function import_all_images(require) {
     images[item.replace('./', '')] = require(item); 
     });
 
+    //Note Import all the images that are under the "images" folder included any subdirectories
+    //Note Images is a dictionary that holding the path and url
+    //Example stockroom/cat ear hoodie.jpeg: "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
+    //Note Key is "stockroom/cat ear hoodie.jpeg". Value is "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
     return images;
   }
-  
-  //Note Import all the images that are under the "images" folder included any subdirectories
-  //Note Image is a dictionary that holding the path and url
-  //Example stockroom/cat ear hoodie.jpeg: "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
-  //Note Key is "stockroom/cat ear hoodie.jpeg". Value is "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
-//   const images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
 
 export {import_all_images}
