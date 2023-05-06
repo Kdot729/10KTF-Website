@@ -41,7 +41,19 @@ module.exports = {
                 test: /\.ts$/i,
                 use: 'ts-loader',
                 exclude: '/node_modules/'
-            }
+            },
+
+            //Organization Babel Loader
+            {
+                test: /\.js$/,
+                exclude: '/node_modules/',
+                use: {
+                  loader: 'babel-loader',
+                  options: {
+                    presets: ['@babel/preset-env']
+                  }
+                }
+              }
         ]
     },     
     optimization: 
