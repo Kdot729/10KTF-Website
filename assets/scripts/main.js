@@ -24,7 +24,8 @@ $(document).ready(function()
       return images;
     }
     
-    const images = importAll(require.context('../images/stockroom', false, /\.(png|jpe?g|svg)$/));
+    //Note Import all the images that are under the "images" folder included any subdirectories
+    const images = importAll(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
     console.log(images)
 
 });
