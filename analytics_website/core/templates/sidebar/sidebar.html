@@ -1,0 +1,240 @@
+{% block sideblock %}
+
+<div id="sidebar" class="collapsed-sidebar">
+
+    <!--Organization Arrow Grid -->
+    <div id="arrow-header" class="collapsed-arrow-header">
+        <!--FIXME Clean up code for "arrow-header" -->
+        <button id="arrow-button" class="button-style">
+            <i id="arrow" class="fa-solid fa-angles-right arrow-sizing"></i>
+        </button>
+        <span class="stockroom-text" style="display: none;">Collapse</span>
+
+    </div>
+    <!--Organization Arrow Grid -->
+
+    <!--Organization Tools Grid -->
+    <div class="collapsed-tool-grid" id="tool-grid">
+        <div class="collapsed-stockroom" id="abc">
+            <img src="/pic/stockroom/tape.jpeg" class="stockroom-images" id=""></img>
+
+            <!--Note Need to do inline css for display or it won't work -->
+            <span class="stockroom-text" style="display: none;">Tools</span>
+        </div>
+        <div class="hover-sidebar">
+            <div class="stockroom-header">
+                    <div class="first-stockroom-item">
+                            <img src="/pic/stockroom/thimble.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="thimble-text">Thimble</span>
+                    </div>
+                    <div class="second-stockroom-item">
+                            <img src="/pic/stockroom/scissor.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="scissor-text">Scissor</span>
+                    </div>
+                    <div class="third-stockroom-item">
+                            <img src="/pic/stockroom/tape.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="tape-text">Tape</span>
+                    </div>
+            </div>
+            <div class="stockroom-graphs">
+                <div class="scatter-layer">
+                    <span>Scatter</span>
+                    <div class="graph-links">
+                        <a target="_blank" id="scatter-basic" href="{{ url_for('page_router', graph='scatter', specificity='basic', tool='thimble') }}">Basic</a>
+                    </div>
+                </div>
+                <div class="bar-layer">
+                    <span>Bar</span>
+                    <div class="graph-links">
+                        <a target="_blank" id="bar-volume" href="{{ url_for('page_router', graph='bar', specificity='volume', tool='thimble') }}">Volume</a>
+                        <a target="_blank" id="bar-count-transactions" href="{{ url_for('page_router', graph='bar', specificity='count_transactions', tool='thimble') }}">Count</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!--Organization Tools Grid -->
+
+
+    <!--Organization Collection 1 Grid -->
+    <div class="collapsed-collection1-grid" id="collection1-grid">
+        <div class="collapsed-stockroom">
+            <img src="/pic/stockroom/high tops.jpeg" class="stockroom-images" id=""></img>
+
+            <!--Note Need to do inline css for display or it won't work -->
+            <span class="stockroom-text" style="display: none;">Collection 1</span>
+        </div>
+        <div class="hover-sidebar">
+            <div class="stockroom-header">
+                    <div class="first-stockroom-item">
+                            <img src="/pic/stockroom/daypack.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="daypack-text">Daypack</span>
+                    </div>
+                    <div class="second-stockroom-item">
+                            <img src="/pic/stockroom/high tops.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="high-tops-text">High Tops</span>
+                    </div>
+            </div>
+            <div class="stockroom-graphs">
+                <div class="scatter-layer">
+                    <span>Scatter</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank" href="{{ url_for('page_router', graph='scatter', specificity='basic', tool='scissor') }}">Basic</a> -->
+                    </div>
+                </div>
+                <div class="bar-layer">
+                    <span>Bar</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank">Volume</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!--Organization Collection 1 Grid -->
+
+    <!--Organization Collection 2 Grid -->
+    <div class="collapsed-collection2-grid" id="collection2-grid">
+        <div class="collapsed-stockroom">
+            <img src="/pic/stockroom/cat ear hoodie.jpeg" class="stockroom-images" id=""></img>
+
+            <!--Note Need to do inline css for display or it won't work -->
+            <span class="stockroom-text" style="display: none;">Collection 2</span>
+        </div>
+        <div class="hover-sidebar">
+            <div class="stockroom-header">
+                    <div class="first-stockroom-item">
+                            <img src="/pic/stockroom/socks.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="socks-text">Socks</span>
+                    </div>
+                    <div class="second-stockroom-item">
+                            <img src="/pic/stockroom/snapback.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="snapback-text">Snapback</span>
+                    </div>
+                    <div class="third-stockroom-item">
+                        <img src="/pic/stockroom/five panel.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="five-panel-text">Five Panel</span>
+                    </div>
+                    <div class="fourth-stockroom-item">
+                        <img src="/pic/stockroom/comfy hoodie.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="comfy-hoodie-text">Comfy Hoodie</span>
+                    </div>
+                    <div class="fifth-stockroom-item">
+                        <img src="/pic/stockroom/cat ear hoodie.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="cat-ear-hoodie-text">Cat Ear Hoodie</span>
+                    </div>
+            </div>
+            <div class="stockroom-graphs">
+                <div class="scatter-layer">
+                    <span>Scatter</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank" href="{{ url_for('page_router', graph='scatter', specificity='basic', tool='scissor') }}">Basic</a> -->
+                    </div>
+                </div>
+                <div class="bar-layer">
+                    <span>Bar</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank">Volume</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!--Organization Collection 2 Grid -->
+
+    <!--Organization Collection 3 Grid -->
+    <div class="collapsed-collection3-grid" id="collection3-grid">
+        <div class="collapsed-stockroom">
+            <img src="/pic/stockroom/combat boots.jpeg" class="stockroom-images" id=""></img>
+
+            <!--Note Need to do inline css for display or it won't work -->
+            <span class="stockroom-text" style="display: none;">Collection 3</span>
+        </div>
+        <div class="hover-sidebar">
+            <div class="stockroom-header">
+                    <div class="first-stockroom-item">
+                            <img src="/pic/stockroom/combat helmet.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="combat-helmet-text">Combat Helmet</span>
+                    </div>
+                    <div class="second-stockroom-item">
+                            <img src="/pic/stockroom/kevlar vest.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="kevlar-vest-text">Kevlar Vest</span>
+                    </div>
+                    <div class="third-stockroom-item">
+                        <img src="/pic/stockroom/pilot helmet.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="pilot-helmet-text">Pilot Helmet</span>
+                    </div>
+                    <div class="fourth-stockroom-item">
+                        <img src="/pic/stockroom/sock full of doorknobs.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="sock-full-of-doorknobs-text">Sock Full of Doorknobs</span>
+                    </div>
+                    <div class="fifth-stockroom-item">
+                        <!--Note id and text are different because there's parenthesis -->
+                        <img src="/pic/stockroom/fo(a)mo sword.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="foamo-sword-text">Fo(a)mo Sword</span>
+                    </div>
+                    <div class="sixth-stockroom-item">
+                        <img src="/pic/stockroom/flamethrower.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="flamethrower-text">Flamethrower</span>
+                    </div>
+                    <div class="seventh-stockroom-item">
+                        <img src="/pic/stockroom/combat boots.jpeg" class="stockroom-images"></img>
+                        <span class="stockroom-text" id="combat-boots-text">Combat Boots</span>
+                    </div>
+            </div>
+            <div class="stockroom-graphs">
+                <div class="scatter-layer">
+                    <span>Scatter</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank" href="{{ url_for('page_router', graph='scatter', specificity='basic', tool='scissor') }}">Basic</a> -->
+                    </div>
+                </div>
+                <div class="bar-layer">
+                    <span>Bar</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank">Volume</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!--Organization Collection 3 Grid -->
+
+    <!--Organization Misc Grid -->
+    <div class="collapsed-misc-grid" id="misc-grid">
+        <div class="collapsed-stockroom">
+            <img src="/pic/stockroom/g tag.jpeg" class="stockroom-images" id=""></img>
+
+            <!--Note Need to do inline css for display or it won't work -->
+            <span class="stockroom-text" style="display: none;">Misc</span>
+        </div>
+        <div class="hover-sidebar">
+            <div class="stockroom-header">
+                    <div class="first-stockroom-item">
+                            <img src="/pic/stockroom/g tag.jpeg" class="stockroom-images"></img>
+                            <span class="stockroom-text" id="g-tag-text">G Tag</span>
+                    </div>
+            </div>
+            <div class="stockroom-graphs">
+                <div class="scatter-layer">
+                    <span>Scatter</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank" href="{{ url_for('page_router', graph='scatter', specificity='basic', tool='scissor') }}">Basic</a> -->
+                    </div>
+                </div>
+                <div class="bar-layer">
+                    <span>Bar</span>
+                    <div class="graph-links">
+                        <!-- <a target="_blank">Volume</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!--Organization Misc Grid -->
+
+</div>
+<!-- <div class="placeholder-content"></div> -->
+<div id="sidebar-background" class="collapsed-background"></div>
+
+{% endblock %}

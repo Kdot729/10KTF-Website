@@ -8,8 +8,8 @@ $(document).ready(function()
 
     
     // //Note Import all the images that are under the "images" folder included any subdirectories
-    const images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
-    // const images = import_all_images();
+    let images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
+    // let images = import_all_images();
     console.table(images)
 
 });
