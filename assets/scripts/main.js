@@ -22,4 +22,25 @@ $(document).ready(function()
     // let images = import_all_images();
     console.table(images)
 
+    //Organization Imported code
+    
+    //Note Initial loads the graph
+    Load_Graph();
+
+    // //Note Selects all "divs tag" ending with "item"
+    $("div[class$='item']").on("mouseenter", function(event) 
+    {
+        //Note "event.currentTarget" is the "outer" element. "event.currentTarget" is the same as "$(this)"
+        hovering_over_sidebar($(event.currentTarget))
+    });
+
+
+    $("#arrow-button").on("click", function(event) 
+    {
+        //Note id will be the id for the i tag
+        Trigger_Sidebar();
+        Reload_Graph();
+
+    });
+
 });
