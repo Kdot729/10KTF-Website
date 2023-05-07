@@ -1,6 +1,7 @@
 import $ from 'jquery';
 import * as d3 from 'd3';
 import {import_all_images} from "./bundler/images.ts"
+import "../styles/main.css"
 
 $(document).ready(function() 
 {

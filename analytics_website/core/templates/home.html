@@ -1,21 +1,5 @@
-<!--Note Load the static folder -->
-{% load static %}
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Django Webpack template</title>
-    
-    <!--Note Go to the static folder and render "home.js" -->
-    <script src="{% static 'bundle.js' %}"></script>
-  </head>
-  <body>
-	
-    <p id="message">Hello</p>
-    <!--TODO Use the "img" as a referennce to import the other images -->
-    <!-- <img src="../static/b768d4eb770945db8ee2.jpeg"> -->
-  </body>
-</html>
+{% block content %}
+
+{% endblock %}
