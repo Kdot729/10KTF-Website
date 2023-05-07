@@ -1,8 +1,11 @@
-function import_all_images(require: any) 
+//Note sure what type of "require" is so used the type "any"
+function import_all_images(require: any): Record<string, string>
 {
 
   let images: Record<string, string> = {};
-  console.log(typeof(require))
+  // console.log(typeof(require))
+  // console.log(require)
+
   require.keys().map((item: string, index: number) => 
   { 
   //Note "require(item)" is the url
@@ -17,6 +20,7 @@ function import_all_images(require: any)
   //Example stockroom/cat ear hoodie.jpeg: "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
   //Note Key is "stockroom/cat ear hoodie.jpeg". Value is "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg"
   return images;
+
   }
 
 export {import_all_images}
