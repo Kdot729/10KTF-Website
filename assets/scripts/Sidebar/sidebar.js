@@ -3,13 +3,13 @@ function Trigger_Sidebar()
 {
   if ($("#arrow").hasClass("fa-angles-right"))
   {
-    Swap_Arrow_Icon_Direction("right", "left")
+    Swap_Arrow_Icon_Direction("left")
     Expand_or_Collapse_Stockroom_Grid("collapsed", "expanded")
     Expand_or_Collapse_Everything_Else("collapsed", "expanded")
   }
   else if ($("#arrow").hasClass("fa-angles-left"))
   {
-    Swap_Arrow_Icon_Direction("left", "right")
+    Swap_Arrow_Icon_Direction("right")
     Expand_or_Collapse_Stockroom_Grid("expanded", "collapsed")
     Expand_or_Collapse_Everything_Else("expanded", "collapsed")
   }
@@ -55,12 +55,11 @@ function Expand_or_Collapse_Everything_Else(old_width, new_width)
 }
 
 
-function Swap_Arrow_Icon_Direction(old_arrow_direction, new_arrow_direction)
+function Swap_Arrow_Icon_Direction(new_arrow_direction)
 {
-
-  //Note Replace the "old arrow direction" with the "new arrow direction"
-  $("#arrow").removeClass(`fa-angles-${old_arrow_direction}`)
-  $("#arrow").addClass(`fa-angles-${new_arrow_direction}`)
+  //Note Change the direction of the arrow
+  //Note Make sure when you're replacing the "i" tag. The id is still "arrow"
+  $('#arrow').replaceWith(`<i id="arrow" class="fas fa-angles-${new_arrow_direction} arrow-sizing"></i>`);
 }
 
 export {Trigger_Sidebar}

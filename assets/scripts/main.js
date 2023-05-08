@@ -40,13 +40,11 @@ $(document).ready(function()
 
     $("#arrow-button").on("click", function(event) 
     {
-        //Note id will be the id for the i tag
-        // Trigger_Sidebar();
+
+        Trigger_Sidebar();
         
         // Reload_Graph();
 
-        $('#arrow').replaceWith('<i class="fas fa-angles-left arrow-sizing"></i>');
-        console.log("ok")
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg()
     });
