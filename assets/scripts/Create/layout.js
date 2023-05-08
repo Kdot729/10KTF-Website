@@ -1,4 +1,4 @@
-import {Check_Screen_Size} from "../screen.js"
+import {Check_Screen_Size} from "../sidebar/screen.js"
 
 export function Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 {
