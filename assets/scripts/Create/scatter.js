@@ -1,4 +1,4 @@
-
+import * as d3 from 'd3';
 import * as layout from "./layout.js";
 
 function Create_Basic_Scatter(data)

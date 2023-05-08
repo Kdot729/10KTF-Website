@@ -1,12 +1,13 @@
+import $ from 'jquery';
 function Trigger_Sidebar() 
 {
-  if ($("#arrow").hasClass("fa-solid fa-angles-right"))
+  if ($("#arrow").hasClass("fa-angles-right"))
   {
     Swap_Arrow_Icon_Direction("right", "left")
     Expand_or_Collapse_Stockroom_Grid("collapsed", "expanded")
     Expand_or_Collapse_Everything_Else("collapsed", "expanded")
   }
-  else if ($("#arrow").hasClass("fa-solid fa-angles-left"))
+  else if ($("#arrow").hasClass("fa-angles-left"))
   {
     Swap_Arrow_Icon_Direction("left", "right")
     Expand_or_Collapse_Stockroom_Grid("expanded", "collapsed")
@@ -56,8 +57,8 @@ function Expand_or_Collapse_Everything_Else(old_width, new_width)
 function Swap_Arrow_Icon_Direction(old_arrow_direction, new_arrow_direction)
 {
     //Note Replace the "old arrow direction" with the "new arrow direction"
-    $("#arrow").removeClass(`fa-solid fa-angles-${old_arrow_direction}`)
-    $("#arrow").addClass(`fa-solid fa-angles-${new_arrow_direction}`)
+    $("#arrow").removeClass(`fa-angles-${old_arrow_direction}`)
+    $("#arrow").addClass(`fa-angles-${new_arrow_direction}`)
 }
 
 export {Trigger_Sidebar}

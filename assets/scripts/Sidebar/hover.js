@@ -1,3 +1,4 @@
+import $ from 'jquery';
 function hovering_over_sidebar(this_object)
 {
 

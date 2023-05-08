@@ -19,11 +19,15 @@ $(document).ready(function()
     //Note Automatically find any <i> tags in the page and replace those with <svg> elements
     dom.i2svg() 
 
+    let icon = $('#arrow');
+    let icon_fa_icon = icon.attr('data-icon');
+    console.log(icon)
+    console.log(icon_fa_icon)
 
+    
     // //Note Import all the images that are under the "images" folder included any subdirectories
     let images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
-    // let images = import_all_images();
-    console.table(images)
+    // console.table(images)
 
     //Organization Imported code
     
