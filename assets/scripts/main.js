@@ -19,10 +19,6 @@ $(document).ready(function()
     //Note Automatically find any <i> tags in the page and replace those with <svg> elements
     dom.i2svg() 
 
-    let icon = $('#arrow');
-    let icon_fa_icon = icon.attr('data-icon');
-    console.log(icon)
-    console.log(icon_fa_icon)
 
     
     // //Note Import all the images that are under the "images" folder included any subdirectories
@@ -45,9 +41,14 @@ $(document).ready(function()
     $("#arrow-button").on("click", function(event) 
     {
         //Note id will be the id for the i tag
-        Trigger_Sidebar();
+        // Trigger_Sidebar();
+        
         // Reload_Graph();
 
+        $('#arrow').replaceWith('<i class="fas fa-angles-left arrow-sizing"></i>');
+        console.log("ok")
+        //Note Need to relaod the dom, so the "icons" are replaced
+        dom.i2svg()
     });
 
 });

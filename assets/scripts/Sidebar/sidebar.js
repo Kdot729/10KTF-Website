@@ -16,6 +16,7 @@ function Trigger_Sidebar()
 
   //Note Show all the text for the stockroom images
   $("span[class~='stockroom-text']").css("display","");
+
 }
 
 function Expand_or_Collapse_Stockroom_Grid(old_width, new_width)
@@ -56,9 +57,10 @@ function Expand_or_Collapse_Everything_Else(old_width, new_width)
 
 function Swap_Arrow_Icon_Direction(old_arrow_direction, new_arrow_direction)
 {
-    //Note Replace the "old arrow direction" with the "new arrow direction"
-    $("#arrow").removeClass(`fa-angles-${old_arrow_direction}`)
-    $("#arrow").addClass(`fa-angles-${new_arrow_direction}`)
+
+  //Note Replace the "old arrow direction" with the "new arrow direction"
+  $("#arrow").removeClass(`fa-angles-${old_arrow_direction}`)
+  $("#arrow").addClass(`fa-angles-${new_arrow_direction}`)
 }
 
 export {Trigger_Sidebar}
