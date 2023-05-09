@@ -19,11 +19,8 @@ $(document).ready(function()
     //Note Automatically find any <i> tags in the page and replace those with <svg> elements
     dom.i2svg() 
 
-
-    
     // //Note Import all the images that are under the "images" folder included any subdirectories
     let images = create_img_src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
-    console.table(images)
 
     //Organization Imported code
     

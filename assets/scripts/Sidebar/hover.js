@@ -3,7 +3,7 @@ function hovering_over_sidebar(this_object)
 {
 
     //Note Call change_href_value function, passing functions in because both those functions return a variable
-    change_href_value(get_sidebar_elements_id(this_object), get_item_text(this_object))
+    // change_href_value(get_sidebar_elements_id(this_object), get_item_text(this_object))
 
 }
 

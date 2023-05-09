@@ -9,6 +9,6 @@ def graph_route(request, graph_name):
     print("bor")
     return render(request, 'graph/base_graph.html', {})
 
-def new_route(request, graph_name, item):
-    print("dfsdfs")
-    return render(request, 'graph/base_graph.html', {})
+# def new_route(request, graph_name, item):
+#     print("dfsdfs")
+#     return render(request, 'graph/base_graph.html', {})
