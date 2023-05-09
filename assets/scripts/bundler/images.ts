@@ -16,9 +16,9 @@ function import_all_images(require: any): Record<string, string>
   let Cut_String_Part1 = item.split("/")[2];
 
   //Note "Cut_String_Part2" takes out ".jpeg" and returns the stockroom item with spaces included, if it's spaced
-  //Note Replace any spaces with a dash
+  //Note Replace all spaces with a dash
   //Example "Cut_String_Part2" returns "kevlar vest"
-  let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(" ","-");
+  let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"-");
 
 
   //Note Create the key and value pairs
@@ -49,8 +49,8 @@ function append_img_src(Images_URL: Record<string, string>)
   //Note Loop through all the "Img_Src" and change the images "src" to its corresponding picture
   for(let i=0; i < Img_Src.length; i++)
   {
-    $(`img[alt~=${Img_Src[i]}]`).attr("alt", Images_URL[Img_Src[i]]);
-    console.log(`${Img_Src[i]} ${Images_URL[Img_Src[i]]}`);
+    $(`img[alt~=${Img_Src[i]}]`).attr("src", Images_URL[Img_Src[i]]);
+    // console.log(`${Img_Src[i]} ${Images_URL[Img_Src[i]]}`);
 
 
 
