@@ -1,4 +1,4 @@
-import $ from 'jquery';
+import * as $ from "jquery";
 function Trigger_Sidebar() 
 {
   if ($("#arrow").hasClass("fa-angles-right"))

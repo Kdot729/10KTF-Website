@@ -1,4 +1,4 @@
-import $ from 'jquery';
+import * as $ from "jquery";
 
 //Note Return statement will return a width that is -50 and a height that is -120 from the current dimensions
 function Check_Screen_Size()

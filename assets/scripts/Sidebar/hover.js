@@ -1,4 +1,4 @@
-import $ from 'jquery';
+import * as $ from "jquery";
 function hovering_over_sidebar(this_object)
 {
 
