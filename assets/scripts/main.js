@@ -1,6 +1,6 @@
 import * as $ from "jquery";
 import * as d3 from 'd3';
-import {import_all_images} from "./bundler/images.ts"
+import {create_img_src} from "./bundler/images.ts"
 import "../styles/main.css"
 import { library, dom } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
@@ -22,7 +22,7 @@ $(document).ready(function()
 
     
     // //Note Import all the images that are under the "images" folder included any subdirectories
-    let images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
+    let images = create_img_src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
     console.table(images)
 
     //Organization Imported code

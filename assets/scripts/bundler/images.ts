@@ -1,7 +1,7 @@
 import * as $ from "jquery";
 
 //Note sure what type of "require" is so used the type "any"
-function import_all_images(require: any): Record<string, string>
+function create_img_src(require: any): Record<string, string>
 {
 
   let Images_URL: Record<string, string> = {};
@@ -57,4 +57,4 @@ function append_img_src(Images_URL: Record<string, string>)
   }
 }
 
-export {import_all_images}
+export {create_img_src}
