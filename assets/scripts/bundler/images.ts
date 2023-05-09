@@ -29,7 +29,7 @@ function import_all_images(require: any): Record<string, string>
 
   });
 
-  append_img_src()
+  append_img_src(Images_URL)
 
   //Note Import all the images that are under the "images" folder included any subdirectories
   //Note Images is a dictionary that holding the path which is a url
@@ -37,12 +37,23 @@ function import_all_images(require: any): Record<string, string>
 
   }
 
-function append_img_src()
+function append_img_src(Images_URL: Record<string, string>)
 {
+  console.table(Images_URL)
   //Note Select all "img" tags that have a "div" tag as a parent while having a class ending with "item"
-  //Note Not sure about the error for "img: any"
-  let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img)
-  console.log(typeof(Img_Src))
+  //Note "img.src" is source of the image
+  let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img.alt)
+  console.log(Img_Src)
+
+  //Note Loop through all the "Img_Src" and change the images "src" to its corresponding picture
+  for(let i=0; i < Img_Src.length; i++)
+  {
+    $(`img[alt~=${Img_Src[i]}]`).attr("alt", Images_URL[Img_Src[i]])
+    console.log(`${Img_Src[i]} ${Images_URL[Img_Src[i]]}`)
+
+
+
+  }
 }
 
 export {import_all_images}
