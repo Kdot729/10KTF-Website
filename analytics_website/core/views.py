@@ -5,7 +5,7 @@ from django.shortcuts import render
 def home(request):
     return render(request, 'home.html', {})
 
-def graph_route(request, graph_name):
+def graph_route(request, graph_name, graph_specificity, stockroom_item):
     print("bor")
     return render(request, 'graph/base_graph.html', {})
 
