@@ -23,7 +23,7 @@ $(document).ready(function()
     
     // //Note Import all the images that are under the "images" folder included any subdirectories
     let images = import_all_images(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
-    // console.table(images)
+    console.table(images)
 
     //Organization Imported code
     
