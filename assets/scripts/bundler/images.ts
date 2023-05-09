@@ -20,13 +20,11 @@ function create_img_src(require: any): Record<string, string>
   //Example "Cut_String_Part2" returns "kevlar vest"
   let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"-");
 
-
   //Note Create the key and value pairs
   //Note "Cut_String_Part2" is the key
   //Note "require(item)" is the url
   //Example "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg" which is the "value"
   Images_URL[Cut_String_Part2] = require(item); 
-
 
   });
 
@@ -40,20 +38,15 @@ function create_img_src(require: any): Record<string, string>
 
 function append_img_src(Images_URL: Record<string, string>)
 {
-  console.table(Images_URL);
+
   //Note Select all "img" tags that have a "div" tag as a parent while having a class ending with "item"
-  //Note "img.src" is source of the image
+  //Note "img" src is source of the image
   let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img.alt);
-  console.log(Img_Src);
 
   //Note Loop through all the "Img_Src" and change the images "src" to its corresponding picture
   for(let i=0; i < Img_Src.length; i++)
   {
     $(`img[alt~=${Img_Src[i]}]`).attr("src", Images_URL[Img_Src[i]]);
-    // console.log(`${Img_Src[i]} ${Images_URL[Img_Src[i]]}`);
-
-
-
   }
 }
 
