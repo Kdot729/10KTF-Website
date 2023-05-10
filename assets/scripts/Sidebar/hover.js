@@ -25,8 +25,6 @@ function get_sidebar_elements_href(this_object, hovered_item_text)
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
     let main_grid = this_object.parents().get(2)
-    // console.log(`main grid ${main_grid.id}`)
-    let counter = 0;
     //Note Find all the "anchor tags" under the main grid. Then get the "anchor tags" href
     let a_tags_href = $.map($(`#${main_grid.id} a`), a_tag => a_tag);
     return a_tags_href
@@ -35,13 +33,11 @@ function get_sidebar_elements_href(this_object, hovered_item_text)
 function change_href_value(a_tags_href, hovered_item_text)
 {
 
-    //TODO find a way to get he id of the "anchor" and the change the "href"
-    // let a_tags_id = $.map($(`#${main_grid.id} a`), a_tag => a_tag.id);
+
     let Url_Dictionary = ["/graph/scatter/basic/", "/graph/bar/volume/", "/graph/bar/count/"]
     // console.log(a_tags_href)
     for(let i=0; i < a_tags_href.length; i++)
     {   
-
         let new_href = `${Url_Dictionary[i]}${hovered_item_text}`
         
         $(a_tags_href[i]).attr("href", new_href)
