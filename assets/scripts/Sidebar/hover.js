@@ -3,9 +3,9 @@ function hovering_over_sidebar(this_object)
 {
 
     get_item_text(this_object);
-    get_sidebar_elements_href(this_object, get_item_text(this_object));
+    get_a_tag_element(this_object, get_item_text(this_object));
     //Note Call change_href_value function, passing functions in because both those functions return a variable
-    change_href_value(get_sidebar_elements_href(this_object), get_item_text(this_object));
+    change_href_value(get_a_tag_element(this_object), get_item_text(this_object));
 
 }
 
@@ -20,7 +20,7 @@ function get_item_text(this_object)
     return hovered_item_text
 }
 
-function get_sidebar_elements_href(this_object, hovered_item_text)
+function get_a_tag_element(this_object, hovered_item_text)
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
