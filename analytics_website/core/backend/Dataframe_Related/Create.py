@@ -7,11 +7,9 @@ panda.set_option('display.max_colwidth', None)
 
 def Create_Basic_Dataframe(Tool):   
     print("tool",Tool)
-# C:\Users\Kevin\Documents\GitHub\New-10KTF-Website\analytics_website\core\csv
-#     analytics_website\core\backend\csv\updated_scissor_transactions.csv
-# "C:\\Users\\Kevin\\Documents\\GitHub\\New-10KTF-Website\\analytics_website\\core\\backend\\csv\\updated_scissor_transactions.csv"
+#f" core\\csv\\updated_{Tool.lower()}_transactions.csv"
     #Note Need to use "lower()" function because csv file are lowercased                     
-    return panda.read_csv(f"C:\\Users\\Kevin\\Documents\\GitHub\\New-10KTF-Website\\analytics_website\\core\\csv\\updated_{Tool.lower()}_transactions.csv",
+    return panda.read_csv(f"core\\csv\\updated_{Tool.lower()}_transactions.csv",
                                         names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
                           )        
 
