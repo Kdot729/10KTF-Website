@@ -1,6 +1,7 @@
-import pandas as panda
+
 from datetime import datetime
-import json, plotly
+import json
+import pandas as panda
 
 
 

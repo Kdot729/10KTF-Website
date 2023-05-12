@@ -25,7 +25,7 @@ $(document).ready(function()
     //Organization Imported code
     
     //Note Initial loads the graph
-    // Load_Graph();
+    Load_Graph();
 
     // //Note Selects all "divs tag" ending with "item"
     $("div[class$='item']").on("mouseenter", function(event) 

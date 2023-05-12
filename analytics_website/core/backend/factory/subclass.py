@@ -1,6 +1,6 @@
-from backend.factory.superclass import Graph_Factory
+from core.backend.factory.superclass import Graph_Factory
 import pandas as panda
-import backend.Dataframe_Related.Create as Create_Dataframe
+import core.backend.Dataframe_Related.Create as Create_Dataframe
 
 class Basic_Scatter_Graph(Graph_Factory):
 

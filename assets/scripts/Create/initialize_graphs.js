@@ -5,11 +5,12 @@ function Load_Graph()
     {
         $.getJSON({
             //Note Goes to fuction initialize_graph() because it has /calling as route
-            url: "/initialize_graph",                                   
+            url: "/create_graph",                                   
             data: Get_Url_Parameters(),
             success: function (Mainupulated_Data) 
             {
-              Conditions_for_Graph(Get_Url_Parameters(), Mainupulated_Data)
+              console.log(Mainupulated_Data)
+              // Conditions_for_Graph(Get_Url_Parameters(), Mainupulated_Data)
               // console.table(Mainupulated_Data)
               // console.table(Get_Url_Parameters())
               // Create_Basic_Scatter(Mainupulated_Data);
