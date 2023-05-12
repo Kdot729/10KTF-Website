@@ -18,7 +18,7 @@ class Graph_Factory(ABC):
     def build_graph(graph, specificity, tool):
         
         #Note import statement needs to be inside this function to avoid circular imports
-        import backend.factory.subclass as subclass
+        import core.backend.factory.subclass as subclass
 
         if specificity == "basic":
             return subclass.Basic_Scatter_Graph(graph, specificity, tool)

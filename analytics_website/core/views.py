@@ -8,10 +8,10 @@ def home(request):
 
 def route_graph(request, graph_name, graph_specificity, stockroom_item):
 
-    context = {"Data": Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)}
-    return render(request)
+    # context = {"Data": Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)}
+    return render(request, "graph/base_graph.html", {})
 
-def create_graph(request, graph_name, graph_specificity, stockroom_item):
-    Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)
-    return render(request, {"Data": Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)})
+# def create_graph(request, graph_name, graph_specificity, stockroom_item):
+#     Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)
+#     return render(request, {"Data": Create_Graph.Load_Graph(request, graph_name, graph_specificity, stockroom_item)})
 
