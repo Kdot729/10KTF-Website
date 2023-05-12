@@ -4,6 +4,7 @@ function hovering_over_sidebar(this_object)
 
     get_item_text(this_object);
     get_a_tag_element(this_object, get_item_text(this_object));
+
     //Note Call change_href_value function, passing functions in because both those functions return a variable
     change_href_value(get_a_tag_element(this_object), get_item_text(this_object));
 
@@ -16,7 +17,7 @@ function get_item_text(this_object)
 
     //Note Get the text of the "hovered item". Lowercase the text
     let hovered_item_text = $(`#${hovered_item.id}`).text().toLowerCase()
-    // console.log("hovered text ",hovered_item_text)
+
     return hovered_item_text
 }
 
@@ -36,7 +37,7 @@ function change_href_value(a_tags_href, hovered_item_text)
 
     //Note Everytime a new url is added, you to add it to the array
     let Url_Array = ["/graph/scatter/basic/", "/graph/bar/volume/", "/graph/bar/count/"]
-    // console.log(a_tags_href)
+
     for(let i=0; i < a_tags_href.length; i++)
     {   
         let new_href = `${Url_Array[i]}${hovered_item_text}`
@@ -45,8 +46,6 @@ function change_href_value(a_tags_href, hovered_item_text)
         $(a_tags_href[i]).attr("href", new_href)
         console.log($(a_tags_href[i]).attr("href", new_href))
 
-        // //Note Modify the links to have the "hovered item" apart of "href value"
-        // $(`#${a_tags_id[i]}`).attr('href', new_href)
     }
 }
 

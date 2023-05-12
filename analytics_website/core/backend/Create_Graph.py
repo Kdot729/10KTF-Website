@@ -10,5 +10,3 @@ def Load_Graph(Url_Query_Parameters):
     graph.Create_Dataframe()
     return graph.Send_Data_to_Frontend()
 
-def page_rerender(frontend_dictionary): 
-    pass
