@@ -37,7 +37,8 @@ $(document).ready(function()
     $("#arrow-button").on("click", function(event) 
     {
         Trigger_Sidebar();
-        
+        $("svg").empty()
+        Create_Basic_Scatter();
 
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();

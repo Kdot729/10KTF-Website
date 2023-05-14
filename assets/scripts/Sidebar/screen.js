@@ -6,6 +6,7 @@ function Check_Screen_Size()
     //Note 2133x1200 are dimensions for big monitor
     if (screen.width == 2133)
     {
+      
         $(".collapsed-background").css("height", 785);
         return Reposition_SVG_for_Big_Screen()
     }
@@ -23,13 +24,15 @@ function Reposition_SVG_for_Big_Screen()
   let id_Sidebar = $("#sidebar").attr("class")
   if (id_Sidebar == "collapsed-sidebar")
   { 
+    console.log("bob")
     //Note "Left 50" is the default position of the "svg"
     $("svg").css("left", 50)
     return {Width: 2083, Height: 1080}
-
+ 
   }
   else if (id_Sidebar == "expanded-sidebar")
   {
+      console.log("ok")
       //Note "svg" will be moved to left, 150px
       $("svg").css("left", 150)
       //Note Width is 1983 because the difference between 150 and 50 is 100. 2083 minus 100 is 1983
