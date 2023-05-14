@@ -1,6 +1,6 @@
 import * as $ from "jquery";
 import * as d3 from 'd3';
-import {create_img_src} from "./bundler/images.ts"
+import {Create_Img_Src} from "./bundler/images.ts"
 import "../styles/main.css"
 import { library, dom } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
@@ -24,7 +24,7 @@ $(document).ready(function()
     dom.i2svg(); 
 
     // //Note Import all the images that are under the "images" folder included any subdirectories
-    let images = create_img_src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
+    let images = Create_Img_Src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
     
     // //Note Selects all "divs tag" ending with "item"
     $("div[class$='item']").on("mouseenter", function(event) 
@@ -37,6 +37,8 @@ $(document).ready(function()
     $("#arrow-button").on("click", function(event) 
     {
         Trigger_Sidebar();
+
+        //Note Empty the svg so we can reposition it
         $("svg").empty()
         Create_Basic_Scatter();
 
