@@ -11,3 +11,16 @@
   /*Note Hide the scroll wheel */
   overflow: hidden;
 }
+
+.test1
+{
+  background-color: aqua;
+  width: 500px;
+  height: 500px;
+}
+
+.testing
+{
+  font-size: 10px;
+  color: bisque;
+}

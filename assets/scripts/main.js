@@ -11,8 +11,13 @@ import {Load_Graph, Get_Url_Parameters, Reload_Graph} from "./create/initialize_
 import {Trigger_Sidebar} from "./sidebar/sidebar.js"
 
 
+
 $(document).ready(function() 
 {   
+    let value = JSON.parse(document.getElementById('data_json').textContent);
+    console.log(value)
+
+
     //Note Import the all the icons
     library.add(fas, far, fab) 
 
@@ -45,5 +50,7 @@ $(document).ready(function()
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg()
     });
+
+
 
 });

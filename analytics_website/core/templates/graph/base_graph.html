@@ -1,14 +1,19 @@
 {% extends "base.html" %}
 
 
+
+
 {% block content %}
 
-<script>
-    var username = {{Context}};
-    
-</script>
+<!--Note "id" will be "data_json" -->
+{{ Data|json_script:"data_json" }}
+
+<div class="test1">
+<p id="testing" onload="">{{ Data }}</p>
+</div>
 
 <svg></svg>
+
 
 
 {% endblock %}
