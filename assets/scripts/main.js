@@ -6,8 +6,8 @@ import { library, dom } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
-import {hovering_over_sidebar} from "./sidebar/hover.js"
-import {Trigger_Sidebar} from "./sidebar/sidebar.js"
+import {hovering_over_sidebar} from "./Sidebar/hover.js"
+import {Trigger_Sidebar} from "./Sidebar/interact.js"
 import {Create_Basic_Scatter} from "./Create/scatter.js"
 
 
@@ -42,6 +42,8 @@ $(document).ready(function()
     {
         Trigger_Sidebar();
         
+        // Create_Basic_Scatter(value);
+
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();
     });
