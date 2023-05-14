@@ -11,3 +11,10 @@
   /*Note Hide the scroll wheel */
   overflow: hidden;
 }
+
+.svg_graph
+{
+  position: absolute;
+  left: 50px;
+  top: 0px;
+}

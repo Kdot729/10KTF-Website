@@ -16,9 +16,11 @@ $(document).ready(function()
 {   
 
     //Note Gets the data
-    let value = $("#data-json").text();
-    console.log(value)
-    // Create_Basic_Scatter(value);
+    //Note "JSON.parse" will convert it to an array holding the dictionary
+    let value = JSON.parse($("#data-json").text());
+    console.log(typeof(value))
+    console.table(value)
+    Create_Basic_Scatter(value);
 
     //Note Import the all the icons
     library.add(fas, far, fab); 
