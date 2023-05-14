@@ -12,9 +12,8 @@
   overflow: hidden;
 }
 
-.svg_graph
+.svg-graph
 {
   position: absolute;
-  left: 50px;
   top: 0px;
 }

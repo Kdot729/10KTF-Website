@@ -35,6 +35,7 @@ function Reposition_SVG_for_Big_Screen()
       //Note Width is 1983 because the difference between 150 and 50 is 100. 2083 minus 100 is 1983
       return {Width: 1983, Height: 1080}
   }
+
 }
 
 function Reposition_SVG_for_Small_Screen()
