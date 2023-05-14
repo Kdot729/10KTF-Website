@@ -17,7 +17,7 @@ $(document).ready(function()
 
     //Note Gets the data
     let value = $("#data-json").text();
-    
+    console.log(value)
     // Create_Basic_Scatter(value);
 
     //Note Import the all the icons
