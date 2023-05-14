@@ -5,15 +5,11 @@
 
 {% block content %}
 
-<!--Note "id" will be "data_json" -->
-{{ Data|json_script:"data_json" }}
-
-<div class="test1">
-<p id="testing" onload="">{{ Data }}</p>
-</div>
 
 <svg></svg>
 
 
+<!--Note "id" will be "data-json" -->
+{{ Data|json_script:"data-json" }}  
 
 {% endblock %}

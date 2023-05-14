@@ -9,20 +9,22 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 import {hovering_over_sidebar} from "./sidebar/hover.js"
 import {Load_Graph, Get_Url_Parameters, Reload_Graph} from "./create/initialize_graphs.js"
 import {Trigger_Sidebar} from "./sidebar/sidebar.js"
-
+import {Create_Basic_Scatter} from "./Create/scatter.js"
 
 
 $(document).ready(function() 
 {   
-    let value = JSON.parse(document.getElementById('data_json').textContent);
-    console.log(value)
 
+    //Note Gets the data
+    let value = $("#data-json").text();
+    
+    // Create_Basic_Scatter(value);
 
     //Note Import the all the icons
-    library.add(fas, far, fab) 
+    library.add(fas, far, fab); 
 
     //Note Automatically find any <i> tags in the page and replace those with <svg> elements
-    dom.i2svg() 
+    dom.i2svg(); 
 
     // //Note Import all the images that are under the "images" folder included any subdirectories
     let images = create_img_src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
@@ -36,7 +38,7 @@ $(document).ready(function()
     $("div[class$='item']").on("mouseenter", function(event) 
     {
         //Note "event.currentTarget" is the "outer" element. "event.currentTarget" is the same as "$(this)"
-        hovering_over_sidebar($(event.currentTarget))
+        hovering_over_sidebar($(event.currentTarget));
     });
 
 
@@ -48,7 +50,7 @@ $(document).ready(function()
         // Reload_Graph();
 
         //Note Need to relaod the dom, so the "icons" are replaced
-        dom.i2svg()
+        dom.i2svg();
     });
 
 
