@@ -1,5 +1,5 @@
 from django.shortcuts import render
-import core.backend.Create_Graph as Create_Graph
+import core.backend.create_graph as Create_Graph
 
 # Create your views here.
 #Note Render the home page
