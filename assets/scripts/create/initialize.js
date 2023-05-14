@@ -1,4 +1,4 @@
-function initialize_graph(graph_name)
+function Initialize_Graph(graph_name)
 {
     switch (graph_name) 
     {
@@ -10,7 +10,7 @@ function initialize_graph(graph_name)
         }
 }
 
-function decide_scatter(graph_specificity)
+function Decide_Scatter(graph_specificity)
 {
 
 }

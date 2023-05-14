@@ -1,5 +1,5 @@
 import * as $ from "jquery";
-function hovering_over_sidebar(this_object)
+function Hovering_Over_Sidebar(this_object)
 {
 
     get_item_text(this_object);
@@ -49,4 +49,4 @@ function change_href_value(a_tags_href, hovered_item_text)
     }
 }
 
-export {hovering_over_sidebar}
+export {Hovering_Over_Sidebar}
