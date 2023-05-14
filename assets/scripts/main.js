@@ -7,7 +7,6 @@ import { fas } from '@fortawesome/free-solid-svg-icons'
 import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 import {hovering_over_sidebar} from "./sidebar/hover.js"
-import {Load_Graph, Get_Url_Parameters, Reload_Graph} from "./create/initialize_graphs.js"
 import {Trigger_Sidebar} from "./sidebar/sidebar.js"
 import {Create_Basic_Scatter} from "./Create/scatter.js"
 
@@ -30,12 +29,7 @@ $(document).ready(function()
 
     // //Note Import all the images that are under the "images" folder included any subdirectories
     let images = create_img_src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
-
-    //Organization Imported code
     
-    //Note Initial loads the graph
-    // Load_Graph();
-
     // //Note Selects all "divs tag" ending with "item"
     $("div[class$='item']").on("mouseenter", function(event) 
     {
@@ -46,11 +40,8 @@ $(document).ready(function()
 
     $("#arrow-button").on("click", function(event) 
     {
-
         Trigger_Sidebar();
         
-        // Reload_Graph();
-
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();
     });
