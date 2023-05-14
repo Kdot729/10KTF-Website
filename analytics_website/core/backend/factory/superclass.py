@@ -20,16 +20,28 @@ class Graph_Factory(ABC):
         #Note import statement needs to be inside this function to avoid circular imports
         import core.backend.factory.subclass as subclass
 
-        if specificity == "basic":
-            return subclass.Basic_Scatter_Graph(graph, specificity, tool)
-        elif specificity == "count_transactions":
-            return subclass.Count_Bar_Graph(graph, specificity, tool)
-        elif specificity == "volume":
-            return subclass.Volume_Bar_Graph(graph, specificity, tool)
-        elif specificity == "heatmap":
-            return subclass.Heatmap_Graph(graph, specificity, tool)
-        elif specificity == "sunburst":
-            return subclass.Sunburst_Graph(graph, specificity, tool)
+        match specificity:
+            case "basic":
+                return subclass.Basic_Scatter_Graph(graph, specificity, tool)
+            case "count_transactions":
+                return subclass.Count_Bar_Graph(graph, specificity, tool)
+            case "volume":
+                return subclass.Volume_Bar_Graph(graph, specificity, tool)
+            case "heatmap":
+                return subclass.Heatmap_Graph(graph, specificity, tool)
+            case "sunburst":
+                return subclass.Sunburst_Graph(graph, specificity, tool)
+            
+        # if specificity == "basic":
+        #     return subclass.Basic_Scatter_Graph(graph, specificity, tool)
+        # elif specificity == "count_transactions":
+        #     return subclass.Count_Bar_Graph(graph, specificity, tool)
+        # elif specificity == "volume":
+        #     return subclass.Volume_Bar_Graph(graph, specificity, tool)
+        # elif specificity == "heatmap":
+        #     return subclass.Heatmap_Graph(graph, specificity, tool)
+        # elif specificity == "sunburst":
+        #     return subclass.Sunburst_Graph(graph, specificity, tool)
   
 
     def Create_Dataframe(self):
