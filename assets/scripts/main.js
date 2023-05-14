@@ -14,12 +14,8 @@ import {Create_Basic_Scatter} from "./create/scatter.js"
 $(document).ready(function() 
 {   
 
-    //Note Gets the data
-    //Note "JSON.parse" will convert it to an array holding the dictionary
-    let value = JSON.parse($("#data-json").text());
-    console.log(typeof(value))
-    console.table(value)
-    Create_Basic_Scatter(value);
+
+    Create_Basic_Scatter();
 
     //Note Import the all the icons
     library.add(fas, far, fab); 
@@ -42,7 +38,6 @@ $(document).ready(function()
     {
         Trigger_Sidebar();
         
-        // Create_Basic_Scatter(value);
 
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();
