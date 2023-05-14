@@ -31,19 +31,7 @@ class Graph_Factory(ABC):
                 return subclass.Heatmap_Graph(graph, specificity, tool)
             case "sunburst":
                 return subclass.Sunburst_Graph(graph, specificity, tool)
-            
-        # if specificity == "basic":
-        #     return subclass.Basic_Scatter_Graph(graph, specificity, tool)
-        # elif specificity == "count_transactions":
-        #     return subclass.Count_Bar_Graph(graph, specificity, tool)
-        # elif specificity == "volume":
-        #     return subclass.Volume_Bar_Graph(graph, specificity, tool)
-        # elif specificity == "heatmap":
-        #     return subclass.Heatmap_Graph(graph, specificity, tool)
-        # elif specificity == "sunburst":
-        #     return subclass.Sunburst_Graph(graph, specificity, tool)
-  
-
+ 
     def Create_Dataframe(self):
         return Create.Create_Basic_Dataframe(self.tool)
 
