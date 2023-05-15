@@ -1,12 +1,10 @@
 import * as d3 from 'd3';
 import * as layout from "./layout.js";
 import * as $ from "jquery";
-
+import {Get_Data} from "./generic_functions.js"
 function Create_Basic_Scatter()
 {
-    //Note Gets the data
-    //Note "JSON.parse" will convert it to an array holding the dictionary
-    let data = JSON.parse($("#data-json").text());
+    let data = Get_Data()
 
     let Maximum_Plot = d3.max(data.map(data => data["ETH"]))
 
