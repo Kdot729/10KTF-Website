@@ -10,7 +10,6 @@ def route_graph(request, graph_name, graph_specificity, stockroom_item):
 
     context = {"Data": Create_Graph.Load_Graph(graph_name, graph_specificity, stockroom_item)}
     
-    # print(context["Data"][0]["Date"])
     return render(request, "graph/base_graph.html", context)
 
 

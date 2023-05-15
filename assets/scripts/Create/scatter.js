@@ -1,6 +1,7 @@
 import * as d3 from 'd3';
 import * as layout from "./layout.js";
 import * as $ from "jquery";
+
 function Create_Basic_Scatter()
 {
     //Note Gets the data

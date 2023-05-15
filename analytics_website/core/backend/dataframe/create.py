@@ -6,7 +6,7 @@ panda.set_option('display.width', None)
 panda.set_option('display.max_colwidth', None)
 
 def Create_Basic_Dataframe(Tool):   
-    print("tool",Tool)
+    print("Tool is",Tool)
 #f" core\\csv\\updated_{Tool.lower()}_transactions.csv"
     #Note Need to use "lower()" function because csv file are lowercased                     
     return panda.read_csv(f"core\\csv\\updated_{Tool.lower()}_transactions.csv",
@@ -68,7 +68,6 @@ def create_sunburst_Dataframe(Dataframe):
     graph_Dataframe = panda.Dataframe(columns=['id', 'parent', 'value'])
 
     for index, row in Dataframe_year.iterrows():
-        # print(row["ETH"])
         graph_Dataframe.loc[len(graph_Dataframe.index)] = [row["Year"], "Total" ,row["ETH"]]
 
 
@@ -267,17 +266,16 @@ def Create_Volume_Dataframe(Dataframe):
 
         #Note Make the "Month Year" a column
         Sum_Volumne_Dataframe = Sum_Volumne_Dataframe.reset_index()
-        # print("before to_datetime", Sum_Volumne_Dataframe)
-        #Note Convert "Month Year" column to "datetime"
-        #Questionable Not sure about format="%b %Y"
-        Sum_Volumne_Dataframe["Month Year"] = panda.to_datetime(Sum_Volumne_Dataframe["Month Year"],  format="%b %Y")
 
-        # print(Sum_Volumne_Dataframe)
+        #Note Convert "Month Year" column to "datetime"
+        #Questionable Not sure about format="mixed"
+        Sum_Volumne_Dataframe["Month Year"] = panda.to_datetime(Sum_Volumne_Dataframe["Month Year"],  format="mixed")
+
         #Note Sort the "Month Year" column by ascending year
         Sum_Volumne_Dataframe = Sum_Volumne_Dataframe.sort_values(by='Month Year')
 
         #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-        Sum_Volumne_Dataframe["Month Year"] = Sum_Volumne_Dataframe["Month Year"].dt.strftime('%b %y')
+        Sum_Volumne_Dataframe["Month Year"] = Sum_Volumne_Dataframe["Month Year"].dt.strftime('%b %Y')
 
         #Note Convert the rows to a list containing dictionaries of the rows
         return Sum_Volumne_Dataframe.to_dict(orient='records')
