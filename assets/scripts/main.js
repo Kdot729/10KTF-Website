@@ -9,13 +9,14 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.js"
 import {Trigger_Sidebar} from "./sidebar/interact.js"
 import {Create_Basic_Scatter} from "./create/scatter.js"
+import {Initialize_Graph} from "./create/initialize.js"
 
 
 $(document).ready(function() 
 {   
 
-
-    Create_Basic_Scatter();
+    Initialize_Graph();
+    // Create_Basic_Scatter();
 
     //Note Import the all the icons
     library.add(fas, far, fab); 
@@ -40,7 +41,8 @@ $(document).ready(function()
 
         //Note Empty the svg so we can reposition it
         $("svg").empty()
-        Create_Basic_Scatter();
+        Initialize_Graph();
+        // Create_Basic_Scatter();
 
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();

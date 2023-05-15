@@ -1,8 +1,12 @@
 import * as d3 from 'd3';
 import * as layout from "./layout.js";
-
-function Create_Volume_Bar_Graph(data)
+import * as $ from "jquery";
+function Create_Volume_Bar_Graph()
 {
+    //Note Gets the data
+    //Note "JSON.parse" will convert it to an array holding the dictionary
+    let data = JSON.parse($("#data-json").text());
+
     console.table(data)
     let Maximum_Plot = d3.max(data.map(data => data["Total Month Sum"]))
 
