@@ -2,14 +2,6 @@ import {Create_Basic_Scatter} from "./scatter.js"
 import {Create_Volume_Bar_Graph} from "./bar.js"
 function Initialize_Graph()
 {
-    //Important This function won't work on the "home" page
-    // let String_Url = window.location.href;
-    // let Split_Url = String_Url.split("/");
-  
-    // let Url_Dictionary =  {"Graph Name": Split_Url[4],
-    //                     "Graph Specificity": Split_Url[5],
-    //                     "Stockroom Item": Split_Url[6]};
-    // console.table(Url_Dictionary)
     switch (Get_Graph_Name()) 
     {
         case "scatter":
@@ -19,7 +11,7 @@ function Initialize_Graph()
             Decide_Bar();
             break;
 
-        }
+    }
 }
 
 //Important This function won't work on the "home" page
@@ -34,6 +26,13 @@ function Get_Graph_Specificity()
 {
     //Note 5th index is the graph specificity
     return Split_Url()[5];
+}
+
+//Important This function won't work on the "home" page
+function Get_Stockroom_Item()
+{
+    //Note 6th index is the stockroom item
+    return Split_Url()[6];
 }
 
 function Split_Url()
