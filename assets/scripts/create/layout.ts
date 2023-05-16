@@ -65,7 +65,7 @@ export function Add_Title(svg: any, Graph_Width: number): void
     
 }
 
-export function Create_Container(): Object
+export function Create_Container(): any
 {   
     let SVG_Container: Record<string, number> = Check_Screen_Size()
     let Margin_Dictionary: Record<string, number> = { Top: 50, Right: 0, Bottom: 50, Left: 50 };

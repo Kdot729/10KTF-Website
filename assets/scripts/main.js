@@ -8,7 +8,7 @@ import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.js"
 import {Trigger_Sidebar} from "./sidebar/interact.js"
-import {Create_Basic_Scatter} from "./create/scatter.js"
+import {Create_Basic_Scatter} from "./create/scatter.ts"
 import {Initialize_Graph} from "./create/initialize.ts"
 
 
