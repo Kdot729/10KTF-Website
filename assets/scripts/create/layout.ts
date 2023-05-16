@@ -3,6 +3,7 @@ import {Check_Screen_Size} from "../sidebar/screen.js"
 import * as d3 from 'd3';
 export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
 {
+    // console.log(typeof(svg))
     Create_X_Axis_Title(svg, Graph_Container);
     Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
 
@@ -11,10 +12,11 @@ export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, nu
 
 }
 
-export function Create_X_Axis_Title(svg: any, Graph_Container: Record<string, number>): void
+export function Create_X_Axis_Title(svg: any, Graph_Container: Record<string, number>): any
 {
+    console.log(svg)
   //Note Add x-axis title
-  svg.append("text")
+    svg.append("text")
                 // .attr("class", "title")
                 .attr("fill", "black")
                 .attr("x", Graph_Container["Width"] / 2)
@@ -76,7 +78,7 @@ export function Create_Container(): Object
 
 export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_Dictionary: Record<string, string>): Object
 {
-    return  d3.select("svg")
+    return d3.select("svg")
                 .attr('width', SVG_Container["Width"])
                 .attr('height', SVG_Container["Height"])
                 .append('g')
