@@ -1,7 +1,7 @@
 import * as d3 from 'd3';
 import * as layout from "./layout.js";
 import * as $ from "jquery";
-import {Get_Data} from "./generic_functions.js"
+import {Get_Data} from "./generic_functions.ts"
 function Create_Basic_Scatter()
 {
     let data = Get_Data()

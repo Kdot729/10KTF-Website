@@ -1,6 +1,6 @@
 import * as $ from "jquery";
 
-function Get_Data()
+function Get_Data(): Object[]
 {    
     //Note Gets the data
     //Note "JSON.parse" will convert it to an array holding the dictionary
