@@ -1,12 +1,12 @@
 import * as $ from "jquery";
 
-//Note sure what type of "require" is so used the type "any"
-function Create_Img_Src(require: any): Record<string, string>
+//Questionable Not sure what type "require" is so used the type "Record<string, Function>"
+function Create_Img_Src(require: Record<string, Function>): Record<string, string>
 {
 
   let Images_URL: Record<string, string> = {};
   console.log(typeof(require))
-  console.log(require)
+  console.table(require)
 
   require.keys().map((item: string, index: number) => 
   { 

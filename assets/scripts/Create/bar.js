@@ -6,7 +6,7 @@ function Create_Volume_Bar_Graph()
 {
     let data = Get_Data()
 
-    console.table(data)
+    // console.table(data)
     let Maximum_Plot = d3.max(data.map(data => data["Total Month Sum"]))
 
     //Note Deconstructing object into 3 objects

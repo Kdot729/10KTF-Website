@@ -44,8 +44,6 @@ function change_href_value(a_tags_href, hovered_item_text)
         
         //Note Change the "href" to the "new_href"
         $(a_tags_href[i]).attr("href", new_href)
-        console.log($(a_tags_href[i]).attr("href", new_href))
-
     }
 }
 
