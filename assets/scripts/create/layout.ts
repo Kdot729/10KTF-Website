@@ -1,7 +1,7 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
 
 import * as d3 from 'd3';
-export function Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
+export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
 {
     Create_X_Axis_Title(svg, Graph_Container);
     Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
@@ -11,7 +11,7 @@ export function Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 
 }
 
-export function Create_X_Axis_Title(svg, Graph_Container)
+export function Create_X_Axis_Title(svg: any, Graph_Container: Record<string, number>): void
 {
   //Note Add x-axis title
   svg.append("text")
@@ -22,7 +22,7 @@ export function Create_X_Axis_Title(svg, Graph_Container)
                 .text("Date"); 
 }
 
-export function Create_Y_Axis_Title(svg, Left_Margin, Graph_Height)
+export function Create_Y_Axis_Title(svg: any, Left_Margin: number, Graph_Height: number): void
 {
     //Note Add y-axis title
     svg.append("text")
@@ -34,7 +34,7 @@ export function Create_Y_Axis_Title(svg, Left_Margin, Graph_Height)
     .attr("transform", `translate(${-(Left_Margin / 2)}, ${(Graph_Height / 2)}) rotate(-90)`); 
 } 
 
-export function Render_X_Axis(svg, X_Axis, Graph_Height)
+export function Render_X_Axis(svg: any, X_Axis: Object, Graph_Height: number): void
 {
     //Note Create axes.
     svg.append('g')
@@ -45,14 +45,14 @@ export function Render_X_Axis(svg, X_Axis, Graph_Height)
     .call(X_Axis);
 }
 
-export function Render_Y_Axis(svg, Y_Axis)
+export function Render_Y_Axis(svg: any, Y_Axis: Object): void
 {
     svg.append('g')
     .attr('class', 'y-axis')
     .call(Y_Axis);
 }
 
-export function Add_Title(svg, Graph_Width)
+export function Add_Title(svg: any, Graph_Width: number): void
 {
     // //Note Add title to graph
     svg.append("text")
@@ -63,18 +63,18 @@ export function Add_Title(svg, Graph_Width)
     
 }
 
-export function Create_Container()
+export function Create_Container(): Object
 {   
-    let SVG_Container = Check_Screen_Size()
-    let Margin_Dictionary = { Top: 50, Right: 0, Bottom: 50, Left: 50 };
-    let Graph_Container = {Width: SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
+    let SVG_Container: Record<string, number> = Check_Screen_Size()
+    let Margin_Dictionary: Record<string, number> = { Top: 50, Right: 0, Bottom: 50, Left: 50 };
+    let Graph_Container: Record<string, number> = {Width: SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
                             Height: SVG_Container["Height"] - Margin_Dictionary["Top"] - Margin_Dictionary["Bottom"]}
     return {SVG_Container: SVG_Container, 
             Margin_Dictionary: Margin_Dictionary, 
             Graph_Container: Graph_Container}
 } 
 
-export function Create_SVG_Graph(SVG_Container, Margin_Dictionary)
+export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_Dictionary: Record<string, string>): Object
 {
     return  d3.select("svg")
                 .attr('width', SVG_Container["Width"])
@@ -83,7 +83,7 @@ export function Create_SVG_Graph(SVG_Container, Margin_Dictionary)
                 .attr("transform", `translate(${Margin_Dictionary["Left"]}, ${Margin_Dictionary["Top"]})`);
 }
 
-export function Generate_X_Axis(Graph_Width)
+export function Generate_X_Axis(Graph_Width: number)
 {
     return d3.scaleTime()
                 //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
@@ -92,14 +92,14 @@ export function Generate_X_Axis(Graph_Width)
                 //! Times 0.95 to fit as many dates as possible. Hardcoded it
                 .range([0, Graph_Width * 0.95]);
 }
-export function Generate_Y_Axis(Graph_Height, Maximum_Plot)
+export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number)
 {
     return d3.scaleLinear()
                 .domain([0, Math.ceil(Maximum_Plot + 5)])
                 .range([Graph_Height, 0]);
 }
 
-export function Create_X_Axis(X_Axis_Generator)
+export function Create_X_Axis(X_Axis_Generator: any): Object
 {
     return d3.axisBottom(X_Axis_Generator)
                 .ticks(20)
@@ -107,49 +107,49 @@ export function Create_X_Axis(X_Axis_Generator)
                 .tickFormat(d3.timeFormat('%b-%y'))
 }
 
-export function Create_Y_Axis(Y_Axis_Generator)
+export function Create_Y_Axis(Y_Axis_Generator: any): Object
 {
     return d3.axisLeft(Y_Axis_Generator)
                 .ticks(10);
 }
 
-export function Create_X_Grid_Lines(X_Axis_Generator, Graph_Height)
+export function Create_X_Grid_Lines(X_Axis_Generator: any, Graph_Height: number): Object
 {
     return d3.axisBottom(X_Axis_Generator)
                 .tickSize(-Graph_Height)
-                .tickFormat('')
+                // .tickFormat('')
                 .ticks(20);
 }
-export function Create_Y_Grid_Lines(Y_Axis_Generator)
+export function Create_Y_Grid_Lines(Y_Axis_Generator: any): Object
 {
     return d3.axisLeft(Y_Axis_Generator)
         //! Harded coding the "tickSize"
                 .tickSize(-2050)
-                .tickFormat('')
+                // .tickFormat('')
                 .ticks(10);
 }
 
-export function Append_X_Grid_Lines(svg, X_Grid_Lines)
+export function Append_X_Grid_Lines(svg: any, X_Grid_Lines: any): void
 {
     svg.append('g')
         .attr('class', 'x axis-grid')
-        .attr('transform', 'translate(0,' + Data_Visualization_Container["Graph_Container"]["Height"] + ')')
+        // .attr('transform', 'translate(0,' + Data_Visualization_Container["Graph_Container"]["Height"] + ')')
         .call(X_Grid_Lines);
 }
 
-export function Append_Y_Grid_Lines(svg, Y_Grid_Lines)
+export function Append_Y_Grid_Lines(svg: any, Y_Grid_Lines: any): void
 {
     svg.append('g')
     .attr('class', 'y axis-grid')
     .call(Y_Grid_Lines);
 }
 
-export function Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index)
+export function Plot_X_Coordinate(X_Axis_Generator: any, Arrow_X_Values: any, Array_Index: any): any
 {
     return X_Axis_Generator(Arrow_X_Values(Array_Index))
 }
 
-export function Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index)
+export function Plot_Y_Coordinate(Y_Axis_Generator: any, Arrow_Y_Values: any, Array_Index: any): any
 {
     return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
 }
