@@ -5,8 +5,8 @@ function Create_Img_Src(require: any): Record<string, string>
 {
 
   let Images_URL: Record<string, string> = {};
-  // console.log(typeof(require))
-  // console.log(require)
+  console.log(typeof(require))
+  console.log(require)
 
   require.keys().map((item: string, index: number) => 
   { 
