@@ -1,7 +1,7 @@
 import * as $ from "jquery";
 
-//Questionable Not sure what type "require" is so used the type "Record<string, Function>"
-function Create_Img_Src(require: Record<string, Function>): Record<string, string>
+//Questionable Not sure what type "require" is so used the type "any"
+function Create_Img_Src(require: any): Record<string, string>
 {
 
   let Images_URL: Record<string, string> = {};
