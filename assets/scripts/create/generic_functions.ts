@@ -1,5 +1,7 @@
 import * as $ from "jquery";
 
+//Note "Object[]" means an array of objects
+
 function Get_Data(): Object[]
 {    
     //Note Gets the data
