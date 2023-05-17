@@ -1,4 +1,5 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
+import {Container} from "./interface.js"
 
 import * as d3 from 'd3';
 export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
