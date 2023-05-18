@@ -1,5 +1,6 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
 import {Container} from "./interface.js"
+import {Basic_Scatter} from "./interface"
 
 import * as d3 from 'd3';
 export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
@@ -104,7 +105,7 @@ export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.
                 .range([Graph_Height, 0]);
 }
 
-export function Create_X_Axis(X_Axis_Generator: any): d3.Axis<d3.AxisDomain>
+export function Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
                 .ticks(20)
@@ -112,20 +113,20 @@ export function Create_X_Axis(X_Axis_Generator: any): d3.Axis<d3.AxisDomain>
                 .tickFormat(d3.timeFormat('%b-%y'))
 }
 
-export function Create_Y_Axis(Y_Axis_Generator: any): d3.Axis<d3.AxisDomain>
+export function Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisLeft(Y_Axis_Generator)
                 .ticks(10);
 }
 
-export function Create_X_Grid_Lines(X_Axis_Generator: any, Graph_Height: number): d3.Axis<d3.AxisDomain>
+export function Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>, Graph_Height: number): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
                 .tickSize(-Graph_Height)
                 // .tickFormat('')
                 .ticks(20);
 }
-export function Create_Y_Grid_Lines(Y_Axis_Generator: any): d3.Axis<d3.AxisDomain>
+export function Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisLeft(Y_Axis_Generator)
         //! Harded coding the "tickSize"
@@ -149,12 +150,12 @@ export function Append_Y_Grid_Lines(svg: any, Y_Grid_Lines: any): void
     .call(Y_Grid_Lines);
 }
 
-export function Plot_X_Coordinate(X_Axis_Generator: any, Arrow_X_Values: any, Array_Index: any): any
+export function Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: Basic_Scatter): any
 {
     return X_Axis_Generator(Arrow_X_Values(Array_Index))
 }
 
-export function Plot_Y_Coordinate(Y_Axis_Generator: any, Arrow_Y_Values: any, Array_Index: any): any
+export function Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: Basic_Scatter): any
 {
     return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
 }
