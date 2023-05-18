@@ -1,30 +1,24 @@
 import * as d3 from 'd3';
 import * as layout from "./layout";
 import * as $ from "jquery";
-import {Get_Data} from "./generic_functions"
+import {Get_Data_from_Script} from "./generic_functions"
 import {Container} from "./interface"
 import {ETH} from "./type"
 import {Basic_Scatter} from "./interface"
 
 function Create_Basic_Scatter()
 {
-    let data: Basic_Scatter[] = Get_Data()
+    let data = Get_Data_from_Script()
 
     let Maximum_Plot: number = d3.max(data.map((data: ETH): number => 
                                         {
                                             return data["ETH"]
                                         }
                                         ))
-    
 
     //Note Deconstructing object into 3 separate objects
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     
-    
-    
-    
-    
-    //Important Uncomment below
     let Arrow_X_Values = (Array_Index: Basic_Scatter): Date => {
                                                                     return new Date(Array_Index["Date"])
                                                                };
@@ -51,15 +45,15 @@ function Create_Basic_Scatter()
 
     //Note Create plots
     svg.selectAll("circle")
-    .data(data)
-    .enter()
-    .append("circle")
-    .attr("cx", Circle_X_Coordinate)
-    .attr("cy", Circle_Y_Coordinate)
-    .style("fill", "red")
+        .data(data)
+        .enter()
+        .append("circle")
+        .attr("cx", Circle_X_Coordinate)
+        .attr("cy", Circle_Y_Coordinate)
+        .style("fill", "red")
 
-    //Note Determine size of circle
-    .attr("r", 5);
+        //Note Determine size of circle
+        .attr("r", 5);
 }
 
 
