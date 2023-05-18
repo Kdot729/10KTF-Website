@@ -7,23 +7,16 @@ import {ETH} from "./type"
 
 function Create_Basic_Scatter()
 {
-    //Important copy and pasted "type Index" from "generic_functions.ts" need to fix 
-
-    let data  = Get_Data()
-
-    //Not sure how to type cast his
+    let data = Get_Data()
+    
     let Maximum_Plot: number = d3.max(data.map((data: ETH): number => 
                                         {
                                             return data["ETH"]
                                         }
                                         ))
-    console.log(Maximum_Plot)
-    // console.log(typeof(Maximum_Plot))
-    // console.log(Maximum_Plot)
     
 
-
-    //Note Deconstructing object into 3 objects
+    //Note Deconstructing object into 3 separate objects
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     console.log(SVG_Container)
     
@@ -32,8 +25,8 @@ function Create_Basic_Scatter()
     
     
     //Important Uncomment below
-    // let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Date"]);
-    // let Arrow_Y_Values = (Array_Index: any)=> Array_Index["ETH"];
+    let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Date"]);
+    let Arrow_Y_Values = (Array_Index: any)=> Array_Index["ETH"];
     
     // let svg: any = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 
