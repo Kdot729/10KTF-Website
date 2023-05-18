@@ -10,7 +10,8 @@ function Create_Basic_Scatter()
 {
     let Scatter_Data = Get_Data_from_Script()
 
-    let Maximum_Plot: number = d3.max(Scatter_Data.map((row: ETH): number => {return row["ETH"]}))
+    let Maximum_Plot = layout.Get_Max_Value(Scatter_Data)
+    // let Maximum_Plot: number = d3.max(Scatter_Data.map((row: ETH): number => {return row["ETH"]}))
 
     //Note Deconstructing object into 3 separate objects
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()

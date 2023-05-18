@@ -1,8 +1,14 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
 import {Container} from "./interface.js"
 import {Basic_Scatter} from "./interface"
-
+import {ETH} from "./type"
 import * as d3 from 'd3';
+
+export function Get_Max_Value(Data: Basic_Scatter[]): number
+{
+    return d3.max(Data.map((row: ETH): number => {return row["ETH"]}))
+}
+
 
 export function Create_X_Values(): Function
 {
