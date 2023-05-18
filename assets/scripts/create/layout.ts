@@ -77,7 +77,7 @@ type HTML_Container = {
 // };
 // {[x: string]: V}
 
-export function Create_Container()
+export function Create_Container(): Record<string, Record<string, number>>
 {   
     let SVG_Container: Record<string, number> = Check_Screen_Size()
     let Margin_Dictionary: Record<string, number> = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
@@ -85,9 +85,8 @@ export function Create_Container()
                                                     "Width": SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
                                                     "Height": SVG_Container["Height"] - Margin_Dictionary["Top"] - Margin_Dictionary["Bottom"]
                                                 }
-    return {"SVG_Container": SVG_Container, 
-            "Margin_Dictionary": Margin_Dictionary, 
-            "Graph_Container": Graph_Container}
+    return {SVG_Container, Margin_Dictionary, Graph_Container}
+
 } 
 
 export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_Dictionary: Record<string, string>): Object

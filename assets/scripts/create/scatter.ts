@@ -16,10 +16,11 @@ function Create_Basic_Scatter()
     // console.log(Maximum_Plot)
     
 
+
     //Note Deconstructing object into 3 objects
-    let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
+    let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     console.log(SVG_Container)
-    // let {SVG_Container, Margin_Dictionary, Graph_Container}: {SVG_Container: Record<string, number>, Margin_Dictionary: Record<string, number>, Graph_Container: Record<string, number>} = layout.Create_Container()
+    
     
     
     
