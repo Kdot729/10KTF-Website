@@ -89,8 +89,9 @@ export function Create_Container(): Record<string, Record<string, number>>
 
 } 
 
-export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_Dictionary: Record<string, string>): Object
+export function Create_SVG_Graph(SVG_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
 {
+
     return d3.select("svg")
                 .attr('width', SVG_Container["Width"])
                 .attr('height', SVG_Container["Height"])
@@ -98,7 +99,7 @@ export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_D
                 .attr("transform", `translate(${Margin_Dictionary["Left"]}, ${Margin_Dictionary["Top"]})`);
 }
 
-export function Generate_X_Axis(Graph_Width: number)
+export function Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
 {
     return d3.scaleTime()
                 //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
@@ -107,7 +108,7 @@ export function Generate_X_Axis(Graph_Width: number)
                 //! Times 0.95 to fit as many dates as possible. Hardcoded it
                 .range([0, Graph_Width * 0.95]);
 }
-export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number)
+export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
 {
     return d3.scaleLinear()
                 .domain([0, Math.ceil(Maximum_Plot + 5)])
