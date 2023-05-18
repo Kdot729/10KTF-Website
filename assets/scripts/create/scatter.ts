@@ -8,20 +8,16 @@ import {Basic_Scatter} from "./interface"
 
 function Create_Basic_Scatter()
 {
-    let data = Get_Data_from_Script()
+    let Scatter_Data = Get_Data_from_Script()
 
-    let Maximum_Plot: number = d3.max(data.map((data: ETH): number => 
-                                        {
-                                            return data["ETH"]
-                                        }
-                                        ))
+    let Maximum_Plot: number = d3.max(Scatter_Data.map((row: ETH): number => {return row["ETH"]}))
 
     //Note Deconstructing object into 3 separate objects
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     
-    let Arrow_X_Values = layout.Create_X_Values()
-    console.log(Arrow_X_Values)
-    let Arrow_Y_Values = layout.Create_Y_Values()
+    let X_Values = layout.Create_X_Values()
+    console.log(X_Values)
+    let Y_Values = layout.Create_Y_Values()
 
 
 
@@ -37,12 +33,12 @@ function Create_Basic_Scatter()
 
     layout.Append_Y_Grid_Lines(svg, layout.Create_Y_Grid_Lines(Y_Axis_Generator))
 
-    let Circle_X_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index)
-    let Circle_Y_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index)  
+    let Circle_X_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_X_Coordinate(X_Axis_Generator, X_Values, Array_Index)
+    let Circle_Y_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Y_Values, Array_Index)  
 
     //Note Create plots
     svg.selectAll("circle")
-        .data(data)
+        .data(Scatter_Data)
         .enter()
         .append("circle")
         .attr("cx", Circle_X_Coordinate)
