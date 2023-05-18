@@ -52,8 +52,11 @@ function Create_Basic_Scatter()
     .data(data)
     .enter()
     .append("circle")
-    .attr("cx", (Array_Index: any) => layout.Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index))
-    .attr("cy", (Array_Index: any) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index))
+    .attr("cx", (Array_Index: Basic_Scatter) => {
+                                        console.log(Array_Index)
+                                        return layout.Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index)
+                                      })
+    .attr("cy", (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index))
     .style("fill", "red")
 
     //Note Determine size of circle
