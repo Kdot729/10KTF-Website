@@ -66,17 +66,6 @@ export function Add_Title(svg: any, Graph_Width: number): void
     
 }
 
-//Note The key is a string that holds a dictionary with a "string" as a "key" and the value as a "number"
-//Note "[key: string]" means there's are multiple "keys" that are string
-type HTML_Container = {
-                    [key1: string]: Record<string, number>;
-                 };
-
-// type HTML_Container2 = {
-//     key: string = Record<string, number>;
-// };
-// {[x: string]: V}
-
 export function Create_Container(): Record<string, Record<string, number>>
 {   
     let SVG_Container: Record<string, number> = Check_Screen_Size()
@@ -115,7 +104,7 @@ export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.
                 .range([Graph_Height, 0]);
 }
 
-export function Create_X_Axis(X_Axis_Generator: any): Object
+export function Create_X_Axis(X_Axis_Generator: any): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
                 .ticks(20)
@@ -123,20 +112,20 @@ export function Create_X_Axis(X_Axis_Generator: any): Object
                 .tickFormat(d3.timeFormat('%b-%y'))
 }
 
-export function Create_Y_Axis(Y_Axis_Generator: any): Object
+export function Create_Y_Axis(Y_Axis_Generator: any): d3.Axis<d3.AxisDomain>
 {
     return d3.axisLeft(Y_Axis_Generator)
                 .ticks(10);
 }
 
-export function Create_X_Grid_Lines(X_Axis_Generator: any, Graph_Height: number): Object
+export function Create_X_Grid_Lines(X_Axis_Generator: any, Graph_Height: number): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
                 .tickSize(-Graph_Height)
                 // .tickFormat('')
                 .ticks(20);
 }
-export function Create_Y_Grid_Lines(Y_Axis_Generator: any): Object
+export function Create_Y_Grid_Lines(Y_Axis_Generator: any): d3.Axis<d3.AxisDomain>
 {
     return d3.axisLeft(Y_Axis_Generator)
         //! Harded coding the "tickSize"
