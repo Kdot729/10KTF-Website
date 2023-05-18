@@ -2,8 +2,8 @@ import * as d3 from 'd3';
 import * as layout from "./layout";
 import * as $ from "jquery";
 import {Get_Data_from_Script} from "./generic_functions"
-import {Container} from "./interface"
-import {ETH} from "./type"
+// import {Container} from "./interface"
+// import {ETH} from "./type"
 import {Basic_Scatter} from "./interface"
 
 function Create_Basic_Scatter()
@@ -44,7 +44,7 @@ function Create_Basic_Scatter()
         .append("circle")
         .attr("cx", Circle_X_Coordinate)
         .attr("cy", Circle_Y_Coordinate)
-        .style("fill", "red")
+        .style("fill", "blue")
 
         //Note Determine size of circle
         .attr("r", 5);
