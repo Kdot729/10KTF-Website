@@ -19,12 +19,9 @@ function Create_Basic_Scatter()
     //Note Deconstructing object into 3 separate objects
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     
-    let Arrow_X_Values = (Array_Index: Basic_Scatter): Date => {
-                                                                    return new Date(Array_Index["Date"])
-                                                               };
-    let Arrow_Y_Values = (Array_Index: Basic_Scatter): number => {
-                                                                    return Array_Index["ETH"]
-                                                                 };
+    let Arrow_X_Values = layout.Create_X_Values()
+    console.log(Arrow_X_Values)
+    let Arrow_Y_Values = layout.Create_Y_Values()
 
 
 
