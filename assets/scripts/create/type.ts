@@ -1,0 +1,1 @@
+export type ETH = {"ETH": number};

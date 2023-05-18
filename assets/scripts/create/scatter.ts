@@ -3,15 +3,21 @@ import * as layout from "./layout";
 import * as $ from "jquery";
 import {Get_Data} from "./generic_functions"
 import {Container} from "./interface"
+import {ETH} from "./type"
+
 function Create_Basic_Scatter()
 {
-    let data: Object[]  = Get_Data()
+    //Important copy and pasted "type Index" from "generic_functions.ts" need to fix 
+
+    let data  = Get_Data()
 
     //Not sure how to type cast his
-    let Maximum_Plot = d3.max(data.map((data: any): number => {
-                                            return data["ETH"]}
+    let Maximum_Plot: number = d3.max(data.map((data: ETH): number => 
+                                        {
+                                            return data["ETH"]
+                                        }
                                         ))
-
+    console.log(Maximum_Plot)
     // console.log(typeof(Maximum_Plot))
     // console.log(Maximum_Plot)
     
