@@ -3,7 +3,7 @@ import {Container} from "./interface.js"
 import {Basic_Scatter} from "./interface"
 
 import * as d3 from 'd3';
-export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
+export function Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
 {
     // console.log(typeof(svg))
     Create_X_Axis_Title(svg, Graph_Container);
@@ -14,7 +14,7 @@ export function Create_Graph_Titles(svg: any, Graph_Container: Record<string, nu
 
 }
 
-export function Create_X_Axis_Title(svg: any, Graph_Container: Record<string, number>): any
+export function Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>): void
 {
     console.log(svg)
   //Note Add x-axis title
@@ -26,7 +26,7 @@ export function Create_X_Axis_Title(svg: any, Graph_Container: Record<string, nu
                 .text("Date"); 
 }
 
-export function Create_Y_Axis_Title(svg: any, Left_Margin: number, Graph_Height: number): void
+export function Create_Y_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Left_Margin: number, Graph_Height: number): void
 {
     //Note Add y-axis title
     svg.append("text")
@@ -38,7 +38,7 @@ export function Create_Y_Axis_Title(svg: any, Left_Margin: number, Graph_Height:
     .attr("transform", `translate(${-(Left_Margin / 2)}, ${(Graph_Height / 2)}) rotate(-90)`); 
 } 
 
-export function Render_X_Axis(svg: any, X_Axis: Object, Graph_Height: number): void
+export function Render_X_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis: d3.Axis<d3.AxisDomain>, Graph_Height: number): void
 {
     //Note Create axes.
     svg.append('g')
@@ -49,14 +49,14 @@ export function Render_X_Axis(svg: any, X_Axis: Object, Graph_Height: number): v
     .call(X_Axis);
 }
 
-export function Render_Y_Axis(svg: any, Y_Axis: Object): void
+export function Render_Y_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Y_Axis: d3.Axis<d3.AxisDomain>): void
 {
     svg.append('g')
     .attr('class', 'y-axis')
     .call(Y_Axis);
 }
 
-export function Add_Title(svg: any, Graph_Width: number): void
+export function Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
 {
     // //Note Add title to graph
     svg.append("text")
@@ -135,7 +135,7 @@ export function Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, num
                 .ticks(10);
 }
 
-export function Append_X_Grid_Lines(svg: any, X_Grid_Lines: any): void
+export function Append_X_Grid_Lines(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Grid_Lines: d3.Axis<d3.AxisDomain>): void
 {
     svg.append('g')
         .attr('class', 'x axis-grid')
@@ -143,7 +143,7 @@ export function Append_X_Grid_Lines(svg: any, X_Grid_Lines: any): void
         .call(X_Grid_Lines);
 }
 
-export function Append_Y_Grid_Lines(svg: any, Y_Grid_Lines: any): void
+export function Append_Y_Grid_Lines(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Y_Grid_Lines: d3.Axis<d3.AxisDomain>): void
 {
     svg.append('g')
     .attr('class', 'y axis-grid')
