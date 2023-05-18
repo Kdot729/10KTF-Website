@@ -150,12 +150,12 @@ export function Append_Y_Grid_Lines(svg: any, Y_Grid_Lines: any): void
     .call(Y_Grid_Lines);
 }
 
-export function Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: Basic_Scatter): any
+export function Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: Basic_Scatter): number
 {
     return X_Axis_Generator(Arrow_X_Values(Array_Index))
 }
 
-export function Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: Basic_Scatter): any
+export function Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: Basic_Scatter): number
 {
     return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
 }
