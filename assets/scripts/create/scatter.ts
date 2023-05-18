@@ -25,13 +25,12 @@ function Create_Basic_Scatter()
     
     
     //Important Uncomment below
-    let Arrow_X_Values: Function = (Array_Index: Basic_Scatter): Date => {
-
-                                                                            return new Date(Array_Index["Date"])
-                                                                         };
-    let Arrow_Y_Values: Function  = (Array_Index: Basic_Scatter): number => {
-                                                                                return Array_Index["ETH"]
-                                                                            };
+    let Arrow_X_Values = (Array_Index: Basic_Scatter): Date => {
+                                                                    return new Date(Array_Index["Date"])
+                                                               };
+    let Arrow_Y_Values = (Array_Index: Basic_Scatter): number => {
+                                                                    return Array_Index["ETH"]
+                                                                 };
 
 
 
@@ -47,16 +46,16 @@ function Create_Basic_Scatter()
 
     layout.Append_Y_Grid_Lines(svg, layout.Create_Y_Grid_Lines(Y_Axis_Generator))
 
+    let X_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index)
+    let Y_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index)  
+
     //Note Create plots
     svg.selectAll("circle")
     .data(data)
     .enter()
     .append("circle")
-    .attr("cx", (Array_Index: Basic_Scatter) => {
-                                        console.log(Array_Index)
-                                        return layout.Plot_X_Coordinate(X_Axis_Generator, Arrow_X_Values, Array_Index)
-                                      })
-    .attr("cy", (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Arrow_Y_Values, Array_Index))
+    .attr("cx", X_Coordinate)
+    .attr("cy", Y_Coordinate)
     .style("fill", "red")
 
     //Note Determine size of circle
