@@ -12,14 +12,18 @@ function Create_Basic_Scatter()
                                             return data["ETH"]}
                                         ))
 
-    console.log(typeof(Maximum_Plot))
-    console.log(Maximum_Plot)
+    // console.log(typeof(Maximum_Plot))
+    // console.log(Maximum_Plot)
     
 
     //Note Deconstructing object into 3 objects
-    let Container: Container = layout.Create_Container()
-    console.log(Container)
-
+    let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
+    console.log(SVG_Container)
+    // let {SVG_Container, Margin_Dictionary, Graph_Container}: {SVG_Container: Record<string, number>, Margin_Dictionary: Record<string, number>, Graph_Container: Record<string, number>} = layout.Create_Container()
+    
+    
+    
+    
     //Important Uncomment below
     // let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Date"]);
     // let Arrow_Y_Values = (Array_Index: any)=> Array_Index["ETH"];

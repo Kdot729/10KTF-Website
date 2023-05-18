@@ -26,7 +26,7 @@ function Reposition_SVG_for_Big_Screen()
   { 
     //Note "Left 50" is the default position of the "svg"
     $("svg").css("left", 50)
-    return {Width: 2083, Height: 1080}
+    return {"Width": 2083, "Height": 1080}
  
   }
   else if (id_Sidebar == "expanded-sidebar")
@@ -34,7 +34,7 @@ function Reposition_SVG_for_Big_Screen()
       //Note "svg" will be moved to left, 150px
       $("svg").css("left", 150)
       //Note Width is 1983 because the difference between 150 and 50 is 100. 2083 minus 100 is 1983
-      return {Width: 1983, Height: 1080}
+      return {"Width": 1983, "Height": 1080}
   }
 
 }
@@ -46,7 +46,7 @@ function Reposition_SVG_for_Small_Screen()
     { 
       //Note "Left 50" is the default position of the "svg"
       $("svg").css("left", 50)
-      return {Width: 1550, Height: 780}
+      return {"Width": 1550, "Height": 780}
   
     }
     else if (id_Sidebar == "expanded-sidebar")
@@ -54,7 +54,7 @@ function Reposition_SVG_for_Small_Screen()
         //Note "svg" will be moved to left, 150px
         $("svg").css("left", 150)
         //Note Width is 1450 because the difference between 150 and 50 is 100. 1550 minus 100 is 1450
-        return {Width: 1450, Height: 780}
+        return {"Width": 1450, "Height": 780}
     }
   }
 

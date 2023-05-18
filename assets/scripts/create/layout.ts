@@ -66,15 +66,28 @@ export function Add_Title(svg: any, Graph_Width: number): void
     
 }
 
-export function Create_Container(): any
+//Note The key is a string that holds a dictionary with a "string" as a "key" and the value as a "number"
+//Note "[key: string]" means there's are multiple "keys" that are string
+type HTML_Container = {
+                    [key1: string]: Record<string, number>;
+                 };
+
+// type HTML_Container2 = {
+//     key: string = Record<string, number>;
+// };
+// {[x: string]: V}
+
+export function Create_Container()
 {   
     let SVG_Container: Record<string, number> = Check_Screen_Size()
-    let Margin_Dictionary: Record<string, number> = { Top: 50, Right: 0, Bottom: 50, Left: 50 };
-    let Graph_Container: Record<string, number> = {Width: SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
-                            Height: SVG_Container["Height"] - Margin_Dictionary["Top"] - Margin_Dictionary["Bottom"]}
-    return {SVG_Container: SVG_Container, 
-            Margin_Dictionary: Margin_Dictionary, 
-            Graph_Container: Graph_Container}
+    let Margin_Dictionary: Record<string, number> = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
+    let Graph_Container: Record<string, number> = {
+                                                    "Width": SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
+                                                    "Height": SVG_Container["Height"] - Margin_Dictionary["Top"] - Margin_Dictionary["Bottom"]
+                                                }
+    return {"SVG_Container": SVG_Container, 
+            "Margin_Dictionary": Margin_Dictionary, 
+            "Graph_Container": Graph_Container}
 } 
 
 export function Create_SVG_Graph(SVG_Container: Record<string, string>, Margin_Dictionary: Record<string, string>): Object
