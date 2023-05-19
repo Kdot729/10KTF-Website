@@ -1,7 +1,7 @@
 import * as $ from "jquery";
 import {Basic_Scatter} from "../graph/interface"
 
-function Get_Data_from_Script(): Basic_Scatter[]
+function Get_Data_from_Script(): any
 {    
     //Note Gets the data
     //Note "JSON.parse" will convert it to an array holding the dictionary

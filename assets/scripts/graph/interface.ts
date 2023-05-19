@@ -10,6 +10,19 @@ export interface Basic_Scatter
     "Buyer": string;
 }
 
+export interface Monthly_Volume
+{
+    "Month Year": string;
+    "Monday": number;
+    "Tuesday": number;
+    "Wednesday": number;
+    "Thrusday": number;
+    "Friday": number;
+    "Saturday": number;
+    "Sunday": number;
+    "Total Month Sum": number;
+}
+
 export interface Container
 {
     SVG_Container: Object,

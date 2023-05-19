@@ -5,7 +5,7 @@ import {Get_Data_from_Script} from "./generic_functions.ts"
 function Create_Volume_Bar_Graph()
 {
     let data = Get_Data_from_Script()
-
+    console.table(data)
     // console.table(data)
     let Maximum_Plot = d3.max(data.map(data => data["Total Month Sum"]))
 
