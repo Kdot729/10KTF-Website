@@ -1,6 +1,7 @@
 import { Basic_Scatter } from "../type_casting/interface";
 import { Create_Basic_Scatter } from "../create/scatter"
 import { Create_Volume_Bar_Graph } from "../create/bar.js"
+import { Graph_Speficity } from "../type_casting/type"
 import * as $ from "jquery";
 export class Base_Graph
 {
@@ -8,7 +9,7 @@ export class Base_Graph
     readonly Graph_Name: string;
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
-    // readonly Data: Basic_Scatter[];
+    readonly Data: Graph_Speficity[];
     
     constructor() 
     {
@@ -23,7 +24,7 @@ export class Base_Graph
         //Note 6th index is the stockroom item
         this.Stockroom_Item = Parameters_of_Url[6];
 
-        // this.Data = this.Get_Data_from_Script_Tag;
+        this.Data = this.Get_Data_from_Script_Tag;
 
     }
     
@@ -33,7 +34,7 @@ export class Base_Graph
         switch (this.Graph_Specificity) 
         {
             case "basic":
-                Create_Basic_Scatter(this.Get_Data_from_Script_Tag);
+                Create_Basic_Scatter(this.Data);
                 break;
             case "volume":
                 Create_Volume_Bar_Graph();
