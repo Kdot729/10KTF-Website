@@ -5,9 +5,10 @@ import * as $ from "jquery";
 // import {ETH} from "./type"
 import {Basic_Scatter} from "../type_casting/interface"
 
-function Create_Basic_Scatter()
+function Create_Basic_Scatter(Scatter_Data: any)
 {
-    let Scatter_Data = Get_Data_from_Script()
+    console.log("in Create_Basic_Scatter")
+    // let Scatter_Data = Get_Data_from_Script()
 
     let Maximum_Plot = layout.Get_Max_Value(Scatter_Data)
     // let Maximum_Plot: number = d3.max(Scatter_Data.map((row: ETH): number => {return row["ETH"]}))

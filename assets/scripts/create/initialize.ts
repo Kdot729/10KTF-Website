@@ -4,8 +4,9 @@ import { Base_Graph } from "../graph/superclass"
 
 function Initialize_Graph(): void
 {
-    let Graph = new Base_Graph()
-    Graph.Determine_Graph()
+    console.log("in Initialize_Graph")
+    let graph = new Base_Graph()
+    graph.Determine_Graph()
 }
 
 

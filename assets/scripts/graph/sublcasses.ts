@@ -11,6 +11,6 @@ class Basic_Scatter extends Base_Graph
 
     Create_Graph(): void 
     {
-        Create_Basic_Scatter();
+        // Create_Basic_Scatter();
     }
 }

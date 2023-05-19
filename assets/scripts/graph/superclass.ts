@@ -1,13 +1,14 @@
 import { Basic_Scatter } from "../type_casting/interface";
 import { Create_Basic_Scatter } from "../create/scatter"
 import { Create_Volume_Bar_Graph } from "../create/bar.js"
-export abstract class Base_Graph
+import * as $ from "jquery";
+export class Base_Graph
 {
     //Note "readonly" means you can't change the variable outside of the constructor
     readonly Graph_Name: string;
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
-    readonly Data: Basic_Scatter[];
+    // readonly Data: Basic_Scatter[];
     
     constructor() 
     {
@@ -22,16 +23,17 @@ export abstract class Base_Graph
         //Note 6th index is the stockroom item
         this.Stockroom_Item = Parameters_of_Url[6];
 
-        this.Data = this.Get_Data_from_Script_Tag;
+        // this.Data = this.Get_Data_from_Script_Tag;
 
     }
     
-    static Determine_Graph()
+    Determine_Graph()
     {
+        console.log(this.Graph_Specificity)
         switch (this.Graph_Specificity) 
         {
             case "basic":
-                Create_Basic_Scatter();
+                Create_Basic_Scatter(this.Get_Data_from_Script_Tag);
                 break;
             case "volume":
                 Create_Volume_Bar_Graph();
