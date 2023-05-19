@@ -1,10 +1,12 @@
 import { Basic_Scatter } from "./interface";
 
-class Graph
+export abstract class Base_Graph
 {
-    Graph_Name: string;
-    Graph_Specificity: string;
-    Stockroom_Item: string;
+    //Note "readonly" means you can't change the variable outside of the constructor
+    readonly Graph_Name: string;
+    readonly Graph_Specificity: string;
+    readonly Stockroom_Item: string;
+    readonly Data: Basic_Scatter[];
     
     constructor() 
     {
@@ -19,6 +21,8 @@ class Graph
         //Note 6th index is the stockroom item
         this.Stockroom_Item = Parameters_of_Url[6];
 
+        this.Data = this.Get_Data_from_Script_Tag;
+
     }
 
     Split_Url(): string[]
@@ -27,13 +31,16 @@ class Graph
         return String_Url.split("/");
     }
 
-    get Data(): Basic_Scatter[]
+
+
+    get Get_Data_from_Script_Tag(): Basic_Scatter[]
     {
 
-    //Note Gets the data
-    //Note "JSON.parse" will convert it to an array holding the dictionary
+    //Note "JSON.parse" will convert it to an array. Each index will hold a dictionary
     return JSON.parse($("#data-json").text());
 
     }
+
+    abstract Create_Graph(): void;
 
 }
