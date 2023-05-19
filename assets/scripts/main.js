@@ -16,7 +16,6 @@ $(document).ready(function()
 {   
 
     Initialize_Graph();
-    // Create_Basic_Scatter();
 
     //Note Import the all the icons
     library.add(fas, far, fab); 
@@ -42,7 +41,6 @@ $(document).ready(function()
         //Note Empty the svg so we can reposition it
         $("svg").empty()
         Initialize_Graph();
-        // Create_Basic_Scatter();
 
         //Note Need to relaod the dom, so the "icons" are replaced
         dom.i2svg();
