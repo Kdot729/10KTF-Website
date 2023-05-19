@@ -1,7 +1,7 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
-import {Container} from "./interface.js"
-import {Basic_Scatter} from "./interface"
-import {ETH} from "./type"
+import {Container} from "../graph/interface.js"
+import {Basic_Scatter} from "../graph/interface.js"
+import {ETH} from "../graph/type.js"
 import * as d3 from 'd3';
 
 export function Get_Max_Value(Data: Basic_Scatter[]): number

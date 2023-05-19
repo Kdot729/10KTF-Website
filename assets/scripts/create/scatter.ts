@@ -4,7 +4,7 @@ import * as $ from "jquery";
 import {Get_Data_from_Script} from "./generic_functions"
 // import {Container} from "./interface"
 // import {ETH} from "./type"
-import {Basic_Scatter} from "./interface"
+import {Basic_Scatter} from "../graph/interface"
 
 function Create_Basic_Scatter()
 {

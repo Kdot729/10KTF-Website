@@ -1,4 +1,4 @@
-import { Basic_Scatter } from "../create/interface";
+import { Basic_Scatter } from "./interface";
 
 class Graph
 {
@@ -8,16 +8,16 @@ class Graph
     
     constructor() 
     {
-        let String_Url = this.Split_Url();
+        let Parameters_of_Url = this.Split_Url();
 
         //Note 4th index is the graph specificity
-        this.Graph_Name = String_Url[4];
+        this.Graph_Name = Parameters_of_Url[4];
 
         //Note 5th index is the graph specificity
-        this.Graph_Specificity = String_Url[5];
+        this.Graph_Specificity = Parameters_of_Url[5];
 
         //Note 6th index is the stockroom item
-        this.Stockroom_Item = String_Url[6];
+        this.Stockroom_Item = Parameters_of_Url[6];
 
     }
 

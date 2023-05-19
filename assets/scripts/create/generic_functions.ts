@@ -1,5 +1,5 @@
 import * as $ from "jquery";
-import {Basic_Scatter} from "./interface"
+import {Basic_Scatter} from "../graph/interface"
 
 function Get_Data_from_Script(): Basic_Scatter[]
 {    
