@@ -3,8 +3,9 @@ import * as layout from "./layout";
 import * as $ from "jquery";
 import {Monthly_Volume} from "../type_casting/interface"
 
-function Create_Volume_Bar_Graph(data: any)
+function Create_Volume_Bar_Graph(data: Monthly_Volume[])
 {
+    console.table(data)
     // let data = Get_Data_from_Script()
     // console.table(data)
 

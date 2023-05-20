@@ -5,7 +5,7 @@ import * as $ from "jquery";
 // import {ETH} from "./type"
 import {Basic_Scatter} from "../type_casting/interface"
 
-function Create_Basic_Scatter(Scatter_Data: any)
+function Create_Basic_Scatter(Scatter_Data: Basic_Scatter[])
 {
     // let Scatter_Data = Get_Data_from_Script()
 
