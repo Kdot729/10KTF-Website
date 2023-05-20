@@ -15,7 +15,7 @@ export class Basic_Scatter_Class extends Base_Graph
 
     Create_Graph(): void 
     {
-        Create_Basic_Scatter(<Basic_Scatter[]>this.Data);
+        Create_Basic_Scatter(this.Data as Basic_Scatter[]);
     }
 }
 
@@ -29,6 +29,6 @@ export class Volume_Monthly_Class extends Base_Graph
 
     Create_Graph(): void 
     {
-        Create_Volume_Bar_Graph(<Monthly_Volume[]>this.Data);
+        Create_Volume_Bar_Graph(this.Data as Monthly_Volume[]);
     }
 }
