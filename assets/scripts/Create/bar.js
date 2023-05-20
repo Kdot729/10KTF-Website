@@ -2,11 +2,11 @@ import * as d3 from 'd3';
 import * as layout from "./layout.ts";
 import * as $ from "jquery";
 
-function Create_Volume_Bar_Graph()
+function Create_Volume_Bar_Graph(data)
 {
-    let data = Get_Data_from_Script()
-    console.table(data)
+    // let data = Get_Data_from_Script()
     // console.table(data)
+
     let Maximum_Plot = d3.max(data.map(data => data["Total Month Sum"]))
 
     //Note Deconstructing object into 3 objects

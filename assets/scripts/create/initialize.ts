@@ -34,14 +34,9 @@ function Determine_Graph(Graph_Specificity: string)
     switch (Graph_Specificity) 
     {
         case "basic":
-            let scatter = new subclass.Basic_Scatter_Class()
-            return scatter
-            // return new subclass.Basic_Scatter()
-            break;
-            // return new subclass.Basic_Scatter()
-        // case "volume":
-        //     Create_Volume_Bar_Graph();
-        //     break;
+            return new subclass.Basic_Scatter_Class()
+        case "volume":
+            return new subclass.Volume_Monthly_Class()
 
     }
 }
