@@ -134,6 +134,10 @@ export function Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, n
 {
     return d3.axisLeft(Y_Axis_Generator)
                 .ticks(10);
+
+                //Important this should remove the y tick line near the number but it's giving an error
+                // .selectAll(".domain, .tickline")
+                // .remove();
 }
 
 export function Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>, Graph_Height: number): d3.Axis<d3.AxisDomain>
