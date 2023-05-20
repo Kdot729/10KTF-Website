@@ -5,7 +5,7 @@ import { Graph_Speficity } from "../type_casting/type";
 import * as subclass from "./subclasses";
 import * as generic_functions from "../generic/generic_functions";
 import * as $ from "jquery";
-export class Base_Graph
+export abstract class Base_Graph
 {
     //Note "readonly" means you can't change the variable outside of the constructor
     readonly Graph_Name: string;
@@ -38,6 +38,7 @@ export class Base_Graph
 
     }
 
-    // abstract Create_Graph(): void;
+
+    abstract Create_Graph(): void;
 
 }
