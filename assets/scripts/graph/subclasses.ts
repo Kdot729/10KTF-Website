@@ -3,9 +3,9 @@ import {Create_Basic_Scatter} from "../create/scatter"
 class Basic_Scatter extends Base_Graph
 {
 
-    constructor()
+    constructor(Graph_Name: string, Graph_Specificity: string, Stockroom_Item: string)
     {
-        super();
+        super(Graph_Name, Graph_Specificity, Stockroom_Item);
 
     }
 

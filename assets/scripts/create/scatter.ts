@@ -17,7 +17,7 @@ function Create_Basic_Scatter(Scatter_Data: any)
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = layout.Create_Container()
     
     let X_Values = layout.Create_X_Values()
-    console.log(X_Values)
+
     let Y_Values = layout.Create_Y_Values()
 
 

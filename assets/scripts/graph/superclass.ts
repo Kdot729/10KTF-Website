@@ -1,7 +1,8 @@
 import { Basic_Scatter } from "../type_casting/interface";
-import { Create_Basic_Scatter } from "../create/scatter"
-import { Create_Volume_Bar_Graph } from "../create/bar.js"
-import { Graph_Speficity } from "../type_casting/type"
+import { Create_Basic_Scatter } from "../create/scatter";
+import { Create_Volume_Bar_Graph } from "../create/bar.js";
+import { Graph_Speficity } from "../type_casting/type";
+import * as subclass from "./subclasses";
 import * as $ from "jquery";
 export class Base_Graph
 {
@@ -11,18 +12,17 @@ export class Base_Graph
     readonly Stockroom_Item: string;
     readonly Data: Graph_Speficity[];
     
-    constructor() 
+    constructor(Graph_Name: string, Graph_Specificity: string, Stockroom_Item: string) 
     {
-        let Parameters_of_Url = this.Split_Url();
 
-        //Note 4th index is the graph specificity
-        this.Graph_Name = Parameters_of_Url[4];
+        // Note 4th index is the graph specificity
+        this.Graph_Name = Graph_Name;
 
         //Note 5th index is the graph specificity
-        this.Graph_Specificity = Parameters_of_Url[5];
+        this.Graph_Specificity = Graph_Specificity;
 
         //Note 6th index is the stockroom item
-        this.Stockroom_Item = Parameters_of_Url[6];
+        this.Stockroom_Item = Stockroom_Item;
 
         this.Data = this.Get_Data_from_Script_Tag;
 
@@ -30,7 +30,6 @@ export class Base_Graph
     
     Determine_Graph()
     {
-        console.log(this.Graph_Specificity)
         switch (this.Graph_Specificity) 
         {
             case "basic":
@@ -43,11 +42,11 @@ export class Base_Graph
         }
     }
     
-    Split_Url(): string[]
-    {
-        let String_Url = window.location.href;
-        return String_Url.split("/");
-    }
+    // Split_Url(): string[]
+    // {
+    //     let String_Url = window.location.href;
+    //     return String_Url.split("/");
+    // }
 
 
 

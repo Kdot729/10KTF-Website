@@ -33,7 +33,7 @@ export function Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTML
 
 export function Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>): void
 {
-    console.log(svg)
+
   //Note Add x-axis title
     svg.append("text")
                 // .attr("class", "title")
