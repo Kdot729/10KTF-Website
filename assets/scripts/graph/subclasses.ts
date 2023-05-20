@@ -1,6 +1,7 @@
 import { Base_Graph } from "./superclass";
 import {Create_Basic_Scatter} from "../create/scatter"
-import { Create_Volume_Bar_Graph } from "../create/bar.js"
+import { Create_Volume_Bar_Graph } from "../create/bar"
+import {Basic_Scatter} from "../type_casting/interface"
 export class Basic_Scatter_Class extends Base_Graph
 {
 

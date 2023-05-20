@@ -1,6 +1,6 @@
 import {Create_Basic_Scatter} from "./scatter"
-import {Create_Volume_Bar_Graph} from "./bar.js"
-import { Base_Graph } from "../graph/superclass"
+import {Create_Volume_Bar_Graph} from "./bar"
+
 import * as subclass from "../graph/subclasses"
 import * as generic_functions from "../generic/generic_functions";
 

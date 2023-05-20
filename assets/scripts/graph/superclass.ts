@@ -1,6 +1,6 @@
 import { Basic_Scatter } from "../type_casting/interface";
 import { Create_Basic_Scatter } from "../create/scatter";
-import { Create_Volume_Bar_Graph } from "../create/bar.js";
+import { Create_Volume_Bar_Graph } from "../create/bar";
 import { Graph_Speficity } from "../type_casting/type";
 import * as subclass from "./subclasses";
 import * as generic_functions from "../generic/generic_functions";

@@ -1,19 +1,20 @@
 import * as d3 from 'd3';
-import * as layout from "./layout.ts";
+import * as layout from "./layout";
 import * as $ from "jquery";
+import {Monthly_Volume} from "../type_casting/interface"
 
-function Create_Volume_Bar_Graph(data)
+function Create_Volume_Bar_Graph(data: any)
 {
     // let data = Get_Data_from_Script()
     // console.table(data)
 
-    let Maximum_Plot = d3.max(data.map(data => data["Total Month Sum"]))
+    let Maximum_Plot = d3.max(data.map((data: any) => data["Total Month Sum"]))
 
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
 
-    let Arrow_X_Values = Array_Index => new Date(Array_Index["Month Year"]);
-    let Arrow_Y_Values = Array_Index => Array_Index["Total Month Sum"];
+    let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Month Year"]);
+    let Arrow_Y_Values = (Array_Index: any) => Array_Index["Total Month Sum"];
     
     let svg = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 
@@ -33,10 +34,10 @@ function Create_Volume_Bar_Graph(data)
 
     //Organization Adding new code
     //Note Creating color palette
-    let Group_Color = Create_Color_Palette()
+    let Group_Color: any = Create_Color_Palette()
 
     //Note Stacking the data
-    let stackedData = Stack_Data(Group_Color, data)
+    let stackedData: any = Stack_Data(Group_Color, data)
 
 
     //Note Create Bar
@@ -45,29 +46,29 @@ function Create_Volume_Bar_Graph(data)
         // Enter in the stack data = loop key per key = group per group
         .data(stackedData)
         .enter().append("g")
-        .attr("fill", color => 
+        .attr("fill", (color: any) => 
             { 
                 return Group_Color(color["key"]); 
             })
         .selectAll("rect")
         // enter a second time = loop subgroup per subgroup to add all rectangles
-        .data(row => 
+        .data((row: any) => 
             { 
                 return row; 
             })
         .enter().append("rect")
-            .attr("x", row => 
+            .attr("x", (row: any) => 
                 { 
                     // console.log(row.data["Month Year"])
                     // console.table(row.data) 
                     return X_Axis_Generator(row.data["Month Year"]); 
                 })
-            .attr("y", row => 
+            .attr("y", (row: any) => 
                 { 
                     // console.table(row[1])
                     return Y_Axis_Generator(row[1]); 
                 })
-            .attr("height", row => 
+            .attr("height", (row: any) => 
                 {
                 // console.table(row[0], row[1])
                 return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
@@ -75,15 +76,15 @@ function Create_Volume_Bar_Graph(data)
             .attr("width", X_Axis_Generator.bandwidth())
 
 }
-function Generate_X_Axis(data, Graph_Width)
+function Generate_X_Axis(data: any, Graph_Width: any): any
 {
     return d3.scaleBand()
-            .domain(data.map(data => data["Month Year"]))
+            .domain(data.map((data: any) => data["Month Year"]))
             .range([0, Graph_Width * 0.95])
-            .padding([0.05]);
+            .padding(0.05);
 }
 
-function Generate_Y_Axis(Graph_Height, Maximum_Plot)
+function Generate_Y_Axis(Graph_Height: any, Maximum_Plot: any): any
 {
     return d3.scaleLinear()
                 //Note Round the number to the nearest hundred
@@ -92,20 +93,20 @@ function Generate_Y_Axis(Graph_Height, Maximum_Plot)
 }
 
 
-function Create_X_Axis(X_Axis_Generator)
+function Create_X_Axis(X_Axis_Generator: any): any
 {
     return d3.axisBottom(X_Axis_Generator)
             .ticks(20);
             
 }
-function Create_Color_Palette()
+function Create_Color_Palette(): any
 {
     return d3.scaleOrdinal()
             .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
             .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D'])
 }
 
-function Stack_Data(Group_Color, data)
+function Stack_Data(Group_Color: any, data: any): any
 {
     return d3.stack()
                 .keys(Group_Color.domain())
