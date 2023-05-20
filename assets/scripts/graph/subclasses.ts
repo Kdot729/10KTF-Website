@@ -1,16 +1,19 @@
 import { Base_Graph } from "./superclass";
 import {Create_Basic_Scatter} from "../create/scatter"
-class Basic_Scatter extends Base_Graph
+
+export class Basic_Scatter_Class extends Base_Graph
 {
 
-    constructor(Graph_Name: string, Graph_Specificity: string, Stockroom_Item: string)
+    constructor()
     {
-        super(Graph_Name, Graph_Specificity, Stockroom_Item);
+        super();
+        console.log(`${this.Graph_Name} agdgd`)
+
 
     }
 
     Create_Graph(): void 
     {
-        // Create_Basic_Scatter();
+        Create_Basic_Scatter(this.Data);
     }
 }

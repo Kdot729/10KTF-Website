@@ -7,7 +7,6 @@ import {Basic_Scatter} from "../type_casting/interface"
 
 function Create_Basic_Scatter(Scatter_Data: any)
 {
-    console.log("in Create_Basic_Scatter")
     // let Scatter_Data = Get_Data_from_Script()
 
     let Maximum_Plot = layout.Get_Max_Value(Scatter_Data)
