@@ -28,7 +28,8 @@ function Determine_Graph()
 
 function Create_Graph(graph: any)
 {
-    console.log(graph["Data"])
+    console.log("ok")
+    console.table(graph["Data"])
     let Maximum_Plot = graph.Get_Max_Value(graph["Data"], "ETH")
     graph.Get_Max_Value(graph["Data"], "ETH")
     let X_Values = graph.Create_X_Values("Date")

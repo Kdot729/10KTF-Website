@@ -1,4 +1,4 @@
-import { Base_Graph } from "./new_superclass";
+import { Base_Graph } from "./superclass";
 import {Create_Basic_Scatter} from "../create/scatter"
 import { Create_Volume_Bar_Graph } from "../create/bar"
 import {Basic_Scatter} from "../type_casting/interface"
