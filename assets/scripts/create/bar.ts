@@ -6,9 +6,8 @@ import * as type_casting from "../type_casting/type"
 
 function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
 {
-    console.table(Bar_Data)
-    // let data = Get_Data_from_Script()
-    // console.table(data)
+    // console.table(Bar_Data)
+
     let Maximum_Plot = layout.Get_Max_Value(Bar_Data, "Total Month Sum")
 
     //Note Deconstructing object into 3 objects
@@ -64,20 +63,25 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
                 return row; 
             })
         .enter().append("rect")
+
+            //Important not sure what the "type" for "row" is, so used "any"
             .attr("x", (row: any): number => 
                 { 
                     // console.log(X_Axis_Generator(row.data["Month Year"]))
-                    // console.table(row.data) 
+                    // console.table(row)
+                    // console.table(row["data"])
+                    
                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                    return X_Axis_Generator(row.data["Month Year"]); 
+                    return X_Axis_Generator(row["data"]["Month Year"]); 
                 })
             .attr("y", (row: any): number => 
                 { 
-                    // console.table(Y_Axis_Generator(row[1]))
+                    // console.table(typeof(row))
                     return Y_Axis_Generator(row[1]); 
                 })
             .attr("height", (row: any): number => 
                 {
+                console.table(row)
                 // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
                 return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                 })
