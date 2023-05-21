@@ -1,8 +1,8 @@
 
 export interface Basic_Scatter
 {   
-    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or string
-    // [key: string]: number | string;
+    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
     "Date": string;
     "Hash": string;
     "ETH": number;
@@ -12,6 +12,8 @@ export interface Basic_Scatter
 
 export interface Monthly_Volume
 {
+    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
     "Month Year": string;
     "Monday": number;
     "Tuesday": number;

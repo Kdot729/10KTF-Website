@@ -2,6 +2,7 @@ import * as d3 from 'd3';
 import * as layout from "./layout";
 import * as $ from "jquery";
 import {Monthly_Volume} from "../type_casting/interface"
+import * as type_casting from "../type_casting/type"
 
 function Create_Volume_Bar_Graph(data: Monthly_Volume[])
 {
@@ -9,7 +10,10 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     // let data = Get_Data_from_Script()
     // console.table(data)
 
-    let Maximum_Plot = d3.max(data.map((data: any) => data["Total Month Sum"]))
+    let Maximum_Plot = d3.max(data.map((data: type_casting.Y_Axis_is_Number): number => {
+                                                                                            return data["Total Month Sum"] as number
+                                                                                        }
+                                                                                        ))
 
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()

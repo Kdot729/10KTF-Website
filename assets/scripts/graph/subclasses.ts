@@ -9,8 +9,6 @@ export class Basic_Scatter_Class extends Base_Graph
     constructor()
     {
         super();
-
-        console.table(this.Data)
     }
 
     Create_Graph(): void 

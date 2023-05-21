@@ -1,23 +1,23 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
 import {Container} from "../type_casting/interface.js"
-import {Basic_Scatter} from "../type_casting/interface.js"
-import {ETH} from "../type_casting/type.js"
+import * as interface_casting from "../type_casting/interface.js"
+import * as type_casting from "../type_casting/type"
 import * as d3 from 'd3';
 
-export function Get_Max_Value(Data: Basic_Scatter[]): number
+export function Get_Max_Value(Data: interface_casting.Basic_Scatter[]): number
 {
-    return d3.max(Data.map((row: ETH): number => {return row["ETH"]}))
+    return d3.max(Data.map((row: type_casting.ETH): number => {return row["ETH"]}))
 }
 
 
 export function Create_X_Values(): Function
 {
-    return (Array_Index: Basic_Scatter): Date => {return new Date(Array_Index["Date"])};
+    return (Array_Index: interface_casting.Basic_Scatter): Date => {return new Date(Array_Index["Date"])};
 }
 
 export function Create_Y_Values(): Function
 {
-    return (Array_Index: Basic_Scatter): number => {return Array_Index["ETH"]};
+    return (Array_Index: interface_casting.Basic_Scatter): number => {return Array_Index["ETH"]};
 }
 
 export function Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
@@ -171,12 +171,12 @@ export function Append_Y_Grid_Lines(svg: d3.Selection<d3.BaseType, unknown, HTML
     .call(Y_Grid_Lines);
 }
 
-export function Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: Basic_Scatter): number
+export function Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
 {
     return X_Axis_Generator(Arrow_X_Values(Array_Index))
 }
 
-export function Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: Basic_Scatter): number
+export function Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
 {
     return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
 }
