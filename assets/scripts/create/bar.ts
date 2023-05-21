@@ -10,10 +10,6 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     // let data = Get_Data_from_Script()
     // console.table(data)
     let Maximum_Plot = layout.Get_Max_Value(data, "Total Month Sum")
-    // let Maximum_Plot = d3.max(data.map((data: type_casting.Y_Axis_is_Number): number => {
-    //                                                                                         return data["Total Month Sum"] as number
-    //                                                                                     }
-    //                                                                                     ))
 
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
