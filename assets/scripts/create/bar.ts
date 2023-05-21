@@ -42,7 +42,8 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
     let Group_Color: any = Create_Color_Palette()
 
     //Note Stacking the data
-    let stackedData: any = Stack_Data(Group_Color, Bar_Data)
+    let stackedData = Stack_Data(Group_Color, Bar_Data)
+    console.log(stackedData)
 
 
     //Note Create Bar
@@ -81,7 +82,7 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
                 })
             .attr("height", (row: any): number => 
                 {
-                console.table(row)
+                // console.table(row)
                 // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
                 return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                 })
@@ -124,8 +125,8 @@ function Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
 //Important Confused  what the return type is. So, using
 function Stack_Data(Group_Color: any, Bar_Data: any): any
 {
+    console.table(Bar_Data)
     return d3.stack()
-                .keys(Group_Color.domain())
-                (Bar_Data)
+                .keys(Group_Color.domain())(Bar_Data)
 }
 export {Create_Volume_Bar_Graph}

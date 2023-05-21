@@ -33,8 +33,8 @@ function Create_Basic_Scatter(Scatter_Data: interface_casting.Basic_Scatter[])
 
     layout.Append_Y_Grid_Lines(svg, layout.Create_Y_Grid_Lines(Y_Axis_Generator))
 
-    let Circle_X_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_X_Coordinate(X_Axis_Generator, X_Values, Array_Index)
-    let Circle_Y_Coordinate = (Array_Index: Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Y_Values, Array_Index)  
+    let Circle_X_Coordinate = (Array_Index: interface_casting.Basic_Scatter) => layout.Plot_X_Coordinate(X_Axis_Generator, X_Values, Array_Index)
+    let Circle_Y_Coordinate = (Array_Index: interface_casting.Basic_Scatter) => layout.Plot_Y_Coordinate(Y_Axis_Generator, Y_Values, Array_Index)  
 
     //Note Create plots
     svg.selectAll("circle")
