@@ -15,9 +15,11 @@ export function Create_X_Values(timestamp_key: string): Function
     return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[timestamp_key])};
 }
 
-export function Create_Y_Values(): Function
+
+
+export function Create_Y_Values(Y_Axis_Key: string): Function
 {
-    return (Array_Index: interface_casting.Basic_Scatter): number => {return Array_Index["ETH"]};
+    return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
 }
 
 export function Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void

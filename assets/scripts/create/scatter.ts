@@ -17,7 +17,7 @@ function Create_Basic_Scatter(Scatter_Data: Basic_Scatter[])
     
     let X_Values = layout.Create_X_Values("Date")
 
-    let Y_Values = layout.Create_Y_Values()
+    let Y_Values = layout.Create_Y_Values("ETH")
 
 
 
