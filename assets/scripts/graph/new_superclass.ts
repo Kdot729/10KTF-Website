@@ -1,6 +1,7 @@
 import * as interface_casting from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
 import * as generic_functions from "../generic/generic_functions";
+import { Check_Screen_Size } from "../sidebar/screen";
 import * as $ from "jquery";
 import * as d3 from 'd3';
 
@@ -39,7 +40,7 @@ export abstract class Base_Graph
 
     abstract Create_Graph(): void;
 
-     Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
+    Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
     {
         return d3.max(Data.map(
                                 (row: type_casting.Y_Axis_is_Number): number => 
