@@ -4,12 +4,12 @@ import * as $ from "jquery";
 import {Monthly_Volume} from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
 
-function Create_Volume_Bar_Graph(data: Monthly_Volume[])
+function Create_Volume_Bar_Graph(Bar_Data: Monthly_Volume[])
 {
-    console.table(data)
+    console.table(Bar_Data)
     // let data = Get_Data_from_Script()
     // console.table(data)
-    let Maximum_Plot = layout.Get_Max_Value(data, "Total Month Sum")
+    let Maximum_Plot = layout.Get_Max_Value(Bar_Data, "Total Month Sum")
 
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
@@ -25,7 +25,7 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     let svg = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 
     //Note Changed X_Axis_Generator
-    let X_Axis_Generator = Generate_X_Axis(data, Graph_Container["Width"])
+    let X_Axis_Generator = Generate_X_Axis(Bar_Data, Graph_Container["Width"])
     let Y_Axis_Generator = Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
     
     //Note Changed Create_X_Axis
@@ -43,7 +43,7 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     let Group_Color: any = Create_Color_Palette()
 
     //Note Stacking the data
-    let stackedData: any = Stack_Data(Group_Color, data)
+    let stackedData: any = Stack_Data(Group_Color, Bar_Data)
 
 
     //Note Create Bar
@@ -67,6 +67,7 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
                 { 
                     // console.log(row.data["Month Year"])
                     // console.table(row.data) 
+                    //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                     return X_Axis_Generator(row.data["Month Year"]); 
                 })
             .attr("y", (row: any) => 
@@ -82,12 +83,12 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
             .attr("width", X_Axis_Generator.bandwidth())
 
 }
-function Generate_X_Axis(data: any, Graph_Width: number): d3.ScaleBand<string>
+function Generate_X_Axis(Bar_Data: any, Graph_Width: number): d3.ScaleBand<string>
 {
     return d3.scaleBand()
     
     // layout.Create_X_Values("Month Year")
-            .domain(data.map((data: any) => data["Month Year"]))
+            .domain(Bar_Data.map((Bar_Data: any) => Bar_Data["Month Year"]))
             .range([0, Graph_Width * 0.95])
             .padding(0.05);
 }
@@ -101,7 +102,7 @@ function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLi
 }
 
 
-function Create_X_Axis(X_Axis_Generator: any): d3.Axis<d3.AxisDomain>
+function Create_X_Axis(X_Axis_Generator: d3.ScaleBand<string>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
             .ticks(20);
@@ -116,10 +117,10 @@ function Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
 
 //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
 //Important Confused  what the return type is. So, using
-function Stack_Data(Group_Color: any, data: any): any
+function Stack_Data(Group_Color: any, Bar_Data: any): any
 {
     return d3.stack()
                 .keys(Group_Color.domain())
-                (data)
+                (Bar_Data)
 }
 export {Create_Volume_Bar_Graph}
