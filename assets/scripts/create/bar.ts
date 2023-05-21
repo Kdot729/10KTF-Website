@@ -86,7 +86,7 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
             .attr("width", X_Axis_Generator.bandwidth())
 
 }
-function Generate_X_Axis(data: any, Graph_Width: any): any
+function Generate_X_Axis(data: any, Graph_Width: any): d3.ScaleBand<string>
 {
     return d3.scaleBand()
             .domain(data.map((data: any) => data["Month Year"]))
@@ -94,7 +94,7 @@ function Generate_X_Axis(data: any, Graph_Width: any): any
             .padding(0.05);
 }
 
-function Generate_Y_Axis(Graph_Height: any, Maximum_Plot: any): any
+function Generate_Y_Axis(Graph_Height: any, Maximum_Plot: any): d3.ScaleLinear<number, number, never>
 {
     return d3.scaleLinear()
                 //Note Round the number to the nearest hundred
@@ -103,19 +103,21 @@ function Generate_Y_Axis(Graph_Height: any, Maximum_Plot: any): any
 }
 
 
-function Create_X_Axis(X_Axis_Generator: any): any
+function Create_X_Axis(X_Axis_Generator: any): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
             .ticks(20);
             
 }
-function Create_Color_Palette(): any
+function Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
 {
     return d3.scaleOrdinal()
             .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
             .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D'])
 }
 
+//Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
+//Important Confused  what the return type is. So, using "any"
 function Stack_Data(Group_Color: any, data: any): any
 {
     return d3.stack()
