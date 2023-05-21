@@ -9,11 +9,11 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     console.table(data)
     // let data = Get_Data_from_Script()
     // console.table(data)
-
-    let Maximum_Plot = d3.max(data.map((data: type_casting.Y_Axis_is_Number): number => {
-                                                                                            return data["Total Month Sum"] as number
-                                                                                        }
-                                                                                        ))
+    let Maximum_Plot = layout.Get_Max_Value(data, "Total Month Sum")
+    // let Maximum_Plot = d3.max(data.map((data: type_casting.Y_Axis_is_Number): number => {
+    //                                                                                         return data["Total Month Sum"] as number
+    //                                                                                     }
+    //                                                                                     ))
 
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
@@ -89,6 +89,8 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
 function Generate_X_Axis(data: any, Graph_Width: number): d3.ScaleBand<string>
 {
     return d3.scaleBand()
+    
+    // layout.Create_X_Values("Month Year")
             .domain(data.map((data: any) => data["Month Year"]))
             .range([0, Graph_Width * 0.95])
             .padding(0.05);
