@@ -38,6 +38,17 @@ export abstract class Base_Graph
 
     }
 
+    Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
+{
+    // console.log(typeof(svg))
+    Create_X_Axis_Title(svg, Graph_Container);
+    Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
+
+    //Note Url_Parameters[2] is the item
+    Add_Title(svg, Graph_Container["Width"]);
+
+}
+
 
     abstract Create_Graph(): void;
 

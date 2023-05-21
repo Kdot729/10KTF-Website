@@ -132,9 +132,10 @@ export function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.
 export function Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
-                .ticks(20)
-                //Note Get the "Month-Year"
-                .tickFormat(d3.timeFormat('%b-%y'))
+            .ticks(20)
+            //Note Get the "Month-Year"
+            .tickFormat(d3.timeFormat('%b-%y'))
+
 }
 
 export function Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
