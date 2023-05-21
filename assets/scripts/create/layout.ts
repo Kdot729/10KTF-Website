@@ -6,10 +6,12 @@ import * as d3 from 'd3';
 
 export function Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
 {
-    return d3.max(Data.map((row: type_casting.Y_Axis_is_Number): number => {
-                                                                            return row[Key_for_Max_Number] as number
-                                                                            }
-                                                                            ))
+    return d3.max(Data.map(
+                            (row: type_casting.Y_Axis_is_Number): number => 
+                            {
+                                return row[Key_for_Max_Number] as number
+                            }
+                            ))
 }
 
 
