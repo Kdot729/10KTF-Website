@@ -86,7 +86,7 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
             .attr("width", X_Axis_Generator.bandwidth())
 
 }
-function Generate_X_Axis(data: any, Graph_Width: any): d3.ScaleBand<string>
+function Generate_X_Axis(data: any, Graph_Width: number): d3.ScaleBand<string>
 {
     return d3.scaleBand()
             .domain(data.map((data: any) => data["Month Year"]))
@@ -94,7 +94,7 @@ function Generate_X_Axis(data: any, Graph_Width: any): d3.ScaleBand<string>
             .padding(0.05);
 }
 
-function Generate_Y_Axis(Graph_Height: any, Maximum_Plot: any): d3.ScaleLinear<number, number, never>
+function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
 {
     return d3.scaleLinear()
                 //Note Round the number to the nearest hundred
@@ -117,7 +117,7 @@ function Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
 }
 
 //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
-//Important Confused  what the return type is. So, using "any"
+//Important Confused  what the return type is. So, using
 function Stack_Data(Group_Color: any, data: any): any
 {
     return d3.stack()
