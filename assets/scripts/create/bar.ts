@@ -18,7 +18,11 @@ function Create_Volume_Bar_Graph(data: Monthly_Volume[])
     //Note Deconstructing object into 3 objects
     let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
 
-    let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Month Year"]);
+
+    // let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Month Year"]);
+    let Arrow_X_Values = layout.Create_X_Values("Month Year")
+
+
     let Arrow_Y_Values = (Array_Index: any) => Array_Index["Total Month Sum"];
     
     let svg = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
