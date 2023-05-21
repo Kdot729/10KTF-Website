@@ -58,27 +58,27 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
             })
         .selectAll("rect")
         // enter a second time = loop subgroup per subgroup to add all rectangles
-        .data((row: number[]) => 
+        .data((row: number[]): number[] => 
             { 
                 // console.log(row)
                 return row; 
             })
         .enter().append("rect")
-            .attr("x", (row: any) => 
+            .attr("x", (row: any): number => 
                 { 
-                    // console.log(row.data["Month Year"])
-                    console.table(row.data) 
+                    // console.log(X_Axis_Generator(row.data["Month Year"]))
+                    // console.table(row.data) 
                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                     return X_Axis_Generator(row.data["Month Year"]); 
                 })
-            .attr("y", (row: any) => 
+            .attr("y", (row: any): number => 
                 { 
-                    // console.table(row[1])
+                    // console.table(Y_Axis_Generator(row[1]))
                     return Y_Axis_Generator(row[1]); 
                 })
-            .attr("height", (row: any) => 
+            .attr("height", (row: any): number => 
                 {
-                // console.table(row[0], row[1])
+                // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
                 return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                 })
             .attr("width", X_Axis_Generator.bandwidth())
