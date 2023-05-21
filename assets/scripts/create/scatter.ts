@@ -3,9 +3,9 @@ import * as layout from "./layout";
 import * as $ from "jquery";
 // import {Container} from "./interface"
 // import {ETH} from "./type"
-import {Basic_Scatter} from "../type_casting/interface"
+import * as interface_casting from "../type_casting/interface"
 
-function Create_Basic_Scatter(Scatter_Data: Basic_Scatter[])
+function Create_Basic_Scatter(Scatter_Data: interface_casting.Basic_Scatter[])
 {
     // let Scatter_Data = Get_Data_from_Script()
 

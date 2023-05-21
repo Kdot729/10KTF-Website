@@ -1,10 +1,10 @@
 import * as d3 from 'd3';
 import * as layout from "./layout";
 import * as $ from "jquery";
-import {Monthly_Volume} from "../type_casting/interface"
+import * as interface_casting from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
 
-function Create_Volume_Bar_Graph(Bar_Data: Monthly_Volume[])
+function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
 {
     console.table(Bar_Data)
     // let data = Get_Data_from_Script()
@@ -58,15 +58,16 @@ function Create_Volume_Bar_Graph(Bar_Data: Monthly_Volume[])
             })
         .selectAll("rect")
         // enter a second time = loop subgroup per subgroup to add all rectangles
-        .data((row: any) => 
+        .data((row: number[]) => 
             { 
+                // console.log(row)
                 return row; 
             })
         .enter().append("rect")
             .attr("x", (row: any) => 
                 { 
                     // console.log(row.data["Month Year"])
-                    // console.table(row.data) 
+                    console.table(row.data) 
                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                     return X_Axis_Generator(row.data["Month Year"]); 
                 })
