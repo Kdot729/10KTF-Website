@@ -50,6 +50,7 @@ export class Basic_Scatter_Class extends Base_Graph
 
     Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
+        console.table(X_Axis_Generator(Arrow_X_Values(Array_Index)))
         return X_Axis_Generator(Arrow_X_Values(Array_Index))
     }
 
@@ -65,8 +66,8 @@ export class Basic_Scatter_Class extends Base_Graph
             .data(this["Data"])
             .enter()
             .append("circle")
-            .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("ETH"), Array_Index))
-            .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("Date"), Array_Index))
+            .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("Date"), Array_Index))
+            .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("ETH"), Array_Index))
             .style("fill", "blue")
 
             //Note Determine size of circle
