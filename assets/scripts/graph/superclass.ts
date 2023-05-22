@@ -199,5 +199,10 @@ export abstract class Base_Graph
         .call(Y_Grid_Lines);
     }
 
+    Check_for_Colors()
+    {
+
+    }
+
 
 }

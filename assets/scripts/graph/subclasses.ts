@@ -39,12 +39,6 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([Graph_Height, 0]);
     }
 
-    Check_for_Colors()
-    {
-
-    }
-
-
     Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
         console.table(X_Axis_Generator(Arrow_X_Values(Array_Index)))
