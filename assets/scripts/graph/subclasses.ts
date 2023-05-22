@@ -23,7 +23,7 @@ export class Basic_Scatter_Class extends Base_Graph
     Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
     {
         return d3.scaleTime()
-        
+
                     //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
                     .domain([new Date("2021-10-08T00:00"), new Date()])
 
@@ -81,8 +81,8 @@ export class Basic_Scatter_Class extends Base_Graph
 
 export class Volume_Monthly_Class extends Base_Graph
 {
-    Group_Color: any
-    stackedData: any
+    private Group_Color: any
+    private stackedData: any
 
     constructor()
     {

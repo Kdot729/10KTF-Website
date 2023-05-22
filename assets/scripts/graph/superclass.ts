@@ -12,8 +12,8 @@ export abstract class Base_Graph
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
     readonly Data: type_casting.Graph_Speficity[];
-    Index_X_Axis: string;
-    Index_Y_Axis: string;
+    protected Index_X_Axis: string;
+    protected Index_Y_Axis: string;
     
     constructor() 
     {
