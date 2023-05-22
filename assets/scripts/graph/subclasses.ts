@@ -6,9 +6,6 @@ import * as type_casting from "../type_casting/type"
 import * as d3 from 'd3';
 export class Basic_Scatter_Class extends Base_Graph
 {
-    // X_Values: any = layout.Create_X_Values("Date")
-
-    // Y_Values: any = layout.Create_Y_Values("ETH")
     constructor()
     {
         super();

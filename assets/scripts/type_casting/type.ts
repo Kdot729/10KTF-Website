@@ -13,4 +13,5 @@ export interface Y_Axis_is_Number {
 
 export type Type_of_X_Axis = d3.ScaleTime<number, number, never> | d3.ScaleBand<string>
 
+export type Return_Type_of_X_Axis = d3.ScaleTime<number, number, never> | d3.ScaleBand<string>
 export type Graph_Speficity = created_interface.Monthly_Volume | created_interface.Basic_Scatter

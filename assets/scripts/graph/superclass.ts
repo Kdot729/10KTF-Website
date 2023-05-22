@@ -150,15 +150,8 @@ export abstract class Base_Graph
                     .attr("transform", `translate(${Margin_Dictionary["Left"]}, ${Margin_Dictionary["Top"]})`);
     }
 
-    // Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
-    // {
-    //     return d3.scaleTime()
-    //                 //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
-    //                 .domain([new Date("2021-10-08T00:00"), new Date()])
+    abstract Generate_X_Axis(Graph_Width: number): type_casting.Return_Type_of_X_Axis
 
-    //                 //! Times 0.95 to fit as many dates as possible. Hardcoded it
-    //                 .range([0, Graph_Width * 0.95]);
-    // }
     // Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
     // {
     //     return d3.scaleLinear()
