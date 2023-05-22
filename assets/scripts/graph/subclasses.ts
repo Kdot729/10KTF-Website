@@ -32,6 +32,14 @@ export class Basic_Scatter_Class extends Base_Graph
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, Graph_Width * 0.95]);
     }
+
+    Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
+    {
+        return d3.scaleLinear()
+                    .domain([0, Math.ceil(Maximum_Plot + 5)])
+                    .range([Graph_Height, 0]);
+    }
+
     Create_Coordintes()
     {
 
@@ -75,6 +83,12 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Index_Y_Axis = "Total Month Sum"
     }
 
+    Create_X_Axis(X_Axis_Generator: d3.ScaleBand<string>): d3.Axis<d3.AxisDomain>
+    {
+        return d3.axisBottom(X_Axis_Generator)
+                .ticks(20);           
+    }
+
     Generate_X_Axis(Graph_Width: number): d3.ScaleBand<string>
     {
         return d3.scaleBand()
@@ -85,10 +99,12 @@ export class Volume_Monthly_Class extends Base_Graph
                 .padding(0.05);
     }
 
-    Create_X_Axis(X_Axis_Generator: d3.ScaleBand<string>): d3.Axis<d3.AxisDomain>
+    Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
     {
-        return d3.axisBottom(X_Axis_Generator)
-                .ticks(20);           
+        return d3.scaleLinear()
+                    //Note Round the number to the nearest hundred
+                    .domain([0, Math.ceil(Maximum_Plot /100)*100])
+                    .range([Graph_Height, 0]);
     }
 
 

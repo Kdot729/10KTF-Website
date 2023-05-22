@@ -40,18 +40,16 @@ function Create_Graph(graph: any)
 
     graph.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 
-    //Important Currently testing everything below
     let X_Axis_Generator = graph.Generate_X_Axis(Graph_Container["Width"])
-    // let Y_Axis_Generator = graph.Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
-    
-
-
-
     graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator), Graph_Container["Height"])
-    // graph.Render_Y_Axis(svg, graph.Create_Y_Axis(Y_Axis_Generator))
+
+    
+    //Important Currently testing everything below
+    let Y_Axis_Generator = graph.Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
+    graph.Render_Y_Axis(svg, graph.Create_Y_Axis(Y_Axis_Generator))
 
 
-    // graph.Append_Y_Grid_Lines(svg, graph.Create_Y_Grid_Lines(Y_Axis_Generator))
+    graph.Append_Y_Grid_Lines(svg, graph.Create_Y_Grid_Lines(Y_Axis_Generator))
 
 
 }
