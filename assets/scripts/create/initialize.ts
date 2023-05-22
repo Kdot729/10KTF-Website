@@ -44,14 +44,17 @@ function Create_Graph(graph: any)
     graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator), Graph_Container["Height"])
 
     
-    //Important Currently testing everything below
+
     let Y_Axis_Generator = graph.Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
     graph.Render_Y_Axis(svg, graph.Create_Y_Axis(Y_Axis_Generator))
 
 
     graph.Append_Y_Grid_Lines(svg, graph.Create_Y_Grid_Lines(Y_Axis_Generator))
 
+    //Important Currently testing everything below
 
+    graph.Check_for_Colors()
+    graph.Create_Coordinates(svg, X_Axis_Generator, Y_Axis_Generator)
 }
 
 

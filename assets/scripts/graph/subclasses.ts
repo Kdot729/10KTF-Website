@@ -40,6 +40,10 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([Graph_Height, 0]);
     }
 
+    Check_for_Colors()
+    {
+
+    }
     Create_Coordintes()
     {
 
@@ -75,6 +79,8 @@ export class Basic_Scatter_Class extends Base_Graph
 
 export class Volume_Monthly_Class extends Base_Graph
 {
+    Group_Color: any
+    stackedData: any
 
     constructor()
     {
@@ -108,5 +114,76 @@ export class Volume_Monthly_Class extends Base_Graph
     }
 
 
+    Check_for_Colors()
+    {
+        this.Group_Color = this.Create_Color_Palette()
 
+        //Note Stacking the data
+        this.stackedData = this.Stack_Data(this.Group_Color, this["Data"])
+    }
+
+    Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
+    {
+        return d3.scaleOrdinal()
+                .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+                .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D'])
+    }
+
+    //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
+    //Important Confused  what the return type is. So, using
+    Stack_Data(Group_Color: any, Bar_Data: any): any
+    {
+        console.table(Bar_Data)
+        return d3.stack()
+                    .keys(Group_Color.domain())(Bar_Data)
+    }
+
+    Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+    {
+    //Note Create Bar
+    svg.append("g")
+    .selectAll("g")
+    // Enter in the stack data = loop key per key = group per group
+    .data(this.stackedData)
+    .enter().append("g")
+    .attr("fill", (color: any) => 
+        { 
+            return this.Group_Color(color["key"]); 
+        })
+    .selectAll("rect")
+    // enter a second time = loop subgroup per subgroup to add all rectangles
+    .data((row: number[]): number[] => 
+        { 
+            // console.log(row)
+            return row; 
+        })
+    .enter().append("rect")
+
+        //Important not sure what the "type" for "row" is, so used "any"
+        .attr("x", (row: any): number => 
+            { 
+                // console.log(X_Axis_Generator(row.data["Month Year"]))
+                // console.table(row)
+                // console.table(row["data"])
+                
+                //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
+                return X_Axis_Generator(row["data"]["Month Year"]); 
+            })
+        .attr("y", (row: any): number => 
+            { 
+                // console.table(typeof(row))
+                return Y_Axis_Generator(row[1]); 
+            })
+        .attr("height", (row: any): number => 
+            {
+            // console.table(row)
+            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+            })
+        .attr("width", X_Axis_Generator.bandwidth())
+
+    }
 }
+
+
+

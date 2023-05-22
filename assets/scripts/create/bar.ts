@@ -6,47 +6,49 @@ import * as type_casting from "../type_casting/type"
 
 function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
 {
-    // console.table(Bar_Data)
+    // // console.table(Bar_Data)
 
-    let Maximum_Plot = layout.Get_Max_Value(Bar_Data, "Total Month Sum")
+    // let Maximum_Plot = layout.Get_Max_Value(Bar_Data, "Total Month Sum")
 
-    //Note Deconstructing object into 3 objects
-    let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
+    // //Note Deconstructing object into 3 objects
+    // let {SVG_Container, Margin_Dictionary, Graph_Container} = layout.Create_Container()
 
-    //Important Uncommented is original code                                                                                  
-    // let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Month Year"]);
-    // let Arrow_Y_Values = (Array_Index: any) => Array_Index["Total Month Sum"];
+    // //Important Uncommented is original code                                                                                  
+    // // let Arrow_X_Values = (Array_Index: any) => new Date(Array_Index["Month Year"]);
+    // // let Arrow_Y_Values = (Array_Index: any) => Array_Index["Total Month Sum"];
 
-    let Arrow_X_Values = layout.Create_X_Values("Month Year")
-    let Arrow_Y_Values = layout.Create_Y_Values("Total Month Sum")
+    // let Arrow_X_Values = layout.Create_X_Values("Month Year")
+    // let Arrow_Y_Values = layout.Create_Y_Values("Total Month Sum")
 
     
-    let svg = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
+    // let svg = layout.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 
-    //Note Changed X_Axis_Generator
-    let X_Axis_Generator = Generate_X_Axis(Bar_Data, Graph_Container["Width"])
-    let Y_Axis_Generator = Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
+    // //Note Changed X_Axis_Generator
+    // let X_Axis_Generator = Generate_X_Axis(Bar_Data, Graph_Container["Width"])
+    // let Y_Axis_Generator = Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
     
 
-    layout.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
+    // layout.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 
-    //Note Changed Create_X_Axis
-    let Real_Create_X_Axis = Create_X_Axis(X_Axis_Generator)
+    // //Note Changed Create_X_Axis
+    // let Real_Create_X_Axis = Create_X_Axis(X_Axis_Generator)
 
-    layout.Render_X_Axis(svg, Real_Create_X_Axis, Graph_Container["Height"])
-    layout.Render_Y_Axis(svg, layout.Create_Y_Axis(Y_Axis_Generator))
+    // layout.Render_X_Axis(svg, Real_Create_X_Axis, Graph_Container["Height"])
+    // layout.Render_Y_Axis(svg, layout.Create_Y_Axis(Y_Axis_Generator))
 
-    layout.Append_Y_Grid_Lines(svg, layout.Create_Y_Grid_Lines(Y_Axis_Generator))
+    // layout.Append_Y_Grid_Lines(svg, layout.Create_Y_Grid_Lines(Y_Axis_Generator))
+
+
 
     //Organization Adding new code
     //Note Creating color palette
-    let Group_Color: any = Create_Color_Palette()
+    // let Group_Color: any = Create_Color_Palette()
 
     //Note Stacking the data
-    let stackedData = Stack_Data(Group_Color, Bar_Data)
-    console.log(stackedData)
+    // let stackedData = Stack_Data(Group_Color, Bar_Data)
+    // console.log(stackedData)
 
-
+    //Important implementing everything under here
     //Note Create Bar
     svg.append("g")
         .selectAll("g")
