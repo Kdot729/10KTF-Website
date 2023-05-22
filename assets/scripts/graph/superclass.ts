@@ -40,52 +40,7 @@ export abstract class Base_Graph
 
     }
 
-
-    Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
-    {
-        return d3.max(Data.map(
-                                (row: type_casting.Y_Axis_is_Number): number => 
-                                {
-                                    return row[Key_for_Max_Number] as number
-                                }
-                                ))
-    }
-
-
-    Create_X_Values(Timestamp_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
-    }
-
-
-
-    Create_Y_Values(Y_Axis_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
-    }
-
-    Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
-    {
-        // console.log(typeof(svg))
-        this.Create_X_Axis_Title(svg, Graph_Container);
-        this.Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
-
-        //Note Url_Parameters[2] is the item
-        this.Add_Title(svg, Graph_Container["Width"]);
-
-    }
-
-    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
-    {
-        // //Note Add title to graph
-        svg.append("text")
-        // .attr("class", "title")
-        .attr("x", Graph_Width / 2)
-        .attr("y", -15)
-        .text(`Tool`);
-        
-    }
-
+//Organization Graph Title--------------------------------
     Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>): void
     {
 
@@ -109,6 +64,51 @@ export abstract class Base_Graph
         //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
         .attr("transform", `translate(${-(Left_Margin / 2)}, ${(Graph_Height / 2)}) rotate(-90)`); 
     } 
+
+    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
+    {
+        // //Note Add title to graph
+        svg.append("text")
+        // .attr("class", "title")
+        .attr("x", Graph_Width / 2)
+        .attr("y", -15)
+        .text(`Tool`); 
+    }
+
+    Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
+    {
+        // console.log(typeof(svg))
+        this.Create_X_Axis_Title(svg, Graph_Container);
+        this.Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
+
+        //Note Url_Parameters[2] is the item
+        this.Add_Title(svg, Graph_Container["Width"]);
+
+    }
+//Organization Graph Title--------------------------------
+
+    Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
+    {
+        return d3.max(Data.map(
+                                (row: type_casting.Y_Axis_is_Number): number => 
+                                {
+                                    return row[Key_for_Max_Number] as number
+                                }
+                                ))
+    }
+
+
+    Create_X_Values(Timestamp_Key: string): Function
+    {
+        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
+    }
+
+
+
+    Create_Y_Values(Y_Axis_Key: string): Function
+    {
+        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
+    }
 
     Render_X_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis: d3.Axis<d3.AxisDomain>, Graph_Height: number): void
     {
@@ -199,10 +199,8 @@ export abstract class Base_Graph
         .call(Y_Grid_Lines);
     }
 
-    Check_for_Colors()
-    {
-
-    }
+    //Important "Check_for_Colors" is empty because not every graph needs it, but it's getting called for every graph
+    Check_for_Colors(){}
 
 
 }

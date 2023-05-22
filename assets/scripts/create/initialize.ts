@@ -46,8 +46,6 @@ function Create_Graph(graph: any)
 
     graph.Append_Y_Grid_Lines(svg, graph.Create_Y_Grid_Lines(Y_Axis_Generator))
 
-    //Important Currently testing everything below
-
     graph.Check_for_Colors()
     graph.Create_Coordinates(svg, X_Axis_Generator, Y_Axis_Generator)
 }
