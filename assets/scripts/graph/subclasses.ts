@@ -6,7 +6,9 @@ import * as type_casting from "../type_casting/type"
 import * as d3 from 'd3';
 export class Basic_Scatter_Class extends Base_Graph
 {
+    // X_Values: any = layout.Create_X_Values("Date")
 
+    // Y_Values: any = layout.Create_Y_Values("ETH")
     constructor()
     {
         super();
@@ -44,10 +46,7 @@ export class Basic_Scatter_Class extends Base_Graph
     {
 
     }
-    Create_Coordintes()
-    {
 
-    }
 
     Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
@@ -59,20 +58,32 @@ export class Basic_Scatter_Class extends Base_Graph
         return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
     }   
 
-    // Plot_Coordinates()
-    // {
-    //      //Note Create plots
-    //     svg.selectAll("circle")
-    //         .data(graph["Data"])
-    //         .enter()
-    //         .append("circle")
-    //         .attr("cx", Circle_X_Coordinate)
-    //         .attr("cy", Circle_Y_Coordinate)
-    //         .style("fill", "blue")
+    Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+    {
+         //Note Create plots
+        svg.selectAll("circle")
+            .data(this["Data"])
+            .enter()
+            .append("circle")
+            .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("ETH"), Array_Index))
+            .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("Date"), Array_Index))
+            .style("fill", "blue")
 
-    //         //Note Determine size of circle
-    //         .attr("r", 5);
-    // }
+            //Note Determine size of circle
+            .attr("r", 5);
+    }
+
+    Create_X_Values(Timestamp_Key: string): Function
+{
+    return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
+}
+
+
+
+    Create_Y_Values(Y_Axis_Key: string): Function
+    {
+        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
+    }
 
 
 }
