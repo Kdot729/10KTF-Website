@@ -7,7 +7,7 @@ import * as generic_functions from "../generic/generic_functions";
 function Initialize_Graph(): void
 {
 
-    let graph = Determine_Graph()
+    Determine_Graph()
 
 }
 
@@ -30,11 +30,11 @@ function Create_Graph(graph: any)
 {
     console.log("ok")
     console.table(graph["Data"])
-    let Maximum_Plot = graph.Get_Max_Value(graph["Data"], "ETH")
-    graph.Get_Max_Value(graph["Data"], "ETH")
-    let X_Values = graph.Create_X_Values("Date")
+    let Maximum_Plot = graph.Get_Max_Value(graph["Data"], graph["Index_Y_Axis"])
 
-    let Y_Values = graph.Create_Y_Values("ETH")
+    let X_Values = graph.Create_X_Values(graph["Index_X_Axis"])
+
+    let Y_Values = graph.Create_Y_Values(graph["Index_Y_Axis"])
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = graph.Create_Container()
     let svg = graph.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 

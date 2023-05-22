@@ -12,6 +12,8 @@ export abstract class Base_Graph
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
     readonly Data: type_casting.Graph_Speficity[];
+    Index_X_Axis: string;
+    Index_Y_Axis: string;
     
     constructor() 
     {
@@ -38,7 +40,6 @@ export abstract class Base_Graph
 
     }
 
-    abstract Create_Graph(): void;
 
     Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
     {
@@ -216,14 +217,8 @@ export abstract class Base_Graph
         .call(Y_Grid_Lines);
     }
 
-    Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
-    {
-        return X_Axis_Generator(Arrow_X_Values(Array_Index))
-    }
+    abstract Plot_X_Coordinate(X_Axis_Generator: any, Arrow_X_Values: Function, Array_Index: any): number
 
-    Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
-    {
-        return Y_Axis_Generator(Arrow_Y_Values(Array_Index))
-    }
+    abstract Plot_Y_Coordinate(Y_Axis_Generator: any, Arrow_Y_Values: Function, Array_Index: any): number
 
 }
