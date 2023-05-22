@@ -1,5 +1,5 @@
-import  *  as created_interface from "./interface";
-
+import * as created_interface from "./interface";
+import * as d3 from 'd3';
 
 export type ETH = {"ETH": number };
 
@@ -9,8 +9,8 @@ export interface Y_Axis_is_Number {
     [key: string]: number | string;
 
   }
-// export type Y_Axis_is_Number = ETH | Total_Month_Sum
 
-// export type Y_Axis_is_Number = Record<string, number | string>
+
+export type Type_of_X_Axis = d3.ScaleTime<number, number, never> | d3.ScaleBand<string>
 
 export type Graph_Speficity = created_interface.Monthly_Volume | created_interface.Basic_Scatter

@@ -50,46 +50,46 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
 
     //Important implementing everything under here
     //Note Create Bar
-    svg.append("g")
-        .selectAll("g")
-        // Enter in the stack data = loop key per key = group per group
-        .data(stackedData)
-        .enter().append("g")
-        .attr("fill", (color: any) => 
-            { 
-                return Group_Color(color["key"]); 
-            })
-        .selectAll("rect")
-        // enter a second time = loop subgroup per subgroup to add all rectangles
-        .data((row: number[]): number[] => 
-            { 
-                // console.log(row)
-                return row; 
-            })
-        .enter().append("rect")
+    // svg.append("g")
+    //     .selectAll("g")
+    //     // Enter in the stack data = loop key per key = group per group
+    //     .data(stackedData)
+    //     .enter().append("g")
+    //     .attr("fill", (color: any) => 
+    //         { 
+    //             return Group_Color(color["key"]); 
+    //         })
+    //     .selectAll("rect")
+    //     // enter a second time = loop subgroup per subgroup to add all rectangles
+    //     .data((row: number[]): number[] => 
+    //         { 
+    //             // console.log(row)
+    //             return row; 
+    //         })
+    //     .enter().append("rect")
 
-            //Important not sure what the "type" for "row" is, so used "any"
-            .attr("x", (row: any): number => 
-                { 
-                    // console.log(X_Axis_Generator(row.data["Month Year"]))
-                    // console.table(row)
-                    // console.table(row["data"])
+    //         //Important not sure what the "type" for "row" is, so used "any"
+    //         .attr("x", (row: any): number => 
+    //             { 
+    //                 // console.log(X_Axis_Generator(row.data["Month Year"]))
+    //                 // console.table(row)
+    //                 // console.table(row["data"])
                     
-                    //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                    return X_Axis_Generator(row["data"]["Month Year"]); 
-                })
-            .attr("y", (row: any): number => 
-                { 
-                    // console.table(typeof(row))
-                    return Y_Axis_Generator(row[1]); 
-                })
-            .attr("height", (row: any): number => 
-                {
-                // console.table(row)
-                // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
-                return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
-                })
-            .attr("width", X_Axis_Generator.bandwidth())
+    //                 //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
+    //                 return X_Axis_Generator(row["data"]["Month Year"]); 
+    //             })
+    //         .attr("y", (row: any): number => 
+    //             { 
+    //                 // console.table(typeof(row))
+    //                 return Y_Axis_Generator(row[1]); 
+    //             })
+    //         .attr("height", (row: any): number => 
+    //             {
+    //             // console.table(row)
+    //             // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+    //             return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+    //             })
+    //         .attr("width", X_Axis_Generator.bandwidth())
 
 }
 function Generate_X_Axis(Bar_Data: any, Graph_Width: number): d3.ScaleBand<string>
