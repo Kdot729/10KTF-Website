@@ -38,6 +38,16 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([Graph_Height, 0]);
     }
 
+    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    {
+        return d3.axisLeft(Y_Axis_Generator)
+                    .ticks(10);
+
+                    //Important this should remove the y tick line near the number but it's giving an error
+                    // .selectAll(".domain, .tickline")
+                    // .remove();
+    }
+
     Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
         console.table(X_Axis_Generator(Arrow_X_Values(Array_Index)))
@@ -107,6 +117,16 @@ export class Volume_Monthly_Class extends Base_Graph
                 .padding(0.05);
     }
 
+    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    {
+        return d3.axisLeft(Y_Axis_Generator)
+                    .ticks(10);
+
+                    //Important this should remove the y tick line near the number but it's giving an error
+                    // .selectAll(".domain, .tickline")
+                    // .remove();
+    }
+    
     Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
     {
         return d3.scaleLinear()
