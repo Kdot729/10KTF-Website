@@ -152,12 +152,7 @@ export abstract class Base_Graph
 
     abstract Generate_X_Axis(Graph_Width: number): type_casting.Return_Type_of_X_Axis
 
-    // Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
-    // {
-    //     return d3.scaleLinear()
-    //                 .domain([0, Math.ceil(Maximum_Plot + 5)])
-    //                 .range([Graph_Height, 0]);
-    // }
+    abstract Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
 
     abstract Create_X_Axis(X_Axis_Generator: type_casting.Type_of_X_Axis): d3.Axis<d3.AxisDomain>
 
