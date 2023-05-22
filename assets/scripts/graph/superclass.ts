@@ -67,12 +67,16 @@ export abstract class Base_Graph
 
     Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
     {
+        //Note "charAt(0).toUpperCase()" capitalizes the first letter
+        //Note "slice(1)" takes the rest of the word after the first letter
+        let title = this.Stockroom_Item.charAt(0).toUpperCase() + this.Stockroom_Item.slice(1)
+
         // //Note Add title to graph
         svg.append("text")
         // .attr("class", "title")
         .attr("x", Graph_Width / 2)
         .attr("y", -15)
-        .text(`Tool`); 
+        .text(title); 
     }
 
     Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
