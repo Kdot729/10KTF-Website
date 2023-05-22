@@ -75,6 +75,17 @@ export abstract class Base_Graph
 
     }
 
+    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
+    {
+        // //Note Add title to graph
+        svg.append("text")
+        // .attr("class", "title")
+        .attr("x", Graph_Width / 2)
+        .attr("y", -15)
+        .text(`Tool`);
+        
+    }
+
     Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>): void
     {
 
@@ -115,17 +126,6 @@ export abstract class Base_Graph
         svg.append('g')
         .attr('class', 'y-axis')
         .call(Y_Axis);
-    }
-
-    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
-    {
-        // //Note Add title to graph
-        svg.append("text")
-        // .attr("class", "title")
-        .attr("x", Graph_Width / 2)
-        .attr("y", -15)
-        .text(`Tool`);
-        
     }
 
     Create_Container(): Record<string, Record<string, number>>
@@ -178,7 +178,7 @@ export abstract class Base_Graph
     Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
         return d3.axisLeft(Y_Axis_Generator)
-            //! Harded coding the "tickSize"
+                    //Important Harded coding the "tickSize"
                     .tickSize(-2050)
                     // .tickFormat('')
                     .ticks(10);

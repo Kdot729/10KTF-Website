@@ -29,12 +29,7 @@ function Create_Graph(graph: any)
 
     let Maximum_Plot = graph.Get_Max_Value(graph["Data"], graph["Index_Y_Axis"])
 
-    // console.log(Maximum_Plot)
 
-    
-    let X_Values = graph.Create_X_Values(graph["Index_X_Axis"])
-
-    let Y_Values = graph.Create_Y_Values(graph["Index_Y_Axis"])
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = graph.Create_Container()
     let svg = graph.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 

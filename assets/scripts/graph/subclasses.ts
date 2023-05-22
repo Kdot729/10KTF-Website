@@ -66,9 +66,9 @@ export class Basic_Scatter_Class extends Base_Graph
     }
 
     Create_X_Values(Timestamp_Key: string): Function
-{
-    return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
-}
+    {
+        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
+    }
 
 
 
