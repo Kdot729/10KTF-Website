@@ -31,13 +31,6 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([0, Graph_Width * 0.95]);
     }
 
-    Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
-    {
-        return d3.scaleLinear()
-                    .domain([0, Math.ceil(Maximum_Plot + 5)])
-                    .range([Graph_Height, 0]);
-    }
-
     Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
         return d3.axisLeft(Y_Axis_Generator)
@@ -46,6 +39,13 @@ export class Basic_Scatter_Class extends Base_Graph
                     //Important this should remove the y tick line near the number but it's giving an error
                     // .selectAll(".domain, .tickline")
                     // .remove();
+    }
+    
+    Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
+    {
+        return d3.scaleLinear()
+                    .domain([0, Math.ceil(Maximum_Plot + 5)])
+                    .range([Graph_Height, 0]);
     }
 
     Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
@@ -126,7 +126,7 @@ export class Volume_Monthly_Class extends Base_Graph
                     // .selectAll(".domain, .tickline")
                     // .remove();
     }
-    
+
     Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
     {
         return d3.scaleLinear()
