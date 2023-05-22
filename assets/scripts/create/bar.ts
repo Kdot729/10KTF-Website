@@ -27,10 +27,11 @@ function Create_Volume_Bar_Graph(Bar_Data: interface_casting.Monthly_Volume[])
     let X_Axis_Generator = Generate_X_Axis(Bar_Data, Graph_Container["Width"])
     let Y_Axis_Generator = Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
     
-    //Note Changed Create_X_Axis
-    let Real_Create_X_Axis = Create_X_Axis(X_Axis_Generator)
 
     layout.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
+
+    //Note Changed Create_X_Axis
+    let Real_Create_X_Axis = Create_X_Axis(X_Axis_Generator)
 
     layout.Render_X_Axis(svg, Real_Create_X_Axis, Graph_Container["Height"])
     layout.Render_Y_Axis(svg, layout.Create_Y_Axis(Y_Axis_Generator))
@@ -111,8 +112,7 @@ function Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLi
 function Create_X_Axis(X_Axis_Generator: d3.ScaleBand<string>): d3.Axis<d3.AxisDomain>
 {
     return d3.axisBottom(X_Axis_Generator)
-            .ticks(20);
-            
+            .ticks(20);           
 }
 function Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
 {

@@ -150,30 +150,30 @@ export abstract class Base_Graph
                     .attr("transform", `translate(${Margin_Dictionary["Left"]}, ${Margin_Dictionary["Top"]})`);
     }
 
-    Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
-    {
-        return d3.scaleTime()
-                    //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
-                    .domain([new Date("2021-10-08T00:00"), new Date()])
+    // Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
+    // {
+    //     return d3.scaleTime()
+    //                 //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
+    //                 .domain([new Date("2021-10-08T00:00"), new Date()])
 
-                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                    .range([0, Graph_Width * 0.95]);
-    }
-    Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
-    {
-        return d3.scaleLinear()
-                    .domain([0, Math.ceil(Maximum_Plot + 5)])
-                    .range([Graph_Height, 0]);
-    }
+    //                 //! Times 0.95 to fit as many dates as possible. Hardcoded it
+    //                 .range([0, Graph_Width * 0.95]);
+    // }
+    // Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
+    // {
+    //     return d3.scaleLinear()
+    //                 .domain([0, Math.ceil(Maximum_Plot + 5)])
+    //                 .range([Graph_Height, 0]);
+    // }
 
-    Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
-    {
-        return d3.axisBottom(X_Axis_Generator)
-                .ticks(20)
-                //Note Get the "Month-Year"
-                .tickFormat(d3.timeFormat('%b-%y'))
+    // Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
+    // {
+    //     return d3.axisBottom(X_Axis_Generator)
+    //             .ticks(20)
+    //             //Note Get the "Month-Year"
+    //             .tickFormat(d3.timeFormat('%b-%y'))
 
-    }
+    // }
 
     Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
@@ -216,9 +216,10 @@ export abstract class Base_Graph
         .attr('class', 'y axis-grid')
         .call(Y_Grid_Lines);
     }
+    // abstract Plot_Coordinates(): any
+    
+    // abstract Plot_X_Coordinate(X_Axis_Generator: any, Arrow_X_Values: Function, Array_Index: any): number
 
-    abstract Plot_X_Coordinate(X_Axis_Generator: any, Arrow_X_Values: Function, Array_Index: any): number
-
-    abstract Plot_Y_Coordinate(Y_Axis_Generator: any, Arrow_Y_Values: Function, Array_Index: any): number
+    // abstract Plot_Y_Coordinate(Y_Axis_Generator: any, Arrow_Y_Values: Function, Array_Index: any): number
 
 }
