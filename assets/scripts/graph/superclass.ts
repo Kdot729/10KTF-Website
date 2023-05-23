@@ -160,7 +160,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     
     abstract Generate_X_Axis(Graph_Width: number): type_casting.Return_Type_of_X_Axis
 
-    abstract Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
+    abstract Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
 
 
 
