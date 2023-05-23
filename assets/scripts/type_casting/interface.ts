@@ -25,16 +25,6 @@ export interface Monthly_Volume
     "Total Month Sum": number;
 }
 
-// export interface Axis_Interface
-// {
-//     Create_X_Axis: type_casting.Type_of_Create_X_Axis;
-//     Create_Y_Axis: type_casting.Type_of_Create_Y_Axis;
-    
-//     Generate_X_Axis: type_casting.Type_of_Generate_X_Axis;
-//     Generate_Y_Axis: type_casting.Type_of_Generate_Y_Axis;
-
-// }
-
 export interface Axis_Interface
 {
     Create_X_Axis(X_Axis_Generator: type_casting.Type_of_X_Axis): d3.Axis<d3.AxisDomain>

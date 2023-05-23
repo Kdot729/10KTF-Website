@@ -162,8 +162,6 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     abstract Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
 
-
-
     Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>, Graph_Height: number): d3.Axis<d3.AxisDomain>
     {
         return d3.axisBottom(X_Axis_Generator)
