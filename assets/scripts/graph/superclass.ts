@@ -14,6 +14,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     readonly Data: type_casting.Graph_Speficity[];
     protected Index_X_Axis: string;
     protected Index_Y_Axis: string;
+    protected Number_of_Ticks_X: number;
     
     constructor() 
     {
@@ -151,14 +152,16 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>, Graph_Height: number): d3.Axis<d3.AxisDomain>
     {
+
         return d3.axisBottom(X_Axis_Generator)
                     .tickSize(-Graph_Height)
                     // .tickFormat('')
-                    .ticks(20);
+                    .ticks(this["Number_of_Ticks_X"]);
     }
 
     Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
+        console.log(this["Stockroom_Item"])
         return d3.axisLeft(Y_Axis_Generator)
                     //Important Harded coding the "tickSize"
                     .tickSize(-2050)
