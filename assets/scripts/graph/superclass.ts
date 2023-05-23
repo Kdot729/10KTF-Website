@@ -101,19 +101,6 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                                 ))
     }
 
-
-    Create_X_Values(Timestamp_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
-    }
-
-
-
-    Create_Y_Values(Y_Axis_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
-    }
-
     Render_X_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis: d3.Axis<d3.AxisDomain>, Graph_Height: number): void
     {
         //Note Create axes.
