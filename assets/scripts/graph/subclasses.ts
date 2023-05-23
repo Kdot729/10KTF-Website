@@ -20,6 +20,16 @@ export class Basic_Scatter_Class extends Base_Graph
 
     }
 
+    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    {
+        return d3.axisLeft(Y_Axis_Generator)
+                    .ticks(10);
+
+                    //Important this should remove the y tick line near the number but it's giving an error
+                    // .selectAll(".domain, .tickline")
+                    // .remove();
+    }
+
     Generate_X_Axis(Graph_Width: number): d3.ScaleTime<number, number, never>
     {
         return d3.scaleTime()
@@ -29,16 +39,6 @@ export class Basic_Scatter_Class extends Base_Graph
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, Graph_Width * 0.95]);
-    }
-
-    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
-    {
-        return d3.axisLeft(Y_Axis_Generator)
-                    .ticks(10);
-
-                    //Important this should remove the y tick line near the number but it's giving an error
-                    // .selectAll(".domain, .tickline")
-                    // .remove();
     }
     
     Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
@@ -107,16 +107,6 @@ export class Volume_Monthly_Class extends Base_Graph
                 .ticks(20);           
     }
 
-    Generate_X_Axis(Graph_Width: number): d3.ScaleBand<string>
-    {
-        return d3.scaleBand()
-        
-        // layout.Create_X_Values("Month Year")
-                .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
-                .range([0, Graph_Width * 0.95])
-                .padding(0.05);
-    }
-
     Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
         return d3.axisLeft(Y_Axis_Generator)
@@ -125,6 +115,16 @@ export class Volume_Monthly_Class extends Base_Graph
                     //Important this should remove the y tick line near the number but it's giving an error
                     // .selectAll(".domain, .tickline")
                     // .remove();
+    }
+
+    Generate_X_Axis(Graph_Width: number): d3.ScaleBand<string>
+    {
+        return d3.scaleBand()
+        
+        // layout.Create_X_Values("Month Year")
+                .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
+                .range([0, Graph_Width * 0.95])
+                .padding(0.05);
     }
 
     Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): d3.ScaleLinear<number, number, never>
