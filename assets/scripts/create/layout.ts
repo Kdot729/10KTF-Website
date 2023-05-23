@@ -1,6 +1,5 @@
 import {Check_Screen_Size} from "../sidebar/screen.js"
-import {Container} from "../type_casting/interface.js"
-import * as interface_casting from "../type_casting/interface.js"
+import * as interface_casting from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
 import * as d3 from 'd3';
 

@@ -33,10 +33,3 @@ export interface Axis_Interface
     Generate_X_Axis(Graph_Width: number): type_casting.Return_Type_of_X_Axis
     Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
 }
-
-export interface Container
-{
-    SVG_Container: Object,
-    Margin_Dictionary: Object,
-    Graph_Container: Object
-}
