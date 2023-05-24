@@ -17,3 +17,5 @@ export type Return_Type_of_X_Axis = d3.ScaleTime<number, number, never> | d3.Sca
 export type Return_Type_of_Y_Axis = d3.ScaleLinear<number, number, never>
 
 export type Graph_Speficity = created_interface.Monthly_Volume | created_interface.Basic_Scatter
+
+export type Hex_Color = `#${string}`;

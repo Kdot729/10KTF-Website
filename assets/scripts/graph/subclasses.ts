@@ -163,8 +163,9 @@ export class Volume_Monthly_Class extends Base_Graph
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
+
         //Note Create Bar
         svg.append("g")
         .selectAll("g")
@@ -172,12 +173,13 @@ export class Volume_Monthly_Class extends Base_Graph
         .data(this.stackedData)
         .enter().append("g")
 
-        //Important No idea what "type", color is
-        .attr("fill", (color: any) => 
+        //Important No idea what the return value "type" is
+        //Important Confused because it returns the hex color but it doesn't count as a string
+        .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
             { 
-                // console.log(color)
+                console.table(this.Group_Color(color["key"]))
                 // console.table(color["key"])
-                return this.Group_Color(color["key"]); 
+                return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
             })
         .selectAll("rect")
         // enter a second time = loop subgroup per subgroup to add all rectangles

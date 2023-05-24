@@ -31,7 +31,7 @@ function Create_Graph(graph: any)
 
 
     let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = graph.Create_Container()
-    let svg = graph.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
+    let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = graph.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
 
     graph.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 
