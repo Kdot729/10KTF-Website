@@ -12,6 +12,8 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
     readonly Data: type_casting.Graph_Speficity[];
+
+    //Note "protected" means all subclasses can access the variable
     protected Index_X_Axis: string;
     protected Index_Y_Axis: string;
     protected Number_of_Ticks_X: number;
