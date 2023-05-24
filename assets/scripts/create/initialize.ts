@@ -1,4 +1,5 @@
 import * as interface_casting from "../type_casting/interface"
+import * as type_casting from "../type_casting/type"
 import * as subclass from "../graph/subclasses"
 import * as generic_functions from "../generic/generic_functions";
 
@@ -35,7 +36,7 @@ function Create_Graph(graph: any)
 
     graph.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
 
-    let X_Axis_Generator = graph.Generate_X_Axis(Graph_Container["Width"])
+    let X_Axis_Generator: type_casting.Type_of_X_Axis = graph.Generate_X_Axis(Graph_Container["Width"])
     graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator), Graph_Container["Height"])
 
     

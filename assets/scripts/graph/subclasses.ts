@@ -173,12 +173,11 @@ export class Volume_Monthly_Class extends Base_Graph
         .data(this.stackedData)
         .enter().append("g")
 
-        //Important No idea what the return value "type" is
-        //Important Confused because it returns the hex color but it doesn't count as a string
+        //Questionable Confused on what "color" is and how the "attr" "fill" works
         .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
             { 
-                console.table(this.Group_Color(color["key"]))
-                // console.table(color["key"])
+                // console.table(this.Group_Color(color["key"]))
+                // console.table(Object.keys(color))
                 return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
             })
         .selectAll("rect")
