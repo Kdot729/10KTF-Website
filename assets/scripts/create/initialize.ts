@@ -31,17 +31,17 @@ function Create_Graph(graph: any)
     let Maximum_Plot = graph.Get_Max_Value(graph["Data"], graph["Index_Y_Axis"])
 
 
-    let {SVG_Container, Margin_Dictionary, Graph_Container}: Record<string, Record<string, number>> = graph.Create_Container()
-    let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = graph.Create_SVG_Graph(SVG_Container, Margin_Dictionary)
+    graph.Create_All_Containers()
+    let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = graph.Create_SVG_Graph()
 
-    graph.Create_Graph_Titles(svg, Graph_Container, Margin_Dictionary)
+    graph.Create_Graph_Titles(svg)
 
-    let X_Axis_Generator: type_casting.Type_of_X_Axis = graph.Generate_X_Axis(Graph_Container["Width"])
-    graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator), Graph_Container["Height"])
+    let X_Axis_Generator: type_casting.Type_of_X_Axis = graph.Generate_X_Axis()
+    graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator))
 
     
 
-    let Y_Axis_Generator = graph.Generate_Y_Axis(Graph_Container["Height"], Maximum_Plot)
+    let Y_Axis_Generator = graph.Generate_Y_Axis(Maximum_Plot)
     graph.Render_Y_Axis(svg, graph.Create_Y_Axis(Y_Axis_Generator))
 
 

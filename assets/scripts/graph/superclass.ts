@@ -15,6 +15,10 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Index_X_Axis: string;
     protected Index_Y_Axis: string;
     protected Number_of_Ticks_X: number;
+    protected SVG_Container: Record<string, number>
+    protected Margin_Dictionary: Record<string, number>
+    protected Graph_Container: Record<string, number>
+
     
     constructor() 
     {
@@ -42,31 +46,31 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     }
 
 //Organization Graph Title--------------------------------
-    Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>): void
+    Create_X_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>): void
     {
 
     //Note Add x-axis title
         svg.append("text")
-                    // .attr("class", "title")
-                    .attr("fill", "black")
-                    .attr("x", Graph_Container["Width"] / 2)
-                    .attr("y", Graph_Container["Height"] + 45)
-                    .text("Date"); 
+            // .attr("class", "title")
+            .attr("fill", "black")
+            .attr("x", this.Graph_Container["Width"] / 2)
+            .attr("y", this.Graph_Container["Height"] + 45)
+            .text("Date"); 
     }
 
-    Create_Y_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Left_Margin: number, Graph_Height: number): void
+    Create_Y_Axis_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>): void
     {
         //Note Add y-axis title
         svg.append("text")
-        // .attr("class", "title")
-        .attr("fill", "black")
-        .text("ETH")
+            // .attr("class", "title")
+            .attr("fill", "black")
+            .text("ETH")
 
-        //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-        .attr("transform", `translate(${-(Left_Margin / 2)}, ${(Graph_Height / 2)}) rotate(-90)`); 
+            //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
+            .attr("transform", `translate(${-(this["Margin_Dictionary"]["Left"] / 2)}, ${(this["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
     } 
 
-    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Width: number): void
+    Add_Title(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>): void
     {
         //Note "charAt(0).toUpperCase()" capitalizes the first letter
         //Note "slice(1)" takes the rest of the word after the first letter
@@ -75,19 +79,19 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
         // //Note Add title to graph
         svg.append("text")
         // .attr("class", "title")
-        .attr("x", Graph_Width / 2)
+        .attr("x", this["Graph_Container"]["Width"] / 2)
         .attr("y", -15)
         .text(title); 
     }
 
-    Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Graph_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): void
+    Create_Graph_Titles(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>): void
     {
         // console.log(typeof(svg))
-        this.Create_X_Axis_Title(svg, Graph_Container);
-        this.Create_Y_Axis_Title(svg, Margin_Dictionary["Left"], Graph_Container["Height"]);
+        this.Create_X_Axis_Title(svg);
+        this.Create_Y_Axis_Title(svg);
 
         //Note Url_Parameters[2] is the item
-        this.Add_Title(svg, Graph_Container["Width"]);
+        this.Add_Title(svg);
 
     }
 //Organization Graph Title--------------------------------
@@ -102,59 +106,59 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                                 ))
     }
 
-    Render_X_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis: d3.Axis<d3.AxisDomain>, Graph_Height: number): void
+    Render_X_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis: d3.Axis<d3.AxisDomain>): void
     {
         //Note Create axes.
         svg.append('g')
-        .attr('class', 'x-axis')
+            .attr('class', 'x-axis')
 
-        //Note Position x-axis at the bottom of the graph
-        .attr("transform", `translate(0, ${Graph_Height})`)
-        .call(X_Axis);
+            //Note Position x-axis at the bottom of the graph
+            .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
+            .call(X_Axis);
     }
 
     Render_Y_Axis(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, Y_Axis: d3.Axis<d3.AxisDomain>): void
     {
         svg.append('g')
-        .attr('class', 'y-axis')
-        .call(Y_Axis);
+            .attr('class', 'y-axis')
+            .call(Y_Axis);
     }
 
-    Create_Container(): Record<string, Record<string, number>>
+    Create_All_Containers(): void
     {   
-        let SVG_Container: Record<string, number> = Check_Screen_Size()
-        let Margin_Dictionary: Record<string, number> = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
-        let Graph_Container: Record<string, number> = {
-                                                        "Width": SVG_Container["Width"] - Margin_Dictionary["Left"] - Margin_Dictionary["Right"],
-                                                        "Height": SVG_Container["Height"] - Margin_Dictionary["Top"] - Margin_Dictionary["Bottom"]
-                                                    }
-        return {SVG_Container, Margin_Dictionary, Graph_Container}
+        this.SVG_Container = Check_Screen_Size()
+        this.Margin_Dictionary = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
+        this.Graph_Container = {
+                                    "Width": this.SVG_Container["Width"] - this.Margin_Dictionary["Left"] - this.Margin_Dictionary["Right"],
+                                    "Height": this.SVG_Container["Height"] - this.Margin_Dictionary["Top"] - this.Margin_Dictionary["Bottom"]
+                                }
+
 
     } 
 
-    Create_SVG_Graph(SVG_Container: Record<string, number>, Margin_Dictionary: Record<string, number>): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
+    Create_SVG_Graph(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
     {
 
         return d3.select("svg")
-                    .attr('width', SVG_Container["Width"])
-                    .attr('height', SVG_Container["Height"])
+                    .attr('width', this["SVG_Container"]["Width"])
+                    .attr('height', this["SVG_Container"]["Height"])
                     .append('g')
-                    .attr("transform", `translate(${Margin_Dictionary["Left"]}, ${Margin_Dictionary["Top"]})`);
+                    .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
     }
 
     abstract Create_X_Axis(X_Axis_Generator: type_casting.Type_of_X_Axis): d3.Axis<d3.AxisDomain>
 
     abstract Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     
-    abstract Generate_X_Axis(Graph_Width: number): type_casting.Return_Type_of_X_Axis
+    abstract Generate_X_Axis(): type_casting.Return_Type_of_X_Axis
 
-    abstract Generate_Y_Axis(Graph_Height: number, Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
+    abstract Generate_Y_Axis(Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
 
-    Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>, Graph_Height: number): d3.Axis<d3.AxisDomain>
+    Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
     {
 
         return d3.axisBottom(X_Axis_Generator)
-                    .tickSize(-Graph_Height)
+                    .tickSize(-this["Graph_Container"]["Height"])
                     // .tickFormat('')
                     .ticks(this["Number_of_Ticks_X"]);
     }
