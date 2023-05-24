@@ -98,7 +98,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     }
 //Organization Graph Title--------------------------------
 
-    Get_Max_Value(): number
+    Retrieve_Max_Value(): number
     {
         return d3.max(this["Data"].map(
                                     (row: type_casting.Y_Axis_is_Number): number => 
@@ -154,7 +154,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     
     abstract Generate_X_Axis(): type_casting.Return_Type_of_X_Axis
 
-    abstract Generate_Y_Axis(Maximum_Plot: number): type_casting.Return_Type_of_Y_Axis
+    abstract Generate_Y_Axis(Maximum_Value: number): type_casting.Return_Type_of_Y_Axis
 
     Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
     {

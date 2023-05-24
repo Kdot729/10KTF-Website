@@ -28,7 +28,7 @@ function Determine_Graph()
 function Create_Graph(Graph_Object: any)
 {
 
-    let Maximum_Plot = Graph_Object.Get_Max_Value()
+    let Maximum_Value = Graph_Object.Retrieve_Max_Value()
 
 
     Graph_Object.Create_All_Containers()
@@ -41,7 +41,7 @@ function Create_Graph(Graph_Object: any)
 
     
 
-    let Y_Axis_Generator = Graph_Object.Generate_Y_Axis(Maximum_Plot)
+    let Y_Axis_Generator = Graph_Object.Generate_Y_Axis(Maximum_Value)
     Graph_Object.Render_Y_Axis(Graph_Object.Create_Y_Axis(Y_Axis_Generator))
 
 
