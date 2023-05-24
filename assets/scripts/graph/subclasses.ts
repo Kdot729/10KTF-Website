@@ -15,9 +15,9 @@ export class Basic_Scatter_Class extends Base_Graph
     Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
     {
         return d3.axisBottom(X_Axis_Generator)
-                .ticks(20)
-                //Note Get the "Month-Year"
-                .tickFormat(d3.timeFormat('%b-%y'));
+                    .ticks(20)
+                    //Note Get the "Month-Year"
+                    .tickFormat(d3.timeFormat('%b-%y'));
 
     }
 
@@ -72,19 +72,19 @@ export class Basic_Scatter_Class extends Base_Graph
         return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
     }
 
-    Create_Coordinates(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
          //Note Create plots
-        svg.selectAll("circle")
-            .data(this["Data"])
-            .enter()
-            .append("circle")
-            .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("Date"), Array_Index))
-            .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("ETH"), Array_Index))
-            .style("fill", "blue")
+         this["svg"].selectAll("circle")
+                    .data(this["Data"])
+                    .enter()
+                    .append("circle")
+                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("Date"), Array_Index))
+                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("ETH"), Array_Index))
+                    .style("fill", "blue")
 
-            //Note Determine size of circle
-            .attr("r", 5);
+                    //Note Determine size of circle
+                    .attr("r", 5);
     }
 
 
@@ -163,54 +163,54 @@ export class Volume_Monthly_Class extends Base_Graph
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
 
         //Note Create Bar
-        svg.append("g")
-        .selectAll("g")
-        // Enter in the stack data = loop key per key = group per group
-        .data(this.stackedData)
-        .enter().append("g")
+        this["svg"].append("g")
+                    .selectAll("g")
+                    // Enter in the stack data = loop key per key = group per group
+                    .data(this.stackedData)
+                    .enter().append("g")
 
-        //Questionable Confused on what "color" is and how the "attr" "fill" works
-        .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
-            { 
-                // console.table(this.Group_Color(color["key"]))
-                // console.table(Object.keys(color))
-                return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
-            })
-        .selectAll("rect")
-        // enter a second time = loop subgroup per subgroup to add all rectangles
-        .data((row: number[]): number[] => 
-            { 
-                // console.log(row)
-                return row; 
-            })
-        .enter().append("rect")
+                    //Questionable Confused on what "color" is and how the "attr" "fill" works
+                    .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
+                        { 
+                            // console.table(this.Group_Color(color["key"]))
+                            // console.table(Object.keys(color))
+                            return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
+                        })
+                    .selectAll("rect")
+                    // enter a second time = loop subgroup per subgroup to add all rectangles
+                    .data((row: number[]): number[] => 
+                        { 
+                            // console.log(row)
+                            return row; 
+                        })
+                    .enter().append("rect")
 
-            //Important not sure what the "type" for "row" is, so used "any"
-            .attr("x", (row: any): number => 
-                { 
-                    // console.log(X_Axis_Generator(row.data["Month Year"]))
-                    // console.table(row)
-                    // console.table(row["data"])
-                    
-                    //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                    return X_Axis_Generator(row["data"]["Month Year"]); 
-                })
-            .attr("y", (row: any): number => 
-                { 
-                    // console.table(typeof(row))
-                    return Y_Axis_Generator(row[1]); 
-                })
-            .attr("height", (row: any): number => 
-                {
-                // console.table(row)
-                // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
-                return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
-                })
-            .attr("width", X_Axis_Generator.bandwidth())
+                        //Important not sure what the "type" for "row" is, so used "any"
+                        .attr("x", (row: any): number => 
+                            { 
+                                // console.log(X_Axis_Generator(row.data["Month Year"]))
+                                // console.table(row)
+                                // console.table(row["data"])
+                                
+                                //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
+                                return X_Axis_Generator(row["data"]["Month Year"]); 
+                            })
+                        .attr("y", (row: any): number => 
+                            { 
+                                // console.table(typeof(row))
+                                return Y_Axis_Generator(row[1]); 
+                            })
+                        .attr("height", (row: any): number => 
+                            {
+                            // console.table(row)
+                            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+                            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+                            })
+                        .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }

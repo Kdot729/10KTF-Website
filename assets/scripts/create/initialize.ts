@@ -32,23 +32,23 @@ function Create_Graph(graph: any)
 
 
     graph.Create_All_Containers()
-    let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = graph.Create_SVG_Graph()
+    graph.Create_SVG_Graph()
 
-    graph.Create_Graph_Titles(svg)
+    graph.Create_Graph_Titles()
 
     let X_Axis_Generator: type_casting.Type_of_X_Axis = graph.Generate_X_Axis()
-    graph.Render_X_Axis(svg, graph.Create_X_Axis(X_Axis_Generator))
+    graph.Render_X_Axis(graph.Create_X_Axis(X_Axis_Generator))
 
     
 
     let Y_Axis_Generator = graph.Generate_Y_Axis(Maximum_Plot)
-    graph.Render_Y_Axis(svg, graph.Create_Y_Axis(Y_Axis_Generator))
+    graph.Render_Y_Axis(graph.Create_Y_Axis(Y_Axis_Generator))
 
 
-    graph.Append_Y_Grid_Lines(svg, graph.Create_Y_Grid_Lines(Y_Axis_Generator))
+    graph.Append_Y_Grid_Lines(graph.Create_Y_Grid_Lines(Y_Axis_Generator))
 
     graph.Check_for_Colors()
-    graph.Create_Coordinates(svg, X_Axis_Generator, Y_Axis_Generator)
+    graph.Create_Coordinates(X_Axis_Generator, Y_Axis_Generator)
 }
 
 
