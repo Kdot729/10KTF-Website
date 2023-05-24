@@ -24,9 +24,9 @@ export class Basic_Scatter_Class extends Base_Graph
 
     }
 
-    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    Create_Y_Axis(): d3.Axis<d3.AxisDomain>
     {
-        return d3.axisLeft(Y_Axis_Generator)
+        return d3.axisLeft(this["Y_Axis_Generator"])
                     .ticks(10);
 
                     //Important this should remove the y tick line near the number but it's giving an error
@@ -45,9 +45,9 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([0, this["Graph_Container"]["Width"] * 0.95]) as d3.ScaleTime<number, number, never>;
     }
     
-    Generate_Y_Axis(): d3.ScaleLinear<number, number, never>
+    Generate_Y_Axis(): void
     {
-        return d3.scaleLinear()
+        this["Y_Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Math.ceil(this["Maximum_Value"] + 5)])
                     .range([this["Graph_Container"]["Height"], 0]);
     }
@@ -58,9 +58,9 @@ export class Basic_Scatter_Class extends Base_Graph
         return this["X_Axis_Generator"](Arrow_X_Values(Array_Index));
     }
 
-    Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
+    Plot_Y_Coordinate(Arrow_Y_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
-        return Y_Axis_Generator(Arrow_Y_Values(Array_Index));
+        return this["Y_Axis_Generator"](Arrow_Y_Values(Array_Index));
     }   
 
     Create_X_Values(Timestamp_Key: string): Function
@@ -75,7 +75,7 @@ export class Basic_Scatter_Class extends Base_Graph
         return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
     }
 
-    Create_Coordinates(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(): void
     {
          //Note Create plots
          this["svg"].selectAll("circle")
@@ -83,7 +83,7 @@ export class Basic_Scatter_Class extends Base_Graph
                     .enter()
                     .append("circle")
                     .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(this.Create_X_Values("Date"), Array_Index))
-                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("ETH"), Array_Index))
+                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(this.Create_Y_Values("ETH"), Array_Index))
                     .style("fill", "blue")
 
                     //Note Determine size of circle
@@ -115,9 +115,9 @@ export class Volume_Monthly_Class extends Base_Graph
                 .ticks(20);           
     }
 
-    Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    Create_Y_Axis(): d3.Axis<d3.AxisDomain>
     {
-        return d3.axisLeft(Y_Axis_Generator)
+        return d3.axisLeft(this["Y_Axis_Generator"])
                     .ticks(10);
 
                     //Important this should remove the y tick line near the number but it's giving an error
@@ -135,9 +135,9 @@ export class Volume_Monthly_Class extends Base_Graph
                 .padding(0.05);
     }
 
-    Generate_Y_Axis(): d3.ScaleLinear<number, number, never>
+    Generate_Y_Axis(): void
     {
-        return d3.scaleLinear()
+        this["Y_Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
                     .domain([0, Math.ceil(this["Maximum_Value"] /100)*100])
                     .range([this["Graph_Container"]["Height"], 0]);
@@ -168,7 +168,7 @@ export class Volume_Monthly_Class extends Base_Graph
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(): void
     {
 
         //Note Create Bar
@@ -207,13 +207,13 @@ export class Volume_Monthly_Class extends Base_Graph
                         .attr("y", (row: any): number => 
                             { 
                                 // console.table(typeof(row))
-                                return Y_Axis_Generator(row[1]); 
+                                return this["Y_Axis_Generator"](row[1]); 
                             })
                         .attr("height", (row: any): number => 
                             {
                             // console.table(row)
                             // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
-                            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+                            return this["Y_Axis_Generator"](row[0]) - this["Y_Axis_Generator"](row[1]); 
                             })
                         .attr("width", this["X_Axis_Generator"].bandwidth())
 

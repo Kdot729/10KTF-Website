@@ -26,6 +26,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
     protected X_Grid_Lines: d3.Axis<d3.AxisDomain>
     
+    
     constructor() 
     {
 
@@ -154,7 +155,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     abstract Create_X_Axis(): d3.Axis<d3.AxisDomain>
 
-    abstract Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    abstract Create_Y_Axis(): d3.Axis<d3.AxisDomain>
     
     abstract Generate_X_Axis(): void
 
@@ -170,9 +171,9 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .ticks(this["Number_of_Ticks_X"]);
     }
 
-    Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
+    Create_Y_Grid_Lines(): d3.Axis<d3.AxisDomain>
     {
-        return d3.axisLeft(Y_Axis_Generator)
+        return d3.axisLeft(this["Y_Axis_Generator"])
                     //Important Harded coding the "tickSize"
                     .tickSize(-2050)
                     // .tickFormat('')
