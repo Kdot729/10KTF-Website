@@ -60,6 +60,18 @@ export class Basic_Scatter_Class extends Base_Graph
         return Y_Axis_Generator(Arrow_Y_Values(Array_Index));
     }   
 
+    Create_X_Values(Timestamp_Key: string): Function
+    {
+        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
+    }
+
+
+
+    Create_Y_Values(Y_Axis_Key: string): Function
+    {
+        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
+    }
+    
     Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
     {
          //Note Create plots
@@ -75,17 +87,6 @@ export class Basic_Scatter_Class extends Base_Graph
             .attr("r", 5);
     }
 
-    Create_X_Values(Timestamp_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[Timestamp_Key])};
-    }
-
-
-
-    Create_Y_Values(Y_Axis_Key: string): Function
-    {
-        return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
-    }
 
 
 }
@@ -165,47 +166,47 @@ export class Volume_Monthly_Class extends Base_Graph
 
     Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
     {
-    //Note Create Bar
-    svg.append("g")
-    .selectAll("g")
-    // Enter in the stack data = loop key per key = group per group
-    .data(this.stackedData)
-    .enter().append("g")
-    .attr("fill", (color: any) => 
-        { 
-            return this.Group_Color(color["key"]); 
-        })
-    .selectAll("rect")
-    // enter a second time = loop subgroup per subgroup to add all rectangles
-    .data((row: number[]): number[] => 
-        { 
-            // console.log(row)
-            return row; 
-        })
-    .enter().append("rect")
+        //Note Create Bar
+        svg.append("g")
+        .selectAll("g")
+        // Enter in the stack data = loop key per key = group per group
+        .data(this.stackedData)
+        .enter().append("g")
+        .attr("fill", (color: any) => 
+            { 
+                return this.Group_Color(color["key"]); 
+            })
+        .selectAll("rect")
+        // enter a second time = loop subgroup per subgroup to add all rectangles
+        .data((row: number[]): number[] => 
+            { 
+                // console.log(row)
+                return row; 
+            })
+        .enter().append("rect")
 
-        //Important not sure what the "type" for "row" is, so used "any"
-        .attr("x", (row: any): number => 
-            { 
-                // console.log(X_Axis_Generator(row.data["Month Year"]))
+            //Important not sure what the "type" for "row" is, so used "any"
+            .attr("x", (row: any): number => 
+                { 
+                    // console.log(X_Axis_Generator(row.data["Month Year"]))
+                    // console.table(row)
+                    // console.table(row["data"])
+                    
+                    //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
+                    return X_Axis_Generator(row["data"]["Month Year"]); 
+                })
+            .attr("y", (row: any): number => 
+                { 
+                    // console.table(typeof(row))
+                    return Y_Axis_Generator(row[1]); 
+                })
+            .attr("height", (row: any): number => 
+                {
                 // console.table(row)
-                // console.table(row["data"])
-                
-                //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                return X_Axis_Generator(row["data"]["Month Year"]); 
-            })
-        .attr("y", (row: any): number => 
-            { 
-                // console.table(typeof(row))
-                return Y_Axis_Generator(row[1]); 
-            })
-        .attr("height", (row: any): number => 
-            {
-            // console.table(row)
-            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
-            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
-            })
-        .attr("width", X_Axis_Generator.bandwidth())
+                // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+                return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+                })
+            .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }
