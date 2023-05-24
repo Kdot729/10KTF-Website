@@ -4,6 +4,9 @@ import * as type_casting from "../type_casting/type"
 import * as d3 from 'd3';
 export class Basic_Scatter_Class extends Base_Graph
 {
+    protected X_Axis_Generator: d3.ScaleTime<number, number, never>;
+    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+    
     constructor()
     {
         super();
@@ -12,9 +15,9 @@ export class Basic_Scatter_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Create_X_Axis(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
+    Create_X_Axis(): d3.Axis<d3.AxisDomain>
     {
-        return d3.axisBottom(X_Axis_Generator)
+        return d3.axisBottom(this["X_Axis_Generator"])
                     .ticks(20)
                     //Note Get the "Month-Year"
                     .tickFormat(d3.timeFormat('%b-%y'));
@@ -31,15 +34,15 @@ export class Basic_Scatter_Class extends Base_Graph
                     // .remove();
     }
 
-    Generate_X_Axis(): d3.ScaleTime<number, number, never>
+    Generate_X_Axis(): void
     {
-        return d3.scaleTime()
+        this["X_Axis_Generator"] = d3.scaleTime()
 
                     //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
                     .domain([new Date("2021-10-08T00:00"), new Date()])
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                    .range([0, this["Graph_Container"]["Width"] * 0.95]);
+                    .range([0, this["Graph_Container"]["Width"] * 0.95]) as d3.ScaleTime<number, number, never>;
     }
     
     Generate_Y_Axis(): d3.ScaleLinear<number, number, never>
@@ -49,10 +52,10 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
-    Plot_X_Coordinate(X_Axis_Generator: d3.ScaleTime<number, number, never>, Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
+    Plot_X_Coordinate(Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
     {
         // console.table(X_Axis_Generator(Arrow_X_Values(Array_Index)))
-        return X_Axis_Generator(Arrow_X_Values(Array_Index));
+        return this["X_Axis_Generator"](Arrow_X_Values(Array_Index));
     }
 
     Plot_Y_Coordinate(Y_Axis_Generator: d3.ScaleLinear<number, number, never>, Arrow_Y_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
@@ -72,14 +75,14 @@ export class Basic_Scatter_Class extends Base_Graph
         return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
     }
 
-    Create_Coordinates(X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
          //Note Create plots
          this["svg"].selectAll("circle")
                     .data(this["Data"])
                     .enter()
                     .append("circle")
-                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(X_Axis_Generator, this.Create_X_Values("Date"), Array_Index))
+                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(this.Create_X_Values("Date"), Array_Index))
                     .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(Y_Axis_Generator, this.Create_Y_Values("ETH"), Array_Index))
                     .style("fill", "blue")
 
@@ -95,6 +98,8 @@ export class Volume_Monthly_Class extends Base_Graph
 {
     private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;
+    protected X_Axis_Generator: d3.ScaleBand<string>;
+    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
 
     constructor()
     {
@@ -104,9 +109,9 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Create_X_Axis(X_Axis_Generator: d3.ScaleBand<string>): d3.Axis<d3.AxisDomain>
+    Create_X_Axis(): d3.Axis<d3.AxisDomain>
     {
-        return d3.axisBottom(X_Axis_Generator)
+        return d3.axisBottom(this["X_Axis_Generator"])
                 .ticks(20);           
     }
 
@@ -120,9 +125,9 @@ export class Volume_Monthly_Class extends Base_Graph
                     // .remove();
     }
 
-    Generate_X_Axis(): d3.ScaleBand<string>
+    Generate_X_Axis(): void
     {
-        return d3.scaleBand()
+        this["X_Axis_Generator"] = d3.scaleBand()
         
         // layout.Create_X_Values("Month Year")
                 .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
@@ -163,7 +168,7 @@ export class Volume_Monthly_Class extends Base_Graph
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
+    Create_Coordinates(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
 
         //Note Create Bar
@@ -197,7 +202,7 @@ export class Volume_Monthly_Class extends Base_Graph
                                 // console.table(row["data"])
                                 
                                 //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                                return X_Axis_Generator(row["data"]["Month Year"]); 
+                                return this["X_Axis_Generator"](row["data"]["Month Year"]); 
                             })
                         .attr("y", (row: any): number => 
                             { 
@@ -210,7 +215,7 @@ export class Volume_Monthly_Class extends Base_Graph
                             // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
                             return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                             })
-                        .attr("width", X_Axis_Generator.bandwidth())
+                        .attr("width", this["X_Axis_Generator"].bandwidth())
 
     }
 }

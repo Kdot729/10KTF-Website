@@ -151,18 +151,18 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
     }
 
-    abstract Create_X_Axis(X_Axis_Generator: type_casting.Type_of_X_Axis): d3.Axis<d3.AxisDomain>
+    abstract Create_X_Axis(): d3.Axis<d3.AxisDomain>
 
     abstract Create_Y_Axis(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     
-    abstract Generate_X_Axis(): type_casting.Return_Type_of_X_Axis
+    abstract Generate_X_Axis(): void
 
-    abstract Generate_Y_Axis(Maximum_Value: number): type_casting.Return_Type_of_Y_Axis
+    abstract Generate_Y_Axis(): void
 
-    Create_X_Grid_Lines(X_Axis_Generator: d3.ScaleTime<number, number, never>): d3.Axis<d3.AxisDomain>
+    Create_X_Grid_Lines(): d3.Axis<d3.AxisDomain>
     {
 
-        return d3.axisBottom(X_Axis_Generator)
+        return d3.axisBottom(this["X_Axis_Generator"] as any)
                     .tickSize(-this["Graph_Container"]["Height"])
                     // .tickFormat('')
                     .ticks(this["Number_of_Ticks_X"]);

@@ -36,8 +36,8 @@ function Create_Graph(Graph_Object: any)
 
     Graph_Object.Create_Graph_Titles()
 
-    let X_Axis_Generator: type_casting.Type_of_X_Axis = Graph_Object.Generate_X_Axis()
-    Graph_Object.Render_X_Axis(Graph_Object.Create_X_Axis(X_Axis_Generator))
+    Graph_Object.Generate_X_Axis()
+    Graph_Object.Render_X_Axis(Graph_Object.Create_X_Axis())
 
     
 
@@ -48,7 +48,7 @@ function Create_Graph(Graph_Object: any)
     Graph_Object.Append_Y_Grid_Lines(Graph_Object.Create_Y_Grid_Lines(Y_Axis_Generator))
 
     Graph_Object.Check_for_Colors()
-    Graph_Object.Create_Coordinates(X_Axis_Generator, Y_Axis_Generator)
+    Graph_Object.Create_Coordinates(Y_Axis_Generator)
 }
 
 
