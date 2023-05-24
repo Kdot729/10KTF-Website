@@ -24,6 +24,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Maximum_Value: number;
     protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
     protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+    protected X_Grid_Lines: d3.Axis<d3.AxisDomain>
     
     constructor() 
     {
@@ -159,10 +160,11 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     abstract Generate_Y_Axis(): void
 
-    Create_X_Grid_Lines(): d3.Axis<d3.AxisDomain>
+    //Important Need to look at "this["X_Axis_Generator"] as any". Maybe make this a generic function?
+    Create_X_Grid_Lines(): void
     {
 
-        return d3.axisBottom(this["X_Axis_Generator"] as any)
+        this["X_Grid_Lines"] = d3.axisBottom(this["X_Axis_Generator"] as any)
                     .tickSize(-this["Graph_Container"]["Height"])
                     // .tickFormat('')
                     .ticks(this["Number_of_Ticks_X"]);
@@ -170,7 +172,6 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     Create_Y_Grid_Lines(Y_Axis_Generator: d3.ScaleLinear<number, number, never>): d3.Axis<d3.AxisDomain>
     {
-        console.log(this["Stockroom_Item"])
         return d3.axisLeft(Y_Axis_Generator)
                     //Important Harded coding the "tickSize"
                     .tickSize(-2050)
@@ -178,12 +179,12 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .ticks(10);
     }
 
-    Append_X_Grid_Lines(X_Grid_Lines: d3.Axis<d3.AxisDomain>): void
+    Append_X_Grid_Lines(): void
     {
         this["svg"].append('g')
                     .attr('class', 'x axis-grid')
                     // .attr('transform', 'translate(0,' + Data_Visualization_Container["Graph_Container"]["Height"] + ')')
-                    .call(X_Grid_Lines);
+                    .call(this["X_Grid_Lines"]);
     }
 
     Append_Y_Grid_Lines(Y_Grid_Lines: d3.Axis<d3.AxisDomain>): void
