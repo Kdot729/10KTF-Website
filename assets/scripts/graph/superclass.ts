@@ -21,6 +21,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Margin_Dictionary: Record<string, number>;
     protected Graph_Container: Record<string, number>;
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
+    protected Maximum_Value: number;
     
     constructor() 
     {
@@ -98,9 +99,9 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     }
 //Organization Graph Title--------------------------------
 
-    Retrieve_Maximum_Value(): number
+    Retrieve_Maximum_Value(): void
     {
-        return d3.max(this["Data"].map(
+        this["Maximum_Value"] = d3.max(this["Data"].map(
                                     (row: type_casting.Y_Axis_is_Number): number => 
                                     {
                                         return row[this["Index_Y_Axis"]] as number

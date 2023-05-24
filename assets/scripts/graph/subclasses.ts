@@ -42,10 +42,10 @@ export class Basic_Scatter_Class extends Base_Graph
                     .range([0, this["Graph_Container"]["Width"] * 0.95]);
     }
     
-    Generate_Y_Axis(Maximum_Value: number): d3.ScaleLinear<number, number, never>
+    Generate_Y_Axis(): d3.ScaleLinear<number, number, never>
     {
         return d3.scaleLinear()
-                    .domain([0, Math.ceil(Maximum_Value + 5)])
+                    .domain([0, Math.ceil(this["Maximum_Value"] + 5)])
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
@@ -130,11 +130,11 @@ export class Volume_Monthly_Class extends Base_Graph
                 .padding(0.05);
     }
 
-    Generate_Y_Axis(Maximum_Value: number): d3.ScaleLinear<number, number, never>
+    Generate_Y_Axis(): d3.ScaleLinear<number, number, never>
     {
         return d3.scaleLinear()
                     //Note Round the number to the nearest hundred
-                    .domain([0, Math.ceil(Maximum_Value /100)*100])
+                    .domain([0, Math.ceil(this["Maximum_Value"] /100)*100])
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
