@@ -72,7 +72,7 @@ export class Basic_Scatter_Class extends Base_Graph
         return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
     }
 
-    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>)
+    Create_Coordinates(svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>, X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
          //Note Create plots
         svg.selectAll("circle")
@@ -93,9 +93,8 @@ export class Basic_Scatter_Class extends Base_Graph
 
 export class Volume_Monthly_Class extends Base_Graph
 {
-    private Group_Color: any;
+    private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;
-
 
     constructor()
     {
@@ -157,14 +156,14 @@ export class Volume_Monthly_Class extends Base_Graph
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
-    Stack_Data(Group_Color: any, Bar_Data: any): any
+    Stack_Data(Group_Color: d3.ScaleOrdinal<string, unknown, never>, Bar_Data: any): any
     {
 
         return d3.stack()
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>)
+    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>): void
     {
         //Note Create Bar
         svg.append("g")
@@ -172,8 +171,12 @@ export class Volume_Monthly_Class extends Base_Graph
         // Enter in the stack data = loop key per key = group per group
         .data(this.stackedData)
         .enter().append("g")
+
+        //Important No idea what "type", color is
         .attr("fill", (color: any) => 
             { 
+                // console.log(color)
+                // console.table(color["key"])
                 return this.Group_Color(color["key"]); 
             })
         .selectAll("rect")
