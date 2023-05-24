@@ -1,5 +1,4 @@
 import * as d3 from 'd3';
-import * as layout from "./layout";
 import * as $ from "jquery";
 // import {Container} from "./interface"
 // import {ETH} from "./type"

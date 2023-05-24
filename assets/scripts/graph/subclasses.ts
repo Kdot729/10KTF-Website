@@ -71,8 +71,8 @@ export class Basic_Scatter_Class extends Base_Graph
     {
         return (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[Y_Axis_Key] as number};
     }
-    
-    Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+
+    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleTime<number, number, never>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>)
     {
          //Note Create plots
         svg.selectAll("circle")
@@ -164,7 +164,7 @@ export class Volume_Monthly_Class extends Base_Graph
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(svg: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+    Create_Coordinates(svg: any, X_Axis_Generator: d3.ScaleBand<string>, Y_Axis_Generator: d3.ScaleLinear<number, number, never>)
     {
         //Note Create Bar
         svg.append("g")

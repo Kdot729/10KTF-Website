@@ -1,5 +1,4 @@
 import * as d3 from 'd3';
-import * as layout from "./layout";
 import * as $ from "jquery";
 import * as interface_casting from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
