@@ -25,30 +25,30 @@ function Determine_Graph()
     }
 }
 
-function Create_Graph(graph: any)
+function Create_Graph(Graph_Object: any)
 {
 
-    let Maximum_Plot = graph.Get_Max_Value()
+    let Maximum_Plot = Graph_Object.Get_Max_Value()
 
 
-    graph.Create_All_Containers()
-    graph.Create_SVG_Graph()
+    Graph_Object.Create_All_Containers()
+    Graph_Object.Create_SVG_Graph()
 
-    graph.Create_Graph_Titles()
+    Graph_Object.Create_Graph_Titles()
 
-    let X_Axis_Generator: type_casting.Type_of_X_Axis = graph.Generate_X_Axis()
-    graph.Render_X_Axis(graph.Create_X_Axis(X_Axis_Generator))
+    let X_Axis_Generator: type_casting.Type_of_X_Axis = Graph_Object.Generate_X_Axis()
+    Graph_Object.Render_X_Axis(Graph_Object.Create_X_Axis(X_Axis_Generator))
 
     
 
-    let Y_Axis_Generator = graph.Generate_Y_Axis(Maximum_Plot)
-    graph.Render_Y_Axis(graph.Create_Y_Axis(Y_Axis_Generator))
+    let Y_Axis_Generator = Graph_Object.Generate_Y_Axis(Maximum_Plot)
+    Graph_Object.Render_Y_Axis(Graph_Object.Create_Y_Axis(Y_Axis_Generator))
 
 
-    graph.Append_Y_Grid_Lines(graph.Create_Y_Grid_Lines(Y_Axis_Generator))
+    Graph_Object.Append_Y_Grid_Lines(Graph_Object.Create_Y_Grid_Lines(Y_Axis_Generator))
 
-    graph.Check_for_Colors()
-    graph.Create_Coordinates(X_Axis_Generator, Y_Axis_Generator)
+    Graph_Object.Check_for_Colors()
+    Graph_Object.Create_Coordinates(X_Axis_Generator, Y_Axis_Generator)
 }
 
 
