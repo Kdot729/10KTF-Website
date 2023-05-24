@@ -22,6 +22,8 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Graph_Container: Record<string, number>;
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     protected Maximum_Value: number;
+    protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
+    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
     
     constructor() 
     {
