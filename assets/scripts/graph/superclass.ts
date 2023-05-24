@@ -98,7 +98,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     }
 //Organization Graph Title--------------------------------
 
-    Retrieve_Max_Value(): number
+    Retrieve_Maximum_Value(): number
     {
         return d3.max(this["Data"].map(
                                     (row: type_casting.Y_Axis_is_Number): number => 

@@ -28,7 +28,7 @@ function Determine_Graph()
 function Create_Graph(Graph_Object: any)
 {
 
-    let Maximum_Value = Graph_Object.Retrieve_Max_Value()
+    let Maximum_Value = Graph_Object.Retrieve_Maximum_Value()
 
 
     Graph_Object.Create_All_Containers()
