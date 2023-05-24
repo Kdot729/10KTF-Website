@@ -42,7 +42,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     get Get_Data_from_Script_Tag(): type_casting.Graph_Speficity[]
     {
 
-    //Note "JSON.parse" will convert it to an array. Each index will hold a dictionary
+    //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
     return JSON.parse($("#data-json").text());
 
     }
@@ -98,14 +98,14 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     }
 //Organization Graph Title--------------------------------
 
-    Get_Max_Value(Data: type_casting.Graph_Speficity[], Key_for_Max_Number: string): number
+    Get_Max_Value(): number
     {
-        return d3.max(Data.map(
-                                (row: type_casting.Y_Axis_is_Number): number => 
-                                {
-                                    return row[Key_for_Max_Number] as number
-                                }
-                                ))
+        return d3.max(this["Data"].map(
+                                    (row: type_casting.Y_Axis_is_Number): number => 
+                                    {
+                                        return row[this["Index_Y_Axis"]] as number
+                                    }
+                                    ))
     }
 
     Render_X_Axis(X_Axis: d3.Axis<d3.AxisDomain>): void

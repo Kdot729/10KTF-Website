@@ -28,7 +28,7 @@ function Determine_Graph()
 function Create_Graph(graph: any)
 {
 
-    let Maximum_Plot = graph.Get_Max_Value(graph["Data"], graph["Index_Y_Axis"])
+    let Maximum_Plot = graph.Get_Max_Value()
 
 
     graph.Create_All_Containers()
