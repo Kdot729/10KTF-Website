@@ -151,7 +151,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     Create_SVG_Graph(): void
     {
 
-        this.svg = d3.select("svg")
+        this["svg"] = d3.select("svg")
                     .attr('width', this["SVG_Container"]["Width"])
                     .attr('height', this["SVG_Container"]["Height"])
                     .append('g')
