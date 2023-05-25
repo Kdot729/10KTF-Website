@@ -41,14 +41,14 @@ function Create_Graph(Graph_Object: any)
 
     
 
-    let Y_Axis_Generator = Graph_Object.Generate_Y_Axis()
-    Graph_Object.Render_Y_Axis(Graph_Object.Create_Y_Axis(Y_Axis_Generator))
+    Graph_Object.Generate_Y_Axis()
+    Graph_Object.Render_Y_Axis(Graph_Object.Create_Y_Axis())
 
-
-    Graph_Object.Append_Y_Grid_Lines(Graph_Object.Create_Y_Grid_Lines(Y_Axis_Generator))
+    Graph_Object.Create_Y_Grid_Lines()
+    Graph_Object.Append_Y_Grid_Lines()
 
     Graph_Object.Check_for_Colors()
-    Graph_Object.Create_Coordinates(Y_Axis_Generator)
+    Graph_Object.Create_Coordinates()
 }
 
 

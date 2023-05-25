@@ -22,9 +22,14 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Graph_Container: Record<string, number>;
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     protected Maximum_Value: number;
+
     protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
     protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+
     protected X_Grid_Lines: d3.Axis<d3.AxisDomain>
+    protected Y_Grid_Lines: d3.Axis<d3.AxisDomain>
+  
+
     
     
     constructor() 
@@ -171,13 +176,13 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .ticks(this["Number_of_Ticks_X"]);
     }
 
-    Create_Y_Grid_Lines(): d3.Axis<d3.AxisDomain>
+    Create_Y_Grid_Lines(): void
     {
-        return d3.axisLeft(this["Y_Axis_Generator"])
-                    //Important Harded coding the "tickSize"
-                    .tickSize(-2050)
-                    // .tickFormat('')
-                    .ticks(10);
+        this["Y_Grid_Lines"] = d3.axisLeft(this["Y_Axis_Generator"])
+                                //Important Harded coding the "tickSize"
+                                .tickSize(-2050)
+                                // .tickFormat('')
+                                .ticks(10);
     }
 
     Append_X_Grid_Lines(): void
@@ -188,11 +193,11 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .call(this["X_Grid_Lines"]);
     }
 
-    Append_Y_Grid_Lines(Y_Grid_Lines: d3.Axis<d3.AxisDomain>): void
+    Append_Y_Grid_Lines(): void
     {
         this["svg"].append('g')
                     .attr('class', 'y axis-grid')
-                    .call(Y_Grid_Lines);
+                    .call(this["Y_Grid_Lines"]);
     }
 
     //Important "Check_for_Colors" is empty because not every graph needs it, but it's getting called for every graph
