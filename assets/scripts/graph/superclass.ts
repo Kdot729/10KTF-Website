@@ -176,6 +176,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     {
 
         this["X_Grid_Lines"] = d3.axisBottom(this["X_Axis_Generator"] as any)
+                    //Note "tickSize" is the "grid lines"
                     .tickSize(-this["Graph_Container"]["Height"])
                     // .tickFormat('')
                     .ticks(this["Number_of_Ticks_X"])
@@ -187,6 +188,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     {
         this["Y_Grid_Lines"] = d3.axisLeft(this["Y_Axis_Generator"])
                                 //Important Harded coding the "tickSize"
+                                //Note "tickSize" is the "grid lines"
                                 .tickSize(-2050)
                                 // .tickFormat('')
                                 .ticks(10);
