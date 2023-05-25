@@ -26,8 +26,8 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected X_Axis: d3.Axis<d3.AxisDomain>
     protected Y_Axis: d3.Axis<d3.AxisDomain>
 
-    protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
-    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+    protected X_Axis_Generator: type_casting.X_Axis_Generator_Type;
+    protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
 
     protected X_Grid_Lines: d3.Axis<d3.AxisDomain>
     protected Y_Grid_Lines: d3.Axis<d3.AxisDomain>
@@ -68,8 +68,8 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
         this["svg"].append("text")
                     // .attr("class", "title")
                     .attr("fill", "black")
-                    .attr("x", this.Graph_Container["Width"] / 2)
-                    .attr("y", this.Graph_Container["Height"] + 45)
+                    .attr("x", this["Graph_Container"]["Width"] / 2)
+                    .attr("y", this["Graph_Container"]["Height"] + 45)
                     .text("Date"); 
     }
 
@@ -89,7 +89,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     {
         //Note "charAt(0).toUpperCase()" capitalizes the first letter
         //Note "slice(1)" takes the rest of the word after the first letter
-        let title = this.Stockroom_Item.charAt(0).toUpperCase() + this.Stockroom_Item.slice(1)
+        let title = this["Stockroom_Item"].charAt(0).toUpperCase() + this["Stockroom_Item"].slice(1)
 
         // //Note Add title to graph
         this["svg"].append("text")
