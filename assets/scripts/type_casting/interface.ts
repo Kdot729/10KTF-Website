@@ -27,7 +27,7 @@ export interface Monthly_Volume
 
 export interface Axis_Interface
 {
-    Create_X_Axis(): d3.Axis<d3.AxisDomain>
+    Create_X_Axis(): void
     Create_Y_Axis(): d3.Axis<d3.AxisDomain>
 
     Generate_X_Axis(): void

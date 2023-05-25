@@ -23,6 +23,8 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     protected Maximum_Value: number;
 
+    protected X_Axis: d3.Axis<d3.AxisDomain>
+
     protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
     protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
 
@@ -118,7 +120,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                                     ))
     }
 
-    Render_X_Axis(X_Axis: d3.Axis<d3.AxisDomain>): void
+    Render_X_Axis(): void
     {
         //Note Create axes.
         this["svg"].append('g')
@@ -126,7 +128,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
                     //Note Position x-axis at the bottom of the graph
                     .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
-                    .call(X_Axis);
+                    .call(this["X_Axis"]);
     }
 
     Render_Y_Axis(Y_Axis: d3.Axis<d3.AxisDomain>): void
@@ -158,7 +160,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
     }
 
-    abstract Create_X_Axis(): d3.Axis<d3.AxisDomain>
+    abstract Create_X_Axis(): void
 
     abstract Create_Y_Axis(): d3.Axis<d3.AxisDomain>
     

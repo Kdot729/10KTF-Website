@@ -37,7 +37,9 @@ function Create_Graph(Graph_Object: any)
     Graph_Object.Create_Graph_Titles()
 
     Graph_Object.Generate_X_Axis()
-    Graph_Object.Render_X_Axis(Graph_Object.Create_X_Axis())
+
+    Graph_Object.Create_X_Axis()
+    Graph_Object.Render_X_Axis()
 
     
 

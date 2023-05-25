@@ -15,12 +15,12 @@ export class Basic_Scatter_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Create_X_Axis(): d3.Axis<d3.AxisDomain>
+    Create_X_Axis(): void
     {
-        return d3.axisBottom(this["X_Axis_Generator"])
-                    .ticks(20)
-                    //Note Get the "Month-Year"
-                    .tickFormat(d3.timeFormat('%b-%y'));
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(20)
+                            //Note Get the "Month-Year"
+                            .tickFormat(d3.timeFormat('%b-%y'));
 
     }
 
@@ -109,10 +109,10 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Create_X_Axis(): d3.Axis<d3.AxisDomain>
+    Create_X_Axis(): void
     {
-        return d3.axisBottom(this["X_Axis_Generator"])
-                .ticks(20);           
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(20);          
     }
 
     Create_Y_Axis(): d3.Axis<d3.AxisDomain>
