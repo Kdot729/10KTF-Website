@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 export class Basic_Scatter_Class extends Base_Graph
 {
     protected X_Axis_Generator: d3.ScaleTime<number, number, never>;
-    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+    protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
     
     constructor()
     {
@@ -99,7 +99,7 @@ export class Volume_Monthly_Class extends Base_Graph
     private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;
     protected X_Axis_Generator: d3.ScaleBand<string>;
-    protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
+    protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
 
     constructor()
     {
