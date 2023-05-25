@@ -136,6 +136,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     {
         this["svg"].append('g')
                     .attr('class', 'y-axis')
+                    // .attr("transform", `translate(20, 0)`)
                     .call(this["Y_Axis"]);
     }
 
@@ -170,15 +171,18 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     abstract Generate_Y_Axis(): void
 
     //Important Need to look at "this["X_Axis_Generator"] as any". Maybe make this a generic function?
+    //Note "Create_X_Grid_Lines" is like "Create_X_Axis" function. Use 1 of the functions, not both.
     Create_X_Grid_Lines(): void
     {
 
         this["X_Grid_Lines"] = d3.axisBottom(this["X_Axis_Generator"] as any)
                     .tickSize(-this["Graph_Container"]["Height"])
                     // .tickFormat('')
-                    .ticks(this["Number_of_Ticks_X"]);
+                    .ticks(this["Number_of_Ticks_X"])
+                    .tickFormat(d3.timeFormat('%b-%y'));
     }
 
+    //Note "Create_Y_Grid_Lines" is like "Create_Y_Axis" function. Use 1 of the functions, not both.
     Create_Y_Grid_Lines(): void
     {
         this["Y_Grid_Lines"] = d3.axisLeft(this["Y_Axis_Generator"])
@@ -188,14 +192,16 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                                 .ticks(10);
     }
 
+    //Note "Create_X_Grid_Lines" is like "Create_X_Axis" function. Use 1 of the functions, not both.
     Append_X_Grid_Lines(): void
     {
         this["svg"].append('g')
                     .attr('class', 'x axis-grid')
-                    // .attr('transform', 'translate(0,' + Data_Visualization_Container["Graph_Container"]["Height"] + ')')
+                    // .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                     .call(this["X_Grid_Lines"]);
     }
 
+    //Note "Append_Y_Grid_Lines" is like "Generate_Y_Axis" function. Use 1 of the functions, not both.
     Append_Y_Grid_Lines(): void
     {
         this["svg"].append('g')

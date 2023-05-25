@@ -43,8 +43,13 @@ function Create_Graph(Graph_Object: any)
 
     //Organization Y Axis Functions
     Graph_Object.Generate_Y_Axis()
-    Graph_Object.Create_Y_Axis()
-    Graph_Object.Render_Y_Axis()
+    // Graph_Object.Create_Y_Axis()
+
+    //Important either use "Generate, Create, Render" function or "Generate, Create_Grid_Lines, Append" function
+    // Graph_Object.Render_Y_Axis()
+
+    // Graph_Object.Create_X_Grid_Lines()
+    // Graph_Object.Append_X_Grid_Lines()
 
     Graph_Object.Create_Y_Grid_Lines()
     Graph_Object.Append_Y_Grid_Lines()

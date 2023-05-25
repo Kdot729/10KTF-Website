@@ -15,6 +15,24 @@ export class Basic_Scatter_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
+    Generate_X_Axis(): void
+    {
+        this["X_Axis_Generator"] = d3.scaleTime()
+
+                    //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
+                    .domain([new Date("2021-10-08T00:00"), new Date()])
+
+                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
+                    .range([0, this["Graph_Container"]["Width"] * 0.95]) as d3.ScaleTime<number, number, never>;
+    }
+    
+    Generate_Y_Axis(): void
+    {
+        this["Y_Axis_Generator"] = d3.scaleLinear()
+                    .domain([0, Math.ceil(this["Maximum_Value"] + 5)])
+                    .range([this["Graph_Container"]["Height"], 0]);
+    }
+
     Create_X_Axis(): void
     {
         this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
@@ -32,24 +50,6 @@ export class Basic_Scatter_Class extends Base_Graph
                             //Important this should remove the y tick line near the number but it's giving an error
                             // .selectAll(".domain, .tickline")
                             // .remove();
-    }
-
-    Generate_X_Axis(): void
-    {
-        this["X_Axis_Generator"] = d3.scaleTime()
-
-                    //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
-                    .domain([new Date("2021-10-08T00:00"), new Date()])
-
-                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                    .range([0, this["Graph_Container"]["Width"] * 0.95]) as d3.ScaleTime<number, number, never>;
-    }
-    
-    Generate_Y_Axis(): void
-    {
-        this["Y_Axis_Generator"] = d3.scaleLinear()
-                    .domain([0, Math.ceil(this["Maximum_Value"] + 5)])
-                    .range([this["Graph_Container"]["Height"], 0]);
     }
 
     Plot_X_Coordinate(Arrow_X_Values: Function, Array_Index: interface_casting.Basic_Scatter): number
@@ -109,22 +109,6 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Create_X_Axis(): void
-    {
-        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
-                            .ticks(20);          
-    }
-
-    Create_Y_Axis(): void
-    {
-        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
-                            .ticks(10);
-
-                            //Important this should remove the y tick line near the number but it's giving an error
-                            // .selectAll(".domain, .tickline")
-                            // .remove();
-    }
-
     Generate_X_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleBand()
@@ -143,6 +127,21 @@ export class Volume_Monthly_Class extends Base_Graph
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
+    Create_X_Axis(): void
+    {
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(20);          
+    }
+
+    Create_Y_Axis(): void
+    {
+        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+                            .ticks(10);
+
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
+    }
 
     Check_for_Colors()
     {
