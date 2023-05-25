@@ -24,6 +24,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected Maximum_Value: number;
 
     protected X_Axis: d3.Axis<d3.AxisDomain>
+    protected Y_Axis: d3.Axis<d3.AxisDomain>
 
     protected X_Axis_Generator: type_casting.Return_Type_of_X_Axis;
     protected Y_Axis_Generator: type_casting.Return_Type_of_Y_Axis;
@@ -131,11 +132,11 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .call(this["X_Axis"]);
     }
 
-    Render_Y_Axis(Y_Axis: d3.Axis<d3.AxisDomain>): void
+    Render_Y_Axis(): void
     {
         this["svg"].append('g')
                     .attr('class', 'y-axis')
-                    .call(Y_Axis);
+                    .call(this["Y_Axis"]);
     }
 
     Create_All_Containers(): void
@@ -162,7 +163,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
 
     abstract Create_X_Axis(): void
 
-    abstract Create_Y_Axis(): d3.Axis<d3.AxisDomain>
+    abstract Create_Y_Axis(): void
     
     abstract Generate_X_Axis(): void
 

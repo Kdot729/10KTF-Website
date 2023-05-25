@@ -24,14 +24,14 @@ export class Basic_Scatter_Class extends Base_Graph
 
     }
 
-    Create_Y_Axis(): d3.Axis<d3.AxisDomain>
+    Create_Y_Axis(): void
     {
-        return d3.axisLeft(this["Y_Axis_Generator"])
-                    .ticks(10);
+        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+                            .ticks(10);
 
-                    //Important this should remove the y tick line near the number but it's giving an error
-                    // .selectAll(".domain, .tickline")
-                    // .remove();
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
     }
 
     Generate_X_Axis(): void
@@ -115,24 +115,24 @@ export class Volume_Monthly_Class extends Base_Graph
                             .ticks(20);          
     }
 
-    Create_Y_Axis(): d3.Axis<d3.AxisDomain>
+    Create_Y_Axis(): void
     {
-        return d3.axisLeft(this["Y_Axis_Generator"])
-                    .ticks(10);
+        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+                            .ticks(10);
 
-                    //Important this should remove the y tick line near the number but it's giving an error
-                    // .selectAll(".domain, .tickline")
-                    // .remove();
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
     }
 
     Generate_X_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleBand()
         
-        // layout.Create_X_Values("Month Year")
-                .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
-                .range([0, this["Graph_Container"]["Width"] * 0.95])
-                .padding(0.05);
+                                    // layout.Create_X_Values("Month Year")
+                                    .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
+                                    .range([0, this["Graph_Container"]["Width"] * 0.95])
+                                    .padding(0.05);
     }
 
     Generate_Y_Axis(): void
