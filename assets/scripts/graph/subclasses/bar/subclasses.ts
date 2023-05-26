@@ -21,9 +21,10 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Loop_Through_Values()
+    Loop_Through_Values(): string[]
     {
-        return this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"])
+
+        return this["Data"].map((Bar_Data: interface_casting.Monthly_Volume): string => Bar_Data["Month Year"])
     }
 
     // Note Bar "Generate_Values_for_X_Axis"
@@ -67,7 +68,7 @@ export class Volume_Monthly_Class extends Base_Graph
                             // .remove();
     }
 
-    Check_for_Colors()
+    Check_for_Colors(): void
     {
         this.Group_Color = this.Create_Color_Palette();
 
