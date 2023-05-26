@@ -8,6 +8,7 @@ export class Volume_Monthly_Class extends Base_Graph
 {
     protected X_Axis_Generator: d3.ScaleBand<string>;
     protected Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
+    protected Number_of_Ticks_X: number;
 
     private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;

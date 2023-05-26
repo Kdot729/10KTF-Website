@@ -7,6 +7,7 @@ export class Basic_Scatter_Class extends Base_Graph
 {
     protected X_Axis_Generator: d3.ScaleTime<number, number, never>;
     protected Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
+    protected Number_of_Ticks_X: number;
     
     constructor()
     {

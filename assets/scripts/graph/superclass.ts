@@ -16,7 +16,7 @@ export abstract class Base_Graph
     //Note "protected" means all subclasses can access the variable
     protected Index_X_Axis: string;
     protected Index_Y_Axis: string;
-    protected Number_of_Ticks_X: number;
+
     protected SVG_Container: Record<string, number>;
     protected Margin_Dictionary: Record<string, number>;
     protected Graph_Container: Record<string, number>;
