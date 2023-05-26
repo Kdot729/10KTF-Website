@@ -21,13 +21,18 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
+    Loop_Through_Values()
+    {
+        return this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"])
+    }
+
     // Note Bar "Generate_Values_for_X_Axis"
     Generate_Values_for_X_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleBand()
         
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(this["Data"].map((Bar_Data: any) => Bar_Data["Month Year"]))
+                                    .domain(this.Loop_Through_Values())
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
     }
