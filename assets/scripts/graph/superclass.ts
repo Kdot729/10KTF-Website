@@ -119,6 +119,15 @@ export abstract class Base_Graph
     Retrieve_Maximum_Value(): void
     {
         this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+        if (typeof this["Data"]["Index_X_Axis"] === "number")
+        {        
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+        }
+        else if ((typeof this["Data"]["Index_Y_Axis"] === "number"))
+        {
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+        }
+        console.log(this["Maximum_Value"])
     }
 
     Create_All_Containers(): void
