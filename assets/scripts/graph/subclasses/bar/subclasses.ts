@@ -4,11 +4,11 @@ import * as type_casting from "../../../type_casting/type"
 import * as d3 from 'd3';
 
 
-export class Volume_Monthly_Class extends Base_Graph
+export class Volume_Monthly_Class extends Base_Graph implements interface_casting.Axis_Generator
 {
-    protected X_Axis_Generator: d3.ScaleBand<string>;
-    protected Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
-    protected Number_of_Ticks_X: number;
+    X_Axis_Generator: d3.ScaleBand<string>;
+    Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
+    Number_of_Ticks_X: number;
 
     private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;

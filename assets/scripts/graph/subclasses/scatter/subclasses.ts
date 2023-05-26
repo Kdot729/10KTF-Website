@@ -3,11 +3,11 @@ import * as interface_casting from "../../../type_casting/interface"
 import * as type_casting from "../../../type_casting/type"
 import * as d3 from 'd3';
 
-export class Basic_Scatter_Class extends Base_Graph
+export class Basic_Scatter_Class extends Base_Graph implements interface_casting.Axis_Generator
 {
-    protected X_Axis_Generator: d3.ScaleTime<number, number, never>;
-    protected Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
-    protected Number_of_Ticks_X: number;
+    X_Axis_Generator: d3.ScaleTime<number, number, never>;
+    Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
+    Number_of_Ticks_X: number;
     
     constructor()
     {
