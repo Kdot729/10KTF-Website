@@ -23,46 +23,6 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
         this.Number_of_Ticks_X = 20;
         // this.Data = this.Get_Data_from_Script_Tag;
     }
-    Loop_Through_Values<Return>(): Return[]
-{
-
-    return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_Y_Axis"]] as Return)
-}
-
-Loop_Through_Values2<Return>(): Return[]
-{
-
-    return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_X_Axis"]] as Return)
-}
-
-
-    Retrieve_Maximum_Value(): void
-    {
-        this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>())
-    }
-
-
-    // Loop_Through_Values<Return>(): Return[]
-    // {
-
-    //     return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_X_Axis"]] as Return)
-    // }
-
-    // Retrieve_Maximum_Value(): void
-    // {
-    //     this["Maximum_Value"] = d3.max(this["Data"].map(
-    //                                 (row: type_casting.Y_Axis_is_Number): number => 
-    //                                 {
-    //                                     return row[this["Index_Y_Axis"]] as number
-    //                                 }
-    //                                 ))
-    // }
-
-    // Loop_Through_Values<Parameter>(): any[]
-    // {
-
-    //     return this["Data"].map((Bar_Data: interface_casting.Monthly_Volume): any => Bar_Data["Month Year"])
-    // }
 
     // Note Bar "Generate_Values_for_X_Axis"
     Generate_Values_for_X_Axis(): void
@@ -70,7 +30,7 @@ Loop_Through_Values2<Return>(): Return[]
         this["X_Axis_Generator"] = d3.scaleBand()
         
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(this.Loop_Through_Values2<string>())
+                                    .domain(this.Loop_Through_X_Values<string>())
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
     }

@@ -17,16 +17,6 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
         this.Number_of_Ticks_X = 20;
     }
 
-    Loop_Through_Values<Return>(): Return[]
-{
-
-    return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_Y_Axis"]] as Return)
-}
-
-    Retrieve_Maximum_Value(): void
-    {
-        this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>())
-    }
 
     //Note Scatter "Generate_Values_for_X_Axis"
     Generate_Values_for_X_Axis(): void

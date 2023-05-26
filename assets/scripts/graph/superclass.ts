@@ -104,17 +104,22 @@ export abstract class Base_Graph
     }
 //Organization Graph Title--------------------------------
 
-// Loop_Through_Values<Return>(): Return[]
-// {
+    //TODO Need to fix "Loop_Through_X_Values", "Loop_Through_Y_Values", and "Retrieve_Maximum_Value"
+    Loop_Through_X_Values<Return>(): Return[]
+    {
+        return this["Data"].map((Data: any): Return => Data[this["Index_X_Axis"]] as Return)
+    }
 
-//     return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_X_Axis"]] as Return)
-// }
+    Loop_Through_Y_Values<Return>(): Return[]
+    {
 
-//     Retrieve_Maximum_Value(): void
-//     {
-//         this["Maximum_Value"] = d3.max(this.Loop_Through_Values<Return>())
-//     }
+        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_Y_Axis"]] as Return)
+    }
 
+    Retrieve_Maximum_Value(): void
+    {
+        this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+    }
 
     Create_All_Containers(): void
     {   
