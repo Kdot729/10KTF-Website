@@ -21,7 +21,7 @@ export abstract class Base_Graph
     protected Margin_Dictionary: Record<string, number>;
     protected Graph_Container: Record<string, number>;
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    protected Maximum_Value: number;
+    protected Maximum_Value: number | string;
 
     protected X_Axis: d3.Axis<d3.AxisDomain>
     protected Y_Axis: d3.Axis<d3.AxisDomain>
@@ -104,15 +104,16 @@ export abstract class Base_Graph
     }
 //Organization Graph Title--------------------------------
 
-    Retrieve_Maximum_Value(): void
-    {
-        this["Maximum_Value"] = d3.max(this["Data"].map(
-                                    (row: type_casting.Y_Axis_is_Number): number => 
-                                    {
-                                        return row[this["Index_Y_Axis"]] as number
-                                    }
-                                    ))
-    }
+// Loop_Through_Values<Return>(): Return[]
+// {
+
+//     return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_X_Axis"]] as Return)
+// }
+
+//     Retrieve_Maximum_Value(): void
+//     {
+//         this["Maximum_Value"] = d3.max(this.Loop_Through_Values<Return>())
+//     }
 
 
     Create_All_Containers(): void
