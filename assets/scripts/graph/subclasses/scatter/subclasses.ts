@@ -6,7 +6,7 @@ import * as d3 from 'd3';
 export class Basic_Scatter_Class extends Base_Graph
 {
     protected X_Axis_Generator: d3.ScaleTime<number, number, never>;
-    protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
+    protected Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
     
     constructor()
     {

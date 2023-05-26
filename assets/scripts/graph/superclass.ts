@@ -26,8 +26,6 @@ export abstract class Base_Graph
     protected X_Axis: d3.Axis<d3.AxisDomain>
     protected Y_Axis: d3.Axis<d3.AxisDomain>
 
-    protected X_Axis_Generator: type_casting.X_Axis_Generator_Type;
-    protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
 
 
     constructor() 
