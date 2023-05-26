@@ -1,6 +1,7 @@
 import * as interface_casting from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
-import * as subclass from "../graph/subclasses"
+import {Basic_Scatter_Class} from "../graph/subclasses/scatter/subclasses"
+import {Volume_Monthly_Class} from "../graph/subclasses/bar/subclasses"
 import * as generic_functions from "../generic/generic_functions";
 
 function Initialize_Graph(): void
@@ -18,10 +19,10 @@ function Determine_Graph()
     switch (Graph_Specificity) 
     {
         case "basic":
-            Create_Graph(new subclass.Basic_Scatter_Class())
+            Create_Graph(new Basic_Scatter_Class())
             break;
         case "volume":
-            Create_Graph(new subclass.Volume_Monthly_Class())
+            Create_Graph(new Volume_Monthly_Class())
     }
 }
 
@@ -50,9 +51,9 @@ function Create_Graph(Graph_Object: any)
 
     Graph_Object.Check_for_Colors()
     Graph_Object.Create_Coordinates()
-    log(Graph_Object)
-    console.log(Graph_Object instanceof subclass.Basic_Scatter_Class)
-    console.log(Graph_Object instanceof subclass.Volume_Monthly_Class)
+    // log(Graph_Object)
+    // console.log(Graph_Object instanceof subclass.Basic_Scatter_Class)
+    // console.log(Graph_Object instanceof subclass.Volume_Monthly_Class)
     
 }
 
