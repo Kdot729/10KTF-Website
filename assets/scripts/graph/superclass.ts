@@ -5,7 +5,7 @@ import { Check_Screen_Size } from "../sidebar/screen";
 import * as $ from "jquery";
 import * as d3 from 'd3';
 
-export abstract class Base_Graph implements interface_casting.Axis_Interface
+export abstract class Base_Graph
 {
     //Note "readonly" means you can't change the variable outside of the constructor
     readonly Graph_Name: string;
@@ -29,12 +29,7 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
     protected X_Axis_Generator: type_casting.X_Axis_Generator_Type;
     protected Y_Axis_Generator: type_casting.Y_Axis_Generator_Type;
 
-    protected X_Grid_Lines: d3.Axis<d3.AxisDomain>
-    protected Y_Grid_Lines: d3.Axis<d3.AxisDomain>
-  
 
-    
-    
     constructor() 
     {
 
@@ -121,24 +116,6 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                                     ))
     }
 
-    Render_X_Axis(): void
-    {
-        //Note Create axes.
-        this["svg"].append('g')
-                    .attr('class', 'x-axis')
-
-                    //Note Position x-axis at the bottom of the graph
-                    .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
-                    .call(this["X_Axis"]);
-    }
-
-    Render_Y_Axis(): void
-    {
-        this["svg"].append('g')
-                    .attr('class', 'y-axis')
-                    // .attr("transform", `translate(20, 0)`)
-                    .call(this["Y_Axis"]);
-    }
 
     Create_All_Containers(): void
     {   
@@ -162,53 +139,31 @@ export abstract class Base_Graph implements interface_casting.Axis_Interface
                     .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
     }
 
-    abstract Create_X_Axis(): void
 
-    abstract Create_Y_Axis(): void
-    
-    abstract Generate_X_Axis(): void
+    abstract Generate_Values_for_X_Axis(): void
+    abstract Generate_Values_for_Y_Axis(): void
 
     abstract Generate_Y_Axis(): void
+    abstract Generate_Y_Axis(): void
 
-    //Important Need to look at "this["X_Axis_Generator"] as any". Maybe make this a generic function?
-    //Note "Create_X_Grid_Lines" is like "Create_X_Axis" function. Use 1 of the functions, not both.
-    Create_X_Grid_Lines(): void
+
+    Render_X_Axis(): void
     {
+        //Note Create axes.
+        this["svg"].append('g')
+                    .attr('class', 'x-axis')
 
-        this["X_Grid_Lines"] = d3.axisBottom(this["X_Axis_Generator"] as any)
-                    //Note "tickSize" is the "grid lines"
-                    .tickSize(-this["Graph_Container"]["Height"])
-                    // .tickFormat('')
-                    .ticks(this["Number_of_Ticks_X"])
-                    .tickFormat(d3.timeFormat('%b-%y'));
+                    //Note Position x-axis at the bottom of the graph
+                    .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
+                    .call(this["X_Axis"]);
     }
 
-    //Note "Create_Y_Grid_Lines" is like "Create_Y_Axis" function. Use 1 of the functions, not both.
-    Create_Y_Grid_Lines(): void
-    {
-        this["Y_Grid_Lines"] = d3.axisLeft(this["Y_Axis_Generator"])
-                                //Important Harded coding the "tickSize"
-                                //Note "tickSize" is the "grid lines"
-                                .tickSize(-2050)
-                                // .tickFormat('')
-                                .ticks(10);
-    }
-
-    //Note "Create_X_Grid_Lines" is like "Create_X_Axis" function. Use 1 of the functions, not both.
-    Append_X_Grid_Lines(): void
+    Render_Y_Axis(): void
     {
         this["svg"].append('g')
-                    .attr('class', 'x axis-grid')
-                    // .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
-                    .call(this["X_Grid_Lines"]);
-    }
-
-    //Note "Append_Y_Grid_Lines" is like "Generate_Y_Axis" function. Use 1 of the functions, not both.
-    Append_Y_Grid_Lines(): void
-    {
-        this["svg"].append('g')
-                    .attr('class', 'y axis-grid')
-                    .call(this["Y_Grid_Lines"]);
+                    .attr('class', 'y-axis')
+                    // .attr("transform", `translate(20, 0)`)
+                    .call(this["Y_Axis"]);
     }
 
     //Important "Check_for_Colors" is empty because not every graph needs it, but it's getting called for every graph

@@ -37,26 +37,22 @@ function Create_Graph(Graph_Object: any)
     Graph_Object.Create_Graph_Titles()
 
     //Organization X Axis Functions
+    Graph_Object.Generate_Values_for_X_Axis()
     Graph_Object.Generate_X_Axis()
-    Graph_Object.Create_X_Axis()
     Graph_Object.Render_X_Axis()
 
     //Organization Y Axis Functions
+    Graph_Object.Generate_Values_for_Y_Axis()
     Graph_Object.Generate_Y_Axis()
-    // Graph_Object.Create_Y_Axis()
+    Graph_Object.Render_Y_Axis()
 
-    //Important either use "Generate, Create, Render" function or "Generate, Create_Grid_Lines, Append" function
-    // Graph_Object.Render_Y_Axis()
 
-    // Graph_Object.Create_X_Grid_Lines()
-    // Graph_Object.Append_X_Grid_Lines()
-
-    Graph_Object.Create_Y_Grid_Lines()
-    Graph_Object.Append_Y_Grid_Lines()
 
     Graph_Object.Check_for_Colors()
     Graph_Object.Create_Coordinates()
     log(Graph_Object)
+    console.log(Graph_Object instanceof subclass.Basic_Scatter_Class)
+    console.log(Graph_Object instanceof subclass.Volume_Monthly_Class)
     
 }
 

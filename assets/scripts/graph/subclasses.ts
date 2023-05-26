@@ -15,7 +15,8 @@ export class Basic_Scatter_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Generate_X_Axis(): void
+    //Note Scatter "Generate_Values_for_X_Axis"
+    Generate_Values_for_X_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleTime()
 
@@ -25,27 +26,37 @@ export class Basic_Scatter_Class extends Base_Graph
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, this["Graph_Container"]["Width"] * 0.95]) as d3.ScaleTime<number, number, never>;
     }
+
+    //Note Scatter "Generate_X_Axis"
+    Generate_X_Axis(): void
+    {
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(this["Number_of_Ticks_X"])
+
+                            //Note "tickSize" is the "grid lines"
+                            //Important Use this if you want the "Y Grid" line
+                            // .tickSize(-this["Graph_Container"]["Height"])
+
+                            //Note Get the "Month-Year"
+                            .tickFormat(d3.timeFormat('%b-%y'));
+
+    }
     
-    Generate_Y_Axis(): void
+    Generate_Values_for_Y_Axis(): void
     {
         this["Y_Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Math.ceil(this["Maximum_Value"] + 5)])
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
-    Create_X_Axis(): void
-    {
-        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
-                            .ticks(20)
-                            //Note Get the "Month-Year"
-                            .tickFormat(d3.timeFormat('%b-%y'));
-
-    }
-
-    Create_Y_Axis(): void
+    Generate_Y_Axis(): void
     {
         this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
-                            .ticks(10);
+                            .ticks(10)
+
+                            //Important Harded coding the "tickSize"
+                            //Note "tickSize" is the "grid lines"
+                            .tickSize(-2050);
 
                             //Important this should remove the y tick line near the number but it's giving an error
                             // .selectAll(".domain, .tickline")
@@ -109,7 +120,8 @@ export class Volume_Monthly_Class extends Base_Graph
         this.Number_of_Ticks_X = 20;
     }
 
-    Generate_X_Axis(): void
+    // Note Bar "Generate_Values_for_X_Axis"
+    Generate_Values_for_X_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleBand()
         
@@ -119,7 +131,14 @@ export class Volume_Monthly_Class extends Base_Graph
                                     .padding(0.05);
     }
 
-    Generate_Y_Axis(): void
+    // Note Bar "Generate_X_Axis"
+    Generate_X_Axis(): void
+    {
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(20);          
+    }
+
+    Generate_Values_for_Y_Axis(): void
     {
         this["Y_Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
@@ -127,17 +146,16 @@ export class Volume_Monthly_Class extends Base_Graph
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
-    Create_X_Axis(): void
-    {
-        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
-                            .ticks(20);          
-    }
 
-    Create_Y_Axis(): void
+    Generate_Y_Axis(): void
     {
         this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
-                            .ticks(10);
+                            .ticks(10)
 
+                            //Important Harded coding the "tickSize"
+                            //Note "tickSize" is the "grid lines"
+                            .tickSize(-2050);
+                            
                             //Important this should remove the y tick line near the number but it's giving an error
                             // .selectAll(".domain, .tickline")
                             // .remove();
