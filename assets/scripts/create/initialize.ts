@@ -56,8 +56,13 @@ function Create_Graph(Graph_Object: any)
 
     Graph_Object.Check_for_Colors()
     Graph_Object.Create_Coordinates()
+    log(Graph_Object)
+    
 }
 
-
+function log(object: any)
+{
+    console.log(object)
+}
 
 export {Initialize_Graph}
