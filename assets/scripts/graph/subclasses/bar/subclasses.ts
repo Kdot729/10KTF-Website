@@ -10,6 +10,8 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
     Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
     Number_of_Ticks_X: number;
 
+    
+
     private Group_Color: d3.ScaleOrdinal<string, unknown, never>;
     private stackedData: any;
 
@@ -19,13 +21,20 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
         this.Index_X_Axis = "Month Year";
         this.Index_Y_Axis = "Total Month Sum";
         this.Number_of_Ticks_X = 20;
+        // this.Data = this.Get_Data_from_Script_Tag;
     }
 
-    Loop_Through_Values(): string[]
+    Loop_Through_Values<Return>(): Return[]
     {
 
-        return this["Data"].map((Bar_Data: interface_casting.Monthly_Volume): string => Bar_Data["Month Year"])
+        return this["Data"].map((Bar_Data: interface_casting.Monthly_Volume): Return => Bar_Data["Month Year"] as Return)
     }
+
+    // Loop_Through_Values<Parameter>(): any[]
+    // {
+
+    //     return this["Data"].map((Bar_Data: interface_casting.Monthly_Volume): any => Bar_Data["Month Year"])
+    // }
 
     // Note Bar "Generate_Values_for_X_Axis"
     Generate_Values_for_X_Axis(): void
@@ -33,7 +42,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
         this["X_Axis_Generator"] = d3.scaleBand()
         
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(this.Loop_Through_Values())
+                                    .domain(this.Loop_Through_Values<string>())
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
     }

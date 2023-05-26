@@ -11,7 +11,7 @@ export abstract class Base_Graph
     readonly Graph_Name: string;
     readonly Graph_Specificity: string;
     readonly Stockroom_Item: string;
-    readonly Data: type_casting.Graph_Speficity[];
+    readonly Data: any;
 
     //Note "protected" means all subclasses can access the variable
     protected Index_X_Axis: string;
@@ -45,7 +45,7 @@ export abstract class Base_Graph
 
     }
 
-    get Get_Data_from_Script_Tag(): type_casting.Graph_Speficity[]
+    get Get_Data_from_Script_Tag(): any
     {
 
     //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
