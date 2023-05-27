@@ -29,13 +29,12 @@ function Determine_Graph()
 function Create_Graph(Graph_Object: any)
 {
 
-    Graph_Object.Retrieve_Maximum_Value()
-
-
     Graph_Object.Create_All_Containers()
     Graph_Object.Create_SVG_Graph()
 
     Graph_Object.Create_Graph_Titles()
+
+    Graph_Object.Retrieve_Maximum_Value()
 
     //Organization X Axis Functions
     Graph_Object.Generate_Values_for_X_Axis()

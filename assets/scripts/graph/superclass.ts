@@ -104,28 +104,34 @@ export abstract class Base_Graph
     }
 //Organization Graph Title--------------------------------
 
-    //TODO Need to fix "Loop_Through_X_Values", "Loop_Through_Y_Values", and "Retrieve_Maximum_Value"
-    Loop_Through_X_Values<Return>(): Return[]
-    {
-        return this["Data"].map((Data: any): Return => Data[this["Index_X_Axis"]] as Return)
-    }
 
-    Loop_Through_Y_Values<Return>(): Return[]
+    // Loop_Through_X_Values<Return>(): Return[]
+    // {
+    //     return this["Data"].map((Data: any): Return => Data[this["Index_X_Axis"]] as Return)
+    // }
+
+    Loop_Through_Values<Return>(Index_for_Dictionary: string): Return[]
     {
 
-        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[this["Index_Y_Axis"]] as Return)
+        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[Index_for_Dictionary] as Return)
     }
 
     Retrieve_Maximum_Value(): void
     {
-        this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
-        if (typeof this["Data"]["Index_X_Axis"] === "number")
-        {        
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+        // this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+
+        // let index = this["Index_X_Axis"]
+        // console.table(this["Data"][1])
+        // console.table(this["Data"][0][index])
+        if (typeof this["Data"][0][this.Index_X_Axis] === "number")
+        {   
+            console.log("Ok")
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_X_Axis))
         }
-        else if ((typeof this["Data"]["Index_Y_Axis"] === "number"))
+        else if ((typeof this["Data"][0][this.Index_Y_Axis] === "number"))
         {
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
+            console.log("bad")
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_Y_Axis))
         }
         console.log(this["Maximum_Value"])
     }

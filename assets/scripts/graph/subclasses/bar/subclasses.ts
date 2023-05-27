@@ -30,7 +30,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
         this["X_Axis_Generator"] = d3.scaleBand()
         
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(this.Loop_Through_X_Values<string>())
+                                    .domain(this.Loop_Through_Values<string>(this.Index_X_Axis))
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
     }
