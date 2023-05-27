@@ -69,20 +69,20 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     Plot_X_Coordinate(Array_Index: any): number
     {
 
+        console.table(this["Data"].map(row => row["Date"]))
 
+        let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
 
-        let Arrow_X_Values = (Array_Index: type_casting.Graph_Speficity): Date => {return new Date(Array_Index[this["Key_for_X_Axis"]])}
-
-        console.table(Arrow_X_Values)
+        console.table(Arrow_Function)
         console.table(Array_Index)
-        return this["X_Axis_Generator"](Arrow_X_Values(Array_Index));
+        return this["X_Axis_Generator"](Arrow_Function(Array_Index));
     }
 
     Plot_Y_Coordinate(Array_Index: interface_casting.Basic_Scatter): number
     {
         
-        let Arrow_Y_Values = (Array_Index: type_casting.Graph_Speficity): number => {return Array_Index[this["Key_for_Y_Axis"]] as number};
-        return this["Y_Axis_Generator"](Arrow_Y_Values(Array_Index));
+        let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Key_for_Y_Axis"]] as number;
+        return this["Y_Axis_Generator"](Arrow_Function(Array_Index));
 
     }   
 
@@ -95,8 +95,8 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
                     .append("circle")
                     .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => 
                                                                                     {
-                                                                                        
-                                                                                        // console.table(Array_Index)
+                                                                                      
+                                                                                       // console.table(Array_Index)
                                                                                         // console.table(this.Plot_X_Coordinate(this.Create_X_Values(), Array_Index))
                                                                                         return this.Plot_X_Coordinate(Array_Index)
                                                                                     })
