@@ -105,48 +105,44 @@ export abstract class Base_Graph
 //Organization Graph Title--------------------------------
 
 
-    // Loop_Through_X_Values<Return>(): Return[]
-    // {
-    //     return this["Data"].map((Data: any): Return => Data[this["Index_X_Axis"]] as Return)
-    // }
-
-    Loop_Through_Values<Return>(Index_for_Dictionary: string): Return[]
+    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): Return_Type[]
     {
 
-        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return => Data[Index_for_Dictionary] as Return)
+        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
     Retrieve_Maximum_Value(): void
     {
-        // this["Maximum_Value"] = d3.max(this.Loop_Through_Y_Values<number>())
 
-        // let index = this["Index_X_Axis"]
-        // console.table(this["Data"][1])
-        // console.table(this["Data"][0][index])
         if (typeof this["Data"][0][this.Index_X_Axis] === "number")
         {   
-            console.log("Ok")
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_X_Axis))
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_X_Axis as string))
         }
         else if ((typeof this["Data"][0][this.Index_Y_Axis] === "number"))
         {
-            console.log("bad")
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_Y_Axis))
+            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_Y_Axis as string))
         }
         console.log(this["Maximum_Value"])
     }
 
-    Create_All_Containers(): void
-    {   
-        this.SVG_Container = Check_Screen_Size()
+    Create_Margin_Container(): void
+    {
         this.Margin_Dictionary = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
-        this.Graph_Container = {
-                                    "Width": this.SVG_Container["Width"] - this.Margin_Dictionary["Left"] - this.Margin_Dictionary["Right"],
-                                    "Height": this.SVG_Container["Height"] - this.Margin_Dictionary["Top"] - this.Margin_Dictionary["Bottom"]
-                                }
+    }
 
+    Create_SVG_Container(): void
+    {
+        this.SVG_Container = Check_Screen_Size()
+    }
 
-    } 
+    Create_Graph_Container(): void
+    {
+        this.Graph_Container = 
+        {
+            "Width": this.SVG_Container["Width"] - this.Margin_Dictionary["Left"] - this.Margin_Dictionary["Right"],
+            "Height": this.SVG_Container["Height"] - this.Margin_Dictionary["Top"] - this.Margin_Dictionary["Bottom"]
+        }
+    }
 
     Create_SVG_Graph(): void
     {

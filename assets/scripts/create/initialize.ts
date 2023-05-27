@@ -29,7 +29,9 @@ function Determine_Graph()
 function Create_Graph(Graph_Object: any)
 {
 
-    Graph_Object.Create_All_Containers()
+    Graph_Object.Create_Margin_Container()
+    Graph_Object.Create_SVG_Container()
+    Graph_Object.Create_Graph_Container()
     Graph_Object.Create_SVG_Graph()
 
     Graph_Object.Create_Graph_Titles()
