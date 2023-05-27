@@ -116,11 +116,13 @@ export abstract class Base_Graph
 
         if (typeof this["Data"][0][this.Index_X_Axis] === "number")
         {   
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_X_Axis as string))
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Index_X_Axis as string)
+            this["Maximum_Value"] = d3.max(Array_of_Values)
         }
-        else if ((typeof this["Data"][0][this.Index_Y_Axis] === "number"))
+        else if (typeof this["Data"][0][this.Index_Y_Axis] === "number")
         {
-            this["Maximum_Value"] = d3.max(this.Loop_Through_Values<number>(this.Index_Y_Axis as string))
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Index_Y_Axis as string)
+            this["Maximum_Value"] = d3.max(Array_of_Values)
         }
         console.log(this["Maximum_Value"])
     }
