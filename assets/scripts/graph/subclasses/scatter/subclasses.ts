@@ -70,19 +70,19 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     Create_X_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
 
-        let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
+        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
 
-        console.table(Arrow_Function)
+        console.table(Arrow_Function_for_Coordinates)
         console.table(Array_Index)
-        return this["X_Axis_Generator"](Arrow_Function(Array_Index));
+        return this["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
 
     Create_Y_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
         
-        let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Key_for_Y_Axis"]] as number;
+        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Key_for_Y_Axis"]] as number;
 
-        return this["Y_Axis_Generator"](Arrow_Function(Array_Index));
+        return this["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
 
     }   
 
