@@ -47,6 +47,7 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     
     Generate_Values_for_Y_Axis(): void
     {
+
         this["Y_Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Math.ceil(this["Maximum_Value"] as number + 5)])
                     .range([this["Graph_Container"]["Height"], 0]);
@@ -66,10 +67,8 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
                             // .remove();
     }
 
-    Create_X_Coordinates(Array_Index: any): number
+    Create_X_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
-
-        // console.table(this["Data"].map(row => row["Date"]))
 
         let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
 
@@ -82,6 +81,7 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     {
         
         let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Key_for_Y_Axis"]] as number;
+
         return this["Y_Axis_Generator"](Arrow_Function(Array_Index));
 
     }   
@@ -91,26 +91,26 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     Plot_Coordinates(): void
     {
 
-        let Plot_X_Function = (Array_Index: interface_casting.Basic_Scatter) => 
+        let Arrow_Function_Plotting_X = (Array_Index: interface_casting.Basic_Scatter) => 
                                                                                 {
                                                                                     return this.Create_X_Coordinates(Array_Index)
                                                                                 }
 
-        let Plot_Y_Function = (Array_Index: interface_casting.Basic_Scatter) => {
+        let Arrow_Function_Plotting_Y = (Array_Index: interface_casting.Basic_Scatter) => {
                                                                                     // console.table()
                                                                                     return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
         //Note Create plots
         this["svg"].selectAll("circle")
-                .data(this["Data"])
-                .enter()
-                .append("circle")
-                .attr("cx", Plot_X_Function)
-                .attr("cy", Plot_Y_Function)
-                .style("fill", "blue")
+                    .data(this["Data"])
+                    .enter()
+                    .append("circle")
+                    .attr("cx", Arrow_Function_Plotting_X)
+                    .attr("cy", Arrow_Function_Plotting_Y)
+                    .style("fill", "blue")
 
-                //Note Determine size of circle
-                .attr("r", 5);
+                    //Note Determine size of circle
+                    .attr("r", 5);
     }
 
 
