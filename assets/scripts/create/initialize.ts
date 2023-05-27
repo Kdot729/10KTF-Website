@@ -52,15 +52,8 @@ function Create_Graph(Graph_Object: any)
 
     Graph_Object.Check_for_Colors()
     Graph_Object.Create_Coordinates()
-    // log(Graph_Object)
-    // console.log(Graph_Object instanceof subclass.Basic_Scatter_Class)
-    // console.log(Graph_Object instanceof subclass.Volume_Monthly_Class)
-    
-}
 
-function log(object: any)
-{
-    console.log(object)
+    
 }
 
 export {Initialize_Graph}

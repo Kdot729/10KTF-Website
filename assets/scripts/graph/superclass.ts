@@ -124,7 +124,6 @@ export abstract class Base_Graph
             let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
             this["Maximum_Value"] = d3.max(Array_of_Values)
         }
-        console.log(this["Maximum_Value"])
     }
 
     Create_Margin_Container(): void
