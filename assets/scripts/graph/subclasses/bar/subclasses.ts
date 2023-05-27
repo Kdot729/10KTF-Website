@@ -45,9 +45,11 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
 
     Generate_Values_for_Y_Axis(): void
     {
+        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number /100)*100
+
         this["Y_Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
-                    .domain([0, Math.ceil(this["Maximum_Value"] as number /100)*100])
+                    .domain([0, Upper_Bound_of_Domain])
                     .range([this["Graph_Container"]["Height"], 0]);
     }
 
