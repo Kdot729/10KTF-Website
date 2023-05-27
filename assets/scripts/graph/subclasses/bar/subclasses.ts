@@ -18,8 +18,8 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
     constructor()
     {
         super();
-        this.Index_X_Axis = "Month Year";
-        this.Index_Y_Axis = "Total Month Sum";
+        this.Key_for_X_Axis = "Month Year";
+        this.Key_for_Y_Axis = "Total Month Sum";
         this.Number_of_Ticks_X = 20;
         // this.Data = this.Get_Data_from_Script_Tag;
     }
@@ -27,7 +27,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
     // Note Bar "Generate_Values_for_X_Axis"
     Generate_Values_for_X_Axis(): void
     {
-        let X_Values = this.Loop_Through_Values<string>(this.Index_X_Axis)
+        let X_Values = this.Loop_Through_Values<string>(this.Key_for_X_Axis)
         this["X_Axis_Generator"] = d3.scaleBand()
         
                                     // layout.Create_X_Values("Month Year")

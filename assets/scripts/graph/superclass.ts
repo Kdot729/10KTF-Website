@@ -14,8 +14,8 @@ export abstract class Base_Graph
     readonly Data: any;
 
     //Note "protected" means all subclasses can access the variable
-    protected Index_X_Axis: string;
-    protected Index_Y_Axis: string;
+    protected Key_for_X_Axis: string;
+    protected Key_for_Y_Axis: string;
 
     protected SVG_Container: Record<string, number>;
     protected Margin_Dictionary: Record<string, number>;
@@ -114,14 +114,14 @@ export abstract class Base_Graph
     Retrieve_Maximum_Value(): void
     {
 
-        if (typeof this["Data"][0][this.Index_X_Axis] === "number")
+        if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
         {   
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Index_X_Axis as string)
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_X_Axis as string)
             this["Maximum_Value"] = d3.max(Array_of_Values)
         }
-        else if (typeof this["Data"][0][this.Index_Y_Axis] === "number")
+        else if (typeof this["Data"][0][this.Key_for_Y_Axis] === "number")
         {
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Index_Y_Axis as string)
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
             this["Maximum_Value"] = d3.max(Array_of_Values)
         }
         console.log(this["Maximum_Value"])
