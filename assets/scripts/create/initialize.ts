@@ -51,7 +51,7 @@ function Create_Graph(Graph_Object: any)
 
 
     Graph_Object.Check_for_Colors()
-    Graph_Object.Create_Coordinates()
+    Graph_Object.Plot_Coordinates()
 
     
 }

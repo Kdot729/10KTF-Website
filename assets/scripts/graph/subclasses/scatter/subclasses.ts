@@ -66,10 +66,10 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
                             // .remove();
     }
 
-    Plot_X_Coordinate(Array_Index: any): number
+    Create_X_Coordinates(Array_Index: any): number
     {
 
-        console.table(this["Data"].map(row => row["Date"]))
+        // console.table(this["Data"].map(row => row["Date"]))
 
         let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
 
@@ -78,7 +78,7 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
         return this["X_Axis_Generator"](Arrow_Function(Array_Index));
     }
 
-    Plot_Y_Coordinate(Array_Index: interface_casting.Basic_Scatter): number
+    Create_Y_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
         
         let Arrow_Function = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Key_for_Y_Axis"]] as number;
@@ -88,17 +88,17 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
 
 
 
-    Create_Coordinates(): void
+    Plot_Coordinates(): void
     {
 
         let Plot_X_Function = (Array_Index: interface_casting.Basic_Scatter) => 
                                                                                 {
-                                                                                    return this.Plot_X_Coordinate(Array_Index)
+                                                                                    return this.Create_X_Coordinates(Array_Index)
                                                                                 }
 
         let Plot_Y_Function = (Array_Index: interface_casting.Basic_Scatter) => {
                                                                                     // console.table()
-                                                                                    return this.Plot_Y_Coordinate(Array_Index)
+                                                                                    return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
         //Note Create plots
         this["svg"].selectAll("circle")

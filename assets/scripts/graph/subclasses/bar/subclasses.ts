@@ -90,7 +90,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                     .keys(Group_Color.domain())(Bar_Data);
     }
 
-    Create_Coordinates(): void
+    Plot_Coordinates(): void
     {
 
         //Note Create Bar
