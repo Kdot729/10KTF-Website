@@ -23,7 +23,7 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
     {
         this["X_Axis_Generator"] = d3.scaleTime()
 
-                    //TODO Make beginning date dynamic. "2021-10-08" is when tools started trading. Other items started trading on different days
+                   
                     .domain([new Date("2021-10-08T00:00"), new Date()])
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
