@@ -86,28 +86,31 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
 
     }   
 
+
+
     Create_Coordinates(): void
     {
-         //Note Create plots
-         this["svg"].selectAll("circle")
-                    .data(this["Data"])
-                    .enter()
-                    .append("circle")
-                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => 
-                                                                                    {
-                                                                                      
-                                                                                       // console.table(Array_Index)
-                                                                                        // console.table(this.Plot_X_Coordinate(this.Create_X_Values(), Array_Index))
-                                                                                        return this.Plot_X_Coordinate(Array_Index)
-                                                                                    })
-                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => {
-                                                                                        // console.table()
-                                                                                        return this.Plot_Y_Coordinate(Array_Index)
-                                                                                    })
-                    .style("fill", "blue")
 
-                    //Note Determine size of circle
-                    .attr("r", 5);
+        let Plot_X_Function = (Array_Index: interface_casting.Basic_Scatter) => 
+                                                                                {
+                                                                                    return this.Plot_X_Coordinate(Array_Index)
+                                                                                }
+
+        let Plot_Y_Function = (Array_Index: interface_casting.Basic_Scatter) => {
+                                                                                    // console.table()
+                                                                                    return this.Plot_Y_Coordinate(Array_Index)
+                                                                                }
+        //Note Create plots
+        this["svg"].selectAll("circle")
+                .data(this["Data"])
+                .enter()
+                .append("circle")
+                .attr("cx", Plot_X_Function)
+                .attr("cy", Plot_Y_Function)
+                .style("fill", "blue")
+
+                //Note Determine size of circle
+                .attr("r", 5);
     }
 
 
