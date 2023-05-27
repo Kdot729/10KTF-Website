@@ -96,8 +96,15 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
                     .data(this["Data"])
                     .enter()
                     .append("circle")
-                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_X_Coordinate(this.Create_X_Values(this["Key_for_X_Axis"]), Array_Index))
-                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => this.Plot_Y_Coordinate(this.Create_Y_Values(this["Key_for_Y_Axis"]), Array_Index))
+                    .attr("cx", (Array_Index: interface_casting.Basic_Scatter) => 
+                                                                                    {
+                                                                                        console.table(this.Plot_X_Coordinate(this.Create_X_Values(this["Key_for_X_Axis"]), Array_Index))
+                                                                                        return this.Plot_X_Coordinate(this.Create_X_Values(this["Key_for_X_Axis"]), Array_Index)
+                                                                                    })
+                    .attr("cy", (Array_Index: interface_casting.Basic_Scatter) => {
+                                                                                        // console.table()
+                                                                                        return this.Plot_Y_Coordinate(this.Create_Y_Values(this["Key_for_Y_Axis"]), Array_Index)
+                                                                                    })
                     .style("fill", "blue")
 
                     //Note Determine size of circle
