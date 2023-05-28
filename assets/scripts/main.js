@@ -9,7 +9,9 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.js"
 import {Trigger_Sidebar} from "./sidebar/interact.js"
 import {Initialize_Graph} from "./create/initialize.ts"
-import App from "./new.js"
+
+//TODO uncomment import to test "react"
+// import App from "./new.js"
 
 $(document).ready(function() 
 {   
