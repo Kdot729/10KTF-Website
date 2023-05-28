@@ -66,6 +66,16 @@ module.exports = {
     {
         //Note Compressed the output file
         minimize: true
-    }
+    },
+
+    //Note Add this on 5/28/23. No idea what the "plugin" does
+    plugins: [
+        new webpack.DefinePlugin({
+          "process.env": {
+            // This has effect on the react lib size
+            NODE_ENV: JSON.stringify("production"),
+          },
+        }),
+      ],
 
 }
