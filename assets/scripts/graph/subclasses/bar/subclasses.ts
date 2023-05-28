@@ -100,9 +100,11 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
                     .data(this.stackedData)
-                    .enter().append("g")
+                    .enter()
+                    .append("g")
 
                     //Questionable Confused on what "color" is and how the "attr" "fill" works
+                    //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
                     .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
                         { 
                             // console.table(this.Group_Color(color["key"]))
@@ -113,7 +115,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                     // enter a second time = loop subgroup per subgroup to add all rectangles
                     .data((row: number[]): number[] => 
                         { 
-                            // console.log(row)
+                            console.log(row)
                             return row; 
                         })
                     .enter().append("rect")
@@ -122,7 +124,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                         .attr("x", (row: any): number => 
                             { 
                                 // console.log(X_Axis_Generator(row.data["Month Year"]))
-                                // console.table(row)
+                                // console.log(row)
                                 // console.table(row["data"])
                                 
                                 //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
@@ -130,7 +132,7 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                             })
                         .attr("y", (row: any): number => 
                             { 
-                                // console.table(typeof(row))
+                                // console.table(row)
                                 return this["Y_Axis_Generator"](row[1]); 
                             })
                         .attr("height", (row: any): number => 
