@@ -15,7 +15,10 @@ export default class App extends Component
 }
 $(document).ready(function() 
 {   
-const myElement = document.getElementById("testing");
-console.log(myElement)
-render(<App />, myElement)
+
+
+//Note $("#testing")[0] returns a HTML DOM Object
+//Note $("#testing") returns a jQuery Object
+let HTML_Dom_Object = $("#testing")[0]
+render(<App />, HTML_Dom_Object)
 })
