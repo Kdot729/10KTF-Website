@@ -9,7 +9,7 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.js"
 import {Trigger_Sidebar} from "./sidebar/interact.js"
 import {Initialize_Graph} from "./create/initialize.ts"
-
+import App from "./new.js"
 
 $(document).ready(function() 
 {   
@@ -45,6 +45,24 @@ $(document).ready(function()
         dom.i2svg();
     });
 
+    //! Testing---------------------------------
+    // class App extends Component
+    // {
+    //     constructor(props)
+    //     {
+    //         super(props);
+    //     }
+    
+    //     render()
+    //     {
+    //         return <h1>Testing react Code</h1>
+    //     }
+    // }
+
+
+    // render(<App />, $("#testing"))
+
 
 
 });
+
