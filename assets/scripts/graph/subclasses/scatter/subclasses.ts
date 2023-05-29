@@ -73,8 +73,6 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
 
         let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["Key_for_X_Axis"]])
 
-        console.table(Arrow_Function_for_Coordinates)
-        console.table(Array_Index)
         return this["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
 
@@ -98,7 +96,6 @@ export class Basic_Scatter_Class extends Base_Graph implements interface_casting
                                                                                 }
 
         let Arrow_Function_Plotting_Y = (Array_Index: interface_casting.Basic_Scatter) => {
-                                                                                    // console.table()
                                                                                     return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
         //Note Create plots

@@ -1,5 +1,6 @@
 //Note "path" is similar to "os.path" module in Python
 let path = require('path');
+let webpack = require('webpack');
 
 module.exports = {
 
@@ -69,13 +70,12 @@ module.exports = {
     },
 
     //Note Add this on 5/28/23. No idea what the "plugin" does
-    plugins: [
-        new webpack.DefinePlugin({
-          "process.env": {
-            // This has effect on the react lib size
-            NODE_ENV: JSON.stringify("production"),
-          },
-        }),
-      ],
+    plugins: 
+    [
+      new webpack.DefinePlugin
+      ({
+        'process.env.NODE_ENV' : JSON.stringify("development")
+      })
+    ],
 
 }
