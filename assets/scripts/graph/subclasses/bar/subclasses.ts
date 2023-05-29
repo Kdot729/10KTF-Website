@@ -102,21 +102,26 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                                             return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
                                         }
 
-        interface Data
-        {
-            "data": string;
-        }
-        
-        let parameter = "data" as string
+        const color : { [key: string]: any } = {
+            red: null,
+            green: null,
+            blue: null
+        };
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
                                                 { 
-                                                    console.log(row)
-                                                    console.log(Object.keys(row))
-                                                    let date = row["data"]["Month Year"];
+                                                    // console.log(Object.keys(row))
+                                                    // console.log(row)
+                                                    // console.log(row["0"])
+                                                    // console.log(row["data"][0])
+                                                    
+                                                    //Note Need to cast it to "unknonw" then "interface_casting.Monthly_Volume". Doing this won't cause an error
+                                                    let data = row["data"] as unknown as interface_casting.Monthly_Volume
+
+                                                    // let date = data["Month Year"];
 
                                                     
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                                                    return this["X_Axis_Generator"](date); 
+                                                    return this["X_Axis_Generator"](data["Month Year"]); 
                                                 }
 
         let Arrow_Function_for_Y_Coordinate = (row: any): number => 
@@ -147,8 +152,8 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
                     // enter a second time = loop subgroup per subgroup to add all rectangles
                     .data((row: Record<string, string>[]): Record<string, string>[] => 
                         { 
-                            console.log(row)
-                            console.log(Object.keys(row))
+                            // console.log(row)
+                            // console.log(Object.keys(row))
                             return row; 
                         })
                     .enter()
