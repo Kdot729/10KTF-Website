@@ -95,6 +95,40 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
     Plot_Coordinates(): void
     {
 
+        //Note Color is dictionary that holds an array
+        //Note The keys for "color" are "1, 2, 3, 4, key ,index"
+        let Arrow_Function_for_Fill = (color: Record<string, string>): type_casting.Hex_Color => 
+                                        { 
+                                            // console.log(color["1"])
+                                            // console.log(Object.keys(color))
+                                            // console.table(this.Group_Color(color["key"]))
+                                            // console.table(Object.keys(color))
+                                            return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
+                                        }
+
+        let Arrow_Function_for_X_Coordinate = (row: any): number => 
+                                                { 
+                                                    // console.log(X_Axis_Generator(row.data["Month Year"]))
+                                                    // console.log(row)
+                                                    // console.table(row["data"])
+                                                    
+                                                    //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
+                                                    return this["X_Axis_Generator"](row["data"]["Month Year"]); 
+                                                }
+
+        let Arrow_Function_for_Y_Coordinate = (row: any): number => 
+                                                { 
+                                                    console.table(row["1"])
+                                                    // console.table(row[1])
+                                                    return this["Y_Axis_Generator"](row[1]); 
+                                                }
+
+        let Arrow_Function_for_Height = (row: any): number => 
+                                            {
+                                            // console.table(row)
+                                            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+                                            return this["Y_Axis_Generator"](row[0]) - this["Y_Axis_Generator"](row[1]); 
+                                            }
         //Note Create Bar
         this["svg"].append("g")
                     .selectAll("g")
@@ -105,42 +139,20 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
 
                     //Questionable Confused on what "color" is and how the "attr" "fill" works
                     //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
-                    .attr("fill", (color: Record<string, string>): type_casting.Hex_Color => 
-                        { 
-                            // console.table(this.Group_Color(color["key"]))
-                            // console.table(Object.keys(color))
-                            return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
-                        })
+                    .attr("fill", Arrow_Function_for_Fill)
                     .selectAll("rect")
                     // enter a second time = loop subgroup per subgroup to add all rectangles
                     .data((row: number[]): number[] => 
                         { 
-                            console.log(row)
+                            // console.log(row)
                             return row; 
                         })
                     .enter().append("rect")
 
                         //Important not sure what the "type" for "row" is, so used "any"
-                        .attr("x", (row: any): number => 
-                            { 
-                                // console.log(X_Axis_Generator(row.data["Month Year"]))
-                                // console.log(row)
-                                // console.table(row["data"])
-                                
-                                //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                                return this["X_Axis_Generator"](row["data"]["Month Year"]); 
-                            })
-                        .attr("y", (row: any): number => 
-                            { 
-                                // console.table(row)
-                                return this["Y_Axis_Generator"](row[1]); 
-                            })
-                        .attr("height", (row: any): number => 
-                            {
-                            // console.table(row)
-                            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
-                            return this["Y_Axis_Generator"](row[0]) - this["Y_Axis_Generator"](row[1]); 
-                            })
+                        .attr("x", Arrow_Function_for_X_Coordinate)
+                        .attr("y", Arrow_Function_for_Y_Coordinate)
+                        .attr("height", Arrow_Function_for_Height)
                         .attr("width", this["X_Axis_Generator"].bandwidth())
 
     }
