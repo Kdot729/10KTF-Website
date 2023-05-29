@@ -7,143 +7,27 @@ import * as d3 from 'd3';
 
 export abstract class Base_Graph
 {
-    //Note "readonly" means you can't change the variable outside of the constructor
-    readonly Graph_Name: string;
-    readonly Graph_Specificity: string;
-    readonly Stockroom_Item: string;
-    readonly Data: any;
+
+
 
     //Note "protected" means all subclasses can access the variable
     protected Key_for_X_Axis: string;
     protected Key_for_Y_Axis: string;
 
-    protected SVG_Container: Record<string, number>;
-    protected Margin_Dictionary: Record<string, number>;
-    protected Graph_Container: Record<string, number>;
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    protected Maximum_Value: number | string;
+
 
     protected X_Axis: d3.Axis<d3.AxisDomain>
     protected Y_Axis: d3.Axis<d3.AxisDomain>
 
 
 
+
     constructor() 
     {
 
-        let Parameters_of_Url = generic_functions.Split_Url()
-        // Note 4th index is the graph specificity
-        this.Graph_Name = Parameters_of_Url[4];
-
-        //Note 5th index is the graph specificity
-        this.Graph_Specificity = Parameters_of_Url[5];
-
-        //Note 6th index is the stockroom item
-        this.Stockroom_Item = Parameters_of_Url[6];
-
-        this.Data = this.Get_Data_from_Script_Tag;
-
     }
 
-    get Get_Data_from_Script_Tag(): any
-    {
-
-    //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
-    return JSON.parse($("#data-json").text());
-
-    }
-
-//Organization Graph Title--------------------------------
-    Create_X_Axis_Title(): void
-    {
-
-    //Note Add x-axis title
-        this["svg"].append("text")
-                    // .attr("class", "title")
-                    .attr("fill", "black")
-                    .attr("x", this["Graph_Container"]["Width"] / 2)
-                    .attr("y", this["Graph_Container"]["Height"] + 45)
-                    .text("Date"); 
-    }
-
-    Create_Y_Axis_Title(): void
-    {
-        //Note Add y-axis title
-        this["svg"].append("text")
-                    // .attr("class", "title")
-                    .attr("fill", "black")
-                    .text("ETH")
-
-                    //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-                    .attr("transform", `translate(${-(this["Margin_Dictionary"]["Left"] / 2)}, ${(this["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
-    } 
-
-    Add_Title(): void
-    {
-        //Note "charAt(0).toUpperCase()" capitalizes the first letter
-        //Note "slice(1)" takes the rest of the word after the first letter
-        let title = this["Stockroom_Item"].charAt(0).toUpperCase() + this["Stockroom_Item"].slice(1)
-
-        // //Note Add title to graph
-        this["svg"].append("text")
-                    // .attr("class", "title")
-                    .attr("x", this["Graph_Container"]["Width"] / 2)
-                    .attr("y", -15)
-                    .text(title); 
-    }
-
-    Create_Graph_Titles(): void
-    {
-        // console.log(typeof(svg))
-        this.Create_X_Axis_Title();
-        this.Create_Y_Axis_Title();
-
-        //Note Url_Parameters[2] is the item
-        this.Add_Title();
-
-    }
-//Organization Graph Title--------------------------------
-
-
-    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): Return_Type[]
-    {
-
-        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
-    }
-
-    Retrieve_Maximum_Value(): void
-    {
-
-        if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
-        {   
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_X_Axis as string)
-            this["Maximum_Value"] = d3.max(Array_of_Values)
-        }
-        else if (typeof this["Data"][0][this.Key_for_Y_Axis] === "number")
-        {
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
-            this["Maximum_Value"] = d3.max(Array_of_Values)
-        }
-    }
-
-    Create_Margin_Container(): void
-    {
-        this.Margin_Dictionary = { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
-    }
-
-    Create_SVG_Container(): void
-    {
-        this.SVG_Container = Check_Screen_Size()
-    }
-
-    Create_Graph_Container(): void
-    {
-        this.Graph_Container = 
-        {
-            "Width": this.SVG_Container["Width"] - this.Margin_Dictionary["Left"] - this.Margin_Dictionary["Right"],
-            "Height": this.SVG_Container["Height"] - this.Margin_Dictionary["Top"] - this.Margin_Dictionary["Bottom"]
-        }
-    }
 
     Create_SVG_Graph(): void
     {

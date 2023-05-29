@@ -1,0 +1,39 @@
+class Graph_Data
+{
+    readonly Data: any;
+    protected Maximum_Value: number | string;
+
+    constructor() 
+    {
+        this.Data = this.Get_Data_from_Script_Tag;
+    }
+
+    get Get_Data_from_Script_Tag(): any
+    {
+
+    //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
+    return JSON.parse($("#data-json").text());
+
+    }
+
+    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): Return_Type[]
+    {
+
+        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
+    }
+
+    Retrieve_Maximum_Value(): void
+    {
+
+        if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
+        {   
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_X_Axis as string)
+            this["Maximum_Value"] = d3.max(Array_of_Values)
+        }
+        else if (typeof this["Data"][0][this.Key_for_Y_Axis] === "number")
+        {
+            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
+            this["Maximum_Value"] = d3.max(Array_of_Values)
+        }
+    }
+}
