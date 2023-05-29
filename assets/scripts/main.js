@@ -11,7 +11,7 @@ import {Trigger_Sidebar} from "./sidebar/interact.js"
 import {Initialize_Graph} from "./create/initialize.ts"
 
 //TODO uncomment import to test "react"
-// import App from "./new.js"
+// import App from "./testing.js"
 
 $(document).ready(function() 
 {   
