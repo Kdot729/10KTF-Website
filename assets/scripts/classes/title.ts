@@ -1,5 +1,4 @@
-import { Page_Container } from "./page_container";
-
+import {Page_Container} from "./page_container";
 export class Titles
 {
 
@@ -28,7 +27,7 @@ export class Titles
                     .attr("transform", `translate(${-(this["Container"]["Margin_Dictionary"]["Left"] / 2)}, ${(this["Container"]["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
     } 
 
-    Add_Title(): void
+    Create_Graph_Title(): void
     {
         //Note "charAt(0).toUpperCase()" capitalizes the first letter
         //Note "slice(1)" takes the rest of the word after the first letter

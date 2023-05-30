@@ -3,6 +3,7 @@ import * as $ from "jquery";
 //Note Return statement will return a width that is -50 and a height that is -120 from the current dimensions
 function Check_Screen_Size()
 {
+    console.log("in Check_Screen_Size")
     //Note 2133x1200 are dimensions for big monitor
     if (screen.width == 2133)
     {

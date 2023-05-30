@@ -12,8 +12,7 @@ function Initialize_Graph(): void
 {
 
     // Determine_Graph()
-    console.table(Url.Graph_Name)
-    console.table(new Titles())
+    console.table(new Page_Container())
 }
 
 
