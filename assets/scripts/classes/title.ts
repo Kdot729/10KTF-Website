@@ -2,7 +2,7 @@ import { Page_Container } from "./page_container";
 
 export class Titles
 {
-    private readonly Container: any
+    public readonly Container: any
 
     constructor()
     {
