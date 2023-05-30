@@ -10,7 +10,7 @@ export abstract class Base_Graph
 
 
 
-    //Note "protected" means all subclasses can access the variable
+//     //Note "protected" means all subclasses can access the variable
     protected Key_for_X_Axis: string;
     protected Key_for_Y_Axis: string;
 
@@ -29,15 +29,6 @@ export abstract class Base_Graph
     }
 
 
-    Create_SVG_Graph(): void
-    {
-
-        this["svg"] = d3.select("svg")
-                    .attr('width', this["SVG_Container"]["Width"])
-                    .attr('height', this["SVG_Container"]["Height"])
-                    .append('g')
-                    .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
-    }
 
 
     abstract Generate_Values_for_X_Axis(): void
@@ -49,11 +40,11 @@ export abstract class Base_Graph
 
     Render_X_Axis(): void
     {
-        //Note Create axes.
+//         //Note Create axes.
         this["svg"].append('g')
                     .attr('class', 'x-axis')
 
-                    //Note Position x-axis at the bottom of the graph
+//                     //Note Position x-axis at the bottom of the graph
                     .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                     .call(this["X_Axis"]);
     }
@@ -66,7 +57,7 @@ export abstract class Base_Graph
                     .call(this["Y_Axis"]);
     }
 
-    //Important "Check_for_Colors" is empty because not every graph needs it, but it's getting called for every graph
+//     //Important "Check_for_Colors" is empty because not every graph needs it, but it's getting called for every graph
     Check_for_Colors(){}
 
 

@@ -1,24 +1,25 @@
-import * as generic_functions from "../generic/generic_functions";
 
-class Url
+export class Url
 {
+
     //Note "readonly" means you can't change the variable outside of the constructor
-    private readonly Graph_Name: string;
-    private readonly Graph_Specificity: string;
-    private readonly Stockroom_Item: string;
 
-    constructor() 
+    // Note 4th index is the graph specificity
+    public static readonly Graph_Name: string = Url.Split_Url()[4];
+
+    //Note 5th index is the graph specificity
+    public static readonly Graph_Specificity: string = Url.Split_Url()[5];
+
+    //Note 6th index is the stockroom item
+    public static readonly Stockroom_Item: string = Url.Split_Url()[6];
+
+
+    static Split_Url(): string[]
     {
+        let String_Url = window.location.href;
 
-        let Parameters_of_Url = generic_functions.Split_Url()
-        // Note 4th index is the graph specificity
-        this.Graph_Name = Parameters_of_Url[4];
-
-        //Note 5th index is the graph specificity
-        this.Graph_Specificity = Parameters_of_Url[5];
-
-        //Note 6th index is the stockroom item
-        this.Stockroom_Item = Parameters_of_Url[6];
-
+        //Note Split "String_Url" off the delimiter "/"
+        return String_Url.split("/");
     }
+
 }
