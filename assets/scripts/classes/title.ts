@@ -2,12 +2,7 @@ import { Page_Container } from "./page_container";
 
 export class Titles
 {
-    public readonly Container: any
 
-    constructor()
-    {
-        this["Container"] = new Page_Container()
-    }
 
     Create_X_Axis_Title(): void
     {
