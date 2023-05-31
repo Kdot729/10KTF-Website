@@ -13,13 +13,13 @@ export class Titles
     Create_X_Axis_Title(): void
     {
 
-    console.log(this["Page_Container"]["Graph_Container"]["Height"] + 45)
+    console.log(this["Page_Container"]["Graph_Container"]["Height"])
     //Note Add x-axis title
         this["Page_Container"]["svg"].append("text")
                     .attr("class", "x-axis-title")
                     .attr("fill", "black")
                     .attr("x", this["Page_Container"]["Graph_Container"]["Width"] / 2)
-                    .attr("y", this["Page_Container"]["Graph_Container"]["Height"] + 45)
+                    .attr("y", this["Page_Container"]["Graph_Container"]["Height"] - 55)
                     .text("Date"); 
     }
 
