@@ -26,15 +26,15 @@ function Initialize_Graph(): void
 
 }
 
-function Determine_Graph(): void
+function Determine_Graph(): any
 {
     if (Url.Graph_Specificity == "basic")
     {
-        new Factory.Basic_Scatter()
+        new Factory.Graph_Builder(new Factory.Basic_Scatter());
     }
     else if (Url.Graph_Specificity == "volume")
     {
-        new Factory.Montly_Volume_Bar()     
+        new Factory.Graph_Builder(new Factory.Montly_Volume_Bar()); 
     }
 }
 

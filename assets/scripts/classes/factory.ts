@@ -1,36 +1,51 @@
 import {Basic_Scatter_X_Axis, Monthly_Volume_Bar_X_Axis} from "../classes/axis/x_axis"
 import {Basic_Scatter_Y_Axis, Monthly_Volume_Bar_Y_Axis} from "../classes/axis/y_axis"
+
+export class Graph_Builder
+{
+
+
+    constructor(Graph_Object: any)
+    {
+
+
+
+        `${Graph_Object["X_Object"].Generate_Values_for_X_Axis()}`;
+        `${Graph_Object["X_Object"].Generate_X_Axis()}`;
+        `${Graph_Object["X_Object"].Render_X_Axis()}`;
+
+
+        `${Graph_Object["Y_Object"].Generate_Values_for_Y_Axis()}`;
+        `${Graph_Object["Y_Object"].Generate_Y_Axis()}`;
+        `${Graph_Object["Y_Object"].Render_Y_Axis()}`;
+
+    }
+}
+
 export class Basic_Scatter
 {
+    X_Object: any;
+    Y_Object: any;
+
     constructor()
     {
-        let ScatterX = new Basic_Scatter_X_Axis();
-        ScatterX.Generate_Values_for_X_Axis();
-        ScatterX.Generate_X_Axis();
-        ScatterX.Render_X_Axis();
+        this["X_Object"] = new Basic_Scatter_X_Axis();
+        this["Y_Object"] = new Basic_Scatter_Y_Axis();
 
-        let ScatterY = new Basic_Scatter_Y_Axis();
-        ScatterY.Generate_Values_for_Y_Axis();
-        ScatterY.Generate_Y_Axis();
-        ScatterY.Render_Y_Axis();
 
     }
 }
 
 export class Montly_Volume_Bar
 {
+    X_Object: any;
+    Y_Object: any;
 
     constructor()
     {
-        let BarX = new Monthly_Volume_Bar_X_Axis();
-        BarX.Generate_Values_for_X_Axis();
-        BarX.Generate_X_Axis();
-        BarX.Render_X_Axis();
+        this["X_Object"] = new Monthly_Volume_Bar_X_Axis();
+        this["Y_Object"] = new Monthly_Volume_Bar_Y_Axis();
 
-        let BarY = new Monthly_Volume_Bar_Y_Axis();
-        BarY.Generate_Values_for_Y_Axis();
-        BarY.Generate_Y_Axis();
-        BarY.Render_Y_Axis();
     }
 
 }
