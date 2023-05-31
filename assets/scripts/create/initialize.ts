@@ -11,6 +11,7 @@ import {Titles} from "../classes/title"
 function Initialize_Graph(): void
 {
 
+    Url.Split_Url()
     // Determine_Graph()
     console.table(new Page_Container())
 }
