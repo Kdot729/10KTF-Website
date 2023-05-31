@@ -14,7 +14,7 @@ export class Page_Container
    
         this["SVG_Container"] = this.Create_SVG_Container();
         this["Graph_Container"] = this.Create_Graph_Container();
-        this["svg"] = this.Create_SVG_Graph();
+        this["svg"] = this.Create_SVG_Graph_Container();
         // Page_Container.Create_Graph_Container();
         console.log(this["SVG_Container"])
     }
@@ -25,7 +25,6 @@ export class Page_Container
 
     Create_SVG_Container(): Record<string, number>
     {
-        console.log("checking scree",Check_Screen_Size())
         return Check_Screen_Size()
     }
 
@@ -41,7 +40,7 @@ export class Page_Container
         }
     }
 
-    Create_SVG_Graph(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
+    Create_SVG_Graph_Container(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
     {
 
         return d3.select("svg")
