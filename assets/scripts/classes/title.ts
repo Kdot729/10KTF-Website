@@ -6,8 +6,7 @@ export class Titles
 
     constructor()
     {
-        this["Page_Container"] = new Page_Container()   
-        console.table(this["Page_Container"])
+        this["Page_Container"] = new Page_Container();   
     }
 
     Create_X_Axis_Title(): void

@@ -1,5 +1,10 @@
+import * as type_casting from"../type_casting/type"
+import * as d3 from 'd3';
+
 class Graph_Data
 {
+    protected Key_for_X_Axis: string;
+    protected Key_for_Y_Axis: string;
     readonly Data: any;
     protected Maximum_Value: number | string;
 
