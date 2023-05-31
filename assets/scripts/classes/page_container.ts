@@ -9,19 +9,18 @@ export class Page_Container
     public readonly Graph_Container: Record<string, number>;
     public readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     
-    constructor()
-    {
-   
-        this["SVG_Container"] = this.Create_SVG_Container();
-        this["Graph_Container"] = this.Create_Graph_Container();
-        this["svg"] = this.Create_SVG_Graph_Container();
-        // Page_Container.Create_Graph_Container();
-        console.log(this["SVG_Container"])
-    }
     static Create_Margin_Container(): Record<string, number>
     {
         return { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
     }
+
+    constructor()
+    {
+        this["SVG_Container"] = this.Create_SVG_Container();
+        this["Graph_Container"] = this.Create_Graph_Container();
+        this["svg"] = this.Create_SVG_Graph_Container();
+    }
+
 
     Create_SVG_Container(): Record<string, number>
     {
@@ -33,11 +32,10 @@ export class Page_Container
         let Subtracted_Horizontal_Margin = Page_Container["Margin_Dictionary"]["Left"] - Page_Container["Margin_Dictionary"]["Right"]
         let Subtracted_Vertical_Margin = Page_Container["Margin_Dictionary"]["Top"] - Page_Container["Margin_Dictionary"]["Bottom"]
 
-
         return {
             "Width": this["SVG_Container"]["Width"] - Subtracted_Horizontal_Margin,
             "Height": this["SVG_Container"]["Height"] - Subtracted_Vertical_Margin
-        }
+                }
     }
 
     Create_SVG_Graph_Container(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
