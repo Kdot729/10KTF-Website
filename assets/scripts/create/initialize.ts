@@ -11,9 +11,11 @@ import {Titles} from "../classes/title"
 function Initialize_Graph(): void
 {
 
-    Url.Split_Url()
-    // Determine_Graph()
-    console.table(new Page_Container())
+
+    let Testing_Graph = new Titles()
+    Testing_Graph.Create_X_Axis_Title();
+    Testing_Graph.Create_Y_Axis_Title();
+    Testing_Graph.Create_Graph_Title();
 }
 
 
