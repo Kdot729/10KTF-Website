@@ -19,6 +19,8 @@ export class Titles
                     .attr("class", "x-axis-title")
                     .attr("fill", "black")
                     .attr("x", this["Page_Container"]["Graph_Container"]["Width"] / 2)
+
+                    //Important "main" branch has "+45" and x axis fits on screen, instead of "-55" . Not sure why layout is different
                     .attr("y", this["Page_Container"]["Graph_Container"]["Height"] - 55)
                     .text("Date"); 
     }
@@ -41,7 +43,7 @@ export class Titles
         //Note "slice(1)" takes the rest of the word after the first letter
         let Graph_Title = Url["Stockroom_Item"].charAt(0).toUpperCase() + Url["Stockroom_Item"].slice(1)
 
-        // //Note Add title to graph
+        //Note Add title to graph
         this["Page_Container"]["svg"].append("text")
                     .attr("class", "graph-title")
                     .attr("x", this["Page_Container"]["Graph_Container"]["Width"] / 2)
