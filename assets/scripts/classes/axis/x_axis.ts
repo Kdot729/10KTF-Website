@@ -1,0 +1,99 @@
+import {Page_Container} from "../page_container";
+import * as d3 from 'd3';
+import {Graph_Data} from "../graph_data"
+abstract class X_Axis
+{    
+    X_Axis_Generator: any;
+    Number_of_Ticks_X: number;
+    X_Axis: d3.Axis<d3.AxisDomain>
+    Key_for_X_Axis: string;
+    readonly Page_Container: any;
+    Graph_Data
+
+    abstract Generate_Values_for_X_Axis(): void
+    abstract Generate_X_Axis(): void
+
+    constructor()
+    {
+        this["Page_Container"] = new Page_Container();
+        this["Graph_Data"] = new Graph_Data();
+        this.Number_of_Ticks_X = 20;   
+    }
+
+    Render_X_Axis(): void
+    {
+         //Note Create axes.
+         this["Page_Container"]["svg"].append('g')
+                    .attr('class', 'x-axis')
+
+                     //Note Position x-axis at the bottom of the graph
+                    .attr("transform", `translate(0, ${this["Page_Container"]["Graph_Container"]["Height"]})`)
+                    .call(this["X_Axis"]);
+    }
+
+
+}
+
+export class Basic_Scatter_X_Axis extends X_Axis
+{
+    constructor()
+    {
+        super();
+        this.Key_for_X_Axis = "Date";   
+    }
+    
+    Generate_Values_for_X_Axis(): void
+    {
+        this["X_Axis_Generator"] = d3.scaleTime()
+
+                    
+                    .domain([new Date("2021-10-08T00:00"), new Date()])
+
+                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
+                    .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95]);
+    }
+
+    //Note Scatter "Generate_X_Axis"
+    Generate_X_Axis(): void
+    {
+        console.log("in Generate_X_Axis")
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(this["Number_of_Ticks_X"])
+
+                            //Note "tickSize" is the "grid lines"
+                            //Important Use this if you want the "Y Grid" line
+                            // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
+
+                            //Note Get the "Month-Year"
+                            .tickFormat(d3.timeFormat('%b-%y'));
+
+    }
+}
+
+export class Monthly_Volume_Bar extends X_Axis
+{
+
+    constructor()
+    {
+        super();
+        this.Key_for_X_Axis = "Month Year";   
+    }
+
+    Generate_Values_for_X_Axis(): void
+    {
+        let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_X_Axis)
+        this["X_Axis_Generator"] = d3.scaleBand()
+        
+                                    // layout.Create_X_Values("Month Year")
+                                    .domain(X_Values)
+                                    .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
+                                    .padding(0.05);
+    }
+
+    // Note Bar "Generate_X_Axis"
+    Generate_X_Axis(): void
+    {
+        this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .ticks(20);          
+    }
+}

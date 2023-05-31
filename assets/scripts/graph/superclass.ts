@@ -10,13 +10,13 @@ export abstract class Base_Graph
 
 
 //     //Note "protected" means all subclasses can access the variable
-    protected Key_for_X_Axis: string;
+    // protected Key_for_X_Axis: string;
     protected Key_for_Y_Axis: string;
 
     protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
 
-    protected X_Axis: d3.Axis<d3.AxisDomain>
+    // protected X_Axis: d3.Axis<d3.AxisDomain>
     protected Y_Axis: d3.Axis<d3.AxisDomain>
 
 
