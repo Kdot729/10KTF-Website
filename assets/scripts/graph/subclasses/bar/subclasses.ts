@@ -18,37 +18,12 @@ export class Volume_Monthly_Class extends Base_Graph implements interface_castin
     constructor()
     {
         super();
-        this.Key_for_X_Axis = "Month Year";
-        this.Key_for_Y_Axis = "Total Month Sum";
+        // this.Key_for_X_Axis = "Month Year";
+        // this.Key_for_Y_Axis = "Total Month Sum";
         this.Number_of_Ticks_X = 20;
         // this.Data = this.Get_Data_from_Script_Tag;
     }
 
-
-    Generate_Values_for_Y_Axis(): void
-    {
-        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number /100)*100
-
-        this["Y_Axis_Generator"] = d3.scaleLinear()
-                    //Note Round the number to the nearest hundred
-                    .domain([0, Upper_Bound_of_Domain])
-                    .range([this["Graph_Container"]["Height"], 0]);
-    }
-
-
-    Generate_Y_Axis(): void
-    {
-        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
-                            .ticks(10)
-
-                            //Important Harded coding the "tickSize"
-                            //Note "tickSize" is the "grid lines"
-                            .tickSize(-2050);
-                            
-                            //Important this should remove the y tick line near the number but it's giving an error
-                            // .selectAll(".domain, .tickline")
-                            // .remove();
-    }
 
     Check_for_Colors(): void
     {

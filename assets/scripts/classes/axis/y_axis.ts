@@ -1,0 +1,102 @@
+import {Page_Container} from "../page_container";
+import * as d3 from 'd3';
+import {Graph_Data} from "../graph_data"
+
+abstract class Y_Axis
+{    
+    Y_Axis_Generator: any;
+    Number_of_Ticks_Y: number;
+    Y_Axis: d3.Axis<d3.AxisDomain>
+    Key_for_Y_Axis: string;
+    readonly Page_Container: any;
+    Graph_Data
+
+    abstract Generate_Values_for_Y_Axis(): void
+    abstract Generate_Y_Axis(): void
+
+    constructor()
+    {
+        this["Page_Container"] = new Page_Container();
+        this["Graph_Data"] = new Graph_Data();
+        this.Number_of_Ticks_Y = 20;   
+    }
+
+    Render_Y_Axis(): void
+    {
+        this["Page_Container"]["svg"].append('g')
+                    .attr('class', 'y-axis')
+                    // .attr("transform", `translate(20, 0)`)
+                    .call(this["Y_Axis"]);
+    }
+
+
+}
+
+export class Basic_Scatter_Y_Axis extends Y_Axis
+{
+    constructor()
+    {
+        super();
+        this.Key_for_Y_Axis = "ETH";
+    }
+
+    Generate_Values_for_Y_Axis(): void
+    {
+        let Upper_Bound_of_Domain = Math.ceil(this["Graph_Data"]["Maximum_Value"] as number + 5)
+
+        this["Y_Axis_Generator"] = d3.scaleLinear()
+                    .domain([0, Upper_Bound_of_Domain])
+                    .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
+    }
+
+    Generate_Y_Axis(): void
+    {
+        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+                            .ticks(10)
+
+                            //Important Harded coding the "tickSize"
+                            //Note "tickSize" is the "grid lines"
+                            .tickSize(-2050);
+
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
+    }
+}
+
+export class Monthly_Volume_Bar_Y_Axis extends Y_Axis
+{
+
+    constructor()
+    {
+        
+        super();
+        this.Key_for_Y_Axis = "Total Month Sum";
+    }
+
+    Generate_Values_for_Y_Axis(): void
+    {
+        let Upper_Bound_of_Domain = Math.ceil(this["Graph_Data"]["Maximum_Value"] as number /100)*100
+
+        this["Y_Axis_Generator"] = d3.scaleLinear()
+                    //Note Round the number to the nearest hundred
+                    .domain([0, Upper_Bound_of_Domain])
+                    .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
+    }
+
+
+    Generate_Y_Axis(): void
+    {
+        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+                            .ticks(10)
+
+                            //Important Harded coding the "tickSize"
+                            //Note "tickSize" is the "grid lines"
+                            .tickSize(-2050);
+                            
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
+    }
+    
+}

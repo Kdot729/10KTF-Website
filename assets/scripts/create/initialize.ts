@@ -6,6 +6,7 @@
 import { Url } from "../classes/url"
 import { Page_Container } from "../classes/page_container"
 import {Titles} from "../classes/title"
+import * as Factory from "../classes/factory"
 
 import {Basic_Scatter_X_Axis} from "../classes/axis/x_axis"
 
@@ -19,11 +20,22 @@ function Initialize_Graph(): void
     Testing_Graph.Create_Y_Axis_Title();
     Testing_Graph.Create_Graph_Title();
 
-    let Scatter = new Basic_Scatter_X_Axis();
-    Scatter.Generate_Values_for_X_Axis();
-    Scatter.Generate_X_Axis();
-    Scatter.Render_X_Axis();
+    Determine_Graph();
+
+
+
 }
 
+function Determine_Graph(): void
+{
+    if (Url.Graph_Specificity == "basic")
+    {
+        new Factory.Basic_Scatter()
+    }
+    else if (Url.Graph_Specificity == "volume")
+    {
+        new Factory.Montly_Volume_Bar()     
+    }
+}
 
 export {Initialize_Graph}

@@ -62,7 +62,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
 
                             //Note "tickSize" is the "grid lines"
                             //Important Use this if you want the "Y Grid" line
-                            // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
+                            .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
 
                             //Note Get the "Month-Year"
                             .tickFormat(d3.timeFormat('%b-%y'));
@@ -70,7 +70,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     }
 }
 
-export class Monthly_Volume_Bar extends X_Axis
+export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
 
     constructor()
@@ -84,6 +84,7 @@ export class Monthly_Volume_Bar extends X_Axis
         let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_X_Axis)
         this["X_Axis_Generator"] = d3.scaleBand()
         
+
                                     // layout.Create_X_Values("Month Year")
                                     .domain(X_Values)
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
@@ -94,6 +95,7 @@ export class Monthly_Volume_Bar extends X_Axis
     Generate_X_Axis(): void
     {
         this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+                            .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
                             .ticks(20);          
     }
 }
