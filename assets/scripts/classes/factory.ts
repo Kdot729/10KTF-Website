@@ -10,27 +10,27 @@ export class Graph_Builder
 
 
 
-        `${Graph_Object["X_Object"].Generate_Values_for_X_Axis()}`;
-        `${Graph_Object["X_Object"].Generate_X_Axis()}`;
-        `${Graph_Object["X_Object"].Render_X_Axis()}`;
+        `${Graph_Object["X_Axis_Object"].Generate_Values_for_X_Axis()}`;
+        `${Graph_Object["X_Axis_Object"].Generate_X_Axis()}`;
+        `${Graph_Object["X_Axis_Object"].Render_X_Axis()}`;
 
 
-        `${Graph_Object["Y_Object"].Generate_Values_for_Y_Axis()}`;
-        `${Graph_Object["Y_Object"].Generate_Y_Axis()}`;
-        `${Graph_Object["Y_Object"].Render_Y_Axis()}`;
+        `${Graph_Object["Y_Axis_Object"].Generate_Values_for_Y_Axis()}`;
+        `${Graph_Object["Y_Axis_Object"].Generate_Y_Axis()}`;
+        `${Graph_Object["Y_Axis_Object"].Render_Y_Axis()}`;
 
     }
 }
 
 export class Basic_Scatter
 {
-    X_Object: any;
-    Y_Object: any;
+    X_Axis_Object: any;
+    Y_Axis_Object: any;
 
     constructor()
     {
-        this["X_Object"] = new Basic_Scatter_X_Axis();
-        this["Y_Object"] = new Basic_Scatter_Y_Axis();
+        this["X_Axis_Object"] = new Basic_Scatter_X_Axis();
+        this["Y_Axis_Object"] = new Basic_Scatter_Y_Axis();
 
 
     }
