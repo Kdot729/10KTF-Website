@@ -2,7 +2,7 @@ import * as type_casting from"../type_casting/type"
 import * as d3 from 'd3';
 import * as $ from "jquery";
 
-export class Graph_Data
+abstract class Graph_Data
 {
     Key_for_X_Axis: string;
     Key_for_Y_Axis: string;
@@ -13,7 +13,7 @@ export class Graph_Data
     constructor() 
     {
         this["Data"] = this.Get_Data_from_Script_Tag;
-        this.Retrieve_Maximum_Value();
+
 
     }
 
@@ -34,8 +34,7 @@ export class Graph_Data
 
     Retrieve_Maximum_Value(): void
     {
-        this.Key_for_X_Axis = "Date"
-        this.Key_for_Y_Axis = "ETH"
+        console.log(this.Key_for_Y_Axis)
 
         if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
         {   
@@ -48,6 +47,28 @@ export class Graph_Data
             this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
             this["Maximum_Value"] = d3.max(this["Loop_Values"])
         }
-        console.log(this["Maximum_Value"])
+        console.log("Jax",this["Maximum_Value"])
+    }
+}
+
+export class Scatter_Graph_Data extends Graph_Data
+{
+    constructor()
+    {
+        super();
+        this.Key_for_X_Axis = "Date"
+        this.Key_for_Y_Axis = "ETH"
+        this.Retrieve_Maximum_Value();
+    }
+}
+
+export class Monthly_Volume_Graph_Data extends Graph_Data
+{
+    constructor()
+    {
+        super();
+        this.Key_for_X_Axis = "Month Year";
+        this.Key_for_Y_Axis = "Total Month Sum";
+        this.Retrieve_Maximum_Value();
     }
 }

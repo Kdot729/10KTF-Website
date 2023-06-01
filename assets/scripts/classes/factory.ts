@@ -20,7 +20,7 @@ export class Graph_Builder
         // `${Graph_Object["Y_Axis_Object"].Render_Y_Axis()}`;
 
 
-        // `${Graph_Object["Coordinates"].Plot_Coordinates()}`;
+        `${Graph_Object["Coordinates"].Plot_Coordinates()}`;
 
     }
 }
@@ -33,10 +33,10 @@ export class Basic_Scatter
     Y_Axis_Object: any;
     constructor()
     {
-        this.X_Axis_Object = new Basic_Scatter_X_Axis();
+        // this.X_Axis_Object = new Basic_Scatter_X_Axis();
 
-        this.Y_Axis_Object = new Basic_Scatter_Y_Axis();
-        // this["Coordinates"] = new Basic_Scatter_Coordinates();
+        // this.Y_Axis_Object = new Basic_Scatter_Y_Axis();
+        this["Coordinates"] = new Basic_Scatter_Coordinates();
 
 
     }

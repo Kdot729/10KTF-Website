@@ -17,7 +17,7 @@ export class Basic_Scatter_Coordinates
     {
         this["X_Axis"] =  new X_Axis.Basic_Scatter_X_Axis();
         this["Y_Axis"] = new Y_Axis.Basic_Scatter_Y_Axis();
-        this["Graph_Data"] = new Graph_Data.Graph_Data();
+        this["Graph_Data"] = new Graph_Data.Scatter_Graph_Data();
         this["Page_Container"] = new Page_Container();
 
         
@@ -36,7 +36,7 @@ export class Basic_Scatter_Coordinates
         
         let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): number => Array_Index[this["Y_Axis"]["Key_for_Y_Axis"]] as number;
 
-        console.log(this["Y_Axis"]["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index)))
+
         return this["Y_Axis"]["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
 
     }   
@@ -84,7 +84,7 @@ export class Monthly_Volume_Bar_Coordinates
     {
         this["X_Axis"] =  new X_Axis.Monthly_Volume_Bar_X_Axis();
         this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
-        this["Graph_Data"] = new Graph_Data.Graph_Data();
+        this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
         this["Page_Container"] = new Page_Container();
         this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
 
@@ -111,6 +111,7 @@ export class Monthly_Volume_Bar_Coordinates
                                                     //Note Need to cast it to "unknonw" then "interface_casting.Monthly_Volume". Doing this won't cause an error
                                                     let data = row["data"] as unknown as interface_casting.Monthly_Volume
 
+                                                    console.table(data)
                                                     // let date = data["Month Year"];
 
                                                     
@@ -130,12 +131,13 @@ export class Monthly_Volume_Bar_Coordinates
                                             // console.table(row)
                                             // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
                                             return this["Y_Axis"]["Y_Axis_Generator"](row[0]) - this["Y_Axis"]["Y_Axis_Generator"](row[1]); 
-                                            }
-        //Note Create Bar
+                                            }   
+
+    //     //Note Create Bar
         this["Page_Container"]["svg"].append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
-                    .data(this["Graph_Color_Coordinates"].stackedData)
+                    .data(this["Graph_Color_Coordinates"].Stack_Data())
                     .enter()
                     .append("g")
 

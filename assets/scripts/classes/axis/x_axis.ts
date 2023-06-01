@@ -1,6 +1,6 @@
 import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
-import {Graph_Data} from "../graph_data"
+import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
 abstract class X_Axis
 {    
     X_Axis_Generator: any;
@@ -16,7 +16,7 @@ abstract class X_Axis
     constructor()
     {
         this["Page_Container"] = new Page_Container();
-        this["Graph_Data"] = new Graph_Data();
+        // this["Graph_Data"] = new Graph_Data();
         this.Number_of_Ticks_X = 15;   
     }
 
@@ -39,6 +39,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     constructor()
     {
         super();
+        this["Graph_Data"] = new Scatter_Graph_Data();
         this.Key_for_X_Axis = "Date";
         this.Generate_Values_for_X_Axis();
         this.Generate_X_Axis();
@@ -79,6 +80,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     constructor()
     {
         super();
+        this["Graph_Data"] = new Monthly_Volume_Graph_Data();
         this.Key_for_X_Axis = "Month Year";   
         this.Generate_Values_for_X_Axis();
         this.Generate_X_Axis();
@@ -95,6 +97,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
                                     .domain(this["Graph_Data"]["Loop_Values"])
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
+        // console.table(this["X_Axis_Generator"].domain())
     }
 
     // Note Bar "Generate_X_Axis"

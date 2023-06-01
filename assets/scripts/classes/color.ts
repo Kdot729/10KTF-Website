@@ -11,7 +11,10 @@ export class Graph_Color_Coordinates
 
     constructor()
     {
-        this["Graph_Data"] = new Graph_Data.Graph_Data();
+        this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
+        this.Check_for_Colors();
+        this.Create_Color_Palette();
+
 
     }
     Check_for_Colors(): void
@@ -19,7 +22,7 @@ export class Graph_Color_Coordinates
         this.Group_Color = this.Create_Color_Palette();
 
         //Note Stacking the data
-        this.stackedData = this.Stack_Data(this.Group_Color, this["Graph_Data"]["Data"]);
+        this.stackedData = this.Stack_Data();
     }
 
     Create_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
@@ -31,10 +34,10 @@ export class Graph_Color_Coordinates
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
-    Stack_Data(Group_Color: d3.ScaleOrdinal<string, unknown, never>, Bar_Data: any): any
+    Stack_Data(): any
     {
 
         return d3.stack()
-                    .keys(Group_Color.domain())(Bar_Data);
+                    .keys(this.Group_Color.domain())(this["Graph_Data"]["Data"]);
     }
 }
