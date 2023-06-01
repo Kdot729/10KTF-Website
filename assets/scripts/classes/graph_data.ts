@@ -4,16 +4,17 @@ import * as $ from "jquery";
 
 export class Graph_Data
 {
-    protected Key_for_X_Axis: string;
-    protected Key_for_Y_Axis: string;
+    Key_for_X_Axis: string;
+    Key_for_Y_Axis: string;
     readonly Data: any;
-    protected Maximum_Value: number | string;
+    Maximum_Value: number | string;
     Loop_Values: any;
 
     constructor() 
     {
         this["Data"] = this.Get_Data_from_Script_Tag;
-        this["Loop_Values"] = this.Loop_Through_Values<string>(this.Key_for_X_Axis);
+        this.Retrieve_Maximum_Value();
+
     }
 
     get Get_Data_from_Script_Tag(): any
@@ -28,20 +29,25 @@ export class Graph_Data
     {
 
         this["Loop_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
+        // console.table(this["Loop_Values"])
     }
 
     Retrieve_Maximum_Value(): void
     {
+        this.Key_for_X_Axis = "Date"
+        this.Key_for_Y_Axis = "ETH"
 
         if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
         {   
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_X_Axis as string)
-            this["Maximum_Value"] = d3.max(Array_of_Values)
+
+            this.Loop_Through_Values<number>(this.Key_for_X_Axis as string)
+            this["Maximum_Value"] = d3.max(this["Loop_Values"])
         }
         else if (typeof this["Data"][0][this.Key_for_Y_Axis] === "number")
         {
-            let Array_of_Values = this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
-            this["Maximum_Value"] = d3.max(Array_of_Values)
+            this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
+            this["Maximum_Value"] = d3.max(this["Loop_Values"])
         }
+        console.log(this["Maximum_Value"])
     }
 }

@@ -18,10 +18,8 @@ abstract class Y_Axis
     {
         this["Page_Container"] = new Page_Container();
         this["Graph_Data"] = new Graph_Data();
+
         this.Number_of_Ticks_Y = 20;   
-        this.Generate_Values_for_Y_Axis();
-        this.Generate_Y_Axis();
-        this.Render_Y_Axis();
     }
 
     Render_Y_Axis(): void
@@ -41,6 +39,9 @@ export class Basic_Scatter_Y_Axis extends Y_Axis
     {
         super();
         this.Key_for_Y_Axis = "ETH";
+        this.Generate_Values_for_Y_Axis();
+        this.Generate_Y_Axis();
+        this.Render_Y_Axis();
     }
 
     Generate_Values_for_Y_Axis(): void
@@ -50,6 +51,8 @@ export class Basic_Scatter_Y_Axis extends Y_Axis
         this["Y_Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Upper_Bound_of_Domain])
                     .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
+
+        // console.log( this["Y_Axis_Generator"].domain())
     }
 
     Generate_Y_Axis(): void
@@ -64,6 +67,7 @@ export class Basic_Scatter_Y_Axis extends Y_Axis
                             //Important this should remove the y tick line near the number but it's giving an error
                             // .selectAll(".domain, .tickline")
                             // .remove();
+
     }
 }
 
@@ -75,9 +79,6 @@ export class Monthly_Volume_Bar_Y_Axis extends Y_Axis
         
         super();
         this.Key_for_Y_Axis = "Total Month Sum";
-        this.Generate_Values_for_Y_Axis();
-        this.Generate_Y_Axis();
-        this.Render_Y_Axis();
     }
 
     Generate_Values_for_Y_Axis(): void
