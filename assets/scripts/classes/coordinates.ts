@@ -4,8 +4,9 @@ import * as type_casting from "../type_casting/type"
 import * as X_Axis from "./axis/x_axis"
 import * as Y_Axis from "./axis/y_axis"
 import * as Graph_Data from "./graph_data"
-import { Page_Container } from "./page_container"
-class Basic_Scatter_Coordinates
+import {Page_Container} from "./page_container"
+import {Graph_Color_Coordinates} from "./color"
+export class Basic_Scatter_Coordinates
 {
     X_Axis: any;
     Y_Axis: any;
@@ -18,11 +19,14 @@ class Basic_Scatter_Coordinates
         this["Y_Axis"] = new Y_Axis.Basic_Scatter_Y_Axis();
         this["Graph_Data"] = new Graph_Data.Graph_Data();
         this["Page_Container"] = new Page_Container();
+
+        
     }
 
     Create_X_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
-
+        console.table(this["X_Axis"]["X_Axis_Generator"])
+ 
         let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_X_Axis"]])
 
         return this["X_Axis"]["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
@@ -67,13 +71,14 @@ class Basic_Scatter_Coordinates
 //Organization -------------------
 
 
-class Monthly_Volume_Bar_Coordinates
+export class Monthly_Volume_Bar_Coordinates
 {
 
     X_Axis: any;
     Y_Axis: any;
     Graph_Data: any;
     Page_Container: any;
+    Graph_Color_Coordinates: any;
 
     constructor()
     {
@@ -81,6 +86,8 @@ class Monthly_Volume_Bar_Coordinates
         this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
         this["Graph_Data"] = new Graph_Data.Graph_Data();
         this["Page_Container"] = new Page_Container();
+        this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
+
     }
 
     Plot_Coordinates(): void
@@ -91,7 +98,7 @@ class Monthly_Volume_Bar_Coordinates
         //Note The keys for "color" are "1, 2, 3, 4, key ,index"
         let Arrow_Function_for_Fill = (color: Record<string, string>): type_casting.Hex_Color => 
                                         { 
-                                            return this.Group_Color(color["key"]) as type_casting.Hex_Color; 
+                                            return this["Graph_Color_Coordinates"].Group_Color(color["key"]) as type_casting.Hex_Color; 
                                         }
 
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
@@ -128,7 +135,7 @@ class Monthly_Volume_Bar_Coordinates
         this["Page_Container"]["svg"].append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
-                    .data(this.stackedData)
+                    .data(this["Graph_Color_Coordinates"].stackedData)
                     .enter()
                     .append("g")
 

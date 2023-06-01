@@ -2,7 +2,7 @@ import {Page_Container} from "./page_container";
 import { Url } from "./url"
 export class Titles
 {
-    readonly Page_Container: any
+    readonly Page_Container: any;
 
     constructor()
     {
@@ -12,7 +12,6 @@ export class Titles
     Create_X_Axis_Title(): void
     {
 
-    console.log(this["Page_Container"]["Graph_Container"]["Height"])
     //Note Add x-axis title
         this["Page_Container"]["svg"].append("text")
                     .attr("class", "x-axis-title")

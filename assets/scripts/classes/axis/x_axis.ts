@@ -8,7 +8,7 @@ abstract class X_Axis
     X_Axis: d3.Axis<d3.AxisDomain>
     Key_for_X_Axis: string;
     readonly Page_Container: any;
-    Graph_Data
+    Graph_Data: any;
 
     abstract Generate_Values_for_X_Axis(): void
     abstract Generate_X_Axis(): void
@@ -39,7 +39,10 @@ export class Basic_Scatter_X_Axis extends X_Axis
     constructor()
     {
         super();
-        this.Key_for_X_Axis = "Date";   
+        this.Key_for_X_Axis = "Date";
+        this.Generate_Values_for_X_Axis();
+        this.Generate_X_Axis();
+        this.Render_X_Axis();
     }
     
     Generate_Values_for_X_Axis(): void
@@ -51,12 +54,12 @@ export class Basic_Scatter_X_Axis extends X_Axis
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95]);
+        // console.table(this["X_Axis_Generator"])
     }
 
     //Note Scatter "Generate_X_Axis"
     Generate_X_Axis(): void
     {
-        console.log("in Generate_X_Axis")
         this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
                             .ticks(this["Number_of_Ticks_X"])
 
@@ -77,16 +80,19 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     {
         super();
         this.Key_for_X_Axis = "Month Year";   
+        this.Generate_Values_for_X_Axis();
+        this.Generate_X_Axis();
+        this.Render_X_Axis();
     }
 
     Generate_Values_for_X_Axis(): void
     {
-        let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_X_Axis)
+        // let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_X_Axis)
         this["X_Axis_Generator"] = d3.scaleBand()
         
 
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(X_Values)
+                                    .domain(this["Graph_Data"]["Loop_Values"])
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
     }

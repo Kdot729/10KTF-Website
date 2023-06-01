@@ -8,10 +8,12 @@ export class Graph_Data
     protected Key_for_Y_Axis: string;
     readonly Data: any;
     protected Maximum_Value: number | string;
+    Loop_Values: any;
 
     constructor() 
     {
-        this.Data = this.Get_Data_from_Script_Tag;
+        this["Data"] = this.Get_Data_from_Script_Tag;
+        this["Loop_Values"] = this.Loop_Through_Values<string>(this.Key_for_X_Axis);
     }
 
     get Get_Data_from_Script_Tag(): any
@@ -22,10 +24,10 @@ export class Graph_Data
 
     }
 
-    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): Return_Type[]
+    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
-        return this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
+        this["Loop_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
     Retrieve_Maximum_Value(): void

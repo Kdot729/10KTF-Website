@@ -9,7 +9,7 @@ abstract class Y_Axis
     Y_Axis: d3.Axis<d3.AxisDomain>
     Key_for_Y_Axis: string;
     readonly Page_Container: any;
-    Graph_Data
+    Graph_Data: any;
 
     abstract Generate_Values_for_Y_Axis(): void
     abstract Generate_Y_Axis(): void
@@ -19,6 +19,9 @@ abstract class Y_Axis
         this["Page_Container"] = new Page_Container();
         this["Graph_Data"] = new Graph_Data();
         this.Number_of_Ticks_Y = 20;   
+        this.Generate_Values_for_Y_Axis();
+        this.Generate_Y_Axis();
+        this.Render_Y_Axis();
     }
 
     Render_Y_Axis(): void
@@ -72,6 +75,9 @@ export class Monthly_Volume_Bar_Y_Axis extends Y_Axis
         
         super();
         this.Key_for_Y_Axis = "Total Month Sum";
+        this.Generate_Values_for_Y_Axis();
+        this.Generate_Y_Axis();
+        this.Render_Y_Axis();
     }
 
     Generate_Values_for_Y_Axis(): void
