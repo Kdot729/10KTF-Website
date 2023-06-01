@@ -29,12 +29,10 @@ abstract class Graph_Data
     {
 
         this["Loop_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
-        // console.table(this["Loop_Values"])
     }
 
     Retrieve_Maximum_Value(): void
     {
-        console.log(this.Key_for_Y_Axis)
 
         if (typeof this["Data"][0][this.Key_for_X_Axis] === "number")
         {   
@@ -47,7 +45,6 @@ abstract class Graph_Data
             this.Loop_Through_Values<number>(this.Key_for_Y_Axis as string)
             this["Maximum_Value"] = d3.max(this["Loop_Values"])
         }
-        console.log("Jax",this["Maximum_Value"])
     }
 }
 

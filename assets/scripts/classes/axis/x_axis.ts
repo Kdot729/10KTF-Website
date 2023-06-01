@@ -55,7 +55,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95]);
-        // console.table(this["X_Axis_Generator"])
+   
     }
 
     //Note Scatter "Generate_X_Axis"
@@ -97,7 +97,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
                                     .domain(this["Graph_Data"]["Loop_Values"])
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
-        // console.table(this["X_Axis_Generator"].domain())
+
     }
 
     // Note Bar "Generate_X_Axis"

@@ -103,17 +103,9 @@ export class Monthly_Volume_Bar_Coordinates
 
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
                                                 { 
-                                                    // console.log(Object.keys(row))
-                                                    // console.log(row)
-                                                    // console.log(row["0"])
-                                                    // console.log(row["data"][0])
                                                     
                                                     //Note Need to cast it to "unknonw" then "interface_casting.Monthly_Volume". Doing this won't cause an error
                                                     let data = row["data"] as unknown as interface_casting.Monthly_Volume
-
-                                                    console.table(data)
-                                                    // let date = data["Month Year"];
-
                                                     
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                                                     return this["X_Axis"]["X_Axis_Generator"](data["Month Year"]); 
@@ -121,15 +113,13 @@ export class Monthly_Volume_Bar_Coordinates
 
         let Arrow_Function_for_Y_Coordinate = (row: any): number => 
                                                 { 
-                                                    // console.table(row["1"])
-                                                    // console.table(row[1])
+
                                                     return this["Y_Axis"]["Y_Axis_Generator"](row[1]); 
                                                 }
 
         let Arrow_Function_for_Height = (row: any): number => 
                                             {
-                                            // console.table(row)
-                                            // console.table(Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]))
+
                                             return this["Y_Axis"]["Y_Axis_Generator"](row[0]) - this["Y_Axis"]["Y_Axis_Generator"](row[1]); 
                                             }   
 
@@ -148,8 +138,7 @@ export class Monthly_Volume_Bar_Coordinates
                     // enter a second time = loop subgroup per subgroup to add all rectangles
                     .data((row: Record<string, string>[]): Record<string, string>[] => 
                         { 
-                            // console.log(row)
-                            // console.log(Object.keys(row))
+
                             return row; 
                         })
                     .enter()

@@ -31,7 +31,6 @@ export class Page_Container
     {
         let Subtracted_Horizontal_Margin: number = Page_Container["Margin_Dictionary"]["Left"] - Page_Container["Margin_Dictionary"]["Right"]
         let Subtracted_Vertical_Margin: number = Page_Container["Margin_Dictionary"]["Top"] - Page_Container["Margin_Dictionary"]["Bottom"]
-
         return {
             "Width": this["SVG_Container"]["Width"] - Subtracted_Horizontal_Margin,
             "Height": this["SVG_Container"]["Height"] - Subtracted_Vertical_Margin
