@@ -70,5 +70,6 @@ export class Monthly_Volume_Graph_Data extends Graph_Data
         this.Key_for_X_Axis = "Month Year";
         this.Key_for_Y_Axis = "Total Month Sum";
         this.Retrieve_Maximum_Value();
+        this.Loop_Through_Values<string>(this.Key_for_X_Axis);
     }
 }
