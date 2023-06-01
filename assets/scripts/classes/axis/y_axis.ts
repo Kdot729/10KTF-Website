@@ -19,7 +19,7 @@ abstract class Y_Axis
         this["Page_Container"] = new Page_Container();
         this["Graph_Data"] = new Graph_Data();
 
-        this.Number_of_Ticks_Y = 20;   
+        this.Number_of_Ticks_Y = 15;   
     }
 
     Render_Y_Axis(): void

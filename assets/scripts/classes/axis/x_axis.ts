@@ -17,7 +17,7 @@ abstract class X_Axis
     {
         this["Page_Container"] = new Page_Container();
         this["Graph_Data"] = new Graph_Data();
-        this.Number_of_Ticks_X = 20;   
+        this.Number_of_Ticks_X = 15;   
     }
 
     Render_X_Axis(): void

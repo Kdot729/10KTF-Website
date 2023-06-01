@@ -15,7 +15,7 @@ export class Titles
     //Note Add x-axis title
         this["Page_Container"]["svg"].append("text")
                     .attr("class", "x-axis-title")
-                    .attr("fill", "black")
+                    // .attr("fill", "black")
                     .attr("x", this["Page_Container"]["Graph_Container"]["Width"] / 2)
 
                     //Important "main" branch has "+45" and x axis fits on screen, instead of "-55" . Not sure why layout is different
@@ -28,7 +28,7 @@ export class Titles
         //Note Add y-axis title
         this["Page_Container"]["svg"].append("text")
                     .attr("class", "y-axis-title")
-                    .attr("fill", "black")
+                    // .attr("fill", "black")
                     .text("ETH")
 
                     //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
