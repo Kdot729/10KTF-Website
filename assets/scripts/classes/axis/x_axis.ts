@@ -27,7 +27,7 @@ abstract class X_Axis
                     .attr('class', 'x-axis')
 
                      //Note Position x-axis at the bottom of the graph
-                    .attr("transform", `translate(0, ${this["Page_Container"]["Graph_Container"]["Height"]  - 90})`)
+                    .attr("transform", `translate(0, ${this["Page_Container"]["Graph_Container"]["Height"]})`)
                     .call(this["X_Axis"]);
     }
 

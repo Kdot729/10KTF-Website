@@ -19,7 +19,7 @@ export class Titles
                     .attr("x", this["Page_Container"]["Graph_Container"]["Width"] / 2)
 
                     //Important "main" branch has "+45" and x axis fits on screen, instead of "-55" . Not sure why layout is different
-                    .attr("y", this["Page_Container"]["Graph_Container"]["Height"] - 55)
+                    .attr("y", this["Page_Container"]["Graph_Container"]["Height"] + 45)
                     .text("Date"); 
     }
 
