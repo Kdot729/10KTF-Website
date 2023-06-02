@@ -55,6 +55,7 @@ export class Data_for_Basic_Scatter extends Graph_Data
         super();
         this.Key_to_Loop_X_Axis = "Date"
         this.Key_to_Loop_Y_Axis = "ETH"
+        
         this.Retrieve_Maximum_Value();
     }
 }
@@ -66,6 +67,7 @@ export class Data_for_Monthly_Volume extends Graph_Data
         super();
         this.Key_to_Loop_X_Axis = "Month Year";
         this.Key_to_Loop_Y_Axis = "Total Month Sum";
+
         this.Retrieve_Maximum_Value();
         this.Loop_Through_Values<string>(this.Key_to_Loop_X_Axis);
     }

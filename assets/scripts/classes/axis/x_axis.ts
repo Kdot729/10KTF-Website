@@ -17,7 +17,6 @@ abstract class X_Axis implements Setup_Axis
     constructor()
     {
         this["Page_Container"] = new Page_Container();
-        // this["Graph_Data"] = new Graph_Data();
   
     }
 
@@ -41,13 +40,15 @@ abstract class X_Axis implements Setup_Axis
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
-    Key_to_Loop_Axis = "Date";
+
     Data: Data_Format_of_Basic_Scatter;
 
     constructor()
     {
         super();
         this["Data"] = new Data_for_Basic_Scatter()["Data"];
+        this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_X_Axis"];
+
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -84,7 +85,6 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
-    Key_to_Loop_Axis = "Month Year";
     Data: Data_Format_of_Monthly_Volume;
     Values: [];
 
@@ -92,7 +92,8 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     {
         super();
         this["Data"] = new Data_for_Monthly_Volume()["Data"];
-        this["Values"] = new Data_for_Monthly_Volume()["Loop_Values"]
+        this["Values"] = new Data_for_Monthly_Volume()["Loop_Values"];
+        this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume()["Key_to_Loop_X_Axis"];
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
