@@ -13,9 +13,6 @@ abstract class X_Axis implements Setup_Axis
     readonly Page_Container: any;
     Graph_Data: any;
 
-    abstract Generate_Values_for_Axis(): void
-    abstract Generate_Axis(): void
-
     constructor()
     {
         this["Page_Container"] = new Page_Container();
@@ -23,6 +20,9 @@ abstract class X_Axis implements Setup_Axis
   
     }
 
+    abstract Generate_Values_for_Axis(): void
+    abstract Generate_Axis(): void
+    
     Render_Axis(): void
     {
          //Note Create axes.
