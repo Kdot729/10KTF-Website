@@ -34,7 +34,6 @@ export class Page_Container
         
         let Graph_Width: number = this["SVG_Container"]["Width"] - Subtracted_Horizontal_Margin
         let Graph_Height: number = this["SVG_Container"]["Height"] - Added_Vertical_Margin
-        console.log(Graph_Width)
 
         return {
             "Width": Graph_Width,

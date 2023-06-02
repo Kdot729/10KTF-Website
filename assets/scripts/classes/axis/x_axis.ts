@@ -45,6 +45,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     constructor()
     {
         super();
+        console.log(new Data_for_Basic_Scatter())
         this["Data"] = new Data_for_Basic_Scatter()["Data"];
         this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_X_Axis"];
 

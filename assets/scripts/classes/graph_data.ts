@@ -12,12 +12,12 @@ abstract class Graph_Data
 
     constructor() 
     {
-        this["Data"] = this.Get_Data_from_Script_Tag;
+        this["Data"] = Graph_Data.Get_Data_from_Script_Tag;
 
 
     }
 
-    get Get_Data_from_Script_Tag(): any
+    static get Get_Data_from_Script_Tag(): any
     {
 
     //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
