@@ -1,6 +1,8 @@
 import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
 import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
+import {Setup_Axis} from "../../type_casting/graph_interfaces"
+import {Axis_Generator_Type} from "../../type_casting/type"
 abstract class X_Axis
 {    
     X_Axis_Generator: any;
