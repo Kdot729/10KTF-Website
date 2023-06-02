@@ -48,7 +48,7 @@ abstract class Graph_Data
     }
 }
 
-export class Scatter_Graph_Data extends Graph_Data
+export class Data_for_Basic_Scatter extends Graph_Data
 {
     constructor()
     {
@@ -59,7 +59,7 @@ export class Scatter_Graph_Data extends Graph_Data
     }
 }
 
-export class Monthly_Volume_Graph_Data extends Graph_Data
+export class Data_for_Monthly_Volume extends Graph_Data
 {
     constructor()
     {

@@ -1,6 +1,6 @@
 import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
-import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
+import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../graph_data"
 import {Setup_Axis} from "../../type_casting/graph_interfaces"
 import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
 import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../type_casting/interface"
@@ -47,7 +47,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     constructor()
     {
         super();
-        this["Data"] = new Scatter_Graph_Data()["Data"];
+        this["Data"] = new Data_for_Basic_Scatter()["Data"];
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -91,8 +91,8 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     constructor()
     {
         super();
-        this["Data"] = new Monthly_Volume_Graph_Data()["Data"];
-        this["Values"] = new Monthly_Volume_Graph_Data()["Loop_Values"]
+        this["Data"] = new Data_for_Monthly_Volume()["Data"];
+        this["Values"] = new Data_for_Monthly_Volume()["Loop_Values"]
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis();

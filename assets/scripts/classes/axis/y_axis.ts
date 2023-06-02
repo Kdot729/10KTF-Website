@@ -1,6 +1,6 @@
 import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
-import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
+import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../graph_data"
 
 abstract class Y_Axis
 {    
@@ -39,7 +39,7 @@ export class Basic_Scatter_Y_Axis extends Y_Axis
     {
         super();
         this.Key_for_Y_Axis = "ETH";
-        this["Graph_Data"] = new Scatter_Graph_Data();
+        this["Graph_Data"] = new Data_for_Basic_Scatter();
         this.Generate_Values_for_Y_Axis();
         this.Generate_Y_Axis();
         this.Render_Y_Axis();
@@ -79,7 +79,7 @@ export class Monthly_Volume_Bar_Y_Axis extends Y_Axis
     {
         
         super();
-        this["Graph_Data"] = new Monthly_Volume_Graph_Data();
+        this["Graph_Data"] = new Data_for_Monthly_Volume();
         this.Key_for_Y_Axis = "Total Month Sum";
         this.Generate_Values_for_Y_Axis();
         this.Generate_Y_Axis();

@@ -11,7 +11,7 @@ export class Graph_Color_Coordinates
 
     constructor()
     {
-        this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
+        this["Graph_Data"] = new Graph_Data.Data_for_Monthly_Volume();
         this.Check_for_Colors();
         this.Create_Color_Palette();
 
