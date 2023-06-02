@@ -35,6 +35,8 @@ abstract class X_Axis implements Setup_Axis
     }
 
 
+
+
 }
 
 export class X_Axis_of_Basic_Scatter extends X_Axis

@@ -25,6 +25,17 @@ abstract class Graph_Data
 
     }
 
+    get Get_Key_to_Loop_X_Axis() 
+    {
+        return this["Key_to_Loop_X_Axis"];
+    }
+
+    get Get_Key_to_Loop_Y_Axis() 
+    {
+        return this["Key_to_Loop_Y_Axis"];
+    }
+
+
     Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
@@ -58,6 +69,7 @@ export class Data_for_Basic_Scatter extends Graph_Data
 
         this.Retrieve_Maximum_Value();
     }
+
 }
 
 export class Data_for_Monthly_Volume extends Graph_Data
