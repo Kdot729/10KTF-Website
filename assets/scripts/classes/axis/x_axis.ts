@@ -2,7 +2,8 @@ import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
 import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
 import {Setup_Axis} from "../../type_casting/graph_interfaces"
-import {Axis_Generator_Type} from "../../type_casting/type"
+import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
+import {Basic_Scatter, Monthly_Volume} from "../../type_casting/interface"
 abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
@@ -11,7 +12,7 @@ abstract class X_Axis implements Setup_Axis
     Number_of_Ticks: number = 15;
 
     readonly Page_Container: any;
-    Graph_Data: any;
+    Graph_Data: Data_Type;
 
     constructor()
     {
@@ -41,11 +42,12 @@ export class Basic_Scatter_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
     Key_for_Axis = "Date";
+    Data: Basic_Scatter;
 
     constructor()
     {
         super();
-        this["Graph_Data"] = new Scatter_Graph_Data();
+        this["Data"] = new Scatter_Graph_Data()["Data"];
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -82,12 +84,16 @@ export class Basic_Scatter_X_Axis extends X_Axis
 export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
-    Key_for_Axis = "Month Year";   
+    Key_for_Axis = "Month Year";
+    Data: Monthly_Volume;
+    Values: [];
 
     constructor()
     {
         super();
-        this["Graph_Data"] = new Monthly_Volume_Graph_Data();
+        this["Data"] = new Monthly_Volume_Graph_Data()["Data"];
+        this["Values"] = new Monthly_Volume_Graph_Data()["Loop_Values"]
+
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -100,7 +106,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
         
 
                                     // layout.Create_X_Values("Month Year")
-                                    .domain(this["Graph_Data"]["Loop_Values"])
+                                    .domain(this["Values"])
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
 

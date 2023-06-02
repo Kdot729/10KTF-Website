@@ -1,4 +1,4 @@
-import * as created_interface from "./interface";
+import * as interface_casting from "./interface";
 import * as d3 from 'd3';
 
 export type ETH = {"ETH": number };
@@ -14,6 +14,6 @@ export interface Y_Axis_is_Number {
 export type Axis_Generator_Type = d3.ScaleTime<number, number, never> | d3.ScaleBand<string> | d3.ScaleLinear<number, number, never>;
 
 
-export type Graph_Speficity = created_interface.Monthly_Volume | created_interface.Basic_Scatter
+export type Data_Type = interface_casting.Monthly_Volume | interface_casting.Basic_Scatter
 
 export type Hex_Color = `#${string}`;

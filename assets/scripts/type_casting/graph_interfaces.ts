@@ -16,6 +16,7 @@ export interface Setup_Axis
     Generated_Axis: d3.Axis<d3.AxisDomain>;
     Key_for_Axis: string;
     Number_of_Ticks: number;
+    Graph_Data: type_casting.Data_Type;
 
     Generate_Values_for_Axis(): void
     Generate_Axis(): void
