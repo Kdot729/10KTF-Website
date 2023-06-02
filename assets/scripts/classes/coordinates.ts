@@ -21,7 +21,7 @@ export class Basic_Scatter_Coordinates
 
     constructor()
     {
-        this["X_Axis"] =  new X_Axis.Basic_Scatter_X_Axis();
+        this["X_Axis"] =  new X_Axis.X_Axis_of_Basic_Scatter();
         this["Y_Axis"] = new Y_Axis.Basic_Scatter_Y_Axis();
         this["Graph_Data"] = new Graph_Data.Scatter_Graph_Data();
         this["svg"] = new Page_Container()["svg"];
@@ -88,7 +88,7 @@ export class Monthly_Volume_Bar_Coordinates
 
     constructor()
     {
-        this["X_Axis"] =  new X_Axis.Monthly_Volume_Bar_X_Axis();
+        this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
         this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
         // this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
         this["svg"] = new Page_Container()["svg"];

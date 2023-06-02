@@ -8,7 +8,7 @@ import { Page_Container } from "../classes/page_container"
 import {Titles} from "../classes/title"
 import * as Factory from "../classes/factory"
 
-import {Basic_Scatter_X_Axis} from "../classes/axis/x_axis"
+import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis"
 
 
 function Initialize_Graph(): void

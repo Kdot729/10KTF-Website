@@ -1,4 +1,4 @@
-import {Basic_Scatter_X_Axis, Monthly_Volume_Bar_X_Axis} from "../classes/axis/x_axis"
+import {X_Axis_of_Basic_Scatter, X_Axis_of_Monthly_Volume_Bar} from "../classes/axis/x_axis"
 import {Basic_Scatter_Y_Axis, Monthly_Volume_Bar_Y_Axis} from "../classes/axis/y_axis"
 import {Basic_Scatter_Coordinates, Monthly_Volume_Bar_Coordinates} from "../classes/coordinates"
 export class Graph_Builder
@@ -33,9 +33,7 @@ export class Basic_Scatter
     Y_Axis_Object: any;
     constructor()
     {
-        // this.X_Axis_Object = new Basic_Scatter_X_Axis();
 
-        // this.Y_Axis_Object = new Basic_Scatter_Y_Axis();
         this["Coordinates"] = new Basic_Scatter_Coordinates();
 
 
