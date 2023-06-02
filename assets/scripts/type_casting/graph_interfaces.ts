@@ -13,7 +13,7 @@ export interface Setup_Axis
 {
     Generate_Values_for_Axis(): void
     Generate_Axis(): void
-    // Axis_Generator: type_casting.Axis_Generator_Type;
+    Axis_Generator: type_casting.Axis_Generator_Type;
     Axis: d3.Axis<d3.AxisDomain>;
     Number_of_Ticks: number;
     Key_for_Axis: string;

@@ -34,7 +34,7 @@ export class Basic_Scatter_Coordinates
 
         let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_Axis"]])
 
-        return this["X_Axis"]["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
+        return this["X_Axis"]["Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
 
     Create_Y_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
@@ -114,7 +114,7 @@ export class Monthly_Volume_Bar_Coordinates
                                                     let data = row["data"] as unknown as interface_casting.Monthly_Volume
                                                     
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                                                    return this["X_Axis"]["X_Axis_Generator"](data["Month Year"]); 
+                                                    return this["X_Axis"]["Axis_Generator"](data["Month Year"]); 
                                                 }
 
         let Arrow_Function_for_Y_Coordinate = (row: any): number => 
@@ -154,7 +154,7 @@ export class Monthly_Volume_Bar_Coordinates
                         .attr("x", Arrow_Function_for_X_Coordinate)
                         .attr("y", Arrow_Function_for_Y_Coordinate)
                         .attr("height", Arrow_Function_for_Height)
-                        .attr("width", this["X_Axis"]["X_Axis_Generator"].bandwidth())
+                        .attr("width", this["X_Axis"]["Axis_Generator"].bandwidth())
 
     }
 }

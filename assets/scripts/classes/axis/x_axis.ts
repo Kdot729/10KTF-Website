@@ -5,7 +5,7 @@ import {Setup_Axis} from "../../type_casting/graph_interfaces"
 import {Axis_Generator_Type} from "../../type_casting/type"
 abstract class X_Axis implements Setup_Axis
 {    
-    X_Axis_Generator: any;
+    abstract Axis_Generator: Axis_Generator_Type;
     Number_of_Ticks: number;
     Axis: d3.Axis<d3.AxisDomain>
     Key_for_Axis: string;
@@ -38,6 +38,8 @@ abstract class X_Axis implements Setup_Axis
 
 export class Basic_Scatter_X_Axis extends X_Axis
 {
+    Axis_Generator: d3.ScaleTime<number, number, never>;
+
     constructor()
     {
         super();
@@ -50,7 +52,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     
     Generate_Values_for_Axis(): void
     {
-        this["X_Axis_Generator"] = d3.scaleTime()
+        this["Axis_Generator"] = d3.scaleTime()
 
                     
                     .domain([new Date("2021-10-08T00:00"), new Date()])
@@ -63,7 +65,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     //Note Scatter "Generate_X_Axis"
     Generate_Axis(): void
     {
-        this["Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+        this["Axis"] = d3.axisBottom(this["Axis_Generator"])
                             .ticks(this["Number_of_Ticks"])
 
                             //Note "tickSize" is the "grid lines"
@@ -78,7 +80,8 @@ export class Basic_Scatter_X_Axis extends X_Axis
 
 export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
-
+    Axis_Generator: d3.ScaleBand<string>;
+    
     constructor()
     {
         super();
@@ -92,7 +95,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     Generate_Values_for_Axis(): void
     {
         // let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_Axis)
-        this["X_Axis_Generator"] = d3.scaleBand()
+        this["Axis_Generator"] = d3.scaleBand()
         
 
                                     // layout.Create_X_Values("Month Year")
@@ -105,7 +108,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     // Note Bar "Generate_X_Axis"
     Generate_Axis(): void
     {
-        this["Axis"] = d3.axisBottom(this["X_Axis_Generator"])
+        this["Axis"] = d3.axisBottom(this["Axis_Generator"])
                             // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
                             .ticks(20);          
     }
