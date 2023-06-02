@@ -25,7 +25,7 @@ export class Graph_Builder
     }
 }
 
-export class Basic_Scatter
+export class Basic_Scatter_Graph
 {
 
     Coordinates: any;
@@ -40,7 +40,7 @@ export class Basic_Scatter
     }
 }
 
-export class Montly_Volume_Bar
+export class Montly_Volume_Bar_Graph
 {
     Coordinates: any;
 

@@ -6,7 +6,7 @@
 import { Url } from "../classes/url"
 import { Page_Container } from "../classes/page_container"
 import {Titles} from "../classes/title"
-import * as Factory from "../classes/factory"
+import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph} from "../classes/factory"
 
 import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis"
 
@@ -30,12 +30,14 @@ function Determine_Graph(): any
 {
     if (Url.Graph_Specificity == "basic")
     {
-        new Factory.Graph_Builder(new Factory.Basic_Scatter());
+        new Graph_Builder(new Basic_Scatter_Graph());
     }
     else if (Url.Graph_Specificity == "volume")
     {
-        new Factory.Graph_Builder(new Factory.Montly_Volume_Bar()); 
+        new Graph_Builder(new Montly_Volume_Bar_Graph()); 
     }
+
+
 }
 
 export {Initialize_Graph}
