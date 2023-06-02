@@ -12,12 +12,12 @@ export class Graph_Color_Coordinates
     constructor()
     {
         this["Graph_Data"] = new Graph_Data.Data_for_Monthly_Volume();
-        this.Check_for_Colors();
-        this.Create_Color_Palette();
+        this.Implement_Color_Palette_for_Bars();
+
 
 
     }
-    Check_for_Colors(): void
+    Implement_Color_Palette_for_Bars(): void
     {
         this.Group_Color = this.Create_Color_Palette();
 
