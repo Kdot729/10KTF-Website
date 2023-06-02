@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
 import {Setup_Axis} from "../../type_casting/graph_interfaces"
 import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
-import {Basic_Scatter, Monthly_Volume} from "../../type_casting/interface"
+import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../type_casting/interface"
 abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
@@ -42,7 +42,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
     Key_for_Axis = "Date";
-    Data: Basic_Scatter;
+    Data: Data_Format_of_Basic_Scatter;
 
     constructor()
     {
@@ -85,7 +85,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
     Key_for_Axis = "Month Year";
-    Data: Monthly_Volume;
+    Data: Data_Format_of_Monthly_Volume;
     Values: [];
 
     constructor()

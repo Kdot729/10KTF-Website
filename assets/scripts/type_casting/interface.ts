@@ -1,5 +1,5 @@
 import * as type_casting from "./type"
-export interface Basic_Scatter
+export interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
     [key: string]: number | string;
@@ -10,7 +10,7 @@ export interface Basic_Scatter
     "Buyer": string;
 }
 
-export interface Monthly_Volume
+export interface Data_Format_of_Monthly_Volume
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
     [key: string]: number | string;

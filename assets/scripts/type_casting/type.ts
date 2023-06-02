@@ -14,6 +14,6 @@ export interface Y_Axis_is_Number {
 export type Axis_Generator_Type = d3.ScaleTime<number, number, never> | d3.ScaleBand<string> | d3.ScaleLinear<number, number, never>;
 
 
-export type Data_Type = interface_casting.Monthly_Volume | interface_casting.Basic_Scatter
+export type Data_Type = interface_casting.Data_Format_of_Basic_Scatter | interface_casting.Data_Format_of_Monthly_Volume 
 
 export type Hex_Color = `#${string}`;
