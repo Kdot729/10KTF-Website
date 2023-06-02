@@ -1,5 +1,5 @@
 
-import * as interface_casting from "../type_casting/interface"
+import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
 import * as X_Axis from "./axis/x_axis"
 import * as Y_Axis from "./axis/y_axis"
@@ -29,18 +29,18 @@ export class Basic_Scatter_Coordinates
         
     }
 
-    Create_X_Coordinates(Array_Index: interface_casting.Data_Format_of_Basic_Scatter): number
+    Create_X_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
 
-        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Data_Format_of_Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_Axis"]])
+        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_Axis"]])
 
         return this["X_Axis"]["Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
 
-    Create_Y_Coordinates(Array_Index: interface_casting.Data_Format_of_Basic_Scatter): number
+    Create_Y_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
         
-        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Data_Format_of_Basic_Scatter): number => Array_Index[this["Y_Axis"]["Key_for_Y_Axis"]] as number;
+        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): number => Array_Index[this["Y_Axis"]["Key_for_Y_Axis"]] as number;
 
 
         return this["Y_Axis"]["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
@@ -52,12 +52,12 @@ export class Basic_Scatter_Coordinates
     Plot_Coordinates(): void
     {
 
-        let Arrow_Function_Plotting_X = (Array_Index: interface_casting.Data_Format_of_Basic_Scatter) => 
+        let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {
                                                                                     return this.Create_X_Coordinates(Array_Index)
                                                                                 }
 
-        let Arrow_Function_Plotting_Y = (Array_Index: interface_casting.Data_Format_of_Basic_Scatter) => {
+        let Arrow_Function_Plotting_Y = (Array_Index: Data_Format_of_Basic_Scatter) => {
                                                                                     return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
         //Note Create plots
@@ -110,8 +110,8 @@ export class Monthly_Volume_Bar_Coordinates
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
                                                 { 
                                                     
-                                                    //Note Need to cast it to "unknonw" then "interface_casting.Monthly_Volume". Doing this won't cause an error
-                                                    let data = row["data"] as unknown as interface_casting.Data_Format_of_Monthly_Volume
+                                                    //Note Need to cast it to "unknonw" then "Monthly_Volume". Doing this won't cause an error
+                                                    let data = row["data"] as unknown as Data_Format_of_Monthly_Volume
                                                     
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                                                     return this["X_Axis"]["Axis_Generator"](data["Month Year"]); 
