@@ -11,7 +11,7 @@ abstract class X_Axis implements Setup_Axis
     Key_for_Axis: string;
     Number_of_Ticks: number = 15;
     Graph_Data: Data_Type;
-    
+
     protected readonly Page_Container: any;
 
     constructor()
@@ -104,8 +104,6 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
         // let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_Axis)
         this["Axis_Generator"] = d3.scaleBand()
         
-
-                                    // layout.Create_X_Values("Month Year")
                                     .domain(this["Values"])
                                     .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
