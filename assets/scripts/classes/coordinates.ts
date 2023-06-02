@@ -7,7 +7,10 @@ import * as Graph_Data from "./graph_data"
 import {Page_Container} from "./page_container"
 import {Graph_Color_Coordinates} from "./color"
 
+class Coordinates
+{
 
+}
 
 export class Basic_Scatter_Coordinates
 {
