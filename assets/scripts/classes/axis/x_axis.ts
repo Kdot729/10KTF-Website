@@ -6,9 +6,11 @@ import {Axis_Generator_Type} from "../../type_casting/type"
 abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
-    Number_of_Ticks: number;
-    Axis: d3.Axis<d3.AxisDomain>
+    Generated_Axis: d3.Axis<d3.AxisDomain>
     Key_for_Axis: string;
+    Number_of_Ticks: number = 15;
+
+    
     readonly Page_Container: any;
     Graph_Data: any;
 
@@ -19,7 +21,7 @@ abstract class X_Axis implements Setup_Axis
     {
         this["Page_Container"] = new Page_Container();
         // this["Graph_Data"] = new Graph_Data();
-        this.Number_of_Ticks = 15;   
+  
     }
 
     Render_X_Axis(): void
@@ -30,7 +32,7 @@ abstract class X_Axis implements Setup_Axis
 
                      //Note Position x-axis at the bottom of the graph
                     .attr("transform", `translate(0, ${this["Page_Container"]["Graph_Container"]["Height"]})`)
-                    .call(this["Axis"]);
+                    .call(this["Generated_Axis"]);
     }
 
 
@@ -65,7 +67,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     //Note Scatter "Generate_X_Axis"
     Generate_Axis(): void
     {
-        this["Axis"] = d3.axisBottom(this["Axis_Generator"])
+        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
                             .ticks(this["Number_of_Ticks"])
 
                             //Note "tickSize" is the "grid lines"
@@ -81,7 +83,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
 export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
-    
+
     constructor()
     {
         super();
@@ -108,7 +110,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     // Note Bar "Generate_X_Axis"
     Generate_Axis(): void
     {
-        this["Axis"] = d3.axisBottom(this["Axis_Generator"])
+        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
                             // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
                             .ticks(20);          
     }
