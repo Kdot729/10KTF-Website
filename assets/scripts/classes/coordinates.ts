@@ -32,7 +32,7 @@ export class Basic_Scatter_Coordinates
     Create_X_Coordinates(Array_Index: interface_casting.Basic_Scatter): number
     {
 
-        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_X_Axis"]])
+        let Arrow_Function_for_Coordinates = (Array_Index: interface_casting.Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_for_Axis"]])
 
         return this["X_Axis"]["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
