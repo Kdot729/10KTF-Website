@@ -4,7 +4,7 @@ export class Page_Container
 {
     public static Margin_Dictionary: Record<string, number> = Page_Container.Create_Margin_Container();;
 
-    public readonly SVG_Container: Record<string, number>;
+    private readonly SVG_Container: Record<string, number>;
 
     public readonly Graph_Container: Record<string, number>;
     public readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
@@ -36,8 +36,6 @@ export class Page_Container
         let Graph_Height: number = this["SVG_Container"]["Height"] - Added_Vertical_Margin
         console.log(Graph_Width)
 
-
-        //TODO The problem is with the container is because Page_Container keeps getting created. Created 1 Page_Container Object
         return {
             "Width": Graph_Width,
             "Height": Graph_Height

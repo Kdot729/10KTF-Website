@@ -12,13 +12,14 @@ export class Basic_Scatter_Coordinates
     Y_Axis: any;
     Graph_Data: any;
     Page_Container: any;
+    svg: any;
 
     constructor()
     {
         this["X_Axis"] =  new X_Axis.Basic_Scatter_X_Axis();
         this["Y_Axis"] = new Y_Axis.Basic_Scatter_Y_Axis();
         this["Graph_Data"] = new Graph_Data.Scatter_Graph_Data();
-        this["Page_Container"] = new Page_Container();
+        this["svg"] = new Page_Container()["svg"];
 
         
     }
@@ -56,7 +57,7 @@ export class Basic_Scatter_Coordinates
                                                                                 }
         //Note Create plots
         //Note This loops 
-        this["Page_Container"]["svg"].selectAll("circle")
+        this["svg"].selectAll("circle")
                     .data(this["Graph_Data"]["Data"])
                     .enter()
                     .append("circle")
@@ -77,7 +78,7 @@ export class Monthly_Volume_Bar_Coordinates
     X_Axis: any;
     Y_Axis: any;
     Graph_Data: any;
-    Page_Container: any;
+    svg: any;
     Graph_Color_Coordinates: any;
 
     constructor()
@@ -85,7 +86,7 @@ export class Monthly_Volume_Bar_Coordinates
         this["X_Axis"] =  new X_Axis.Monthly_Volume_Bar_X_Axis();
         this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
         this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
-        this["Page_Container"] = new Page_Container();
+        this["svg"] = new Page_Container()["svg"];
         this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
 
     }
@@ -124,7 +125,7 @@ export class Monthly_Volume_Bar_Coordinates
                                             }   
 
     //     //Note Create Bar
-        this["Page_Container"]["svg"].append("g")
+        this["svg"].append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
                     .data(this["Graph_Color_Coordinates"].Stack_Data())
