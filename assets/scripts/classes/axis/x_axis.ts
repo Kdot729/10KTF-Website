@@ -41,12 +41,12 @@ abstract class X_Axis implements Setup_Axis
 export class Basic_Scatter_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
+    Key_for_Axis = "Date";
 
     constructor()
     {
         super();
         this["Graph_Data"] = new Scatter_Graph_Data();
-        this.Key_for_Axis = "Date";
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_X_Axis();
@@ -83,12 +83,12 @@ export class Basic_Scatter_X_Axis extends X_Axis
 export class Monthly_Volume_Bar_X_Axis extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
+    Key_for_Axis = "Month Year";   
 
     constructor()
     {
         super();
         this["Graph_Data"] = new Monthly_Volume_Graph_Data();
-        this.Key_for_Axis = "Month Year";   
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_X_Axis();
