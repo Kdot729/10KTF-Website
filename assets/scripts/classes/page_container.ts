@@ -30,10 +30,17 @@ export class Page_Container
     Create_Graph_Container(): Record<string, number>
     {
         let Subtracted_Horizontal_Margin: number = Page_Container["Margin_Dictionary"]["Left"] - Page_Container["Margin_Dictionary"]["Right"]
-        let Subtracted_Vertical_Margin: number = Page_Container["Margin_Dictionary"]["Top"] - Page_Container["Margin_Dictionary"]["Bottom"]
+        let Added_Vertical_Margin: number = Page_Container["Margin_Dictionary"]["Top"] + Page_Container["Margin_Dictionary"]["Bottom"]
+        
+        let Graph_Width: number = this["SVG_Container"]["Width"] - Subtracted_Horizontal_Margin
+        let Graph_Height: number = this["SVG_Container"]["Height"] - Added_Vertical_Margin
+        console.log(Graph_Width)
+
+
+        //TODO The problem is with the container is because Page_Container keeps getting created. Created 1 Page_Container Object
         return {
-            "Width": (this["SVG_Container"]["Width"] - Page_Container["Margin_Dictionary"]["Left"]) - Page_Container["Margin_Dictionary"]["Right"],
-            "Height": (this["SVG_Container"]["Height"] - Page_Container["Margin_Dictionary"]["Top"]) - Page_Container["Margin_Dictionary"]["Bottom"]
+            "Width": Graph_Width,
+            "Height": Graph_Height
                 }
     }
 
