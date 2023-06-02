@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 import {Scatter_Graph_Data, Monthly_Volume_Graph_Data} from "../graph_data"
 import {Setup_Axis} from "../../type_casting/graph_interfaces"
 import {Axis_Generator_Type} from "../../type_casting/type"
-abstract class X_Axis
+abstract class X_Axis implements Setup_Axis
 {    
     X_Axis_Generator: any;
     Number_of_Ticks_X: number;
@@ -12,8 +12,8 @@ abstract class X_Axis
     readonly Page_Container: any;
     Graph_Data: any;
 
-    abstract Generate_Values_for_X_Axis(): void
-    abstract Generate_X_Axis(): void
+    abstract Generate_Values_for_Axis(): void
+    abstract Generate_Axis(): void
 
     constructor()
     {
@@ -43,12 +43,12 @@ export class Basic_Scatter_X_Axis extends X_Axis
         super();
         this["Graph_Data"] = new Scatter_Graph_Data();
         this.Key_for_X_Axis = "Date";
-        this.Generate_Values_for_X_Axis();
-        this.Generate_X_Axis();
+        this.Generate_Values_for_Axis();
+        this.Generate_Axis();
         this.Render_X_Axis();
     }
     
-    Generate_Values_for_X_Axis(): void
+    Generate_Values_for_Axis(): void
     {
         this["X_Axis_Generator"] = d3.scaleTime()
 
@@ -61,7 +61,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
     }
 
     //Note Scatter "Generate_X_Axis"
-    Generate_X_Axis(): void
+    Generate_Axis(): void
     {
         this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
                             .ticks(this["Number_of_Ticks_X"])
@@ -84,12 +84,12 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
         super();
         this["Graph_Data"] = new Monthly_Volume_Graph_Data();
         this.Key_for_X_Axis = "Month Year";   
-        this.Generate_Values_for_X_Axis();
-        this.Generate_X_Axis();
+        this.Generate_Values_for_Axis();
+        this.Generate_Axis();
         this.Render_X_Axis();
     }
 
-    Generate_Values_for_X_Axis(): void
+    Generate_Values_for_Axis(): void
     {
         // let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_X_Axis)
         this["X_Axis_Generator"] = d3.scaleBand()
@@ -103,7 +103,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
     }
 
     // Note Bar "Generate_X_Axis"
-    Generate_X_Axis(): void
+    Generate_Axis(): void
     {
         this["X_Axis"] = d3.axisBottom(this["X_Axis_Generator"])
                             // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
