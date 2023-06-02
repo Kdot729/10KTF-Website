@@ -8,7 +8,7 @@ abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
     Generated_Axis: d3.Axis<d3.AxisDomain>
-    Key_for_Axis: string;
+    Key_to_Loop_Axis: string;
     Number_of_Ticks: number = 15;
     Graph_Data: Data_Type;
 
@@ -41,7 +41,7 @@ abstract class X_Axis implements Setup_Axis
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
-    Key_for_Axis = "Date";
+    Key_to_Loop_Axis = "Date";
     Data: Data_Format_of_Basic_Scatter;
 
     constructor()
@@ -84,7 +84,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
-    Key_for_Axis = "Month Year";
+    Key_to_Loop_Axis = "Month Year";
     Data: Data_Format_of_Monthly_Volume;
     Values: [];
 
@@ -101,7 +101,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 
     Generate_Values_for_Axis(): void
     {
-        // let X_Values = this["Graph_Data"].Loop_Through_Values<string>(this.Key_for_Axis)
+
         this["Axis_Generator"] = d3.scaleBand()
         
                                     .domain(this["Values"])

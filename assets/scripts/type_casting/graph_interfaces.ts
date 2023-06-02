@@ -14,7 +14,7 @@ export interface Setup_Axis
 
     Axis_Generator: type_casting.Axis_Generator_Type;
     Generated_Axis: d3.Axis<d3.AxisDomain>;
-    Key_for_Axis: string;
+    Key_to_Loop_Axis: string;
     Number_of_Ticks: number;
     Graph_Data: type_casting.Data_Type;
 
