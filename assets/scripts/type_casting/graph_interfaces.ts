@@ -19,5 +19,6 @@ export interface Setup_Axis
 
     Generate_Values_for_Axis(): void
     Generate_Axis(): void
+    Render_Axis(): void
     
 }

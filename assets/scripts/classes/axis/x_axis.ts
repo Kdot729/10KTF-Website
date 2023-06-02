@@ -10,7 +10,6 @@ abstract class X_Axis implements Setup_Axis
     Key_for_Axis: string;
     Number_of_Ticks: number = 15;
 
-    
     readonly Page_Container: any;
     Graph_Data: any;
 
@@ -24,7 +23,7 @@ abstract class X_Axis implements Setup_Axis
   
     }
 
-    Render_X_Axis(): void
+    Render_Axis(): void
     {
          //Note Create axes.
          this["Page_Container"]["svg"].append('g')
@@ -49,7 +48,7 @@ export class Basic_Scatter_X_Axis extends X_Axis
         this["Graph_Data"] = new Scatter_Graph_Data();
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
-        this.Render_X_Axis();
+        this.Render_Axis();
     }
     
     Generate_Values_for_Axis(): void
@@ -91,7 +90,7 @@ export class Monthly_Volume_Bar_X_Axis extends X_Axis
         this["Graph_Data"] = new Monthly_Volume_Graph_Data();
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
-        this.Render_X_Axis();
+        this.Render_Axis();
     }
 
     Generate_Values_for_Axis(): void
