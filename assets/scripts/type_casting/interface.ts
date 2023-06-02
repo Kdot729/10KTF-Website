@@ -25,17 +25,3 @@ export interface Monthly_Volume
     "Total Month Sum": number;
 }
 
-export interface Axis_Interface
-{
-    Create_X_Axis(): void
-    Create_Y_Axis(): void
-
-    Generate_X_Axis(): void
-    Generate_Y_Axis(): void
-}
-
-export interface Axis_Generator
-{
-    X_Axis_Generator: type_casting.Axis_Generator_Type
-    Y_Axis_Generator: type_casting.Axis_Generator_Type
-}

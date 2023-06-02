@@ -6,12 +6,14 @@ import * as Y_Axis from "./axis/y_axis"
 import * as Graph_Data from "./graph_data"
 import {Page_Container} from "./page_container"
 import {Graph_Color_Coordinates} from "./color"
+
+
+
 export class Basic_Scatter_Coordinates
 {
     X_Axis: any;
     Y_Axis: any;
     Graph_Data: any;
-    Page_Container: any;
     svg: any;
 
     constructor()
@@ -85,7 +87,7 @@ export class Monthly_Volume_Bar_Coordinates
     {
         this["X_Axis"] =  new X_Axis.Monthly_Volume_Bar_X_Axis();
         this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
-        this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
+        // this["Graph_Data"] = new Graph_Data.Monthly_Volume_Graph_Data();
         this["svg"] = new Page_Container()["svg"];
         this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
 
