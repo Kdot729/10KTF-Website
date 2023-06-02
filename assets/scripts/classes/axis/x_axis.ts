@@ -10,9 +10,9 @@ abstract class X_Axis implements Setup_Axis
     Generated_Axis: d3.Axis<d3.AxisDomain>
     Key_for_Axis: string;
     Number_of_Ticks: number = 15;
-
-    readonly Page_Container: any;
     Graph_Data: Data_Type;
+    
+    protected readonly Page_Container: any;
 
     constructor()
     {
