@@ -1,64 +1,69 @@
 import {Page_Container} from "../page_container";
 import * as d3 from 'd3';
 import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../graph_data"
-
-abstract class Y_Axis
+import {Setup_Axis} from "../../type_casting/graph_interfaces"
+import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
+import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../type_casting/interface"
+abstract class Y_Axis implements Setup_Axis
 {    
-    Y_Axis_Generator: any;
-    Number_of_Ticks_Y: number;
-    Y_Axis: d3.Axis<d3.AxisDomain>
-    Key_for_Y_Axis: string;
-    readonly Page_Container: any;
-    Graph_Data: any;
+    abstract Axis_Generator: Axis_Generator_Type;
+    Generated_Axis: d3.Axis<d3.AxisDomain>
+    Key_to_Loop_Axis: string;
+    Number_of_Ticks: number = 15;
+    Data: Data_Type;
 
-    abstract Generate_Values_for_Y_Axis(): void
-    abstract Generate_Y_Axis(): void
+    protected readonly Page_Container: any;
+
+    abstract Generate_Values_for_Axis(): void
+    abstract Generate_Axis(): void
 
     constructor()
     {
-        this["Page_Container"] = new Page_Container();
-
-
-        this.Number_of_Ticks_Y = 15;   
+        this["Page_Container"] = new Page_Container();  
     }
 
-    Render_Y_Axis(): void
+    Render_Axis(): void
     {
         this["Page_Container"]["svg"].append('g')
                     .attr('class', 'y-axis')
                     // .attr("transform", `translate(20, 0)`)
-                    .call(this["Y_Axis"]);
+                    .call(this["Generated_Axis"]);
     }
 
 
 }
 
-export class Basic_Scatter_Y_Axis extends Y_Axis
+export class Y_Axis_of_Basic_Scatter extends Y_Axis
 {
+    Axis_Generator: d3.ScaleLinear<number, number, never>;
+    Data: Data_Format_of_Basic_Scatter;
+    Maximum_Value: number;
+
     constructor()
     {
         super();
-        this.Key_for_Y_Axis = "ETH";
-        this["Graph_Data"] = new Data_for_Basic_Scatter();
-        this.Generate_Values_for_Y_Axis();
-        this.Generate_Y_Axis();
-        this.Render_Y_Axis();
+        this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_Y_Axis"];
+        this["Data"] = new Data_for_Basic_Scatter()["Data"];
+        this["Maximum_Value"] = new Data_for_Basic_Scatter()["Maximum_Value"] as number;
+        this.Generate_Values_for_Axis();
+        this.Generate_Axis();
+        this.Render_Axis();
     }
 
-    Generate_Values_for_Y_Axis(): void
+    Generate_Values_for_Axis(): void
     {
-        let Upper_Bound_of_Domain = Math.ceil(this["Graph_Data"]["Maximum_Value"] as number + 5)
+        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number + 5)
 
-        this["Y_Axis_Generator"] = d3.scaleLinear()
+        this["Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Upper_Bound_of_Domain])
                     .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
 
 
     }
 
-    Generate_Y_Axis(): void
+    Generate_Axis(): void
     {
-        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+        this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"])
                             .ticks(10)
 
                             //Important Harded coding the "tickSize"
@@ -72,34 +77,36 @@ export class Basic_Scatter_Y_Axis extends Y_Axis
     }
 }
 
-export class Monthly_Volume_Bar_Y_Axis extends Y_Axis
+export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
 {
-
+    Axis_Generator: d3.ScaleLinear<number, number, never>;
+    Maximum_Value: number
     constructor()
     {
         
         super();
-        this["Graph_Data"] = new Data_for_Monthly_Volume();
-        this.Key_for_Y_Axis = "Total Month Sum";
-        this.Generate_Values_for_Y_Axis();
-        this.Generate_Y_Axis();
-        this.Render_Y_Axis();
+        this["Data"] = new Data_for_Monthly_Volume()["Data"];
+        this["Maximum_Value"] = new Data_for_Monthly_Volume()["Maximum_Value"] as number;
+        this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume()["Key_to_Loop_Y_Axis"];
+        this.Generate_Values_for_Axis();
+        this.Generate_Axis();
+        this.Render_Axis();
     }
 
-    Generate_Values_for_Y_Axis(): void
+    Generate_Values_for_Axis(): void
     {
-        let Upper_Bound_of_Domain = Math.ceil(this["Graph_Data"]["Maximum_Value"] as number /100)*100
+        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number /100)*100
 
-        this["Y_Axis_Generator"] = d3.scaleLinear()
+        this["Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
                     .domain([0, Upper_Bound_of_Domain])
                     .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
     }
 
 
-    Generate_Y_Axis(): void
+    Generate_Axis(): void
     {
-        this["Y_Axis"] = d3.axisLeft(this["Y_Axis_Generator"])
+        this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"])
                             .ticks(10)
 
                             //Important Harded coding the "tickSize"

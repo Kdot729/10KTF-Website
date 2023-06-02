@@ -10,7 +10,7 @@ abstract class X_Axis implements Setup_Axis
     Generated_Axis: d3.Axis<d3.AxisDomain>
     Key_to_Loop_Axis: string;
     Number_of_Ticks: number = 15;
-    Graph_Data: Data_Type;
+    Data: Data_Type;
 
     protected readonly Page_Container: any;
 
@@ -40,7 +40,6 @@ abstract class X_Axis implements Setup_Axis
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
-
     Data: Data_Format_of_Basic_Scatter;
 
     constructor()

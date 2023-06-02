@@ -16,14 +16,14 @@ export class Basic_Scatter_Coordinates
 {
     X_Axis: any;
     Y_Axis: any;
-    Graph_Data: any;
+    Data: any;
     svg: any;
 
     constructor()
     {
         this["X_Axis"] =  new X_Axis.X_Axis_of_Basic_Scatter();
-        this["Y_Axis"] = new Y_Axis.Basic_Scatter_Y_Axis();
-        this["Graph_Data"] = new Graph_Data.Data_for_Basic_Scatter();
+        this["Y_Axis"] = new Y_Axis.Y_Axis_of_Basic_Scatter();
+        this["Data"] = new Graph_Data.Data_for_Basic_Scatter()["Data"];
         this["svg"] = new Page_Container()["svg"];
 
         
@@ -40,10 +40,10 @@ export class Basic_Scatter_Coordinates
     Create_Y_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
         
-        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): number => Array_Index[this["Y_Axis"]["Key_for_Y_Axis"]] as number;
+        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): number => Array_Index[this["Y_Axis"]["Key_to_Loop_Axis"]] as number;
 
 
-        return this["Y_Axis"]["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
+        return this["Y_Axis"]["Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
 
     }   
 
@@ -63,7 +63,7 @@ export class Basic_Scatter_Coordinates
         //Note Create plots
         //Note This loops 
         this["svg"].selectAll("circle")
-                    .data(this["Graph_Data"]["Data"])
+                    .data(this["Data"])
                     .enter()
                     .append("circle")
                     .attr("cx", Arrow_Function_Plotting_X)
@@ -89,7 +89,7 @@ export class Monthly_Volume_Bar_Coordinates
     constructor()
     {
         this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
-        this["Y_Axis"] = new Y_Axis.Monthly_Volume_Bar_Y_Axis();
+        this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
         this["svg"] = new Page_Container()["svg"];
         this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
 
@@ -119,13 +119,13 @@ export class Monthly_Volume_Bar_Coordinates
         let Arrow_Function_for_Y_Coordinate = (row: any): number => 
                                                 { 
 
-                                                    return this["Y_Axis"]["Y_Axis_Generator"](row[1]); 
+                                                    return this["Y_Axis"]["Axis_Generator"](row[1]); 
                                                 }
 
         let Arrow_Function_for_Height = (row: any): number => 
                                             {
 
-                                            return this["Y_Axis"]["Y_Axis_Generator"](row[0]) - this["Y_Axis"]["Y_Axis_Generator"](row[1]); 
+                                            return this["Y_Axis"]["Axis_Generator"](row[0]) - this["Y_Axis"]["Axis_Generator"](row[1]); 
                                             }   
 
     //     //Note Create Bar
