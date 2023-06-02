@@ -7,7 +7,7 @@ abstract class Graph_Data
     Key_to_Loop_X_Axis: string;
     Key_to_Loop_Y_Axis: string;
     readonly Data: any;
-    Maximum_Value: number | string;
+    Maximum_Value: number;
     Loop_Values: any;
 
     constructor() 
@@ -38,12 +38,12 @@ abstract class Graph_Data
         {   
 
             this.Loop_Through_Values<number>(this.Key_to_Loop_X_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Loop_Values"])
+            this["Maximum_Value"] = d3.max(this["Loop_Values"])  as unknown as number
         }
         else if (typeof this["Data"][0][this.Key_to_Loop_Y_Axis] === "number")
         {
             this.Loop_Through_Values<number>(this.Key_to_Loop_Y_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Loop_Values"])
+            this["Maximum_Value"] = d3.max(this["Loop_Values"]) as unknown as number
         }
     }
 }
@@ -55,7 +55,7 @@ export class Data_for_Basic_Scatter extends Graph_Data
         super();
         this.Key_to_Loop_X_Axis = "Date"
         this.Key_to_Loop_Y_Axis = "ETH"
-        
+
         this.Retrieve_Maximum_Value();
     }
 }

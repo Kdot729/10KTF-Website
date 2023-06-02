@@ -44,7 +44,7 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
         super();
         this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_Y_Axis"];
         this["Data"] = new Data_for_Basic_Scatter()["Data"];
-        this["Maximum_Value"] = new Data_for_Basic_Scatter()["Maximum_Value"] as number;
+        this["Maximum_Value"] = new Data_for_Basic_Scatter()["Maximum_Value"];
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -52,7 +52,7 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
 
     Generate_Values_for_Axis(): void
     {
-        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number + 5)
+        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] + 5)
 
         this["Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Upper_Bound_of_Domain])
@@ -86,7 +86,7 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
         
         super();
         this["Data"] = new Data_for_Monthly_Volume()["Data"];
-        this["Maximum_Value"] = new Data_for_Monthly_Volume()["Maximum_Value"] as number;
+        this["Maximum_Value"] = new Data_for_Monthly_Volume()["Maximum_Value"];
         this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume()["Key_to_Loop_Y_Axis"];
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
@@ -95,7 +95,7 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
 
     Generate_Values_for_Axis(): void
     {
-        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] as number /100)*100
+        let Upper_Bound_of_Domain = Math.ceil(this["Maximum_Value"] /100)*100
 
         this["Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
