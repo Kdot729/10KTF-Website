@@ -4,11 +4,11 @@ import * as $ from "jquery";
 
 abstract class Graph_Data
 {
-    Key_to_Loop_X_Axis: string;
-    Key_to_Loop_Y_Axis: string;
-    readonly Data: any;
-    Maximum_Value: number;
-    Loop_Values: any;
+    public Key_to_Loop_X_Axis: string;
+    public Key_to_Loop_Y_Axis: string;
+    private readonly Data: any;
+    private Maximum_Value: number;
+    private Loop_Values: any;
 
     constructor() 
     {
@@ -46,7 +46,7 @@ abstract class Graph_Data
     return JSON.parse($("#data-json").text());
 
     }
-    
+
     get Get_Key_to_Loop_X_Axis() 
     {
         return this["Key_to_Loop_X_Axis"];
