@@ -42,9 +42,11 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
     constructor()
     {
         super();
-        this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_Y_Axis"];
-        this["Data"] = new Data_for_Basic_Scatter()["Data"];
+
+        this["Data"] = Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
         this["Maximum_Value"] = new Data_for_Basic_Scatter().Get_Maximum_Value;
+        this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter()["Key_to_Loop_Y_Axis"];
+
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -85,9 +87,10 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
     {
         
         super();
-        this["Data"] = new Data_for_Monthly_Volume()["Data"];
+        this["Data"] = Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
         this["Maximum_Value"] = new Data_for_Monthly_Volume().Get_Maximum_Value;
-        this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume()["Key_to_Loop_Y_Axis"];
+        this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume().Get_Key_to_Loop_Y_Axis;
+        
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
