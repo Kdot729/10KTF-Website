@@ -12,19 +12,26 @@ abstract class Y_Axis implements Setup_Axis
     Number_of_Ticks: number = 15;
     Data: Data_Type;
 
+    Graph_Container: any;
+    svg: any;
     // protected readonly Page_Container: any;
 
     abstract Generate_Values_for_Axis(): void
     abstract Generate_Axis(): void
 
+
+
+
     constructor()
     {
-        this["Page_Container"] = new Page_Container();  
+        let Container = new Page_Container(); 
+        this["Graph_Container"] = Container.Get_Graph_Container
+        this["svg"] = Container.Get_svg
     }
 
     Render_Axis(): void
     {
-        this["Page_Container"]["svg"].append('g')
+        this["svg"].append('g')
                     .attr('class', 'y-axis')
                     // .attr("transform", `translate(20, 0)`)
                     .call(this["Generated_Axis"]);
@@ -58,7 +65,7 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
 
         this["Axis_Generator"] = d3.scaleLinear()
                     .domain([0, Upper_Bound_of_Domain])
-                    .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
+                    .range([this["Graph_Container"]["Height"], 0]);
 
 
     }
@@ -103,7 +110,7 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
         this["Axis_Generator"] = d3.scaleLinear()
                     //Note Round the number to the nearest hundred
                     .domain([0, Upper_Bound_of_Domain])
-                    .range([this["Page_Container"]["Graph_Container"]["Height"], 0]);
+                    .range([this["Graph_Container"]["Height"], 0]);
     }
 
 
