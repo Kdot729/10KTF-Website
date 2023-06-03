@@ -17,16 +17,6 @@ abstract class Graph_Data
 
     }
 
-    static get Get_Data_from_Script_Tag(): any
-    {
-
-    //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
-    return JSON.parse($("#data-json").text());
-
-    }
-
-
-
     Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
@@ -49,6 +39,14 @@ abstract class Graph_Data
         }
     }
 
+    static get Get_Data_from_Script_Tag(): any
+    {
+
+    //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
+    return JSON.parse($("#data-json").text());
+
+    }
+    
     get Get_Key_to_Loop_X_Axis() 
     {
         return this["Key_to_Loop_X_Axis"];
