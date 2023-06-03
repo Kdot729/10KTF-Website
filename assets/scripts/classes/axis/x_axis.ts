@@ -13,11 +13,14 @@ abstract class X_Axis implements Setup_Axis
     Data: Data_Type;
 
     // protected readonly Page_Container: any;
+    Graph_Container: any;
+    svg: any;
 
     constructor()
     {
-        this["Page_Container"] = new Page_Container();
-  
+        let Container = new Page_Container(); 
+        this["Graph_Container"] = Container.Get_Graph_Container
+        this["svg"] = Container.Get_svg
     }
 
     abstract Generate_Values_for_Axis(): void
@@ -26,17 +29,13 @@ abstract class X_Axis implements Setup_Axis
     Render_Axis(): void
     {
          //Note Create axes.
-         this["Page_Container"]["svg"].append('g')
+         this["svg"].append('g')
                     .attr('class', 'x-axis')
 
                      //Note Position x-axis at the bottom of the graph
-                    .attr("transform", `translate(0, ${this["Page_Container"]["Graph_Container"]["Height"]})`)
+                    .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                     .call(this["Generated_Axis"]);
     }
-
-
-
-
 }
 
 export class X_Axis_of_Basic_Scatter extends X_Axis
@@ -64,7 +63,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
                     .domain([new Date("2021-10-08T00:00"), new Date()])
 
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                    .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95]);
+                    .range([0, this["Graph_Container"]["Width"] * 0.95]);
    
     }
 
@@ -76,7 +75,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
 
                             //Note "tickSize" is the "grid lines"
                             //Important Use this if you want the "Y Grid" line
-                            // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
+                            // .tickSize(-this["Graph_Container"]["Height"])
 
                             //Note Get the "Month-Year"
                             .tickFormat(d3.timeFormat('%b-%y'));
@@ -108,7 +107,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
         this["Axis_Generator"] = d3.scaleBand()
         
                                     .domain(this["Values"])
-                                    .range([0, this["Page_Container"]["Graph_Container"]["Width"] * 0.95])
+                                    .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
 
     }
@@ -117,7 +116,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     Generate_Axis(): void
     {
         this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
-                            // .tickSize(-this["Page_Container"]["Graph_Container"]["Height"])
+                            // .tickSize(-this["Graph_Container"]["Height"])
                             .ticks(20);          
     }
 }
