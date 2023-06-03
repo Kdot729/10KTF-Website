@@ -18,7 +18,7 @@ abstract class Graph_Data
     protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
-        this["Looped_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
+        this["Looped_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
     protected Find_Maximum_Value(): void

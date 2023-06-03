@@ -5,8 +5,8 @@ export type ETH = {"ETH": number };
 
 export type Total_Month_Sum = {"Total Month Sum": number} 
 
-export interface Y_Axis_is_Number {
-    [key: string]: number | string;
+export interface Y_Axis_is_String_or_Number {
+    [key: string]: string | number;
 
   }
 
