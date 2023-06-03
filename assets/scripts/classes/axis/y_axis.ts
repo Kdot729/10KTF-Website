@@ -13,14 +13,11 @@ abstract class Y_Axis implements Setup_Axis
     Data: Data_Type;
 
     Graph_Container: any;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     // protected readonly Page_Container: any;
 
     abstract Generate_Values_for_Axis(): void
     abstract Generate_Axis(): void
-
-
-
 
     constructor()
     {

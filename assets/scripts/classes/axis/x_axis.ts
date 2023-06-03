@@ -14,7 +14,7 @@ abstract class X_Axis implements Setup_Axis
 
     // protected readonly Page_Container: any;
     Graph_Container: any;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {

@@ -4,7 +4,7 @@ export class Titles
 {
     // readonly Page_Container: any;
     Graph_Container: any;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
 
     constructor()

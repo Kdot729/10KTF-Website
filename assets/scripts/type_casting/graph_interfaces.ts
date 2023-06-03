@@ -4,7 +4,7 @@ export interface Setup_Coordinates
 {
     X_Axis: d3.Axis<d3.AxisDomain>;
     Y_Axis: d3.Axis<d3.AxisDomain>;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     Plot_Coordinates(): void
 
 }

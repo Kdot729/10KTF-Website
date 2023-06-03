@@ -18,7 +18,7 @@ export class Basic_Scatter_Coordinates
     X_Axis: any;
     Y_Axis: any;
     Data: any;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
@@ -84,7 +84,7 @@ export class Monthly_Volume_Bar_Coordinates
     X_Axis: any;
     Y_Axis: any;
     Graph_Data: any;
-    svg: any;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     Graph_Color_Coordinates: any;
 
     constructor()
