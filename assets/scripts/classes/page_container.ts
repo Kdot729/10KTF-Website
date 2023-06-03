@@ -51,5 +51,18 @@ export class Page_Container
                     .attr("transform", `translate(${Page_Container["Margin_Dictionary"]["Left"]}, ${Page_Container["Margin_Dictionary"]["Top"]})`);
     }
 
+    static get Get_Margin_Container()
+    {
+        return Page_Container["Margin_Dictionary"]
+    }
 
+    get Get_Graph_Container()
+    {
+        return this["Graph_Container"]
+    }
+
+    get Get_svg()
+    {
+        return this["svg"]
+    }
 }
