@@ -25,15 +25,6 @@ abstract class Graph_Data
 
     }
 
-    get Get_Key_to_Loop_X_Axis() 
-    {
-        return this["Key_to_Loop_X_Axis"];
-    }
-
-    get Get_Key_to_Loop_Y_Axis() 
-    {
-        return this["Key_to_Loop_Y_Axis"];
-    }
 
 
     Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
@@ -42,7 +33,7 @@ abstract class Graph_Data
         this["Loop_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
-    Retrieve_Maximum_Value(): void
+    Find_Maximum_Value(): void
     {
 
         if (typeof this["Data"][0][this.Key_to_Loop_X_Axis] === "number")
@@ -57,6 +48,21 @@ abstract class Graph_Data
             this["Maximum_Value"] = d3.max(this["Loop_Values"]) as unknown as number
         }
     }
+
+    get Get_Key_to_Loop_X_Axis() 
+    {
+        return this["Key_to_Loop_X_Axis"];
+    }
+
+    get Get_Key_to_Loop_Y_Axis() 
+    {
+        return this["Key_to_Loop_Y_Axis"];
+    }
+
+    get Get_Maximum_Value()
+    {
+        return this["Maximum_Value"]
+    }
 }
 
 export class Data_for_Basic_Scatter extends Graph_Data
@@ -67,7 +73,7 @@ export class Data_for_Basic_Scatter extends Graph_Data
         this.Key_to_Loop_X_Axis = "Date"
         this.Key_to_Loop_Y_Axis = "ETH"
 
-        this.Retrieve_Maximum_Value();
+        this.Find_Maximum_Value();
     }
 
 }
@@ -80,7 +86,7 @@ export class Data_for_Monthly_Volume extends Graph_Data
         this.Key_to_Loop_X_Axis = "Month Year";
         this.Key_to_Loop_Y_Axis = "Total Month Sum";
 
-        this.Retrieve_Maximum_Value();
+        this.Find_Maximum_Value();
         this.Loop_Through_Values<string>(this.Key_to_Loop_X_Axis);
     }
 }
