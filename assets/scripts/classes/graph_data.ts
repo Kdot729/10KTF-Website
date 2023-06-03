@@ -13,17 +13,15 @@ abstract class Graph_Data
     constructor() 
     {
         this["Data"] = Graph_Data.Get_Data_from_Script_Tag;
-
-
     }
 
-    Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
+    protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
         this["Looped_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
-    Find_Maximum_Value(): void
+    protected Find_Maximum_Value(): void
     {
 
         if (typeof this["Data"][0][this.Key_to_Loop_X_Axis] === "number")
@@ -39,7 +37,7 @@ abstract class Graph_Data
         }
     }
 
-    static get Get_Data_from_Script_Tag(): any
+    public static get Get_Data_from_Script_Tag(): any
     {
 
     //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
@@ -47,17 +45,17 @@ abstract class Graph_Data
 
     }
 
-    get Get_Key_to_Loop_X_Axis() 
+    public get Get_Key_to_Loop_X_Axis() 
     {
         return this["Key_to_Loop_X_Axis"];
     }
 
-    get Get_Key_to_Loop_Y_Axis() 
+    public get Get_Key_to_Loop_Y_Axis() 
     {
         return this["Key_to_Loop_Y_Axis"];
     }
 
-    get Get_Maximum_Value()
+    public get Get_Maximum_Value()
     {
         return this["Maximum_Value"]
     }
