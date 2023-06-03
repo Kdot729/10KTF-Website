@@ -85,7 +85,7 @@ export class Monthly_Volume_Bar_Coordinates
     Y_Axis: any;
     Graph_Data: any;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    // Graph_Color_Coordinates: any;
+    Graph_Color_Coordinates: any;
     private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     private Stacked_Data: any;
 
@@ -95,23 +95,26 @@ export class Monthly_Volume_Bar_Coordinates
         this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
         this["svg"] = new Page_Container().Get_svg;
 
-
-        // this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
-
     }
 
     Plot_Coordinates(): void
     {
+        // let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar()
+
+        // let X_Axis_Generator = 
+
         let Color_Object = new Graph_Color_Coordinates();
 
-        this["Color_Palette"] = Color_Object.Get_Color_Palette
-        this["Stacked_Data"] = Color_Object.Get_Stack_Data
+        let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette
+        let Stacked_Data = Color_Object.Get_Stack_Data
+
+
         
         //Note Color is dictionary that holds an array
         //Note The keys for "color" are "1, 2, 3, 4, key ,index"
         let Arrow_Function_for_Fill = (color: Record<string, string>): type_casting.Hex_Color => 
                                         { 
-                                            return this["Color_Palette"](color["key"]) as type_casting.Hex_Color; 
+                                            return Color_Palette(color["key"]) as type_casting.Hex_Color; 
                                         }
 
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
@@ -140,7 +143,7 @@ export class Monthly_Volume_Bar_Coordinates
         this["svg"].append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
-                    .data(this["Stacked_Data"])
+                    .data(Stacked_Data)
                     .enter()
                     .append("g")
 

@@ -10,11 +10,8 @@ export class Graph_Color_Coordinates
 
     constructor()
     {
-
         this.Create_Color_Palette();
         this.Stack_Data();
-
-
     }
 
     private Create_Color_Palette(): void
