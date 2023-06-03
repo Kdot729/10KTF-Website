@@ -9,7 +9,7 @@ export class Page_Container
     public readonly Graph_Container: Record<string, number>;
     public readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
     
-    static Create_Margin_Container(): Record<string, number>
+    private static Create_Margin_Container(): Record<string, number>
     {
         return { "Top": 50, "Right": 0, "Bottom": 50, "Left": 50 };
     }
@@ -22,12 +22,12 @@ export class Page_Container
     }
 
 
-    Create_SVG_Container(): Record<string, number>
+    private Create_SVG_Container(): Record<string, number>
     {
         return Check_Screen_Size()
     }
 
-    Create_Graph_Container(): Record<string, number>
+    private Create_Graph_Container(): Record<string, number>
     {
         let Subtracted_Horizontal_Margin: number = Page_Container["Margin_Dictionary"]["Left"] - Page_Container["Margin_Dictionary"]["Right"]
         let Added_Vertical_Margin: number = Page_Container["Margin_Dictionary"]["Top"] + Page_Container["Margin_Dictionary"]["Bottom"]
@@ -41,7 +41,7 @@ export class Page_Container
                 }
     }
 
-    Create_SVG_Graph_Container(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
+    private Create_SVG_Graph_Container(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
     {
 
         return d3.select("svg")
