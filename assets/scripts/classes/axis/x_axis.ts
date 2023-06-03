@@ -35,6 +35,16 @@ abstract class X_Axis implements Setup_Axis
                     .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                     .call(this["Generated_Axis"]);
     }
+
+    public get Get_Axis_Generator()
+    {
+        return["Axis_Generator"]
+    }
+
+    public get Get_Generated_Axis()
+    {
+        return["Generated_Axis"]
+    }
 }
 
 export class X_Axis_of_Basic_Scatter extends X_Axis
