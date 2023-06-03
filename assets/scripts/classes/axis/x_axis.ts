@@ -94,7 +94,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     {
         super();
         this["Data"] =  Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
-        this["Values"] = new Data_for_Monthly_Volume()["Loop_Values"];
+        this["Values"] = new Data_for_Monthly_Volume().Get_Looped_Values;
         this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume().Get_Key_to_Loop_X_Axis;
 
         this.Generate_Values_for_Axis();

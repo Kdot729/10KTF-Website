@@ -8,7 +8,7 @@ abstract class Graph_Data
     public Key_to_Loop_Y_Axis: string;
     private readonly Data: any;
     private Maximum_Value: number;
-    private Loop_Values: any;
+    private Looped_Values: any;
 
     constructor() 
     {
@@ -20,7 +20,7 @@ abstract class Graph_Data
     Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
-        this["Loop_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
+        this["Looped_Values"] = this["Data"].map((Data: type_casting.Y_Axis_is_Number): Return_Type => Data[Index_for_Dictionary] as Return_Type)
     }
 
     Find_Maximum_Value(): void
@@ -30,12 +30,12 @@ abstract class Graph_Data
         {   
 
             this.Loop_Through_Values<number>(this.Key_to_Loop_X_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Loop_Values"])  as unknown as number
+            this["Maximum_Value"] = d3.max(this["Looped_Values"])  as unknown as number
         }
         else if (typeof this["Data"][0][this.Key_to_Loop_Y_Axis] === "number")
         {
             this.Loop_Through_Values<number>(this.Key_to_Loop_Y_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Loop_Values"]) as unknown as number
+            this["Maximum_Value"] = d3.max(this["Looped_Values"]) as unknown as number
         }
     }
 
@@ -60,6 +60,11 @@ abstract class Graph_Data
     get Get_Maximum_Value()
     {
         return this["Maximum_Value"]
+    }
+
+    get Get_Looped_Values()
+    {
+        return this["Looped_Values"]
     }
 }
 
