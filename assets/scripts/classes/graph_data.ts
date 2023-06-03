@@ -15,6 +15,16 @@ abstract class Graph_Data
         this["Data"] = Graph_Data.Get_Data_from_Script_Tag;
     }
 
+    // protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
+    // {
+
+    //     this["Looped_Values"] = this["Data"]
+    //                             .map(
+    //                             (Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => {
+    //                                                                                 return Data[Index_for_Dictionary] as Return_Type
+    //                                                                                 })
+    // }
+
     protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
@@ -75,8 +85,8 @@ export class Data_for_Basic_Scatter extends Graph_Data
     constructor()
     {
         super();
-        this.Key_to_Loop_X_Axis = "Date"
-        this.Key_to_Loop_Y_Axis = "ETH"
+        this["Key_to_Loop_X_Axis"] = "Date"
+        this["Key_to_Loop_Y_Axis"] = "ETH"
 
         this.Find_Maximum_Value();
     }
@@ -88,10 +98,10 @@ export class Data_for_Monthly_Volume extends Graph_Data
     constructor()
     {
         super();
-        this.Key_to_Loop_X_Axis = "Month Year";
-        this.Key_to_Loop_Y_Axis = "Total Month Sum";
+        this["Key_to_Loop_X_Axis"] = "Month Year";
+        this["Key_to_Loop_Y_Axis"] = "Total Month Sum";
 
         this.Find_Maximum_Value();
-        this.Loop_Through_Values<string>(this.Key_to_Loop_X_Axis);
+        this.Loop_Through_Values<string>(this["Key_to_Loop_X_Axis"]);
     }
 }
