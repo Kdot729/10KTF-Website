@@ -39,7 +39,7 @@ abstract class Y_Axis implements Setup_Axis
         return this["Axis_Generator"]
     }
 
-    public get Get_Generated_Axis()
+    public get Get_Generated_Axis(): d3.Axis<d3.AxisDomain>
     {
         return this["Generated_Axis"]
     }
