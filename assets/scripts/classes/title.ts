@@ -13,7 +13,7 @@ export class Titles
         this["svg"] = Container.Get_svg
     }
 
-    Create_X_Axis_Title(): void
+    public Create_X_Axis_Title(): void
     {
 
     //Note Add x-axis title
@@ -27,7 +27,7 @@ export class Titles
                     .text("Date"); 
     }
 
-    Create_Y_Axis_Title(): void
+    public Create_Y_Axis_Title(): void
     {
         //Note Add y-axis title
         this["svg"].append("text")
@@ -39,7 +39,7 @@ export class Titles
                     .attr("transform", `translate(${-(Page_Container["Margin_Dictionary"]["Left"] / 2)}, ${(this["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
     } 
 
-    Create_Graph_Title(): void
+    public Create_Graph_Title(): void
     {
         //Note "charAt(0).toUpperCase()" capitalizes the first letter
         //Note "slice(1)" takes the rest of the word after the first letter
