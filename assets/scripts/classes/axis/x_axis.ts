@@ -55,9 +55,11 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     constructor()
     {
         super();
-        console.log(new Data_for_Basic_Scatter())
+
         this["Data"] = Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
-        this["Key_to_Loop_Axis"] = new Data_for_Basic_Scatter().Get_Key_to_Loop_X_Axis;
+
+        let Data_Object = new Data_for_Basic_Scatter();
+        this["Key_to_Loop_Axis"] = Data_Object.Get_Key_to_Loop_X_Axis;
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
@@ -101,9 +103,12 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     constructor()
     {
         super();
+
+        let Data_Object = new Data_for_Monthly_Volume();
+
         this["Data"] =  Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
-        this["Values"] = new Data_for_Monthly_Volume().Get_Looped_Values;
-        this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume().Get_Key_to_Loop_X_Axis;
+        this["Values"] = Data_Object.Get_Looped_Values;
+        this["Key_to_Loop_Axis"] = Data_Object.Get_Key_to_Loop_X_Axis;
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
