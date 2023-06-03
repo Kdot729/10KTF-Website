@@ -143,7 +143,12 @@ export class Monthly_Volume_Bar_Coordinates
                                             return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                                             }   
 
-    //     //Note Create Bar
+        let Arrow_Function_for_Data = (row: Record<string, string>[]): Record<string, string>[] => 
+                                        { 
+
+                                            return row; 
+                                        }
+        //Note Create Bar
         svg.append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
@@ -156,11 +161,7 @@ export class Monthly_Volume_Bar_Coordinates
                     .attr("fill", Arrow_Function_for_Fill)
                     .selectAll("rect")
                     // enter a second time = loop subgroup per subgroup to add all rectangles
-                    .data((row: Record<string, string>[]): Record<string, string>[] => 
-                        { 
-
-                            return row; 
-                        })
+                    .data(Arrow_Function_for_Data)
                     .enter()
                     .append("rect")
 
