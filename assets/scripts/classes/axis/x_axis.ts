@@ -38,12 +38,12 @@ abstract class X_Axis implements Setup_Axis
 
     public get Get_Axis_Generator()
     {
-        return["Axis_Generator"]
+        return this["Axis_Generator"]
     }
 
     public get Get_Generated_Axis()
     {
-        return["Generated_Axis"]
+        return this["Generated_Axis"]
     }
 }
 
