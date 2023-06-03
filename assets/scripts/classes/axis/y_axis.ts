@@ -34,6 +34,16 @@ abstract class Y_Axis implements Setup_Axis
                     .call(this["Generated_Axis"]);
     }
 
+    public get Get_Axis_Generator()
+    {
+        return["Axis_Generator"]
+    }
+
+    public get Get_Generated_Axis()
+    {
+        return["Generated_Axis"]
+    }
+
 
 }
 
