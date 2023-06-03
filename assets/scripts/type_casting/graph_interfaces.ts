@@ -18,8 +18,11 @@ export interface Setup_Axis
     Number_of_Ticks: number;
     Data: type_casting.Data_Type;
 
-    Generate_Values_for_Axis(): void
-    Generate_Axis(): void
-    Render_Axis(): void
+    Generate_Values_for_Axis(): void;
+    Generate_Axis(): void;
+    Render_Axis(): void;
+
+    Get_Axis_Generator: type_casting.Axis_Generator_Type;
+    Get_Generated_Axis: d3.Axis<d3.AxisDomain>
     
 }
