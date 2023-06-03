@@ -81,36 +81,27 @@ export class Basic_Scatter_Coordinates
 export class Monthly_Volume_Bar_Coordinates
 {
 
-    // X_Axis: any;
-    // Y_Axis: any;
-    // Graph_Data: any;
-    // svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    // Graph_Color_Coordinates: any;
-    // private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    // private Stacked_Data: any;
+
 
     constructor()
     {
-        // this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
-        // this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
-        // this["svg"] = new Page_Container().Get_svg;
 
     }
 
     Plot_Coordinates(): void
     {
-        let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar()
-        let X_Axis_Generator = X_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>
+        let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar();
+        let X_Axis_Generator = X_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>;
 
-        let Y_Axis_Object = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar()
-        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator
+        let Y_Axis_Object = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
+        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
 
         let svg = new Page_Container().Get_svg;
 
         let Color_Object = new Graph_Color_Coordinates();
 
-        let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette
-        let Stacked_Data = Color_Object.Get_Stack_Data
+        let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette;
+        let Stacked_Data = Color_Object.Get_Stack_Data;
 
 
         
@@ -119,6 +110,12 @@ export class Monthly_Volume_Bar_Coordinates
         let Arrow_Function_for_Fill = (color: Record<string, string>): type_casting.Hex_Color => 
                                         { 
                                             return Color_Palette(color["key"]) as type_casting.Hex_Color; 
+                                        }
+
+        let Arrow_Function_for_Data = (row: Record<string, string>[]): Record<string, string>[] => 
+                                        { 
+
+                                            return row; 
                                         }
 
         let Arrow_Function_for_X_Coordinate = (row: Record<string, string>): number => 
@@ -130,24 +127,22 @@ export class Monthly_Volume_Bar_Coordinates
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
                                                     return X_Axis_Generator(data["Month Year"]); 
                                                 }
-
-        let Arrow_Function_for_Y_Coordinate = (row: any): number => 
+        
+        //Important Using "any" for "row" because I don't know what the value is                                        
+        let Arrow_Function_for_Y_Coordinate = (row: Record<string, any>): number => 
                                                 { 
 
                                                     return Y_Axis_Generator(row[1]); 
                                                 }
 
-        let Arrow_Function_for_Height = (row: any): number => 
+        //Important Using "any" for "row" because I don't know what the value is  
+        let Arrow_Function_for_Height = (row: Record<string, any>): number => 
                                             {
-
+                                            console.log(row)
                                             return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                                             }   
 
-        let Arrow_Function_for_Data = (row: Record<string, string>[]): Record<string, string>[] => 
-                                        { 
 
-                                            return row; 
-                                        }
         //Note Create Bar
         svg.append("g")
                     .selectAll("g")
@@ -165,7 +160,7 @@ export class Monthly_Volume_Bar_Coordinates
                     .enter()
                     .append("rect")
 
-                        //Important not sure what the "type" for "row" is, so used "any"
+
                         .attr("x", Arrow_Function_for_X_Coordinate)
                         .attr("y", Arrow_Function_for_Y_Coordinate)
                         .attr("height", Arrow_Function_for_Height)
