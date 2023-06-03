@@ -12,7 +12,7 @@ abstract class X_Axis implements Setup_Axis
     Number_of_Ticks: number = 15;
     Data: Data_Type;
 
-    protected readonly Page_Container: any;
+    // protected readonly Page_Container: any;
 
     constructor()
     {

@@ -12,7 +12,7 @@ abstract class Y_Axis implements Setup_Axis
     Number_of_Ticks: number = 15;
     Data: Data_Type;
 
-    protected readonly Page_Container: any;
+    // protected readonly Page_Container: any;
 
     abstract Generate_Values_for_Axis(): void
     abstract Generate_Axis(): void
@@ -90,7 +90,7 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
         this["Data"] = Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
         this["Maximum_Value"] = new Data_for_Monthly_Volume().Get_Maximum_Value;
         this["Key_to_Loop_Axis"] = new Data_for_Monthly_Volume().Get_Key_to_Loop_Y_Axis;
-        
+
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();

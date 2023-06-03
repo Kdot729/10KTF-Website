@@ -25,7 +25,7 @@ export class Basic_Scatter_Coordinates
         this["X_Axis"] =  new X_Axis.X_Axis_of_Basic_Scatter();
         this["Y_Axis"] = new Y_Axis.Y_Axis_of_Basic_Scatter();
         this["Data"] = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
-        this["svg"] = new Page_Container()["svg"];
+        this["svg"] = new Page_Container().Get_svg;
 
         
     }
@@ -91,7 +91,7 @@ export class Monthly_Volume_Bar_Coordinates
     {
         this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
         this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
-        this["svg"] = new Page_Container()["svg"];
+        this["svg"] = new Page_Container().Get_svg;
         this["Graph_Color_Coordinates"] = new Graph_Color_Coordinates();
 
     }
