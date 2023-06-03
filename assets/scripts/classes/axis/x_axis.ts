@@ -12,8 +12,7 @@ abstract class X_Axis implements Setup_Axis
     Number_of_Ticks: number = 15;
     Data: Data_Type;
 
-    // protected readonly Page_Container: any;
-    Graph_Container: any;
+    Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()

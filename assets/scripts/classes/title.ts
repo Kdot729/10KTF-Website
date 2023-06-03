@@ -2,10 +2,9 @@ import {Page_Container} from "./page_container";
 import { Url } from "./url"
 export class Titles
 {
-    // readonly Page_Container: any;
-    Graph_Container: any;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
+    Graph_Container: Record<string, number>;
+    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
