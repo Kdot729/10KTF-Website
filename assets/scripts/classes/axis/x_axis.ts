@@ -98,7 +98,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
     Data: Data_Format_of_Monthly_Volume;
-    Values: [];
+    X_Values: [];
 
     constructor()
     {
@@ -107,7 +107,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
         let Data_Object = new Data_for_Monthly_Volume();
 
         this["Data"] =  Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
-        this["Values"] = Data_Object.Get_Looped_Values;
+        this["X_Values"] = Data_Object.Get_Stored_X_Values;
         this["Key_to_Loop_Axis"] = Data_Object.Get_Key_to_Loop_X_Axis;
 
         this.Generate_Values_for_Axis();
@@ -120,7 +120,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 
         this["Axis_Generator"] = d3.scaleBand()
         
-                                    .domain(this["Values"])
+                                    .domain(this["X_Values"])
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
 

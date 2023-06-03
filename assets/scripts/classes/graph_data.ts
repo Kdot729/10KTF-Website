@@ -8,7 +8,9 @@ abstract class Graph_Data
     public Key_to_Loop_Y_Axis: string;
     private readonly Data: any;
     private Maximum_Value: number;
-    private Looped_Values: any;
+    public Stored_X_Values: any;
+    public Stored_Y_Values: any;  
+
 
     constructor() 
     {
@@ -28,26 +30,25 @@ abstract class Graph_Data
     protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
-        this["Looped_Values"] = this["Data"]
-                                .map(
-                                (Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => {
-                                                                                    return Data[Index_for_Dictionary] as Return_Type
-                                                                                    })
+        return this["Data"]
+                .map(
+                    (Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => 
+                    {
+                        return Data[Index_for_Dictionary] as Return_Type
+                    })
     }
 
     protected Find_Maximum_Value(): void
     {
 
-        if (typeof this["Data"][0][this.Key_to_Loop_X_Axis] === "number")
+        //Note Doesn't matter which index we check. All the elements in the array are going to be of the same type
+        if (typeof this["Stored_X_Values"][0] === "number")
         {   
-
-            this.Loop_Through_Values<number>(this.Key_to_Loop_X_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Looped_Values"])  as unknown as number
+            this["Maximum_Value"] = d3.max(this["Stored_X_Values"]) as unknown as number
         }
-        else if (typeof this["Data"][0][this.Key_to_Loop_Y_Axis] === "number")
+        else if (typeof this["Stored_Y_Values"][0] === "number")
         {
-            this.Loop_Through_Values<number>(this.Key_to_Loop_Y_Axis as string)
-            this["Maximum_Value"] = d3.max(this["Looped_Values"]) as unknown as number
+            this["Maximum_Value"] = d3.max(this["Stored_Y_Values"]) as unknown as number
         }
     }
 
@@ -74,9 +75,14 @@ abstract class Graph_Data
         return this["Maximum_Value"]
     }
 
-    get Get_Looped_Values()
+    get Get_Stored_X_Values()
     {
-        return this["Looped_Values"]
+        return this["Stored_X_Values"]
+    }
+
+    get Get_Stored_Y_Values()
+    {
+        return this["Stored_Y_Values"]
     }
 }
 
@@ -88,6 +94,8 @@ export class Data_for_Basic_Scatter extends Graph_Data
         this["Key_to_Loop_X_Axis"] = "Date"
         this["Key_to_Loop_Y_Axis"] = "ETH"
 
+        this["Stored_X_Values"] = this.Loop_Through_Values<string>(this["Key_to_Loop_X_Axis"]);
+        this["Stored_Y_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"]);
         this.Find_Maximum_Value();
     }
 
@@ -101,7 +109,9 @@ export class Data_for_Monthly_Volume extends Graph_Data
         this["Key_to_Loop_X_Axis"] = "Month Year";
         this["Key_to_Loop_Y_Axis"] = "Total Month Sum";
 
+        this["Stored_X_Values"] = this.Loop_Through_Values<string>(this["Key_to_Loop_X_Axis"]);
+        this["Stored_Y_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"]);
+
         this.Find_Maximum_Value();
-        this.Loop_Through_Values<string>(this["Key_to_Loop_X_Axis"]);
     }
 }
