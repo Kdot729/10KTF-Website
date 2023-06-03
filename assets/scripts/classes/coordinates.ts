@@ -6,7 +6,7 @@ import * as Y_Axis from "./axis/y_axis"
 import * as Graph_Data from "./graph_data"
 import {Page_Container} from "./page_container"
 import {Graph_Color_Coordinates} from "./color"
-
+import * as d3 from 'd3';
 
 class Coordinates
 {
@@ -81,27 +81,31 @@ export class Basic_Scatter_Coordinates
 export class Monthly_Volume_Bar_Coordinates
 {
 
-    X_Axis: any;
-    Y_Axis: any;
-    Graph_Data: any;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    Graph_Color_Coordinates: any;
-    private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    private Stacked_Data: any;
+    // X_Axis: any;
+    // Y_Axis: any;
+    // Graph_Data: any;
+    // svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
+    // Graph_Color_Coordinates: any;
+    // private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
+    // private Stacked_Data: any;
 
     constructor()
     {
-        this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
-        this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
-        this["svg"] = new Page_Container().Get_svg;
+        // this["X_Axis"] =  new X_Axis.X_Axis_of_Monthly_Volume_Bar();
+        // this["Y_Axis"] = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
+        // this["svg"] = new Page_Container().Get_svg;
 
     }
 
     Plot_Coordinates(): void
     {
-        // let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar()
+        let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar()
+        let X_Axis_Generator = X_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>
 
-        // let X_Axis_Generator = 
+        let Y_Axis_Object = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar()
+        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator
+
+        let svg = new Page_Container().Get_svg;
 
         let Color_Object = new Graph_Color_Coordinates();
 
@@ -124,23 +128,23 @@ export class Monthly_Volume_Bar_Coordinates
                                                     let data = row["data"] as unknown as Data_Format_of_Monthly_Volume
                                                     
                                                     //Important "row.data["Month Year"]" is referencing the "data" function from ".data((row: any) =>". That's why it's "data"
-                                                    return this["X_Axis"]["Axis_Generator"](data["Month Year"]); 
+                                                    return X_Axis_Generator(data["Month Year"]); 
                                                 }
 
         let Arrow_Function_for_Y_Coordinate = (row: any): number => 
                                                 { 
 
-                                                    return this["Y_Axis"]["Axis_Generator"](row[1]); 
+                                                    return Y_Axis_Generator(row[1]); 
                                                 }
 
         let Arrow_Function_for_Height = (row: any): number => 
                                             {
 
-                                            return this["Y_Axis"]["Axis_Generator"](row[0]) - this["Y_Axis"]["Axis_Generator"](row[1]); 
+                                            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                                             }   
 
     //     //Note Create Bar
-        this["svg"].append("g")
+        svg.append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
                     .data(Stacked_Data)
@@ -164,7 +168,7 @@ export class Monthly_Volume_Bar_Coordinates
                         .attr("x", Arrow_Function_for_X_Coordinate)
                         .attr("y", Arrow_Function_for_Y_Coordinate)
                         .attr("height", Arrow_Function_for_Height)
-                        .attr("width", this["X_Axis"]["Axis_Generator"].bandwidth())
+                        .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }
