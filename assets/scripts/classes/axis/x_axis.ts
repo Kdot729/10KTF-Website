@@ -36,7 +36,7 @@ abstract class X_Axis implements Setup_Axis
                     .call(this["Generated_Axis"]);
     }
 
-    public get Get_Axis_Generator()
+    public get Get_Axis_Generator(): Axis_Generator_Type
     {
         return this["Axis_Generator"]
     }

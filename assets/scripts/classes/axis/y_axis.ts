@@ -14,7 +14,6 @@ abstract class Y_Axis implements Setup_Axis
 
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
-    // protected readonly Page_Container: any;
 
     abstract Generate_Values_for_Axis(): void
     abstract Generate_Axis(): void
@@ -34,7 +33,7 @@ abstract class Y_Axis implements Setup_Axis
                     .call(this["Generated_Axis"]);
     }
 
-    public get Get_Axis_Generator()
+    public get Get_Axis_Generator(): Axis_Generator_Type
     {
         return this["Axis_Generator"]
     }
