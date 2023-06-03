@@ -17,16 +17,6 @@ abstract class Graph_Data
         this["Data"] = Graph_Data.Get_Data_from_Script_Tag;
     }
 
-    // protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
-    // {
-
-    //     this["Looped_Values"] = this["Data"]
-    //                             .map(
-    //                             (Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => {
-    //                                                                                 return Data[Index_for_Dictionary] as Return_Type
-    //                                                                                 })
-    // }
-
     protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
     {
 
