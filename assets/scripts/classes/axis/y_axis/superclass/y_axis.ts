@@ -14,16 +14,15 @@ export abstract class Y_Axis implements Setup_Axis
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
-    abstract Generate_Values_for_Axis(): void
-
-
     constructor()
     {
         let Container = new Page_Container(); 
         this["Graph_Container"] = Container.Get_Graph_Container
         this["svg"] = Container.Get_svg
     }
-
+    
+    abstract Generate_Values_for_Axis(): void
+    
     Generate_Axis<Generic extends d3.AxisScale<d3.AxisDomain>>(): void
     {
         this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"] as unknown as Generic)
