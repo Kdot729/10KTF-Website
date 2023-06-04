@@ -13,6 +13,7 @@ export interface Setup_Axis
 {
     Number_of_Ticks: number;
 
+    Generate_Values_for_Axis(): void;
     Generate_Axis(): void;
 
     
