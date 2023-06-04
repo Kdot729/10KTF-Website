@@ -24,7 +24,7 @@ export class Basic_Scatter_Coordinates
 
 
     Data: any;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
+    
 
     constructor()
     {
@@ -39,7 +39,6 @@ export class Basic_Scatter_Coordinates
 
 
         this["Data"] = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
-        this["svg"] = new Page_Container().Get_svg;
 
         
     }
@@ -69,6 +68,8 @@ export class Basic_Scatter_Coordinates
     Plot_Coordinates(): void
     {
 
+        let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
+
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {
 
@@ -80,16 +81,16 @@ export class Basic_Scatter_Coordinates
                                                                                 }
         //Note Create plots
         //Note This loops 
-        this["svg"].selectAll("circle")
-                    .data(this["Data"])
-                    .enter()
-                    .append("circle")
-                    .attr("cx", Arrow_Function_Plotting_X)
-                    .attr("cy", Arrow_Function_Plotting_Y)
-                    .style("fill", "blue")
+        svg.selectAll("circle")
+            .data(this["Data"])
+            .enter()
+            .append("circle")
+            .attr("cx", Arrow_Function_Plotting_X)
+            .attr("cy", Arrow_Function_Plotting_Y)
+            .style("fill", "blue")
 
-                    //Note Determine size of circle
-                    .attr("r", 5);
+            //Note Determine size of circle
+            .attr("r", 5);
     }
 }
 //Organization -------------------
