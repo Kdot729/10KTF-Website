@@ -32,23 +32,6 @@ export abstract class X_Axis extends Axis implements Setup_Axis
 
     }
 
-    Render_Axis(): void
-    {
-
-        //Note Create axes.
-        this["svg"].append('g')
-
-                //TODO class need to be a parameter
-                .attr('class', this["Class_Name_for_Axis"])
-
-                //Note Position x-axis at the bottom of the graph
-                //TODO Second number in "translate" need to be a parameter
-                //TODO For "X Axis" parameter is "this["Graph_Container"]["Height"]" as a number
-                //TODO For "Y Axis"  parameter is "0" as a number
-                // .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
-                .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
-                .call(this["Generated_Axis"]);
-    }
 
     Extra_Functions_to_Modify_Axis(): void
     {
