@@ -9,7 +9,7 @@ export abstract class Y_Axis implements Setup_Axis
 {    
     Axis_Generator: Axis_Generator_Type;
     Generated_Axis: d3.Axis<d3.AxisDomain>
-    Number_of_Ticks: number = 15;
+    Number_of_Ticks: number = 10;
 
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
@@ -27,7 +27,7 @@ export abstract class Y_Axis implements Setup_Axis
     Generate_Axis<Generic extends d3.AxisScale<d3.AxisDomain>>(): void
     {
         this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"] as unknown as Generic)
-                            .ticks(10)
+                            .ticks(this["Number_of_Ticks"])
 
                             //Important Harded coding the "tickSize"
                             //Note "tickSize" is the "grid lines"
