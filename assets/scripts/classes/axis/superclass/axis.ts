@@ -28,10 +28,15 @@ abstract class X_Axis implements Setup_Axis
 
         //Note Create axes.
         this["svg"].append('g')
-                // .attr('class', 'x-axis')
 
-                    //Note Position x-axis at the bottom of the graph
-                // .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
+                //TODO class need to be a parameter
+                .attr('class', 'x-axis')
+
+                //Note Position x-axis at the bottom of the graph
+                //TODO Second number in "translate" need to be a parameter
+                //TODO For "X Axis" parameter is "this["Graph_Container"]["Height"]" as a number
+                //TODO For "Y Axis"  parameter is "0" as a number
+                .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                 .call(this["Generated_Axis"]);
     }
 
