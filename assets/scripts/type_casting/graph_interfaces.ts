@@ -12,7 +12,7 @@ export interface Setup_Coordinates
 export interface Setup_Axis
 {
     Axis_Generator: type_casting.Axis_Generator_Type;
-    Generated_Axis: d3.Axis<d3.AxisDomain>;
+    // Generated_Axis: d3.Selection<d3.BaseType, unknown, HTMLElement, any>[];
     Number_of_Ticks: number;
 
     Generate_Values_for_Axis(): void;

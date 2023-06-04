@@ -30,6 +30,6 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     {
         this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
                             // .tickSize(-this["Graph_Container"]["Height"])
-                            .ticks(20);          
+                            .ticks(this["Number_of_Ticks"]);          
     }
 }

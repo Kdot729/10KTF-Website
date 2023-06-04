@@ -4,10 +4,11 @@ import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../graph_data"
 import {Setup_Axis} from "../../type_casting/graph_interfaces"
 import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
 import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../type_casting/interface"
+import * as $ from "jquery";
 abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
-    Generated_Axis: d3.Axis<d3.AxisDomain>
+    Generated_Axis: d3.Axis<d3.AxisDomain>;
     Number_of_Ticks: number = 15;
 
     Graph_Container: Record<string, number>;
@@ -32,7 +33,14 @@ abstract class X_Axis implements Setup_Axis
 
                 //Note Position x-axis at the bottom of the graph
                 .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
-                .call(this["Generated_Axis"]);
+                .call(this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));
+    }
+
+    Modify_Generated_Axis(): void
+    {
+        //Important Without the "any" assertion, there's an error message. Not sure what to do
+        this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));
+
     }
 
 
@@ -58,6 +66,8 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
+        // this.Modify_Generated_Axis();
+
     }
     
     Generate_Values_for_Axis(): void
@@ -76,6 +86,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     Generate_Axis(): void
     {
         this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
+
                             .ticks(this["Number_of_Ticks"])
 
                             //Note "tickSize" is the "grid lines"
@@ -83,9 +94,11 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
                             // .tickSize(-this["Graph_Container"]["Height"])
 
                             //Note Get the "Month-Year"
-                            .tickFormat(d3.timeFormat('%b-%y'));
+                            // .tickFormat(d3.timeFormat('%b-%y'))
+                            
 
     }
+
 }
 
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
@@ -120,6 +133,6 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     {
         this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
                             // .tickSize(-this["Graph_Container"]["Height"])
-                            .ticks(20);          
+                            .ticks(this["Number_of_Ticks"]);          
     }
 }
