@@ -24,14 +24,15 @@ export class Basic_Scatter_Coordinates
 
     constructor()
     {
-        let X_Axis_Object =  new X_Axis.X_Axis_of_Basic_Scatter();
-        this["X_Axis_Keep_to_Loop"] = X_Axis_Object["Key_to_Loop_Axis"]
-        this["X_Axis_Generator"] = X_Axis_Object.Get_Axis_Generator as d3.ScaleTime<number, number, never>
+        let Data_Object = new Graph_Data.Data_for_Basic_Scatter();
 
+        let X_Axis_Object =  new X_Axis.X_Axis_of_Basic_Scatter()
+        this["X_Axis_Keep_to_Loop"] = Data_Object.Get_Key_to_Loop_X_Axis;;
+        this["X_Axis_Generator"] = X_Axis_Object.Get_Axis_Generator as d3.ScaleTime<number, number, never>;
 
         let Y_Axis_Object = new Y_Axis.Y_Axis_of_Basic_Scatter();
-        this["Y_Axis_Keep_to_Loop"] = Y_Axis_Object["Key_to_Loop_Axis"]
-        this["Y_Axis_Generator"] = Y_Axis_Object.Get_Axis_Generator as d3.ScaleLinear<number, number, never>
+        this["Y_Axis_Keep_to_Loop"] = Data_Object.Get_Key_to_Loop_Y_Axis;
+        this["Y_Axis_Generator"] = Y_Axis_Object.Get_Axis_Generator as d3.ScaleLinear<number, number, never>;
         
     }
 
