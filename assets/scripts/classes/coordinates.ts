@@ -1,7 +1,8 @@
 
 import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../type_casting/interface"
 import * as type_casting from "../type_casting/type"
-import * as X_Axis from "./axis/x_axis"
+import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis/subclasses/basic_scatter_x_axis"
+import {X_Axis_of_Monthly_Volume_Bar} from "../classes/axis/x_axis/subclasses/monthly_volume_bar_x_axis"
 import * as Y_Axis from "./axis/y_axis"
 import * as Graph_Data from "./graph_data"
 import {Page_Container} from "./page_container"
@@ -26,7 +27,7 @@ export class Basic_Scatter_Coordinates
     {
         let Data_Object = new Graph_Data.Data_for_Basic_Scatter();
 
-        let X_Axis_Object =  new X_Axis.X_Axis_of_Basic_Scatter()
+        let X_Axis_Object =  new X_Axis_of_Basic_Scatter()
         this["X_Axis_Keep_to_Loop"] = Data_Object.Get_Key_to_Loop_X_Axis;;
         this["X_Axis_Generator"] = X_Axis_Object.Get_Axis_Generator as d3.ScaleTime<number, number, never>;
 
@@ -97,7 +98,7 @@ export class Monthly_Volume_Bar_Coordinates
 
     Plot_Coordinates(): void
     {
-        let X_Axis_Object = new X_Axis.X_Axis_of_Monthly_Volume_Bar();
+        let X_Axis_Object = new X_Axis_of_Monthly_Volume_Bar();
         let X_Axis_Generator = X_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>;
 
         let Y_Axis_Object = new Y_Axis.Y_Axis_of_Monthly_Volume_Bar();
