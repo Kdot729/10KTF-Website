@@ -1,4 +1,3 @@
-import {Page_Container} from "../../../page_container";
 import * as d3 from 'd3';
 import {Setup_Axis} from "../../../../type_casting/graph_interfaces"
 import {Axis_Generator_Type, Data_Type} from "../../../../type_casting/type"

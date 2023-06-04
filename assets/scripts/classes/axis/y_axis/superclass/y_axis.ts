@@ -1,4 +1,3 @@
-import {Page_Container} from "../../../page_container";
 import * as d3 from 'd3';
 import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../../../graph_data"
 import {Setup_Axis} from "../../../../type_casting/graph_interfaces"
@@ -6,7 +5,7 @@ import {Axis_Generator_Type, Data_Type} from "../../../../type_casting/type"
 import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../../../type_casting/interface"
 import {Axis} from "../../axis"
 
-export abstract class Y_Axis extends Axis implements Setup_Axis
+export abstract class Y_Axis extends Axis 
 {    
     Number_of_Ticks: number = 10;
 
