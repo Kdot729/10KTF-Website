@@ -27,7 +27,7 @@ abstract class Y_Axis implements Setup_Axis
     {
         this["svg"].append('g')
                     .attr('class', 'y-axis')
-                    // .attr("transform", `translate(20, 0)`)
+                    .attr("transform", `translate(0, 0)`)
                     .call(this["Generated_Axis"]);
     }
 

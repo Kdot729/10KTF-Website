@@ -30,10 +30,12 @@ abstract class X_Axis implements Setup_Axis
         this["svg"].append('g')
                 .attr('class', 'x-axis')
 
-                    //Note Position x-axis at the bottom of the graph
+                //Note Position x-axis at the bottom of the graph
                 .attr("transform", `translate(0, ${this["Graph_Container"]["Height"]})`)
                 .call(this["Generated_Axis"]);
     }
+
+
 
     public get Get_Axis_Generator(): Axis_Generator_Type
     {
