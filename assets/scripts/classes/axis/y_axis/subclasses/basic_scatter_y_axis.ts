@@ -17,7 +17,7 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
         this["Maximum_Value"] = Data_Object.Get_Maximum_Value;
 
         this.Generate_Values_for_Axis();
-        this.Generate_Axis();
+        this.Generate_Axis<d3.ScaleLinear<number, number, never>>();
         this.Render_Axis();
     }
 
@@ -32,18 +32,4 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
 
     }
 
-    Generate_Axis(): void
-    {
-        this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"])
-                            .ticks(10)
-
-                            //Important Harded coding the "tickSize"
-                            //Note "tickSize" is the "grid lines"
-                            .tickSize(-2050);
-
-                            //Important this should remove the y tick line near the number but it's giving an error
-                            // .selectAll(".domain, .tickline")
-                            // .remove();
-
-    }
 }

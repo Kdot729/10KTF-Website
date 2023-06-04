@@ -7,7 +7,7 @@ import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../..
 
 export abstract class Y_Axis implements Setup_Axis
 {    
-    abstract Axis_Generator: Axis_Generator_Type;
+    Axis_Generator: Axis_Generator_Type;
     Generated_Axis: d3.Axis<d3.AxisDomain>
     Number_of_Ticks: number = 15;
 
@@ -15,7 +15,7 @@ export abstract class Y_Axis implements Setup_Axis
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     abstract Generate_Values_for_Axis(): void
-    abstract Generate_Axis(): void
+
 
     constructor()
     {
@@ -24,11 +24,26 @@ export abstract class Y_Axis implements Setup_Axis
         this["svg"] = Container.Get_svg
     }
 
+    Generate_Axis<Generic extends d3.AxisScale<d3.AxisDomain>>(): void
+    {
+        this["Generated_Axis"] = d3.axisLeft(this["Axis_Generator"] as unknown as Generic)
+                            .ticks(10)
+
+                            //Important Harded coding the "tickSize"
+                            //Note "tickSize" is the "grid lines"
+                            .tickSize(-2050);
+
+                            //Important this should remove the y tick line near the number but it's giving an error
+                            // .selectAll(".domain, .tickline")
+                            // .remove();
+
+    }
+
     Render_Axis(): void
     {
         this["svg"].append('g')
                     .attr('class', 'y-axis')
-                    .attr("transform", `translate(0, 0)`)
+                    // .attr("transform", `translate(0, 0)`)
                     .call(this["Generated_Axis"]);
     }
 

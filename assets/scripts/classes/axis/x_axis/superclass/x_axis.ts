@@ -26,7 +26,6 @@ export abstract class X_Axis implements Setup_Axis
     }
 
     abstract Generate_Values_for_Axis(): void
-    // abstract Generate_Axis(): void
     
     Generate_Axis<Generic extends d3.AxisScale<d3.AxisDomain>>(): void
     {
