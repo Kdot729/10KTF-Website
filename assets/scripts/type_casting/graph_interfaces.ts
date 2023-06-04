@@ -15,6 +15,7 @@ export interface Setup_Axis
 
     Generate_Values_for_Axis(): void;
     Generate_Axis(): void;
+    Extra_Functions_to_Modify_Axis?(): void;
 
     
 }
