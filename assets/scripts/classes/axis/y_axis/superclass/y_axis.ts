@@ -14,6 +14,9 @@ export abstract class Y_Axis implements Setup_Axis
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
+    Class_Name_for_Axis: string = "y-axis";
+    Second_Parameter_for_Translating_Axis: number = 0;
+
     constructor()
     {
         let Container = new Page_Container(); 
@@ -41,8 +44,8 @@ export abstract class Y_Axis implements Setup_Axis
     Render_Axis(): void
     {
         this["svg"].append('g')
-                    .attr('class', 'y-axis')
-                    // .attr("transform", `translate(0, 0)`)
+                    .attr('class', this["Class_Name_for_Axis"])
+                    .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
                     .call(this["Generated_Axis"]);
     }
 
