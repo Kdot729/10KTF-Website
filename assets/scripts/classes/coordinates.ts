@@ -22,10 +22,6 @@ export class Basic_Scatter_Coordinates
     Y_Axis_Keep_to_Loop: string;
     Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
 
-
-    Data: any;
-    
-
     constructor()
     {
         let X_Axis_Object =  new X_Axis.X_Axis_of_Basic_Scatter();
@@ -36,10 +32,6 @@ export class Basic_Scatter_Coordinates
         let Y_Axis_Object = new Y_Axis.Y_Axis_of_Basic_Scatter();
         this["Y_Axis_Keep_to_Loop"] = Y_Axis_Object["Key_to_Loop_Axis"]
         this["Y_Axis_Generator"] = Y_Axis_Object.Get_Axis_Generator as d3.ScaleLinear<number, number, never>
-
-
-        
-
         
     }
 
