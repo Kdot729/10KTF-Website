@@ -38,7 +38,7 @@ export class Basic_Scatter_Coordinates
         this["Y_Axis_Generator"] = Y_Axis_Object.Get_Axis_Generator as d3.ScaleLinear<number, number, never>
 
 
-        this["Data"] = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
+        
 
         
     }
@@ -69,6 +69,7 @@ export class Basic_Scatter_Coordinates
     {
 
         let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
+        let Basic_Scatter_Data = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
 
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {
@@ -82,7 +83,7 @@ export class Basic_Scatter_Coordinates
         //Note Create plots
         //Note This loops 
         svg.selectAll("circle")
-            .data(this["Data"])
+            .data(Basic_Scatter_Data)
             .enter()
             .append("circle")
             .attr("cx", Arrow_Function_Plotting_X)
