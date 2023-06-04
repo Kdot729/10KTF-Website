@@ -8,13 +8,12 @@ export abstract class X_Axis extends Axis
     Number_of_Ticks: number = 15;
 
     Class_Name_for_Axis: string = "x-axis";
-    Second_Parameter_for_Translating_Axis: number;
+    Second_Parameter_for_Translating_Axis: number = this["Graph_Container"]["Height"];
 
 
     constructor()
     {
         super();
-        this["Second_Parameter_for_Translating_Axis"] = this["Graph_Container"]["Height"]
     }
 
     abstract Generate_Values_for_Axis(): void
