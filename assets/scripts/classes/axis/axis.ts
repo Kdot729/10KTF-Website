@@ -16,7 +16,6 @@ export abstract class Axis
         this["Graph_Container"] = Container.Get_Graph_Container;
         this["svg"] = Container.Get_svg;
         
-
     }
 
     public get Get_Axis_Generator(): Axis_Generator_Type

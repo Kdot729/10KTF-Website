@@ -4,24 +4,18 @@ import {Data_for_Basic_Scatter, Data_for_Monthly_Volume} from "../../../graph_da
 import {Setup_Axis} from "../../../../type_casting/graph_interfaces"
 import {Axis_Generator_Type, Data_Type} from "../../../../type_casting/type"
 import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../../../type_casting/interface"
+import {Axis} from "../../axis"
 
-export abstract class Y_Axis implements Setup_Axis
+export abstract class Y_Axis extends Axis implements Setup_Axis
 {    
-    Axis_Generator: Axis_Generator_Type;
-    Generated_Axis: d3.Axis<d3.AxisDomain>
     Number_of_Ticks: number = 10;
-
-    Graph_Container: Record<string, number>;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     Class_Name_for_Axis: string = "y-axis";
     Second_Parameter_for_Translating_Axis: number = 0;
 
     constructor()
     {
-        let Container = new Page_Container(); 
-        this["Graph_Container"] = Container.Get_Graph_Container
-        this["svg"] = Container.Get_svg
+        super();
     }
     
     abstract Generate_Values_for_Axis(): void
@@ -47,16 +41,6 @@ export abstract class Y_Axis implements Setup_Axis
                     .attr('class', this["Class_Name_for_Axis"])
                     .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
                     .call(this["Generated_Axis"]);
-    }
-
-    public get Get_Axis_Generator(): Axis_Generator_Type
-    {
-        return this["Axis_Generator"]
-    }
-
-    public get Get_Generated_Axis(): d3.Axis<d3.AxisDomain>
-    {
-        return this["Generated_Axis"]
     }
 
 
