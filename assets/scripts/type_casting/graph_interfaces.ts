@@ -12,8 +12,6 @@ import * as interface_casting from "./interface"
 export interface Setup_Axis
 {
     Number_of_Ticks: number;
-    Class_Name_for_Axis: string;
-    Second_Parameter_for_Translating_Axis: number;
 
     Generate_Axis(): void;
 
