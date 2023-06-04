@@ -1,5 +1,5 @@
 
-import {Axis_Generator_Type, Data_Type} from "../../type_casting/type"
+import {Axis_Generator_Type} from "../../type_casting/type"
 import {Page_Container} from "../page_container";
 
 export abstract class Axis
