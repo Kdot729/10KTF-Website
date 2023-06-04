@@ -16,7 +16,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
         this["X_Values"] = Data_Object.Get_Stored_X_Values;
 
         this.Generate_Values_for_Axis();
-        this.Generate_Axis();
+        this.Generate_Axis<d3.ScaleBand<string>>();
         this.Render_Axis();
     }
 

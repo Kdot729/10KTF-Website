@@ -10,7 +10,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     {
         super();
         this.Generate_Values_for_Axis();
-        this.Generate_Axis();
+        this.Generate_Axis<d3.ScaleTime<number, number, never>>();
         this.Render_Axis();
         this.Extra_Functions_to_Modify_Axis();
     }

@@ -28,10 +28,10 @@ export abstract class X_Axis implements Setup_Axis
     abstract Generate_Values_for_Axis(): void
     // abstract Generate_Axis(): void
     
-    Generate_Axis(): void
+    Generate_Axis<Generic extends d3.AxisScale<d3.AxisDomain>>(): void
     {
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
-        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"] as any)
+        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"] as unknown as Generic)
                             .ticks(this["Number_of_Ticks"]);
 
                             //Note "tickSize" is the "grid lines"
