@@ -25,6 +25,7 @@ abstract class X_Axis implements Setup_Axis
     
     Render_Axis(): void
     {
+
         //Note Create axes.
         this["svg"].append('g')
                 .attr('class', 'x-axis')
