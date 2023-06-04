@@ -15,14 +15,21 @@ class Coordinates
 
 export class Basic_Scatter_Coordinates
 {
-    X_Axis: any;
+
+    X_Axis_Keep_to_Loop: string;
+    X_Axis_Generator: d3.ScaleTime<number, number, never>;
+
     Y_Axis: any;
     Data: any;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
-        this["X_Axis"] =  new X_Axis.X_Axis_of_Basic_Scatter();
+        let X_Axis_Object =  new X_Axis.X_Axis_of_Basic_Scatter();
+        this["X_Axis_Keep_to_Loop"] = X_Axis_Object["Key_to_Loop_Axis"]
+        this["X_Axis_Generator"] = X_Axis_Object.Get_Axis_Generator as d3.ScaleTime<number, number, never>
+
+
         this["Y_Axis"] = new Y_Axis.Y_Axis_of_Basic_Scatter();
         this["Data"] = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
         this["svg"] = new Page_Container().Get_svg;
@@ -33,9 +40,11 @@ export class Basic_Scatter_Coordinates
     Create_X_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
 
-        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): Date => new Date(Array_Index[this["X_Axis"]["Key_to_Loop_Axis"]])
 
-        return this["X_Axis"]["Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
+
+        let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): Date => new Date(Array_Index[this["X_Axis_Keep_to_Loop"]])
+
+        return this["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
     }
 
     Create_Y_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
@@ -55,6 +64,7 @@ export class Basic_Scatter_Coordinates
 
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {
+
                                                                                     return this.Create_X_Coordinates(Array_Index)
                                                                                 }
 
