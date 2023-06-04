@@ -1,3 +1,7 @@
+import * as d3 from 'd3';
+import {Data_for_Basic_Scatter} from "../../../graph_data"
+import {Data_Format_of_Basic_Scatter} from "../../../../type_casting/interface"
+import {X_Axis} from "../superclass/x_axis"
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
@@ -8,6 +12,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
+        this.Modify_Generated_Axis();
     }
     
     Generate_Values_for_Axis(): void
@@ -20,20 +25,5 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, this["Graph_Container"]["Width"] * 0.95]);
    
-    }
-
-    //Note Scatter "Generate_X_Axis"
-    Generate_Axis(): void
-    {
-        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
-                            .ticks(this["Number_of_Ticks"])
-
-                            //Note "tickSize" is the "grid lines"
-                            //Important Use this if you want the "Y Grid" line
-                            // .tickSize(-this["Graph_Container"]["Height"])
-
-                            //Note Get the "Month-Year"
-                            .tickFormat(d3.timeFormat('%b-%y'));
-
     }
 }

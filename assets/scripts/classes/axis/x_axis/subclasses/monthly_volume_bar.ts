@@ -1,3 +1,7 @@
+import * as d3 from 'd3';
+import {Data_for_Monthly_Volume} from "../../../graph_data"
+import {Data_Format_of_Monthly_Volume} from "../../../../type_casting/interface"
+import {X_Axis} from "../superclass/x_axis"
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
@@ -23,13 +27,5 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
 
-    }
-
-    // Note Bar "Generate_X_Axis"
-    Generate_Axis(): void
-    {
-        this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"])
-                            // .tickSize(-this["Graph_Container"]["Height"])
-                            .ticks(this["Number_of_Ticks"]);          
     }
 }
