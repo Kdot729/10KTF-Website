@@ -11,15 +11,11 @@ import * as interface_casting from "./interface"
 
 export interface Setup_Axis
 {
-    Axis_Generator: type_casting.Axis_Generator_Type;
-    Generated_Axis: d3.Axis<d3.AxisDomain>;
     Number_of_Ticks: number;
+    Class_Name_for_Axis: string;
+    Second_Parameter_for_Translating_Axis: number;
 
-    Generate_Values_for_Axis(): void;
     Generate_Axis(): void;
-    Render_Axis(): void;
 
-    Get_Axis_Generator: type_casting.Axis_Generator_Type;
-    Get_Generated_Axis: d3.Axis<d3.AxisDomain>
     
 }
