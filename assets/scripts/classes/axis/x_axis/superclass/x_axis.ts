@@ -61,7 +61,7 @@ export abstract class X_Axis implements Setup_Axis
                 .call(this["Generated_Axis"]);
     }
 
-    Modify_Generated_Axis(): void
+    Extra_Functions_to_Modify_Axis(): void
     {
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
         this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));

@@ -12,7 +12,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
-        this.Modify_Generated_Axis();
+        this.Extra_Functions_to_Modify_Axis();
     }
     
     Generate_Values_for_Axis(): void

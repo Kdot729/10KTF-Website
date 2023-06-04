@@ -36,7 +36,7 @@ abstract class X_Axis implements Setup_Axis
                 .call(this["Generated_Axis"]);
     }
 
-    Modify_Generated_Axis(): void
+    Extra_Functions_to_Modify_Axis(): void
     {
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
         this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));
@@ -66,7 +66,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
-        this.Modify_Generated_Axis();
+        this.Extra_Functions_to_Modify_Axis();
 
     }
     
