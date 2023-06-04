@@ -38,9 +38,6 @@ export class Basic_Scatter_Coordinates
 
     Create_X_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
-
-
-
         let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): Date => new Date(Array_Index[this["X_Axis_Keep_to_Loop"]])
 
         return this["X_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
@@ -48,9 +45,7 @@ export class Basic_Scatter_Coordinates
 
     Create_Y_Coordinates(Array_Index: Data_Format_of_Basic_Scatter): number
     {
-        
         let Arrow_Function_for_Coordinates = (Array_Index: Data_Format_of_Basic_Scatter): number => Array_Index[this["Y_Axis_Keep_to_Loop"]] as number;
-
 
         return this["Y_Axis_Generator"](Arrow_Function_for_Coordinates(Array_Index));
 
