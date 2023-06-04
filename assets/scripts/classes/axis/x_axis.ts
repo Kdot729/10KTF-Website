@@ -8,9 +8,7 @@ abstract class X_Axis implements Setup_Axis
 {    
     abstract Axis_Generator: Axis_Generator_Type;
     Generated_Axis: d3.Axis<d3.AxisDomain>
-    Key_to_Loop_Axis: string;
     Number_of_Ticks: number = 15;
-    Data: Data_Type;
 
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
@@ -50,17 +48,10 @@ abstract class X_Axis implements Setup_Axis
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     Axis_Generator: d3.ScaleTime<number, number, never>;
-    Data: Data_Format_of_Basic_Scatter;
 
     constructor()
     {
         super();
-
-        this["Data"] = Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
-
-        let Data_Object = new Data_for_Basic_Scatter();
-        this["Key_to_Loop_Axis"] = Data_Object.Get_Key_to_Loop_X_Axis;
-
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
         this.Render_Axis();
@@ -97,7 +88,6 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
     Axis_Generator: d3.ScaleBand<string>;
-    Data: Data_Format_of_Monthly_Volume;
     X_Values: [];
 
     constructor()
@@ -105,10 +95,7 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
         super();
 
         let Data_Object = new Data_for_Monthly_Volume();
-
-        this["Data"] =  Data_for_Monthly_Volume.Get_Data_from_Script_Tag;
         this["X_Values"] = Data_Object.Get_Stored_X_Values;
-        this["Key_to_Loop_Axis"] = Data_Object.Get_Key_to_Loop_X_Axis;
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis();
@@ -119,7 +106,6 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
     {
 
         this["Axis_Generator"] = d3.scaleBand()
-        
                                     .domain(this["X_Values"])
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
