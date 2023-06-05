@@ -1,5 +1,5 @@
 import * as $ from "jquery";
-function Hovering_Over_Sidebar(this_object)
+function Hovering_Over_Sidebar(this_object: any)
 {
 
     //Note Call Change_Href_Value function, passing functions in because both those functions return a variable
@@ -7,7 +7,7 @@ function Hovering_Over_Sidebar(this_object)
 
 }
 
-function get_item_text(this_object)
+function get_item_text(this_object: any): string
 {
     //Note Get the child elements of "this_object". Select only the "1st index child" which is the "span" that has the text
     let hovered_item = this_object.children().get(1)
@@ -18,7 +18,7 @@ function get_item_text(this_object)
     return hovered_item_text
 }
 
-function get_a_tag_element(this_object)
+function get_a_tag_element(this_object: any)
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
@@ -29,7 +29,7 @@ function get_a_tag_element(this_object)
     return a_tags_href
 }
 
-function Change_Href_Value(a_tags_href, hovered_item_text)
+function Change_Href_Value(a_tags_href, hovered_item_text: string)
 {
 
     //Note Everytime a new url is added, you to add it to the array
