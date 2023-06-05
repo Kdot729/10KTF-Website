@@ -1,22 +1,11 @@
-import {Basic_Scatter_Coordinates, Monthly_Volume_Bar_Coordinates} from "./coordinates/coordinates"
+import {Basic_Scatter_Coordinates} from "../classes/coordinates/subclasses/basic_scatter_coordinates"
+import {Monthly_Volume_Bar_Coordinates} from "../classes/coordinates/subclasses/monthly_volume_bar_coordinates"
 export class Graph_Builder
 {
 
 
     constructor(Graph_Object: any)
     {
-
-
-
-        // `${Graph_Object["X_Axis_Object"].Generate_Values_for_X_Axis()}`;
-        // `${Graph_Object["X_Axis_Object"].Generate_X_Axis()}`;
-        // `${Graph_Object["X_Axis_Object"].Render_X_Axis()}`;
-
-
-        // `${Graph_Object["Y_Axis_Object"].Generate_Values_for_Y_Axis()}`;
-        // `${Graph_Object["Y_Axis_Object"].Generate_Y_Axis()}`;
-        // `${Graph_Object["Y_Axis_Object"].Render_Y_Axis()}`;
-
 
         `${Graph_Object["Coordinates"].Plot_Coordinates()}`;
 
