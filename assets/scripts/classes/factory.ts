@@ -11,9 +11,10 @@ export class Graph_Builder
     constructor(Graph_Object: any)
     {
         `${Graph_Object["X_Axis_Class"].Render_Axis()}`;
-        
         `${Graph_Object["X_Axis_Class"].Extra_Functions_to_Modify_Axis()}`;
+
         `${Graph_Object["Y_Axis_Class"].Render_Axis()}`;
+        
         `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
 
     }
