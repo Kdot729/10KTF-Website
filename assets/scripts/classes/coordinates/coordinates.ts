@@ -10,9 +10,9 @@ import {Page_Container} from "../page_container"
 import {Graph_Color_Coordinates} from "../color"
 import * as d3 from 'd3';
 
-class Coordinates
+export abstract class Coordinates
 {
-
+    abstract Plot_Coordinates(): void;
 }
 
 export class Basic_Scatter_Coordinates

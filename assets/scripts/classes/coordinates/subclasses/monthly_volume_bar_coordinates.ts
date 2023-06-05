@@ -1,19 +1,18 @@
-import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
+import {Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
 import * as type_casting from "../../../type_casting/type"
-import {X_Axis_of_Basic_Scatter} from "../../axis/x_axis/subclasses/basic_scatter_x_axis"
 import {X_Axis_of_Monthly_Volume_Bar} from "../../axis/x_axis/subclasses/monthly_volume_bar_x_axis"
-import {Y_Axis_of_Basic_Scatter} from "../../axis/y_axis/subclasses/basic_scatter_y_axis"
 import {Y_Axis_of_Monthly_Volume_Bar} from "../../axis/y_axis/subclasses/monthly_volume_bar_y_axis"
 import * as Graph_Data from "../../graph_data"
 import {Page_Container} from "../../page_container"
 import {Graph_Color_Coordinates} from "../../color"
 import * as d3 from 'd3';
+import {Coordinates} from "../coordinates"
 
-export class Monthly_Volume_Bar_Coordinates
+export class Monthly_Volume_Bar_Coordinates extends Coordinates
 {
     constructor()
     {
-
+        super();
     }
 
     Plot_Coordinates(): void
