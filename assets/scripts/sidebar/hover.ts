@@ -3,11 +3,11 @@ function Hovering_Over_Sidebar(this_object: any): void
 {
 
     //Note Call Change_Href_Value function, passing functions in because both those functions return a variable
-    Change_Href_Value(get_a_tag_element(this_object), get_item_text(this_object));
+    Change_Href_Value(Retrieve_Anchor_Tag_Element(this_object), Retrieve_Item_Text(this_object));
 
 }
 
-function get_item_text(this_object: any): string
+function Retrieve_Item_Text(this_object: any): string
 {
     //Note Get the child elements of "this_object". Select only the "1st index child" which is the "span" that has the text
     let hovered_item = this_object.children().get(1)
@@ -18,7 +18,7 @@ function get_item_text(this_object: any): string
     return hovered_item_text
 }
 
-function get_a_tag_element(this_object: any): HTMLAnchorElement[]
+function Retrieve_Anchor_Tag_Element(this_object: any): HTMLAnchorElement[]
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
