@@ -17,7 +17,6 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis<d3.ScaleBand<string>>();
-        this.Render_Axis();
     }
 
     Generate_Values_for_Axis(): void
@@ -28,5 +27,9 @@ export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
                                     .padding(0.05);
 
+    }
+
+    Extra_Functions_to_Modify_Axis(): void
+    {
     }
 }

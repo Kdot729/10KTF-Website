@@ -11,8 +11,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
         super();
         this.Generate_Values_for_Axis();
         this.Generate_Axis<d3.ScaleTime<number, number, never>>();
-        this.Render_Axis();
-        this.Extra_Functions_to_Modify_Axis();
+
     }
     
     Generate_Values_for_Axis(): void
@@ -25,5 +24,12 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                     .range([0, this["Graph_Container"]["Width"] * 0.95]);
    
+    }
+
+    Extra_Functions_to_Modify_Axis(): void
+    {
+        //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
+        this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));
+
     }
 }

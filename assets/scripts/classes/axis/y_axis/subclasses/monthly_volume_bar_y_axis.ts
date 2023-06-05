@@ -17,7 +17,6 @@ export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis<d3.ScaleLinear<number, number, never>>();
-        this.Render_Axis();
     }
 
     Generate_Values_for_Axis(): void

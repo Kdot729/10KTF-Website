@@ -6,7 +6,6 @@ import {Y_Axis} from "../y_axis"
 export class Y_Axis_of_Basic_Scatter extends Y_Axis
 {
     Axis_Generator: d3.ScaleLinear<number, number, never>;
-    Data: Data_Format_of_Basic_Scatter;
     Maximum_Value: number;
 
     constructor()
@@ -18,7 +17,6 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
 
         this.Generate_Values_for_Axis();
         this.Generate_Axis<d3.ScaleLinear<number, number, never>>();
-        this.Render_Axis();
     }
 
     Generate_Values_for_Axis(): void

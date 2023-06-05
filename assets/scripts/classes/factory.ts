@@ -1,26 +1,35 @@
 import {Basic_Scatter_Coordinates} from "../classes/coordinates/subclasses/basic_scatter_coordinates"
 import {Monthly_Volume_Bar_Coordinates} from "../classes/coordinates/subclasses/monthly_volume_bar_coordinates"
+import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis/subclasses/basic_scatter_x_axis"
+import {X_Axis_of_Monthly_Volume_Bar} from "../classes/axis/x_axis/subclasses/monthly_volume_bar_x_axis"
+import {Y_Axis_of_Basic_Scatter} from "../classes/axis/y_axis/subclasses/basic_scatter_y_axis"
+import {Y_Axis_of_Monthly_Volume_Bar} from "../classes/axis/y_axis/subclasses/monthly_volume_bar_y_axis"
 export class Graph_Builder
 {
 
 
     constructor(Graph_Object: any)
     {
-
-        `${Graph_Object["Render_Everything"].Plot_Coordinates()}`;
+        `${Graph_Object["X_Axis_Class"].Render_Axis()}`;
+        
+        `${Graph_Object["X_Axis_Class"].Extra_Functions_to_Modify_Axis()}`;
+        `${Graph_Object["Y_Axis_Class"].Render_Axis()}`;
+        `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
 
     }
 }
 
 export class Basic_Scatter_Graph
 {
-
-    Render_Everything: any;
+    X_Axis_Class: any;
+    Y_Axis_Class: any;
+    Coordinates_Class: any;
 
     constructor()
     {
-
-        this["Render_Everything"] = new Basic_Scatter_Coordinates();
+        this["X_Axis_Class"] = new X_Axis_of_Basic_Scatter();
+        this["Y_Axis_Class"] = new Y_Axis_of_Basic_Scatter();
+        this["Coordinates_Class"] = new Basic_Scatter_Coordinates();
 
 
     }
@@ -28,11 +37,15 @@ export class Basic_Scatter_Graph
 
 export class Montly_Volume_Bar_Graph
 {
-    Render_Everything: any;
+    X_Axis_Class: any;
+    Y_Axis_Class: any;
+    Coordinates_Class: any;
 
     constructor()
     {
-        this["Render_Everything"] = new Monthly_Volume_Bar_Coordinates();
+        this["X_Axis_Class"] = new X_Axis_of_Monthly_Volume_Bar();
+        this["Y_Axis_Class"] = new Y_Axis_of_Monthly_Volume_Bar();
+        this["Coordinates_Class"] = new Monthly_Volume_Bar_Coordinates();
 
     }
 
