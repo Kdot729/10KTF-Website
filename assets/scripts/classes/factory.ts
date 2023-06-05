@@ -4,6 +4,7 @@ import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis/subclasses/basic_s
 import {X_Axis_of_Monthly_Volume_Bar} from "../classes/axis/x_axis/subclasses/monthly_volume_bar_x_axis"
 import {Y_Axis_of_Basic_Scatter} from "../classes/axis/y_axis/subclasses/basic_scatter_y_axis"
 import {Y_Axis_of_Monthly_Volume_Bar} from "../classes/axis/y_axis/subclasses/monthly_volume_bar_y_axis"
+import {Graph} from "../type_casting/graph_interfaces"
 export class Graph_Builder
 {
 
@@ -14,17 +15,17 @@ export class Graph_Builder
         `${Graph_Object["X_Axis_Class"].Extra_Functions_to_Modify_Axis()}`;
 
         `${Graph_Object["Y_Axis_Class"].Render_Axis()}`;
-        
+
         `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
 
     }
 }
 
-export class Basic_Scatter_Graph
+export class Basic_Scatter_Graph implements Graph
 {
-    X_Axis_Class: any;
-    Y_Axis_Class: any;
-    Coordinates_Class: any;
+    X_Axis_Class: Object;
+    Y_Axis_Class: Object;
+    Coordinates_Class: Object;
 
     constructor()
     {
@@ -36,11 +37,11 @@ export class Basic_Scatter_Graph
     }
 }
 
-export class Montly_Volume_Bar_Graph
+export class Montly_Volume_Bar_Graph implements Graph
 {
-    X_Axis_Class: any;
-    Y_Axis_Class: any;
-    Coordinates_Class: any;
+    X_Axis_Class: Object;
+    Y_Axis_Class: Object;
+    Coordinates_Class: Object;
 
     constructor()
     {

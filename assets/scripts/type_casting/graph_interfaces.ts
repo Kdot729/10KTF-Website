@@ -19,3 +19,10 @@ export interface Setup_Axis
 
     
 }
+
+export interface Graph
+{
+    X_Axis_Class: Object;
+    Y_Axis_Class: Object;
+    Coordinates_Class: Object;
+}
