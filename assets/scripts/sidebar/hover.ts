@@ -1,5 +1,5 @@
 import * as $ from "jquery";
-function Hovering_Over_Sidebar(this_object: any)
+function Hovering_Over_Sidebar(this_object: any): void
 {
 
     //Note Call Change_Href_Value function, passing functions in because both those functions return a variable
@@ -18,14 +18,17 @@ function get_item_text(this_object: any): string
     return hovered_item_text
 }
 
-function get_a_tag_element(this_object: any)
+function get_a_tag_element(this_object: any): HTMLAnchorElement[]
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
-    let main_grid = this_object.parents().get(2)
+    let main_grid = this_object.parents().get(2) as HTMLElement
     
+    console.log(this_object)
     //Note Find all the "anchor tags" under the main grid. Then get the "anchor tags" href
-    let a_tags_href = $.map($(`#${main_grid.id} a`), a_tag => a_tag);
+    let a_tags_href = $.map($(`#${main_grid.id} a`), a_tag => a_tag) as HTMLAnchorElement[];
+
+    // console.log(a_tags_href)
     return a_tags_href
 }
 
