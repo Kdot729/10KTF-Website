@@ -2,9 +2,6 @@ import * as $ from "jquery";
 function Hovering_Over_Sidebar(this_object)
 {
 
-    get_item_text(this_object);
-    get_a_tag_element(this_object, get_item_text(this_object));
-
     //Note Call change_href_value function, passing functions in because both those functions return a variable
     change_href_value(get_a_tag_element(this_object), get_item_text(this_object));
 
