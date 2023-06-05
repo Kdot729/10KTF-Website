@@ -16,8 +16,6 @@ export class Basic_Scatter_Graph
 {
 
     Coordinates: any;
-    X_Axis_Object: any;
-    Y_Axis_Object: any;
     constructor()
     {
 

@@ -1,7 +1,6 @@
 
 import {Data_for_Monthly_Volume} from "./graph_data"
 import * as d3 from 'd3';
-import {Data_Format_of_Monthly_Volume} from "../type_casting/interface"
 export class Graph_Color_Coordinates
 {
     private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
