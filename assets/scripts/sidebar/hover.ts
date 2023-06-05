@@ -14,7 +14,7 @@ function get_item_text(this_object)
 {
     //Note Get the child elements of "this_object". Select only the "1st index child" which is the "span" that has the text
     let hovered_item = this_object.children().get(1)
-
+    console.log(hovered_item)
     //Note Get the text of the "hovered item". Lowercase the text
     let hovered_item_text = $(`#${hovered_item.id}`).text().toLowerCase()
 
