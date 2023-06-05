@@ -33,13 +33,4 @@ export abstract class Y_Axis extends Axis implements Setup_Axis
 
     }
 
-    Render_Axis(): void
-    {
-        this["svg"].append('g')
-                    .attr('class', this["Class_Name_for_Axis"])
-                    .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
-                    .call(this["Generated_Axis"]);
-    }
-
-
 }
