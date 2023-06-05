@@ -1,4 +1,4 @@
-import {Basic_Scatter_Coordinates, Monthly_Volume_Bar_Coordinates} from "../classes/coordinates"
+import {Basic_Scatter_Coordinates, Monthly_Volume_Bar_Coordinates} from "./coordinates/coordinates"
 export class Graph_Builder
 {
 
