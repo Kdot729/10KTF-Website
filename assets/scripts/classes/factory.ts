@@ -7,7 +7,7 @@ export class Graph_Builder
     constructor(Graph_Object: any)
     {
 
-        `${Graph_Object["Coordinates"].Plot_Coordinates()}`;
+        `${Graph_Object["Render_Everything"].Plot_Coordinates()}`;
 
     }
 }
@@ -15,11 +15,12 @@ export class Graph_Builder
 export class Basic_Scatter_Graph
 {
 
-    Coordinates: any;
+    Render_Everything: any;
+
     constructor()
     {
 
-        this["Coordinates"] = new Basic_Scatter_Coordinates();
+        this["Render_Everything"] = new Basic_Scatter_Coordinates();
 
 
     }
@@ -27,11 +28,11 @@ export class Basic_Scatter_Graph
 
 export class Montly_Volume_Bar_Graph
 {
-    Coordinates: any;
+    Render_Everything: any;
 
     constructor()
     {
-        this["Coordinates"] = new Monthly_Volume_Bar_Coordinates();
+        this["Render_Everything"] = new Monthly_Volume_Bar_Coordinates();
 
     }
 
