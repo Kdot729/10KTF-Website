@@ -21,7 +21,7 @@ function get_item_text(this_object)
     return hovered_item_text
 }
 
-function get_a_tag_element(this_object, hovered_item_text)
+function get_a_tag_element(this_object)
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
