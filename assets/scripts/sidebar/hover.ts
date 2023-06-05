@@ -2,8 +2,8 @@ import * as $ from "jquery";
 function Hovering_Over_Sidebar(this_object)
 {
 
-    //Note Call change_href_value function, passing functions in because both those functions return a variable
-    change_href_value(get_a_tag_element(this_object), get_item_text(this_object));
+    //Note Call Change_Href_Value function, passing functions in because both those functions return a variable
+    Change_Href_Value(get_a_tag_element(this_object), get_item_text(this_object));
 
 }
 
@@ -29,7 +29,7 @@ function get_a_tag_element(this_object)
     return a_tags_href
 }
 
-function change_href_value(a_tags_href, hovered_item_text)
+function Change_Href_Value(a_tags_href, hovered_item_text)
 {
 
     //Note Everytime a new url is added, you to add it to the array
