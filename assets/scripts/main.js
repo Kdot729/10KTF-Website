@@ -7,7 +7,7 @@ import { fas } from '@fortawesome/free-solid-svg-icons'
 import { far } from '@fortawesome/free-regular-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.ts"
-import {Trigger_Sidebar} from "./sidebar/interact.js"
+import {Trigger_Sidebar} from "./sidebar/interact"
 import {Initialize_Graph} from "./create/initialize.ts"
 
 //TODO uncomment import to test "react"
