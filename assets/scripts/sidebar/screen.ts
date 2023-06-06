@@ -1,7 +1,7 @@
 import * as $ from "jquery";
 
 //Note Return statement will return a width that is -50 and a height that is -120 from the current dimensions
-export function Check_Screen_Size()
+export function Check_Screen_Size(): Record<string, number>
 {
  
     //Note 2133x1200 are dimensions for big monitor
@@ -20,17 +20,18 @@ export function Check_Screen_Size()
     }
 }
 
-function Reposition_SVG_for_Big_Screen()
+function Reposition_SVG_for_Big_Screen(): Record<string, number>
 {
-  let id_Sidebar = $("#sidebar").attr("class")
-  if (id_Sidebar == "collapsed-sidebar")
+  let ID_of_Sidebar: string = $("#sidebar").attr("class")
+
+  if (ID_of_Sidebar == "collapsed-sidebar")
   { 
     //Note "Left 50" is the default position of the "svg"
     $("svg").css("left", 50)
     return {"Width": 2083, "Height": 1080}
  
   }
-  else if (id_Sidebar == "expanded-sidebar")
+  else if (ID_of_Sidebar == "expanded-sidebar")
   {
       //Note "svg" will be moved to left, 150px
       $("svg").css("left", 150)
@@ -40,17 +41,17 @@ function Reposition_SVG_for_Big_Screen()
 
 }
 
-function Reposition_SVG_for_Small_Screen()
+function Reposition_SVG_for_Small_Screen(): Record<string, number>
 {
-    let id_Sidebar = $("#sidebar").attr("class")
-    if (id_Sidebar == "collapsed-sidebar")
+    let ID_of_Sidebar = $("#sidebar").attr("class")
+    if (ID_of_Sidebar == "collapsed-sidebar")
     { 
       //Note "Left 50" is the default position of the "svg"
       $("svg").css("left", 50)
       return {"Width": 1550, "Height": 780}
   
     }
-    else if (id_Sidebar == "expanded-sidebar")
+    else if (ID_of_Sidebar == "expanded-sidebar")
     {
         //Note "svg" will be moved to left, 150px
         $("svg").css("left", 150)
