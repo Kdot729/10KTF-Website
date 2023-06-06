@@ -10,10 +10,10 @@ function Hovering_Over_Sidebar(Div_Element_of_Sidebar: any): void
 function Retrieve_Item_Text(Div_Element_of_Sidebar: any): string
 {
     //Note Get the child elements of "Div_Element_of_Sidebar". Select only the "1st index child" which is the "span" that has the text
-    let hovered_item = Div_Element_of_Sidebar.children().get(1)
-    // console.log(hovered_item)
+    let Hovered_Item_Element = Div_Element_of_Sidebar.children().get(1)
+
     //Note Get the text of the "hovered item". Lowercase the text
-    let Hovered_Item_Text = $(`#${hovered_item.id}`).text().toLowerCase()
+    let Hovered_Item_Text = $(`#${Hovered_Item_Element.id}`).text().toLowerCase()
 
     return Hovered_Item_Text
 }
@@ -22,11 +22,12 @@ function Retrieve_Anchor_Tag_Element(Div_Element_of_Sidebar: any): HTMLAnchorEle
 {
     
     //Note Get the parent elements of "this". Select the "2nd index parent" which is the "main grid"
-    let Main_Grid = Div_Element_of_Sidebar.parents().get(2) as HTMLElement
+    let Highest_Div_Element_of_Stockroom_Item = Div_Element_of_Sidebar.parents().get(2) as HTMLElement
     
-    console.log(Div_Element_of_Sidebar)
+    console.log(Highest_Div_Element_of_Stockroom_Item)
+
     //Note Find all the "anchor tags" under the main grid. Then get the "anchor tags" href
-    let Anchor_Elements = $.map($(`#${Main_Grid.id} a`), Anchor_Element => Anchor_Element) as HTMLAnchorElement[];
+    let Anchor_Elements = $.map($(`#${Highest_Div_Element_of_Stockroom_Item.id} a`), Anchor_Element => Anchor_Element) as HTMLAnchorElement[];
 
     // console.log(Anchor_Elements)
     return Anchor_Elements
