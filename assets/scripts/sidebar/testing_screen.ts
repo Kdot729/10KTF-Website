@@ -3,24 +3,44 @@ import * as $ from "jquery";
 abstract class Sidebar_Dimensions
 {
     Current_Screen_Width: number = screen.width;
-    ID_of_Sidebar: string = $("#sidebar").attr("class");
+    
     abstract Left_Sidebar_Position: number;
     abstract Height_of_Background_Sidebar: number;
 
 
-    Change_Left_Position_of_Graph()
+    constructor()
+    {
+        this.Check_Monitor_Dimensions();
+        this.Change_Height_of_Background_Sidebar();
+        this.Change_Left_Position_of_Graph();
+    }
+
+    Change_Left_Position_of_Graph(): void
     {
     
         $("svg").css("left", this["Left_Sidebar_Position"])
     }
 
-    Change_Height_of_Background_Sidebar()
+    Change_Height_of_Background_Sidebar(): void
     {
         $(".collapsed-background").css("height", this["Height_of_Background_Sidebar"]);
     }
 
     abstract Check_Monitor_Dimensions(): void
 
+    static Determine_Sidbar(): Object
+    {    
+        let ID_of_Sidebar: string = $("#sidebar").attr("class");
+        if (ID_of_Sidebar == "collapsed-sidebar")
+        { 
+            return new Collapsed_Sidebar();
+    
+        }
+        else if (ID_of_Sidebar == "expanded-sidebar")
+        {
+            return new Expanded_Sidebar();
+        }
+    }
 
 }
 
