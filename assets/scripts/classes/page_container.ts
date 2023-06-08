@@ -1,5 +1,6 @@
 import {Check_Screen_Size} from "../sidebar/screen";
 import * as d3 from 'd3';
+import {Sidebar_Dimensions} from "../sidebar/testing_screen"
 export class Page_Container
 {
     public static Margin_Dictionary: Record<string, number> = Page_Container.Create_Margin_Container();;
@@ -24,7 +25,10 @@ export class Page_Container
 
     private Create_SVG_Container(): Record<string, number>
     {
-        return Check_Screen_Size()
+        let Sidebar = Sidebar_Dimensions.Determine_Sidbar().Get_New_Sidebar_Dimensions;
+        console.table(Sidebar.Get_New_Sidebar_Dimensions);
+        console.table(Check_Screen_Size());
+        return Check_Screen_Size();
     }
 
     private Create_Graph_Container(): Record<string, number>

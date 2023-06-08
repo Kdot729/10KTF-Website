@@ -1,18 +1,19 @@
 import * as $ from "jquery";
 
-abstract class Sidebar_Dimensions
+export abstract class Sidebar_Dimensions
 {
     Current_Screen_Width: number = screen.width;
     
     abstract Left_Sidebar_Position: number;
     abstract Height_of_Background_Sidebar: number;
-
+    abstract Sidebar_Dimensions: Record<string, number>;
 
     constructor()
     {
-        this.Check_Monitor_Dimensions();
+
         this.Change_Height_of_Background_Sidebar();
         this.Change_Left_Position_of_Graph();
+        this.Check_Monitor_Dimensions();
     }
 
     Change_Left_Position_of_Graph(): void
@@ -28,7 +29,7 @@ abstract class Sidebar_Dimensions
 
     abstract Check_Monitor_Dimensions(): void
 
-    static Determine_Sidbar(): Object
+    static Determine_Sidbar(): any
     {    
         let ID_of_Sidebar: string = $("#sidebar").attr("class");
         if (ID_of_Sidebar == "collapsed-sidebar")
@@ -40,6 +41,11 @@ abstract class Sidebar_Dimensions
         {
             return new Expanded_Sidebar();
         }
+    }
+
+    public get Get_New_Sidebar_Dimensions()
+    {
+        return this["Sidebar_Dimensions"]
     }
 
 }
