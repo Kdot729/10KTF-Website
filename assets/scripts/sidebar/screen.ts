@@ -44,6 +44,7 @@ function Reposition_SVG_for_Big_Screen(): Record<string, number>
 function Reposition_SVG_for_Small_Screen(): Record<string, number>
 {
     let ID_of_Sidebar = $("#sidebar").attr("class")
+    
     if (ID_of_Sidebar == "collapsed-sidebar")
     { 
       //Note "Left 50" is the default position of the "svg"
