@@ -17,6 +17,7 @@ function Initialize_Graph(): void
     Testing_Graph.Create_Y_Axis_Title();
     Testing_Graph.Create_Graph_Title();
 
+
     Determine_Graph();
 
 

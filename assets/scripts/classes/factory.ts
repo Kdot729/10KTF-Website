@@ -11,6 +11,7 @@ export class Graph_Builder
 
     constructor(Graph_Object: any)
     {
+
         `${Graph_Object["X_Axis_Class"].Render_Axis()}`;
         `${Graph_Object["X_Axis_Class"].Extra_Functions_to_Modify_Axis()}`;
 
@@ -23,12 +24,13 @@ export class Graph_Builder
 
 export class Basic_Scatter_Graph implements Graph
 {
-    X_Axis_Class: Object;
-    Y_Axis_Class: Object;
-    Coordinates_Class: Object;
+    X_Axis_Class: Record<string, any>;
+    Y_Axis_Class: Record<string, any>;
+    Coordinates_Class: Record<string, any>;
 
     constructor()
     {
+
         this["X_Axis_Class"] = new X_Axis_of_Basic_Scatter();
         this["Y_Axis_Class"] = new Y_Axis_of_Basic_Scatter();
         this["Coordinates_Class"] = new Basic_Scatter_Coordinates();
@@ -39,9 +41,9 @@ export class Basic_Scatter_Graph implements Graph
 
 export class Montly_Volume_Bar_Graph implements Graph
 {
-    X_Axis_Class: Object;
-    Y_Axis_Class: Object;
-    Coordinates_Class: Object;
+    X_Axis_Class: Record<string, any>;
+    Y_Axis_Class: Record<string, any>;
+    Coordinates_Class: Record<string, any>;
 
     constructor()
     {

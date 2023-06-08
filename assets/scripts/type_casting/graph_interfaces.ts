@@ -22,7 +22,7 @@ export interface Setup_Axis
 
 export interface Graph
 {
-    X_Axis_Class: Object;
-    Y_Axis_Class: Object;
-    Coordinates_Class: Object;
+    X_Axis_Class: Record<string, any>;
+    Y_Axis_Class: Record<string, any>;
+    Coordinates_Class: Record<string, any>;
 }
