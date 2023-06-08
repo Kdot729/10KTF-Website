@@ -25,10 +25,12 @@ export class Page_Container
 
     private Create_SVG_Container(): Record<string, number>
     {
-        let Sidebar = Sidebar_Dimensions.Determine_Sidbar().Get_New_Sidebar_Dimensions;
-        console.table(Sidebar.Get_New_Sidebar_Dimensions);
-        console.table(Check_Screen_Size());
-        return Check_Screen_Size();
+        let Sidebar = Sidebar_Dimensions.Determine_Sidbar();
+        // console.table(Sidebar.Get_New_Sidebar_Dimensions);
+        // console.table(Check_Screen_Size());
+        console.table(Sidebar)
+        // return Check_Screen_Size();
+        return Sidebar.Get_New_Sidebar_Dimensions
     }
 
     private Create_Graph_Container(): Record<string, number>

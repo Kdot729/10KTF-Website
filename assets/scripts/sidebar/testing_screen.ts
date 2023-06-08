@@ -8,13 +8,6 @@ export abstract class Sidebar_Dimensions
     abstract Height_of_Background_Sidebar: number;
     abstract Sidebar_Dimensions: Record<string, number>;
 
-    constructor()
-    {
-
-        this.Change_Height_of_Background_Sidebar();
-        this.Change_Left_Position_of_Graph();
-        this.Check_Monitor_Dimensions();
-    }
 
     Change_Left_Position_of_Graph(): void
     {
@@ -56,6 +49,15 @@ class Collapsed_Sidebar extends Sidebar_Dimensions
     Sidebar_Dimensions: Record<string, number>;
     Height_of_Background_Sidebar = 785;
 
+    constructor()
+    {
+        super();
+        this.Check_Monitor_Dimensions();
+
+        this.Change_Height_of_Background_Sidebar();
+        this.Change_Left_Position_of_Graph();
+
+    }
 
     Check_Monitor_Dimensions(): void
     {
@@ -78,6 +80,16 @@ class Expanded_Sidebar extends Sidebar_Dimensions
     Sidebar_Dimensions: Record<string, number>;
     Height_of_Background_Sidebar = 485;
 
+    constructor()
+    {
+        super();
+        this.Check_Monitor_Dimensions();
+
+        this.Change_Height_of_Background_Sidebar();
+        this.Change_Left_Position_of_Graph();
+
+    }
+    
     Check_Monitor_Dimensions(): void
     {
         if (this["Current_Screen_Width"] == 2133)
