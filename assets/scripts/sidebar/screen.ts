@@ -2,7 +2,7 @@ import * as $ from "jquery";
 
 export abstract class Sidebar_Dimensions
 {
-    Current_Screen_Width: number = screen.width;
+    protected Current_Screen_Width: number = screen.width;
     
     abstract Left_Sidebar_Position: number;
     abstract Height_of_Background_Sidebar: number;
@@ -53,7 +53,6 @@ class Collapsed_Sidebar extends Sidebar_Dimensions
     {
         super();
         this.Check_Monitor_Dimensions();
-
         this.Change_Height_of_Background_Sidebar();
         this.Change_Left_Position_of_Graph();
 
@@ -84,7 +83,6 @@ class Expanded_Sidebar extends Sidebar_Dimensions
     {
         super();
         this.Check_Monitor_Dimensions();
-
         this.Change_Height_of_Background_Sidebar();
         this.Change_Left_Position_of_Graph();
 
