@@ -32,11 +32,11 @@ abstract class Graph_Data
     {
 
         //Note Doesn't matter which index we check. All the elements in the array are going to be of the same type
-        if (typeof this["Stored_X_Values"][0] === "number")
+        if (typeof this["Stored_X_Values"][0 as number] === "number")
         {   
             this["Maximum_Value"] = d3.max(this["Stored_X_Values"]) as unknown as number
         }
-        else if (typeof this["Stored_Y_Values"][0] === "number")
+        else if (typeof this["Stored_Y_Values"][0 as number] === "number")
         {
             this["Maximum_Value"] = d3.max(this["Stored_Y_Values"]) as unknown as number
         }
