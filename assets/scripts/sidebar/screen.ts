@@ -36,7 +36,7 @@ export abstract class Sidebar_Dimensions
         }
     }
 
-    public get Get_New_Sidebar_Dimensions()
+    public get Get_New_Sidebar_Dimensions(): Record<string, number>
     {
         return this["Sidebar_Dimensions"]
     }

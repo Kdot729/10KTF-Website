@@ -8,8 +8,8 @@ abstract class Graph_Data
     public Key_to_Loop_Y_Axis: string;
     private readonly Data: any;
     private Maximum_Value: number;
-    public Stored_X_Values: any;
-    public Stored_Y_Values: any;  
+    public Stored_X_Values: [];
+    public Stored_Y_Values: [];  
 
 
     constructor() 
@@ -50,27 +50,27 @@ abstract class Graph_Data
 
     }
 
-    public get Get_Key_to_Loop_X_Axis() 
+    public get Get_Key_to_Loop_X_Axis(): string
     {
         return this["Key_to_Loop_X_Axis"];
     }
 
-    public get Get_Key_to_Loop_Y_Axis() 
+    public get Get_Key_to_Loop_Y_Axis(): string
     {
         return this["Key_to_Loop_Y_Axis"];
     }
 
-    public get Get_Maximum_Value()
+    public get Get_Maximum_Value(): number
     {
         return this["Maximum_Value"]
     }
 
-    get Get_Stored_X_Values()
+    get Get_Stored_X_Values(): []
     {
         return this["Stored_X_Values"]
     }
 
-    get Get_Stored_Y_Values()
+    get Get_Stored_Y_Values(): []
     {
         return this["Stored_Y_Values"]
     }
