@@ -52,17 +52,17 @@ export class Page_Container
                     .attr("transform", `translate(${Page_Container["Margin_Dictionary"]["Left"]}, ${Page_Container["Margin_Dictionary"]["Top"]})`);
     }
 
-    static get Get_Margin_Container()
+    static get Get_Margin_Container(): Record<string, number>
     {
         return Page_Container["Margin_Dictionary"]
     }
 
-    get Get_Graph_Container()
+    get Get_Graph_Container(): Record<string, number>
     {
         return this["Graph_Container"]
     }
 
-    get Get_svg()
+    get Get_svg(): d3.Selection<d3.BaseType, unknown, HTMLElement, any>
     {
         return this["svg"]
     }
