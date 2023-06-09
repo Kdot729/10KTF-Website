@@ -3,15 +3,15 @@ function Trigger_Sidebar()
 {
   if ($("#arrow").hasClass("fa-angles-right"))
   {
-    Swap_Arrow_Icon_Direction("left")
-    Expand_or_Collapse_Stockroom_Grid("collapsed", "expanded")
-    Expand_or_Collapse_Everything_Else("collapsed", "expanded")
+    Swap_Arrow_Icon_Direction("left");
+    Expand_or_Collapse_Stockroom_Grid("collapsed", "expanded");
+    Expand_or_Collapse_Everything_Else("collapsed", "expanded");
   }
   else if ($("#arrow").hasClass("fa-angles-left"))
   {
-    Swap_Arrow_Icon_Direction("right")
-    Expand_or_Collapse_Stockroom_Grid("expanded", "collapsed")
-    Expand_or_Collapse_Everything_Else("expanded", "collapsed")
+    Swap_Arrow_Icon_Direction("right");
+    Expand_or_Collapse_Stockroom_Grid("expanded", "collapsed");
+    Expand_or_Collapse_Everything_Else("expanded", "collapsed");
   }
 
   //Note Show all the text for the stockroom images
@@ -28,29 +28,29 @@ function Expand_or_Collapse_Stockroom_Grid(Old_Element_Class_Name: string, New_E
   //Note Loop through all the "div's" with "grid" and change their classes with the corresponding "grids"
   for(let i=0; i < Stockroom_Grids_ID.length; i++)
   {
-  $(`#${Stockroom_Grids_ID[i]}`).removeClass(`${Old_Element_Class_Name}-${Stockroom_Grids_ID[i]}`)
-  $(`#${Stockroom_Grids_ID[i]}`).addClass(`${New_Element_Class_Name}-${Stockroom_Grids_ID[i]}`)
+  $(`#${Stockroom_Grids_ID[i]}`).removeClass(`${Old_Element_Class_Name}-${Stockroom_Grids_ID[i]}`);
+  $(`#${Stockroom_Grids_ID[i]}`).addClass(`${New_Element_Class_Name}-${Stockroom_Grids_ID[i]}`);
   }
 
   //Note Change the class of "stockroom" to the "new width of sidebar"
-  $(`.${Old_Element_Class_Name}-stockroom`).attr("class", `${New_Element_Class_Name}-stockroom`)
+  $(`.${Old_Element_Class_Name}-stockroom`).attr("class", `${New_Element_Class_Name}-stockroom`);
 }
 
 function Expand_or_Collapse_Everything_Else(Old_Element_Class_Name: string, New_Element_Class_Name: string): void
 {
   //Note List of ID's of elements that we need to swap the class
-  let ID_list: string[] = ["arrow-header", "sidebar", "sidebar-background"]
+  let ID_list: string[] = ["arrow-header", "sidebar", "sidebar-background"];
   
   //Note Change the width of the element with that "id"
   for(let i=0; i < ID_list.length; i++)
   {
     //Note Remove the element's class
-    let Element_Class_Name = $(`#${ID_list[i]}`).attr("class")
-    $(`#${ID_list[i]}`).removeClass(`${Element_Class_Name}`)
+    let Element_Class_Name = $(`#${ID_list[i]}`).attr("class");
+    $(`#${ID_list[i]}`).removeClass(`${Element_Class_Name}`);
   
     //Note Change the element's class
     let New_Class = Element_Class_Name.replace(Old_Element_Class_Name, New_Element_Class_Name)
-    $(`#${ID_list[i]}`).addClass(`${New_Class}`)
+    $(`#${ID_list[i]}`).addClass(`${New_Class}`);
   }
 }
 
