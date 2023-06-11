@@ -1,6 +1,12 @@
 
-import {Data_for_Monthly_Volume, Data_for_Transactions_Bar} from "./graph_data"
+import {Data_for_Monthly_Volume, Data_for_Transactions_Bar} from "./graph_data/graph_data"
 import * as d3 from 'd3';
+
+abstract class Color_for_Legend
+{
+
+}
+
 export class Graph_Color_Coordinates
 {
     private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;

@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Data_for_Monthly_Volume} from "../../../graph_data"
+import {Data_for_Monthly_Volume} from "../../../graph_data/graph_data"
 import {Y_Axis} from "../y_axis"
 
 export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis

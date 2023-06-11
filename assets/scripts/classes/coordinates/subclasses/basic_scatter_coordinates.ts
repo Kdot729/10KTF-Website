@@ -2,7 +2,7 @@ import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../..
 import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Basic_Scatter} from "../../axis/x_axis/subclasses/basic_scatter_x_axis"
 import {Y_Axis_of_Basic_Scatter} from "../../axis/y_axis/subclasses/basic_scatter_y_axis"
-import * as Graph_Data from "../../graph_data"
+import * as Graph_Data from "../../graph_data/graph_data"
 import {Page_Container} from "../../page_container"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"

@@ -1,4 +1,4 @@
-import * as type_casting from"../type_casting/type"
+import * as type_casting from"../../type_casting/type"
 import * as d3 from 'd3';
 import * as $ from "jquery";
 
