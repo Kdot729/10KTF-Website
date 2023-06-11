@@ -6,8 +6,8 @@ export class Page_Container
 
     private readonly SVG_Container: Record<string, number> = this.Create_SVG_Container();
 
-    public readonly Graph_Container: Record<string, number> = this.Create_Graph_Container();;
-    public readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = this.Create_SVG_Graph_Container();
+    private readonly Graph_Container: Record<string, number> = this.Create_Graph_Container();;
+    private readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = this.Create_SVG_Graph_Container();
     
     private static Create_Margin_Container(): Record<string, number>
     {
