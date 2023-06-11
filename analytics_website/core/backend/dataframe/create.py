@@ -280,27 +280,25 @@ def Create_Volume_Dataframe(Dataframe):
         return Sum_Volumne_Dataframe.to_dict(orient='records')
 
 def Create_Count_Transactions_Bar_Dataframe(Dataframe):      
-        seller_count = Dataframe["Seller"].value_counts()
-        buyer_count =  Dataframe["Buyer"].value_counts()
+        Amount_Sold = Dataframe["Seller"].value_counts()
+        Amount_Bought =  Dataframe["Buyer"].value_counts()
 
         #Note Convert series to Dataframe
-        Seller_Dataframe = seller_count.to_frame()
-        Buyer_Dataframe = buyer_count.to_frame()
+        Amount_Sold_Dataframe = Amount_Sold.to_frame()
+        Amount_BoughtDataframe = Amount_Bought.to_frame()
         
-        Seller_Dataframe = Seller_Dataframe.reset_index(level=0)
-        Buyer_Dataframe = Buyer_Dataframe.reset_index(level=0)
+        Amount_Sold_Dataframe = Amount_Sold_Dataframe.reset_index(level=0)
+        Amount_BoughtDataframe = Amount_BoughtDataframe.reset_index(level=0)
 
-        Seller_Dataframe.columns = ["Address", "Sold"]
-        Buyer_Dataframe.columns = ["Address", "Bought"]
+        Amount_Sold_Dataframe.columns = ["Address", "Sold"]
+        Amount_BoughtDataframe.columns = ["Address", "Bought"]
 
-        # print(Seller_Dataframe)
-        # print(Buyer_Dataframe)
+        Combined_Dataframe = panda.concat([Amount_Sold_Dataframe, Amount_BoughtDataframe], axis=0).fillna(0)
+        Dataframe = Combined_Dataframe.groupby(['Address']).sum().reset_index()
+        Total_Transactions = Dataframe[["Sold", "Bought"]].sum(axis=1)
 
-        testing = panda.concat([Seller_Dataframe, Buyer_Dataframe], axis=0).fillna(0)
-        testing2 = testing.groupby(['Address']).sum().reset_index()
-        sum = testing2[["Sold", "Bought"]].sum(axis=1)
-        testing2["Total"] = sum
-        print(testing2)
+        Dataframe["Total Transactions"] = Total_Transactions
+        print(Dataframe)
         # print(Buyer_Dataframe.join(Seller_Dataframe, how="outer"))
         # print(panda.merge(Buyer_Dataframe, Seller_Dataframe, left_index=True, right_index=True, how='outer'))
 
@@ -318,7 +316,7 @@ def Create_Count_Transactions_Bar_Dataframe(Dataframe):
         # result = result.groupby('Address', as_index=False).aggregate(aggregation_functions).reindex(columns=result.columns)
 
         # print(result.to_dict(orient='records'))
-        # return result.to_dict(orient='records')
+        return Dataframe.to_dict(orient='records')
 #Organization Bar Charts---------------------------------------------------
 
          
