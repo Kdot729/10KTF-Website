@@ -23,7 +23,7 @@ class Graph_Factory(ABC):
         match specificity:
             case "basic":
                 return subclass.Basic_Scatter_Graph(graph, specificity, tool)
-            case "count_transactions":
+            case "count":
                 return subclass.Count_Bar_Graph(graph, specificity, tool)
             case "volume":
                 return subclass.Volume_Bar_Graph(graph, specificity, tool)

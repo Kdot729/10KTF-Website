@@ -6,8 +6,7 @@ panda.set_option('display.width', None)
 panda.set_option('display.max_colwidth', None)
 
 def Create_Basic_Dataframe(Tool):   
-    print("Tool is",Tool)
-#f" core\\csv\\updated_{Tool.lower()}_transactions.csv"
+   
     #Note Need to use "lower()" function because csv file are lowercased                     
     return panda.read_csv(f"core\\csv\\updated_{Tool.lower()}_transactions.csv",
                                         names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
@@ -280,7 +279,7 @@ def Create_Volume_Dataframe(Dataframe):
         #Note Convert the rows to a list containing dictionaries of the rows
         return Sum_Volumne_Dataframe.to_dict(orient='records')
 
-def create_count_transactions_bar_Dataframe(Dataframe):      
+def Create_Count_Transactions_Bar_Dataframe(Dataframe):      
         seller_count = Dataframe["Seller"].value_counts()
         buyer_count =  Dataframe["Buyer"].value_counts()
 
@@ -303,8 +302,8 @@ def create_count_transactions_bar_Dataframe(Dataframe):
         aggregation_functions = {'Address': 'first', 'Sell': 'sum', 'Buy': 'sum', "Total": "sum"}
         result = result.groupby('Address', as_index=False).aggregate(aggregation_functions).reindex(columns=result.columns)
 
-
-        return result
+        print(result.to_dict(orient='records'))
+        return result.to_dict(orient='records')
 #Organization Bar Charts---------------------------------------------------
 
          
