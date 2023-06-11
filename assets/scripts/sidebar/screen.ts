@@ -22,7 +22,7 @@ export abstract class Sidebar_Dimensions
 
     abstract Check_Monitor_Dimensions(): void
 
-    static Determine_Sidbar(): any
+    private static Determine_Sidbar(): any
     {    
         let ID_of_Sidebar: string = $("#sidebar").attr("class");
         if (ID_of_Sidebar == "collapsed-sidebar")
