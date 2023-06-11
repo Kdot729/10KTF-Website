@@ -4,13 +4,13 @@ export class Url
     //Note "readonly" means you can't change the variable outside of the constructor
 
     //Note 4th index is the "Graph_Name"
-    public static readonly Graph_Name: string = Url.Split_Url()[4];
+    private static readonly Graph_Name: string = Url.Split_Url()[4];
 
     //Note 5th index is the "Graph_Specificity"
-    public static readonly Graph_Specificity: string = Url.Split_Url()[5];
+    private static readonly Graph_Specificity: string = Url.Split_Url()[5];
 
     //Note 6th index is the "Stockroom_Item"
-    public static readonly Stockroom_Item: string = Url.Split_Url()[6];
+    private static readonly Stockroom_Item: string = Url.Split_Url()[6];
 
 
     static Split_Url(): string[]
