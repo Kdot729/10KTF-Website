@@ -284,26 +284,41 @@ def Create_Count_Transactions_Bar_Dataframe(Dataframe):
         buyer_count =  Dataframe["Buyer"].value_counts()
 
         #Note Convert series to Dataframe
-        seller_count = seller_count.to_frame()
-        buyer_count = buyer_count.to_frame()
+        Seller_Dataframe = seller_count.to_frame()
+        Buyer_Dataframe = buyer_count.to_frame()
+        
+        Seller_Dataframe = Seller_Dataframe.reset_index(level=0)
+        Buyer_Dataframe = Buyer_Dataframe.reset_index(level=0)
 
-        #Note Convert the index to a column called Address
-        seller_count = seller_count.reset_index(level=0)
-        buyer_count = buyer_count.reset_index(level=0)
+        Seller_Dataframe.columns = ["Address", "Sold"]
+        Buyer_Dataframe.columns = ["Address", "Bought"]
 
-        #Note combine both Dataframe and fill the NaN values with 0
-        result = (panda.concat([seller_count, buyer_count])).fillna(0)
+        # print(Seller_Dataframe)
+        # print(Buyer_Dataframe)
 
-        #Note Rename the columns
-        result.columns = ["Address", "Sell", "Buy"] 
-        result.eval('Total = Sell + Buy', inplace=True)
+        testing = panda.concat([Seller_Dataframe, Buyer_Dataframe], axis=0).fillna(0)
+        testing2 = testing.groupby(['Address']).sum().reset_index()
+        sum = testing2[["Sold", "Bought"]].sum(axis=1)
+        testing2["Total"] = sum
+        print(testing2)
+        # print(Buyer_Dataframe.join(Seller_Dataframe, how="outer"))
+        # print(panda.merge(Buyer_Dataframe, Seller_Dataframe, left_index=True, right_index=True, how='outer'))
 
-        #Note Group by address and sum the other columns
-        aggregation_functions = {'Address': 'first', 'Sell': 'sum', 'Buy': 'sum', "Total": "sum"}
-        result = result.groupby('Address', as_index=False).aggregate(aggregation_functions).reindex(columns=result.columns)
 
-        print(result.to_dict(orient='records'))
-        return result.to_dict(orient='records')
+        # #Questionable Not sure about underneath
+        # #Note combine both Dataframe and fill the NaN values with 0
+        # result = (panda.concat([seller_count, buyer_count])).fillna(0)
+
+        # #Note Rename the columns
+        # result.columns = ["Address", "Sell", "Buy"] 
+        # result.eval('Total = Sell + Buy', inplace=True)
+
+        # #Note Group by address and sum the other columns
+        # aggregation_functions = {'Address': 'first', 'Sell': 'sum', 'Buy': 'sum', "Total": "sum"}
+        # result = result.groupby('Address', as_index=False).aggregate(aggregation_functions).reindex(columns=result.columns)
+
+        # print(result.to_dict(orient='records'))
+        # return result.to_dict(orient='records')
 #Organization Bar Charts---------------------------------------------------
 
          
