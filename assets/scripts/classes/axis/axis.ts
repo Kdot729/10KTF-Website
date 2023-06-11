@@ -4,12 +4,12 @@ import {Page_Container} from "../page_container";
 
 export abstract class Axis
 {
-    Axis_Generator: Axis_Generator_Type;
-    Generated_Axis: d3.Axis<d3.AxisDomain>
+    protected Axis_Generator: Axis_Generator_Type;
+    protected Generated_Axis: d3.Axis<d3.AxisDomain>
     abstract Class_Name_for_Axis: string;
     abstract Second_Parameter_for_Translating_Axis: number;
-    Graph_Container: Record<string, number>;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
+    protected Graph_Container: Record<string, number>;
+    protected svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
