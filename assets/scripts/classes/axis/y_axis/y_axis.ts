@@ -7,9 +7,9 @@ import {Axis} from "../axis"
 
 export abstract class Y_Axis extends Axis implements Setup_Axis
 {    
-    Number_of_Ticks: number = 10;
-    Class_Name_for_Axis: string = "y-axis";
-    Second_Parameter_for_Translating_Axis: number = 0;
+    public Number_of_Ticks: number = 10;
+    public Class_Name_for_Axis: string = "y-axis";
+    public Second_Parameter_for_Translating_Axis: number = 0;
 
     constructor()
     {
