@@ -23,4 +23,9 @@ export class Url
         return String_Url.split("/");
     }
 
+    static get Get_Graph_Specificity(): string
+    {
+        return Url.Graph_Specificity;
+    }
+
 }

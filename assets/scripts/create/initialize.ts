@@ -26,11 +26,11 @@ function Initialize_Graph(): void
 
 function Determine_Graph(): any
 {
-    if (Url.Graph_Specificity == "basic")
+    if (Url.Get_Graph_Specificity == "basic")
     {
         new Graph_Builder(new Basic_Scatter_Graph());
     }
-    else if (Url.Graph_Specificity == "volume")
+    else if (Url.Get_Graph_Specificity == "volume")
     {
         new Graph_Builder(new Montly_Volume_Bar_Graph()); 
     }
