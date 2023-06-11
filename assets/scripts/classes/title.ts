@@ -3,12 +3,14 @@ import { Url } from "./url"
 export class Titles
 {
 
+    Margin_Dictionary: Record<string, number>;
     Graph_Container: Record<string, number>;
     svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
         let Container = new Page_Container(); 
+        this["Margin_Dictionary"] = Container.Get_Margin_Container
         this["Graph_Container"] = Container.Get_Graph_Container
         this["svg"] = Container.Get_svg
     }
@@ -36,7 +38,7 @@ export class Titles
                     .text("ETH")
 
                     //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-                    .attr("transform", `translate(${-(Page_Container["Margin_Dictionary"]["Left"] / 2)}, ${(this["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
+                    .attr("transform", `translate(${-(this["Margin_Dictionary"]["Left"] / 2)}, ${(this["Graph_Container"]["Height"] / 2)}) rotate(-90)`); 
     } 
 
     public Create_Graph_Title(): void

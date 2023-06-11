@@ -2,11 +2,9 @@ import * as d3 from 'd3';
 import {Sidebar_Dimensions} from "../sidebar/screen"
 export class Page_Container
 {
-    public static Margin_Dictionary: Record<string, number> = Page_Container.Create_Margin_Container();;
-
+    private readonly Margin_Dictionary: Record<string, number> = Page_Container.Create_Margin_Container();
     private readonly SVG_Container: Record<string, number> = this.Create_SVG_Container();
-
-    private readonly Graph_Container: Record<string, number> = this.Create_Graph_Container();;
+    private readonly Graph_Container: Record<string, number> = this.Create_Graph_Container();
     private readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = this.Create_SVG_Graph_Container();
     
     private static Create_Margin_Container(): Record<string, number>
@@ -26,8 +24,8 @@ export class Page_Container
 
     private Create_Graph_Container(): Record<string, number>
     {
-        let Subtracted_Horizontal_Margin: number = Page_Container["Margin_Dictionary"]["Left"] - Page_Container["Margin_Dictionary"]["Right"]
-        let Added_Vertical_Margin: number = Page_Container["Margin_Dictionary"]["Top"] + Page_Container["Margin_Dictionary"]["Bottom"]
+        let Subtracted_Horizontal_Margin: number = this["Margin_Dictionary"]["Left"] - this["Margin_Dictionary"]["Right"]
+        let Added_Vertical_Margin: number = this["Margin_Dictionary"]["Top"] + this["Margin_Dictionary"]["Bottom"]
         
         let Graph_Width: number = this["SVG_Container"]["Width"] - Subtracted_Horizontal_Margin
         let Graph_Height: number = this["SVG_Container"]["Height"] - Added_Vertical_Margin
@@ -45,12 +43,12 @@ export class Page_Container
                     .attr('width', this["SVG_Container"]["Width"])
                     .attr('height', this["SVG_Container"]["Height"])
                     .append('g')
-                    .attr("transform", `translate(${Page_Container["Margin_Dictionary"]["Left"]}, ${Page_Container["Margin_Dictionary"]["Top"]})`);
+                    .attr("transform", `translate(${this["Margin_Dictionary"]["Left"]}, ${this["Margin_Dictionary"]["Top"]})`);
     }
 
-    static get Get_Margin_Container(): Record<string, number>
+    get Get_Margin_Container(): Record<string, number>
     {
-        return Page_Container["Margin_Dictionary"]
+        return this["Margin_Dictionary"]
     }
 
     get Get_Graph_Container(): Record<string, number>
