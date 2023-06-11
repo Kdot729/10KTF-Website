@@ -6,6 +6,7 @@ export class Y_Axis_of_Transactions_Bar extends Y_Axis
 {
     public Axis_Generator: d3.ScaleLinear<number, number, never>;
     private Maximum_Value: number
+    
     constructor()
     {
         
