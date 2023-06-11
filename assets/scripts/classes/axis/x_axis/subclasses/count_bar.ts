@@ -1,6 +1,5 @@
 import * as d3 from 'd3';
-import {Data_for_Monthly_Volume} from "../../../graph_data"
-import {Data_Format_of_Monthly_Volume} from "../../../../type_casting/interface"
+import {Data_for_Transactions_Bar} from "../../../graph_data"
 import {X_Axis} from "../x_axis"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis
@@ -12,7 +11,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
     {
         super();
 
-        let Data_Object = new Data_for_Monthly_Volume();
+        let Data_Object = new Data_for_Transactions_Bar();
         this["X_Values"] = Data_Object.Get_Stored_X_Values;
 
         this.Generate_Values_for_Axis();
