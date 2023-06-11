@@ -1,6 +1,5 @@
 import * as d3 from 'd3';
 import {Data_for_Basic_Scatter} from "../../../graph_data"
-import {Data_Format_of_Basic_Scatter} from "../../../../type_casting/interface"
 import {Y_Axis} from "../y_axis"
 
 export class Y_Axis_of_Basic_Scatter extends Y_Axis
