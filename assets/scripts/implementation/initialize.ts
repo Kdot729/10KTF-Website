@@ -16,13 +16,13 @@ function Initialize_Graph(): void
     console.table(Graph_Data.Get_Data_from_Script_Tag)
 
 
-    Determine_Graph();
+    Implement_Graph();
 
 
 
 }
 
-function Determine_Graph(): any
+function Implement_Graph(): any
 {
     if (Url.Get_Graph_Specificity == "basic")
     {
