@@ -3,9 +3,9 @@ import { Url } from "./url"
 export class Titles
 {
 
-    Margin_Dictionary: Record<string, number>;
-    Graph_Container: Record<string, number>;
-    svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
+    private Margin_Dictionary: Record<string, number>;
+    private Graph_Container: Record<string, number>;
+    private svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
 
     constructor()
     {
