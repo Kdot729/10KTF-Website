@@ -4,7 +4,7 @@ export class Page_Container
 {
     public static Margin_Dictionary: Record<string, number> = Page_Container.Create_Margin_Container();;
 
-    private readonly SVG_Container: Record<string, number>= Page_Container.Create_SVG_Container();
+    private readonly SVG_Container: Record<string, number>= this.Create_SVG_Container();
 
     public readonly Graph_Container: Record<string, number>;
     public readonly svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any>;
@@ -22,7 +22,7 @@ export class Page_Container
     }
 
 
-    private static Create_SVG_Container(): Record<string, number>
+    private Create_SVG_Container(): Record<string, number>
     {
         return Sidebar_Dimensions.Determine_Sidbar().Get_New_Sidebar_Dimensions;
     }
