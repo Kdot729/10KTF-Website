@@ -2,7 +2,7 @@ import * as type_casting from"../type_casting/type"
 import * as d3 from 'd3';
 import * as $ from "jquery";
 
-abstract class Graph_Data
+export abstract class Graph_Data
 {
     private Key_to_Loop_X_Axis: string;
     private Key_to_Loop_Y_Axis: string;
