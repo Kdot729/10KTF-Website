@@ -1,7 +1,7 @@
 import {Graph_Data} from "../classes/graph_data/graph_data"
 import {Url} from "../classes/url"
 import {Titles} from "../classes/title"
-import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph, Transactions_Bar_Graph} from "../classes/factory"
+import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph, Transactions_Bar_Graph} from "./factory"
 
 
 
