@@ -4,17 +4,17 @@ import * as $ from "jquery";
 
 abstract class Graph_Data
 {
-    public Key_to_Loop_X_Axis: string;
-    public Key_to_Loop_Y_Axis: string;
-    private readonly Data: any;
+    private Key_to_Loop_X_Axis: string;
+    private Key_to_Loop_Y_Axis: string;
+    private readonly Data: any = Graph_Data.Get_Data_from_Script_Tag;;
     private Maximum_Value: number;
-    public Stored_X_Values: [];
-    public Stored_Y_Values: [];  
+    private Stored_X_Values: [];
+    private Stored_Y_Values: [];  
 
 
     constructor() 
     {
-        this["Data"] = Graph_Data.Get_Data_from_Script_Tag;
+
     }
 
     protected Loop_Through_Values<Return_Type>(Index_for_Dictionary: string): any
@@ -65,12 +65,12 @@ abstract class Graph_Data
         return this["Maximum_Value"]
     }
 
-    get Get_Stored_X_Values(): []
+    public get Get_Stored_X_Values(): []
     {
         return this["Stored_X_Values"]
     }
 
-    get Get_Stored_Y_Values(): []
+    public get Get_Stored_Y_Values(): []
     {
         return this["Stored_Y_Values"]
     }
