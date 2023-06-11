@@ -5,7 +5,7 @@
 import {Graph_Data} from "../classes/graph_data"
 import {Url} from "../classes/url"
 import {Titles} from "../classes/title"
-import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph} from "../classes/factory"
+import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph, Transactions_Bar_Graph} from "../classes/factory"
 
 
 
@@ -36,10 +36,10 @@ function Determine_Graph(): any
     {
         new Graph_Builder(new Montly_Volume_Bar_Graph()); 
     }
-    // else if (Url.Get_Graph_Specificity == "count_")
-    // {
-    //     new Graph_Builder(new Montly_Volume_Bar_Graph()); 
-    // }
+    else if (Url.Get_Graph_Specificity == "count")
+    {
+        new Graph_Builder(new Transactions_Bar_Graph()); 
+    }
 
 
 }
