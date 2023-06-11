@@ -1,13 +1,16 @@
 import {Basic_Scatter_Coordinates} from "../classes/coordinates/subclasses/basic_scatter_coordinates"
-import {Monthly_Volume_Bar_Coordinates} from "../classes/coordinates/subclasses/monthly_volume_bar_coordinates"
 import {X_Axis_of_Basic_Scatter} from "../classes/axis/x_axis/subclasses/basic_scatter_x_axis"
+import {Y_Axis_of_Monthly_Volume_Bar} from "../classes/axis/y_axis/subclasses/monthly_volume_bar_y_axis"
+
+import {Monthly_Volume_Bar_Coordinates} from "../classes/coordinates/subclasses/monthly_volume_bar_coordinates"
 import {X_Axis_of_Monthly_Volume_Bar} from "../classes/axis/x_axis/subclasses/monthly_volume_bar_x_axis"
 import {Y_Axis_of_Basic_Scatter} from "../classes/axis/y_axis/subclasses/basic_scatter_y_axis"
-import {Y_Axis_of_Monthly_Volume_Bar} from "../classes/axis/y_axis/subclasses/monthly_volume_bar_y_axis"
-import {Graph} from "../type_casting/graph_interfaces"
+
 import {Transactions_Bar_Coordinates} from "../classes/coordinates/subclasses/transactions_bar_coordinates"
-import {Y_Axis_of_Transactions_Bar} from "../classes/axis/y_axis/subclasses/transactions_bar_y_axis"
 import {X_Axis_of_Transactions_Bar} from "../classes/axis/x_axis/subclasses/transactions_bar_x_axis"
+import {Y_Axis_of_Transactions_Bar} from "../classes/axis/y_axis/subclasses/transactions_bar_y_axis"
+
+import {Graph} from "../type_casting/graph_interfaces"
 export class Graph_Builder
 {
 
