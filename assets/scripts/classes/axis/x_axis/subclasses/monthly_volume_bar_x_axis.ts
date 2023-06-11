@@ -5,8 +5,8 @@ import {X_Axis} from "../x_axis"
 
 export class X_Axis_of_Monthly_Volume_Bar extends X_Axis
 {
-    Axis_Generator: d3.ScaleBand<string>;
-    X_Values: [];
+    public Axis_Generator: d3.ScaleBand<string>;
+    private X_Values: [];
 
     constructor()
     {

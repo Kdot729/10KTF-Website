@@ -10,11 +10,11 @@ import {Coordinates} from "../coordinates"
 export class Basic_Scatter_Coordinates extends Coordinates
 {
 
-    X_Axis_Keep_to_Loop: string;
-    X_Axis_Generator: d3.ScaleTime<number, number, never>;
+    private X_Axis_Keep_to_Loop: string;
+    private X_Axis_Generator: d3.ScaleTime<number, number, never>;
 
-    Y_Axis_Keep_to_Loop: string;
-    Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
+    private Y_Axis_Keep_to_Loop: string;
+    private Y_Axis_Generator: d3.ScaleLinear<number, number, never>;
 
     constructor()
     {

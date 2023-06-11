@@ -5,9 +5,9 @@ import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../..
 import {Axis} from "../axis"
 export abstract class X_Axis extends Axis implements Setup_Axis
 {    
-    Number_of_Ticks: number = 15;
-    Class_Name_for_Axis: string = "x-axis";
-    Second_Parameter_for_Translating_Axis: number = this["Graph_Container"]["Height"];
+    public Number_of_Ticks: number = 15;
+    public Class_Name_for_Axis: string = "x-axis";
+    public Second_Parameter_for_Translating_Axis: number = this["Graph_Container"]["Height"];
 
 
     constructor()

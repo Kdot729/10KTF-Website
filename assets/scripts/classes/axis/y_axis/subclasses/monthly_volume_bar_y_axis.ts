@@ -5,8 +5,8 @@ import {Y_Axis} from "../y_axis"
 
 export class Y_Axis_of_Monthly_Volume_Bar extends Y_Axis
 {
-    Axis_Generator: d3.ScaleLinear<number, number, never>;
-    Maximum_Value: number
+    public Axis_Generator: d3.ScaleLinear<number, number, never>;
+    private Maximum_Value: number
     constructor()
     {
         

@@ -4,7 +4,7 @@ import {Data_Format_of_Basic_Scatter} from "../../../../type_casting/interface"
 import {X_Axis} from "../x_axis"
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
-    Axis_Generator: d3.ScaleTime<number, number, never>;
+    public Axis_Generator: d3.ScaleTime<number, number, never>;
 
     constructor()
     {
