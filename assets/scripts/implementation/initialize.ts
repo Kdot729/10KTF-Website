@@ -1,7 +1,8 @@
 import {Graph_Data} from "../classes/graph_data/graph_data"
 import {Url} from "../classes/url"
 import {Titles} from "../classes/title"
-import {Graph_Builder, Basic_Scatter_Graph, Montly_Volume_Bar_Graph, Transactions_Bar_Graph} from "./factory"
+import {Graph_Builder} from "./factory"
+
 
 
 
@@ -16,26 +17,8 @@ function Initialize_Graph(): void
     console.table(Graph_Data.Get_Data_from_Script_Tag)
 
 
-    Implement_Graph();
+    Graph_Builder.Implement_Graph();
 
-
-
-}
-
-function Implement_Graph(): any
-{
-    if (Url.Get_Graph_Specificity == "basic")
-    {
-        new Graph_Builder(new Basic_Scatter_Graph());
-    }
-    else if (Url.Get_Graph_Specificity == "volume")
-    {
-        new Graph_Builder(new Montly_Volume_Bar_Graph()); 
-    }
-    else if (Url.Get_Graph_Specificity == "count")
-    {
-        new Graph_Builder(new Transactions_Bar_Graph()); 
-    }
 
 
 }

@@ -11,6 +11,7 @@ import {X_Axis_of_Transactions_Bar} from "../classes/axis/x_axis/subclasses/tran
 import {Y_Axis_of_Transactions_Bar} from "../classes/axis/y_axis/subclasses/transactions_bar_y_axis"
 
 import {Graph} from "../type_casting/graph_interfaces"
+import {Url} from "../classes/url"
 export class Graph_Builder
 {
 
@@ -26,6 +27,24 @@ export class Graph_Builder
         `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
 
     }
+
+    static Implement_Graph(): any
+{
+    if (Url.Get_Graph_Specificity == "basic")
+    {
+        new Graph_Builder(new Basic_Scatter_Graph());
+    }
+    else if (Url.Get_Graph_Specificity == "volume")
+    {
+        new Graph_Builder(new Montly_Volume_Bar_Graph()); 
+    }
+    else if (Url.Get_Graph_Specificity == "count")
+    {
+        new Graph_Builder(new Transactions_Bar_Graph()); 
+    }
+
+
+}
 }
 
 export class Basic_Scatter_Graph implements Graph
