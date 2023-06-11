@@ -3,7 +3,7 @@ import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Transactions_Bar} from "../../axis/x_axis/subclasses/transactions_bar"
 import {Y_Axis_of_Transactions_Bar} from "../../axis/y_axis/subclasses/transactions_bar"
 import {Page_Container} from "../../page_container"
-import {Transactions_Bar_Color_Legend} from "../../legend_color/legend_color"
+import {Transactions_Bar_Color_Legend} from "../../color_legend/color_legend"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
 
