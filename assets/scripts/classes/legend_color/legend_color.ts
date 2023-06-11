@@ -1,6 +1,6 @@
 
-import {Data_for_Monthly_Volume} from "../graph_data/subclasses/graph_data_montly_volume_bar"
-import {Data_for_Transactions_Bar} from "../graph_data/subclasses/graph_data_transactions_bar"
+import {Data_for_Monthly_Volume} from "../graph_data/subclasses/montly_volume_bar"
+import {Data_for_Transactions_Bar} from "../graph_data/subclasses/transactions_bar"
 import * as d3 from 'd3';
 
 abstract class Color_for_Legend

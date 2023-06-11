@@ -1,11 +1,11 @@
-import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
-import * as type_casting from "../../../type_casting/type"
-import {X_Axis_of_Basic_Scatter} from "../../axis/x_axis/subclasses/basic_scatter_x_axis"
-import {Y_Axis_of_Basic_Scatter} from "../../axis/y_axis/subclasses/basic_scatter_y_axis"
+import {Data_Format_of_Basic_Scatter} from "../../../type_casting/interface"
+import {X_Axis_of_Basic_Scatter} from "../../axis/x_axis/subclasses/basic_scatter"
+import {Y_Axis_of_Basic_Scatter} from "../../axis/y_axis/subclasses/basic_scatter"
 import * as Graph_Data from "../../graph_data/graph_data"
 import {Page_Container} from "../../page_container"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
+import {Data_for_Basic_Scatter} from "../../graph_data/subclasses/basic_scatter"
 
 export class Basic_Scatter_Coordinates extends Coordinates
 {
@@ -19,7 +19,7 @@ export class Basic_Scatter_Coordinates extends Coordinates
     constructor()
     {
         super();
-        let Data_Object = new Graph_Data.Data_for_Basic_Scatter();
+        let Data_Object = new Data_for_Basic_Scatter();
 
         let X_Axis_Object =  new X_Axis_of_Basic_Scatter()
         this["X_Axis_Keep_to_Loop"] = Data_Object.Get_Key_to_Loop_X_Axis;;
@@ -52,7 +52,7 @@ export class Basic_Scatter_Coordinates extends Coordinates
     {
 
         let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
-        let Basic_Scatter_Data = Graph_Data.Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
+        let Basic_Scatter_Data = Data_for_Basic_Scatter.Get_Data_from_Script_Tag;
 
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {

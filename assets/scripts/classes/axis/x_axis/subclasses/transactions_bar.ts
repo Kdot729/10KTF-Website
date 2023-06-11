@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Data_for_Transactions_Bar} from "../../../graph_data/subclasses/graph_data_transactions_bar"
+import {Data_for_Transactions_Bar} from "../../../graph_data/subclasses/transactions_bar"
 import {X_Axis} from "../x_axis"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis

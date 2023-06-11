@@ -1,7 +1,7 @@
 import {Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
 import * as type_casting from "../../../type_casting/type"
-import {X_Axis_of_Monthly_Volume_Bar} from "../../axis/x_axis/subclasses/monthly_volume_bar_x_axis"
-import {Y_Axis_of_Monthly_Volume_Bar} from "../../axis/y_axis/subclasses/monthly_volume_bar_y_axis"
+import {X_Axis_of_Monthly_Volume_Bar} from "../../axis/x_axis/subclasses/monthly_volume_bar"
+import {Y_Axis_of_Monthly_Volume_Bar} from "../../axis/y_axis/subclasses/monthly_volume_bar"
 import {Page_Container} from "../../page_container"
 import {Graph_Color_Coordinates} from "../../legend_color/legend_color"
 import * as d3 from 'd3';
