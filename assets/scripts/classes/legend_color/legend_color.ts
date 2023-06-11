@@ -19,7 +19,7 @@ abstract class Color_for_Legend
     }
 }
 
-export class Graph_Color_Coordinates extends Color_for_Legend
+export class Monthly_Volume_Bar_Color_Legend extends Color_for_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     Stacked_Data: any;
@@ -52,7 +52,7 @@ export class Graph_Color_Coordinates extends Color_for_Legend
 
 }
 
-export class Transactions_Bar_Color_Coordinates extends Color_for_Legend
+export class Transactions_Bar_Color_Legend extends Color_for_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     Stacked_Data: any;
