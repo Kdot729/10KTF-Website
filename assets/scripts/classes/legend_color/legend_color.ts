@@ -5,17 +5,29 @@ import * as d3 from 'd3';
 
 abstract class Color_for_Legend
 {
+    abstract Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
+    abstract Stacked_Data: any;
 
+    public get Get_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
+    {
+        return this["Color_Palette"]
+    }
+
+    public get Get_Stack_Data(): any
+    {
+        return this["Stacked_Data"]
+    }
 }
 
-export class Graph_Color_Coordinates
+export class Graph_Color_Coordinates extends Color_for_Legend
 {
-    private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    private Stacked_Data: any;
+    Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
+    Stacked_Data: any;
 
 
     constructor()
     {
+        super();
         this.Create_Color_Palette();
         this.Stack_Data();
     }
@@ -38,25 +50,17 @@ export class Graph_Color_Coordinates
                     (data);
     }
 
-    public get Get_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
-    {
-        return this["Color_Palette"]
-    }
-
-    public get Get_Stack_Data(): any
-    {
-        return this["Stacked_Data"]
-    }
 }
 
-export class Transactions_Bar_Color_Coordinates
+export class Transactions_Bar_Color_Coordinates extends Color_for_Legend
 {
-    private Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    private Stacked_Data: any;
+    Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
+    Stacked_Data: any;
 
 
     constructor()
     {
+        super();
         this.Create_Color_Palette();
         this.Stack_Data();
     }
@@ -79,13 +83,4 @@ export class Transactions_Bar_Color_Coordinates
                     (data);
     }
 
-    public get Get_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
-    {
-        return this["Color_Palette"]
-    }
-
-    public get Get_Stack_Data(): any
-    {
-        return this["Stacked_Data"]
-    }
 }
