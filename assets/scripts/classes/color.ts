@@ -58,7 +58,7 @@ export class Transactions_Bar_Color_Coordinates
     {
         this["Color_Palette"] = d3.scaleOrdinal()
                 .domain(["Sold", "Bought"])
-                .range(['#F70DD4','#6D05DA']);
+                .range(["#F33434","#16F480"]);
     }
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
