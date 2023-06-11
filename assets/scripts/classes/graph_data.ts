@@ -106,7 +106,7 @@ export class Data_for_Monthly_Volume extends Graph_Data
     }
 }
 
-export class Data_for_Count_Bar extends Graph_Data
+export class Data_for_Transactions_Bar extends Graph_Data
 {
     constructor()
     {

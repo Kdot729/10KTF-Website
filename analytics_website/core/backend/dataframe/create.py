@@ -279,7 +279,7 @@ def Create_Volume_Dataframe(Dataframe):
         #Note Convert the rows to a list containing dictionaries of the rows
         return Sum_Volumne_Dataframe.to_dict(orient='records')
 
-def Create_Count_Transactions_Bar_Dataframe(Dataframe):      
+def Create_Transactions_Bar_Dataframe(Dataframe):      
         Amount_Sold = Dataframe["Seller"].value_counts()
         Amount_Bought =  Dataframe["Buyer"].value_counts()
 

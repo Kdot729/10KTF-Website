@@ -3,7 +3,7 @@ import {Data_for_Monthly_Volume} from "../../../graph_data"
 import {Data_Format_of_Monthly_Volume} from "../../../../type_casting/interface"
 import {X_Axis} from "../x_axis"
 
-export class X_Axis_of_Count_Bar extends X_Axis
+export class X_Axis_of_Transactions_Bar extends X_Axis
 {
     public Axis_Generator: d3.ScaleBand<string>;
     private X_Values: [];

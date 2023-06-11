@@ -24,7 +24,7 @@ class Graph_Factory(ABC):
             case "basic":
                 return subclass.Basic_Scatter_Graph(graph, specificity, tool)
             case "count":
-                return subclass.Count_Bar_Graph(graph, specificity, tool)
+                return subclass.Transactions_Bar_Graph(graph, specificity, tool)
             case "volume":
                 return subclass.Volume_Bar_Graph(graph, specificity, tool)
             case "heatmap":

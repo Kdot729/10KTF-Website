@@ -12,14 +12,14 @@ class Basic_Scatter_Graph(Graph_Factory):
         self.Dataframe = super().Create_Dataframe().to_dict(orient='records')
 
 
-class Count_Bar_Graph(Graph_Factory):
+class Transactions_Bar_Graph(Graph_Factory):
     
     def __init__(self, graph, specificity, tool):
         super().__init__(graph, specificity, tool)
 
     def Create_Dataframe(self):
         self.Dataframe = super().Create_Dataframe()
-        self.Dataframe = Create_Dataframe.Create_Count_Transactions_Bar_Dataframe(self.Dataframe)
+        self.Dataframe = Create_Dataframe.Create_Transactions_Bar_Dataframe(self.Dataframe)
 class Volume_Bar_Graph(Graph_Factory):
     
     def __init__(self, graph, specificity, tool):

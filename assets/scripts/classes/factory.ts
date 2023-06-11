@@ -55,7 +55,7 @@ export class Montly_Volume_Bar_Graph implements Graph
 
 }
 
-export class Count_Bar_Graph
+export class Transactions_Bar_Graph
 {
     constructor()
     {
