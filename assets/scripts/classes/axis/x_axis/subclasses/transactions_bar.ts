@@ -68,6 +68,9 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     .text(function(data: any) {
                         return data["Address"].substring(0,5);
                     })
+                    .attr("transform", (data: any) => {
+                        return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
+                    })
                     // .attr("transform", "rotate(-5)")
 
         // .attr("y", ".15em")
