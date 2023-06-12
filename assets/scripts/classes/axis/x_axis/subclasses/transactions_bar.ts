@@ -62,9 +62,9 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     // .attr("dy", ".75em")
                     .attr("y", (data: any) => {
                         console.log("y",Y_Axis_Generator(data["Total Transactions"]))
-                        return Y_Axis_Generator(data["Total Transactions"]);
+                        return Y_Axis_Generator(data["Total Transactions"]) + 10;
                     })
-                    .attr("text-anchor", "end")
+                    // .attr("text-anchor", "middle")
                     .text(function(data: any) {
                         return data["Address"].substring(0,5);
                     })
