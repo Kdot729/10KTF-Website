@@ -34,9 +34,10 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
         this["svg"].selectAll("text")  
         .style("text-anchor", "end")
-        .attr("dx", "-.8em")
-        .attr("dy", ".15em")
+        .attr("x", "-.8em")
+        .attr("y", ".15em")
         .attr("transform", "rotate(-65)");
+
 
     
 

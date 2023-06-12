@@ -55,7 +55,8 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
         //Important Using "any" for "row" because I don't know what the value is                                        
         let Arrow_Function_for_Y_Coordinates = (row: Record<string, any>): number => 
                                                 { 
-                                                    console.log(row[1])
+                                                    //Note row["data"]["Total Transactions"] is the total height
+                                                    // console.log(row["data"]["Total Transactions"])
                                                     return Y_Axis_Generator(row[1]); 
                                                 }
 
