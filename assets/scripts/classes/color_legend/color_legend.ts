@@ -3,7 +3,7 @@ import {Data_for_Monthly_Volume} from "../graph_data/subclasses/montly_volume_ba
 import {Data_for_Transactions_Bar} from "../graph_data/subclasses/transactions_bar"
 import * as d3 from 'd3';
 
-abstract class Color_for_Legend
+abstract class Color_Legend
 {
     abstract Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     abstract Stacked_Data: any;
@@ -19,7 +19,7 @@ abstract class Color_for_Legend
     }
 }
 
-export class Monthly_Volume_Bar_Color_Legend extends Color_for_Legend
+export class Monthly_Volume_Bar_Color_Legend extends Color_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     Stacked_Data: any;
@@ -52,7 +52,7 @@ export class Monthly_Volume_Bar_Color_Legend extends Color_for_Legend
 
 }
 
-export class Transactions_Bar_Color_Legend extends Color_for_Legend
+export class Transactions_Bar_Color_Legend extends Color_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
     Stacked_Data: any;
