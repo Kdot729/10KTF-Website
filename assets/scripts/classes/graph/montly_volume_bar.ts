@@ -3,7 +3,7 @@ import {Coordinates_of_Monthly_Volume_Bar} from "../coordinates/subclasses/month
 import {X_Axis_of_Monthly_Volume_Bar} from "../axis/x_axis/subclasses/monthly_volume_bar"
 import {Y_Axis_of_Monthly_Volume_Bar} from "../axis/y_axis/subclasses/monthly_volume_bar"
 
-export class Montly_Volume_Bar_Graph implements Graph
+export class Graph_of_Montly_Volume_Bar implements Graph
 {
     X_Axis_Class: Record<string, any>;
     Y_Axis_Class: Record<string, any>;
