@@ -7,7 +7,7 @@ import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
 import {Data_for_Basic_Scatter} from "../../graph_data/subclasses/basic_scatter"
 
-export class Basic_Scatter_Coordinates extends Coordinates
+export class Coordinates_of_Basic_Scatter extends Coordinates
 {
 
     private X_Axis_Keep_to_Loop: string;
