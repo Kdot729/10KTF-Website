@@ -15,7 +15,7 @@ export class Color_Legend_of_Transactions_Bar extends Color_Legend
         this.Stack_Data();
     }
 
-    private Create_Color_Palette(): void
+    Create_Color_Palette(): void
     {
         this["Color_Palette"] = d3.scaleOrdinal()
                 .domain(["Sold", "Bought"])
@@ -24,7 +24,7 @@ export class Color_Legend_of_Transactions_Bar extends Color_Legend
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
-    private Stack_Data(): void
+    Stack_Data(): void
     {
         let data = Data_for_Transactions_Bar.Get_Data_from_Script_Tag;
 
