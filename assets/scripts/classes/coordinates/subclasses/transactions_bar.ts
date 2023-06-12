@@ -1,4 +1,3 @@
-import {Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
 import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Transactions_Bar} from "../../axis/x_axis/subclasses/transactions_bar"
 import {Y_Axis_of_Transactions_Bar} from "../../axis/y_axis/subclasses/transactions_bar"
@@ -6,7 +5,6 @@ import {Page_Container} from "../../page_container"
 import {Transactions_Bar_Color_Legend} from "../../color_legend/color_legend"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
-
 export class Coordinates_of_Transactions_Bar extends Coordinates
 {
     constructor()

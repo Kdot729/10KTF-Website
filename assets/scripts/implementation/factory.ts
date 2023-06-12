@@ -1,7 +1,7 @@
 import {Url} from "../classes/url"
 import {Graph_of_Basic_Scatter} from "../classes/graph/scatter_basic"
 import {Graph_of_Montly_Volume_Bar} from "../classes/graph/montly_volume_bar"
-import {Transactions_Bar_Graph} from "../classes/graph/transaction_bar"
+import {Graph_of_Transactions_Bar} from "../classes/graph/transaction_bar"
 export class Graph_Builder
 {
 
@@ -30,7 +30,7 @@ export class Graph_Builder
     }
     else if (Url.Get_Graph_Specificity == "count")
     {
-        new Graph_Builder(new Transactions_Bar_Graph()); 
+        new Graph_Builder(new Graph_of_Transactions_Bar()); 
     }
 
 
