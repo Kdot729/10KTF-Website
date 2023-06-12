@@ -59,6 +59,8 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                         console.log("x", this["Axis_Generator"](data["Address"]))
                         return this["Axis_Generator"](data["Address"]);
                     })
+                    //TODO Find out what's the difference between "dy" and "y"
+                    //TODO Find out what atrribute "y" and attribute  "transform" have different "y" value
                     // .attr("dy", ".75em")
                     .attr("y", (data: any) => {
                         console.log("y",Y_Axis_Generator(data["Total Transactions"]))
@@ -69,6 +71,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                         return data["Address"].substring(0,5);
                     })
                     .attr("transform", (data: any) => {
+                        //Note Second number is "x". Third number is "y"
                         return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                     })
                     // .attr("transform", "rotate(-5)")
