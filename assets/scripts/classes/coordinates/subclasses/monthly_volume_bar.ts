@@ -3,7 +3,7 @@ import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Monthly_Volume_Bar} from "../../axis/x_axis/subclasses/monthly_volume_bar"
 import {Y_Axis_of_Monthly_Volume_Bar} from "../../axis/y_axis/subclasses/monthly_volume_bar"
 import {Page_Container} from "../../page_container"
-import {Monthly_Volume_Bar_Color_Legend} from "../../color_legend/color_legend"
+import {Color_Legend_of_Monthly_Volume_Bar} from "../../color_legend/subclasses/monthly_volume_bar"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
 
@@ -24,7 +24,7 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
 
         let svg = new Page_Container().Get_svg;
 
-        let Color_Object = new Monthly_Volume_Bar_Color_Legend();
+        let Color_Object = new Color_Legend_of_Monthly_Volume_Bar();
 
         let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette;
         let Stacked_Data = Color_Object.Get_Stack_Data;

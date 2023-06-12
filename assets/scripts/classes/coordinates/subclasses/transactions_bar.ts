@@ -2,7 +2,7 @@ import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Transactions_Bar} from "../../axis/x_axis/subclasses/transactions_bar"
 import {Y_Axis_of_Transactions_Bar} from "../../axis/y_axis/subclasses/transactions_bar"
 import {Page_Container} from "../../page_container"
-import {Transactions_Bar_Color_Legend} from "../../color_legend/color_legend"
+import {Color_Legend_of_Transactions_Bar} from "../../color_legend/subclasses/transactions_bar"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
 export class Coordinates_of_Transactions_Bar extends Coordinates
@@ -22,7 +22,7 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
 
         let svg = new Page_Container().Get_svg;
 
-        let Color_Object = new Transactions_Bar_Color_Legend();
+        let Color_Object = new Color_Legend_of_Transactions_Bar();
 
         let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette;
         let Stacked_Data = Color_Object.Get_Stack_Data;
