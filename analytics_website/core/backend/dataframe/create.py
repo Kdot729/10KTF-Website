@@ -298,7 +298,7 @@ def Create_Transactions_Bar_Dataframe(Dataframe):
         Total_Transactions = Dataframe[["Sold", "Bought"]].sum(axis=1)
 
         Dataframe["Total Transactions"] = Total_Transactions
-        Dataframe['Address'] = Dataframe['Address'].str.slice(0,6)
+        # Dataframe['Address'] = Dataframe['Address'].str.slice(0,6)
         print(Dataframe)
         # print(Buyer_Dataframe.join(Seller_Dataframe, how="outer"))
         # print(panda.merge(Buyer_Dataframe, Seller_Dataframe, left_index=True, right_index=True, how='outer'))

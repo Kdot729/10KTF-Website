@@ -66,7 +66,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     })
                     .attr("text-anchor", "end")
                     .text(function(data: any) {
-                        return data["Address"];
+                        return data["Address"].substring(0,5);
                     })
                     // .attr("transform", "rotate(-5)")
 
