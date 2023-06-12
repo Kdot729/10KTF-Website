@@ -3,7 +3,7 @@ import {Coordinates_of_Transactions_Bar} from "../coordinates/subclasses/transac
 import {X_Axis_of_Transactions_Bar} from "../axis/x_axis/subclasses/transactions_bar"
 import {Y_Axis_of_Transactions_Bar} from "../axis/y_axis/subclasses/transactions_bar"
 
-export class Transactions_Bar_Graph implements Graph
+export class Graph_of_Transactions_Bar implements Graph
 {
     X_Axis_Class: Record<string, any>;
     Y_Axis_Class: Record<string, any>;
