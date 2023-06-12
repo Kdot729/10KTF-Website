@@ -1,5 +1,5 @@
 import {Graph} from "../../type_casting/graph_interfaces"
-import {Monthly_Volume_Bar_Coordinates} from "../coordinates/subclasses/monthly_volume_bar"
+import {Coordinates_of_Monthly_Volume_Bar} from "../coordinates/subclasses/monthly_volume_bar"
 import {X_Axis_of_Monthly_Volume_Bar} from "../axis/x_axis/subclasses/monthly_volume_bar"
 import {Y_Axis_of_Monthly_Volume_Bar} from "../axis/y_axis/subclasses/monthly_volume_bar"
 
@@ -13,7 +13,7 @@ export class Montly_Volume_Bar_Graph implements Graph
     {
         this["X_Axis_Class"] = new X_Axis_of_Monthly_Volume_Bar();
         this["Y_Axis_Class"] = new Y_Axis_of_Monthly_Volume_Bar();
-        this["Coordinates_Class"] = new Monthly_Volume_Bar_Coordinates();
+        this["Coordinates_Class"] = new Coordinates_of_Monthly_Volume_Bar();
 
     }
 
