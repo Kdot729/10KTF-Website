@@ -7,7 +7,7 @@ import {Transactions_Bar_Color_Legend} from "../../color_legend/color_legend"
 import * as d3 from 'd3';
 import {Coordinates} from "../coordinates"
 
-export class Transactions_Bar_Coordinates extends Coordinates
+export class Coordinates_of_Transactions_Bar extends Coordinates
 {
     constructor()
     {

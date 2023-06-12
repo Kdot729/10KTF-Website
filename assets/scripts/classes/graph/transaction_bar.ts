@@ -1,5 +1,5 @@
 import {Graph} from "../../type_casting/graph_interfaces"
-import {Transactions_Bar_Coordinates} from "../coordinates/subclasses/transactions_bar"
+import {Coordinates_of_Transactions_Bar} from "../coordinates/subclasses/transactions_bar"
 import {X_Axis_of_Transactions_Bar} from "../axis/x_axis/subclasses/transactions_bar"
 import {Y_Axis_of_Transactions_Bar} from "../axis/y_axis/subclasses/transactions_bar"
 
@@ -13,7 +13,7 @@ export class Transactions_Bar_Graph implements Graph
     {
         this["X_Axis_Class"] = new X_Axis_of_Transactions_Bar();
         this["Y_Axis_Class"] = new Y_Axis_of_Transactions_Bar();
-        this["Coordinates_Class"] = new Transactions_Bar_Coordinates();
+        this["Coordinates_Class"] = new Coordinates_of_Transactions_Bar();
 
     }
 }
