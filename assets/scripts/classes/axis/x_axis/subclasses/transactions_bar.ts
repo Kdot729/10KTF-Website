@@ -1,6 +1,9 @@
 import * as d3 from 'd3';
 import {Data_for_Transactions_Bar} from "../../../graph_data/subclasses/transactions_bar"
 import {X_Axis} from "../x_axis"
+import {Graph_Data_of_Basic_Scatter} from '../../../graph_data/subclasses/basic_scatter';
+
+import {Y_Axis_of_Transactions_Bar} from "../../../axis/y_axis/subclasses/transactions_bar"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis
 {
@@ -28,20 +31,46 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
     }
 
+    // Extra_Functions_to_Modify_Axis(): void
+    // {
+
+    //     //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
+    //     this["svg"].selectAll("text")  
+    //     .style("text-anchor", "end")
+    //     .attr("x", "-.8em")
+    //     .attr("y", ".15em")
+    //     .attr("transform", "rotate(-65)");
+    // }
+
     Extra_Functions_to_Modify_Axis(): void
     {
+        console.log("moifdy")
 
+        let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
+        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
+        let data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
-        this["svg"].selectAll("text")  
-        .style("text-anchor", "end")
-        .attr("x", "-.8em")
-        .attr("y", ".15em")
-        .attr("transform", "rotate(-65)");
+        
+        this["svg"].selectAll(".text")
+                    .data(data)
+                    .enter()  
+                    .append("text")
+                    .attr("x", (data: any) => {
+                        console.log("x", this["Axis_Generator"](data["Address"]))
+                        return this["Axis_Generator"](data["Address"]);
+                    })
+                    // .attr("dy", ".75em")
+                    .attr("y", (data: any) => {
+                        console.log("y",Y_Axis_Generator(data["Total Transactions"]))
+                        return Y_Axis_Generator(data["Total Transactions"]);
+                    })
+                    .attr("text-anchor", "start")
+                    .text(function(data: any) {
+                        return data["Address"];
+                    })
+                    // .attr("transform", "rotate(-5)")
 
-
-    
-
-
-
+        // .attr("y", ".15em")
+        // .attr("transform", "rotate(-65)");
     }
 }
