@@ -3,7 +3,7 @@ import {Coordinates_of_Basic_Scatter} from "../coordinates/subclasses/basic_scat
 import {X_Axis_of_Basic_Scatter} from "../axis/x_axis/subclasses/basic_scatter"
 import {Y_Axis_of_Basic_Scatter} from "../axis/y_axis/subclasses/basic_scatter"
 
-export class Basic_Scatter_Graph implements Graph
+export class Graph_of_Basic_Scatter implements Graph
 {
     X_Axis_Class: Record<string, any>;
     Y_Axis_Class: Record<string, any>;

@@ -1,5 +1,5 @@
 import {Url} from "../classes/url"
-import {Basic_Scatter_Graph} from "../classes/graph/scatter_basic"
+import {Graph_of_Basic_Scatter} from "../classes/graph/scatter_basic"
 import {Graph_of_Montly_Volume_Bar} from "../classes/graph/montly_volume_bar"
 import {Transactions_Bar_Graph} from "../classes/graph/transaction_bar"
 export class Graph_Builder
@@ -22,7 +22,7 @@ export class Graph_Builder
 {
     if (Url.Get_Graph_Specificity == "basic")
     {
-        new Graph_Builder(new Basic_Scatter_Graph());
+        new Graph_Builder(new Graph_of_Basic_Scatter());
     }
     else if (Url.Get_Graph_Specificity == "volume")
     {
