@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Data_for_Basic_Scatter} from "../../../graph_data/subclasses/basic_scatter"
+import {Graph_Data_of_Basic_Scatter} from "../../../graph_data/subclasses/basic_scatter"
 import {Y_Axis} from "../y_axis"
 
 export class Y_Axis_of_Basic_Scatter extends Y_Axis
@@ -11,7 +11,7 @@ export class Y_Axis_of_Basic_Scatter extends Y_Axis
     {
         super();
 
-        let Data_Object = new Data_for_Basic_Scatter();
+        let Data_Object = new Graph_Data_of_Basic_Scatter();
         this["Maximum_Value"] = Data_Object.Get_Maximum_Value;
 
         this.Generate_Values_for_Axis();

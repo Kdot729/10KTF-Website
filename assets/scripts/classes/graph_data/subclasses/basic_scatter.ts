@@ -1,6 +1,6 @@
 import {Graph_Data} from "../graph_data"
 
-export class Data_for_Basic_Scatter extends Graph_Data
+export class Graph_Data_of_Basic_Scatter extends Graph_Data
 {
     constructor()
     {
