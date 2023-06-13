@@ -77,7 +77,10 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                     .append("g")
 
                     //Questionable Confused on what "color" is and how the "attr" "fill" works
-                    //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
+                    .attr("class", (data: any) => 
+                    {
+                        return `${data["key"].toLowerCase()}-bar`
+                    })
                     .attr("fill", Arrow_Function_for_Fill)
                     .selectAll("rect")
                     // enter a second time = loop subgroup per subgroup to add all rectangles
