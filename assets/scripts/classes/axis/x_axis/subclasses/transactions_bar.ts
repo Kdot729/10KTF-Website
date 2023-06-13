@@ -76,15 +76,9 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                         return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                     })
 
-
-
-        // //! Testing
-        // this["svg"].append("g")
-        //             .call(<any>this["Generated_Axis"])
-        //             .selectAll(".domain")
-        //             .remove()
     }
 
+    //Important Ovverting the "axis" class, function "Render_Axis"
     Render_Axis(): void
     {
         this["svg"].append('g')
