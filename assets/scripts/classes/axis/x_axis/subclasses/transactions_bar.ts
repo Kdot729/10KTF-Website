@@ -33,7 +33,6 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
     Extra_Functions_to_Modify_Axis(): void
     {
-        console.log("moifdy")
 
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
@@ -44,29 +43,34 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     .data(data)
                     .enter()  
                     .append("text")
-                    .attr("class", (data: any) => {
-                        return `Address-${data["Address"].substring(0,5)}`
-                    })
-                    .attr("x", (data: any) => {
-                        console.log("x", this["Axis_Generator"](data["Address"]))
-                        return this["Axis_Generator"](data["Address"]);
-                    })
-                    .attr("y", (data: any) => {
-                        console.log("y",Y_Axis_Generator(data["Total Transactions"]))
-                        return Y_Axis_Generator(data["Total Transactions"]);
-                    })
+                    .attr("class", (data: any) => 
+                            {
+                                return `Address-${data["Address"].substring(0,5)}`
+                            })
+                    .attr("x", (data: any) => 
+                            {
+                                console.log("x", this["Axis_Generator"](data["Address"]))
+                                return this["Axis_Generator"](data["Address"]);
+                            })
+                    .attr("y", (data: any) => 
+                                {
+                                    console.log("y",Y_Axis_Generator(data["Total Transactions"]))
+                                    return Y_Axis_Generator(data["Total Transactions"]);
+                                })
 
                     //Note "dx" and "dy" are relative to "x" and "y", respectively
                     .attr("dx", 2)
                     .attr("dy", 13)
                     // .attr("text-anchor", "middle")
-                    .text((data: any) => {
-                        return data["Address"].substring(0,5)
-                    })
-                    .attr("transform", (data: any) => {
-                        //Note Second number is "x". Third number is "y"
-                        return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
-                    })
+                    .text((data: any) => 
+                            {
+                                return data["Address"].substring(0,5)
+                            })
+                    .attr("transform", (data: any) => 
+                            {
+                                //Note Second number is "x". Third number is "y"
+                                return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
+                            })
 
     }
 
