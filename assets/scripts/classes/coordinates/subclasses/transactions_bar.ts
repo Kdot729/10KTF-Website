@@ -67,7 +67,10 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                                             return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
                                             }   
 
-
+        let Arrow_Function_for_Categorized_Bars = (data: any) => 
+                                                    {
+                                                        return `${data["key"].toLowerCase()}-bar`
+                                                    }
         //Note Create Bar
         svg.append("g")
                     .selectAll("g")
@@ -77,10 +80,7 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                     .append("g")
 
                     //Questionable Confused on what "color" is and how the "attr" "fill" works
-                    .attr("class", (data: any) => 
-                    {
-                        return `${data["key"].toLowerCase()}-bar`
-                    })
+                    .attr("class", Arrow_Function_for_Categorized_Bars)
                     .attr("fill", Arrow_Function_for_Fill)
                     .selectAll("rect")
                     // enter a second time = loop subgroup per subgroup to add all rectangles
