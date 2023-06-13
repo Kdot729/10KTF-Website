@@ -88,6 +88,8 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
         //Note Position x-axis at the bottom of the graph
         .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
         .call(this["Generated_Axis"])
+
+        //Note Get rid of the text because we're going to put the text above the bar
         .selectAll(".tick text")
         .remove();   
     }
