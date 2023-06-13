@@ -49,40 +49,49 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
         let data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag
-        //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
-        
+
+        let Arrow_Function_for_Class_Name = (data: any) => 
+                                                {
+                                                    return `Address-${data["Address"].substring(0,5)}`
+                                                }
+
+        let Arrow_Function_for_Plotting_X_Coordinates = (data: any) => 
+                                                        {
+                                                            console.log("x", this["Axis_Generator"](data["Address"]))
+                                                            return this["Axis_Generator"](data["Address"]);
+                                                        }
+
+        let Arrow_Function_for_Plotting_Y_Coordinates = (data: any) => 
+                                                        {
+                                                            console.log("y",Y_Axis_Generator(data["Total Transactions"]))
+                                                            return Y_Axis_Generator(data["Total Transactions"]);
+                                                        }
+
+        let Arrow_Function_for_Text_Labels = (data: any) => 
+                                                {
+                                                    return data["Address"].substring(0,5)
+                                                }
+
+        let Arrow_Function_to_Rotate_Text = (data: any) => 
+                                            {
+                                                //Note Second number is "x". Third number is "y"
+                                                return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
+                                            }
+    
         this["svg"].selectAll(".text")
                     .data(data)
                     .enter()  
                     .append("text")
-                    .attr("class", (data: any) => 
-                            {
-                                return `Address-${data["Address"].substring(0,5)}`
-                            })
-                    .attr("x", (data: any) => 
-                            {
-                                console.log("x", this["Axis_Generator"](data["Address"]))
-                                return this["Axis_Generator"](data["Address"]);
-                            })
-                    .attr("y", (data: any) => 
-                                {
-                                    console.log("y",Y_Axis_Generator(data["Total Transactions"]))
-                                    return Y_Axis_Generator(data["Total Transactions"]);
-                                })
+                    .attr("class", Arrow_Function_for_Class_Name)
+                    .attr("x", Arrow_Function_for_Plotting_X_Coordinates)
+                    .attr("y", Arrow_Function_for_Plotting_Y_Coordinates)
 
                     //Note "dx" and "dy" are relative to "x" and "y", respectively
                     .attr("dx", 2)
                     .attr("dy", 13)
-                    // .attr("text-anchor", "middle")
-                    .text((data: any) => 
-                            {
-                                return data["Address"].substring(0,5)
-                            })
-                    .attr("transform", (data: any) => 
-                            {
-                                //Note Second number is "x". Third number is "y"
-                                return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
-                            })
+                    
+                    .text(Arrow_Function_for_Text_Labels)
+                    .attr("transform", Arrow_Function_to_Rotate_Text)
 
     }
 
