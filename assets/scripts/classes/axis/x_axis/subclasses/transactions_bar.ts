@@ -31,17 +31,6 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
     }
 
-    // Extra_Functions_to_Modify_Axis(): void
-    // {
-
-    //     //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
-    //     this["svg"].selectAll("text")  
-    //     .style("text-anchor", "end")
-    //     .attr("x", "-.8em")
-    //     .attr("y", ".15em")
-    //     .attr("transform", "rotate(-65)");
-    // }
-
     Extra_Functions_to_Modify_Axis(): void
     {
         console.log("moifdy")
