@@ -31,6 +31,22 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
     }
 
+    //Important Ovverting the "axis" class, function "Render_Axis"
+    Render_Axis(): void
+    {
+        this["svg"].append('g')
+
+        .attr('class', this["Class_Name_for_Axis"])
+
+        //Note Position x-axis at the bottom of the graph
+        .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
+        .call(this["Generated_Axis"])
+
+        //Note Get rid of the text because we're going to put the text above the bar
+        .selectAll(".tick text")
+        .remove();   
+    }
+    
     Extra_Functions_to_Modify_Axis(): void
     {
 
@@ -72,22 +88,6 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                                 return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                             })
 
-    }
-
-    //Important Ovverting the "axis" class, function "Render_Axis"
-    Render_Axis(): void
-    {
-        this["svg"].append('g')
-
-        .attr('class', this["Class_Name_for_Axis"])
-
-        //Note Position x-axis at the bottom of the graph
-        .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
-        .call(this["Generated_Axis"])
-
-        //Note Get rid of the text because we're going to put the text above the bar
-        .selectAll(".tick text")
-        .remove();   
     }
 
 }
