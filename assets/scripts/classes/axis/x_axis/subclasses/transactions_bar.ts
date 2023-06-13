@@ -59,9 +59,6 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                         console.log("x", this["Axis_Generator"](data["Address"]))
                         return this["Axis_Generator"](data["Address"]);
                     })
-                    //TODO Find out what's the difference between "dy" and "y"
-                    //TODO Find out what atrribute "y" and attribute  "transform" have different "y" value
-                    // .attr("dy", ".75em")
                     .attr("y", (data: any) => {
                         console.log("y",Y_Axis_Generator(data["Total Transactions"]))
                         return Y_Axis_Generator(data["Total Transactions"]);
@@ -78,9 +75,28 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                         //Note Second number is "x". Third number is "y"
                         return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                     })
-                    // .attr("transform", "rotate(-5)")
 
-        // .attr("y", ".15em")
-        // .attr("transform", "rotate(-65)");
+
+
+        // //! Testing
+        // this["svg"].append("g")
+        //             .call(<any>this["Generated_Axis"])
+        //             .selectAll(".domain")
+        //             .remove()
     }
+
+    Render_Axis(): void
+    {
+        this["svg"].append('g')
+
+        .attr('class', this["Class_Name_for_Axis"])
+
+        //Note Position x-axis at the bottom of the graph
+        .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
+        .call(this["Generated_Axis"])
+        .selectAll(".tick text")
+        .remove();   
+    }
+
 }
+
