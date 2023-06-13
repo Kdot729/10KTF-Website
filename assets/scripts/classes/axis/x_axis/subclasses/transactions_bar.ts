@@ -44,6 +44,9 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     .data(data)
                     .enter()  
                     .append("text")
+                    .attr("class", (data: any) => {
+                        return `Address-${data["Address"].substring(0,5)}`
+                    })
                     .attr("x", (data: any) => {
                         console.log("x", this["Axis_Generator"](data["Address"]))
                         return this["Axis_Generator"](data["Address"]);
@@ -57,8 +60,8 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     .attr("dx", 2)
                     .attr("dy", 13)
                     // .attr("text-anchor", "middle")
-                    .text(function(data: any) {
-                        return data["Address"].substring(0,5);
+                    .text((data: any) => {
+                        return data["Address"].substring(0,5)
                     })
                     .attr("transform", (data: any) => {
                         //Note Second number is "x". Third number is "y"
