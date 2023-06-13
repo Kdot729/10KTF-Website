@@ -32,22 +32,18 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
     }
 
     //Important Ovverting the "axis" class, function "Render_Axis"
-    Render_Axis(): void
+    Extra_Functions_to_Modify_Axis(): void
     {
-        this["svg"].append('g')
-
-        .attr('class', this["Class_Name_for_Axis"])
-
-        //Note Position x-axis at the bottom of the graph
-        .attr("transform", `translate(0, ${this["Second_Parameter_for_Translating_Axis"]})`)
-        .call(this["Generated_Axis"])
+        this["svg"]
 
         //Note Get rid of the text because we're going to put the text above the bar
         .selectAll(".tick text")
-        .remove();   
+        .remove();
+
+        this.Move_X_Lables()
     }
     
-    Extra_Functions_to_Modify_Axis(): void
+    Move_X_Lables(): void
     {
 
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
