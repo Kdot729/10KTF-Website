@@ -10,6 +10,7 @@ export abstract class Graph_Data
     private Maximum_Value: number;
     private Stored_X_Values: [];
     private Stored_Y_Values: [];  
+    private Stored_Z_Values: [];  
 
 
     constructor() 
