@@ -12,11 +12,7 @@ export class Graph_Data_of_Heatmap extends Graph_Data
         this["Key_to_Loop_Y_Axis"] = "y"
         this["Key_to_Loop_Z_Axis"] = "z"
 
-        this["Stored_X_Values"] = this["Data"]["x"].map(
-            (Data:any): any => 
-            {
-                return Data as any
-            })
+        this["Stored_X_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"])
         // this["Stored_Y_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"]);
         // this["Stored_Z_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Z_Axis"]);
         console.log(this["Stored_X_Values"])

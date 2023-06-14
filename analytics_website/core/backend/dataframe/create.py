@@ -167,40 +167,44 @@ def Create_Heatmap_Dataframe(Dataframe):
 
         #Note Make the index as columns
         Dataframe = Dataframe.reset_index()
-
+        # print(Dataframe)
+        
+        Dataframe = Dataframe.sort_values(by=["Month Number", "Weekday Number"], ascending=True)
+        print(Dataframe.to_dict(orient='records'))
         #Note Get the list of "Month Year" to use to reorder Dataframe columns
-        columns_list = Dataframe["Month Year"].drop_duplicates().tolist()
+        # columns_list = Dataframe["Month Year"].drop_duplicates().tolist()
 
 
 
-        Dataframe = panda.pivot_table(Dataframe, 
-                                        values='ETH', 
-                                        index=["Weekday Number"],
-                                        columns=["Month Year"], 
+        # Dataframe = panda.pivot_table(Dataframe, 
+        #                                 values='ETH', 
+        #                                 index=["Weekday Number"],
+        #                                 columns=["Month Year"], 
 
-                                        #Note If a weekday didn't have any volumne use a zero
-                                        fill_value=0)
-
-
-        #Note Changing the column order so Oct-2021 is first
-        Dataframe = Dataframe[columns_list]
-
-        #Note y_axis is the weekday as a number
-        #Delete? This is variable is in the graph.py
-        weekday_names_list =["Monday", "Tuesday", "Wednesday", "Thursday","Friday", "Saturday", "Sunday"]
+        #                                 #Note If a weekday didn't have any volumne use a zero
+        #                                 fill_value=0)
+        # print(Dataframe)
 
 
+        # #Note Changing the column order so Oct-2021 is first
+        # Dataframe = Dataframe[columns_list]
 
-        z_axis = []
+        # #Note y_axis is the weekday as a number
+        # #Delete? This is variable is in the graph.py
+        # weekday_names_list =["Monday", "Tuesday", "Wednesday", "Thursday","Friday", "Saturday", "Sunday"]
 
-        for index, row in Dataframe.iterrows():
-                #Note Get all the values of a row and convert it to a list
-                row_list = row.values.tolist()
 
-                #Note Put the row_list into z_axis to make it a 2D array
-                z_axis.append(row_list)
 
-        return {"x": columns_list,"y": weekday_names_list, "z":z_axis}
+        # z_axis = []
+
+        # for index, row in Dataframe.iterrows():
+        #         #Note Get all the values of a row and convert it to a list
+        #         row_list = row.values.tolist()
+
+        #         #Note Put the row_list into z_axis to make it a 2D array
+        #         z_axis.append(row_list)
+
+        return Dataframe.to_dict(orient='records')
 #Organization Heatmap Charts-----------------------------------------------
 
 #Organization Bar Charts---------------------------------------------------
