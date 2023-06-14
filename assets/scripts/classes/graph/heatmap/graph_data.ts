@@ -12,15 +12,18 @@ export class Graph_Data_of_Heatmap extends Graph_Data
         this["Key_to_Loop_Y_Axis"] = "Weekday Number"
         this["Key_to_Loop_Z_Axis"] = "z"
 
-        this["Stored_X_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_X_Axis"])
+        let Unfiltered_X_Array = this.Loop_Through_Values<number>(this["Key_to_Loop_X_Axis"])
 
-        let Filtered_X_Array = this["Stored_X_Values"].filter((item: never, index: number) => this["Stored_X_Values"].indexOf(item) === index);
+        
+        this["Stored_X_Values"] = Unfiltered_X_Array.filter((item: never, index: number) => Unfiltered_X_Array.indexOf(item) === index);
 
         let Unfiltered_Y_Array =  this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"])
 
         let Filtered_Y_Array = Unfiltered_Y_Array.filter((item: never, index: number) => Unfiltered_Y_Array.indexOf(item) === index);
-        console.log(Filtered_Y_Array)
-        console.log(Filtered_X_Array)
+
+        this["Stored_Y_Values"] = Filtered_Y_Array.sort()
+        console.log(this["Stored_X_Values"])
+        console.log(this["Stored_Y_Values"])
 
     }
 
