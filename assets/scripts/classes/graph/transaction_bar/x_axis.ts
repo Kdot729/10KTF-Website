@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Data_for_Transactions_Bar} from "./graph_data"
+import {Data_of_Transactions_Bar} from "./graph_data"
 import {X_Axis} from "../../subclasses/x_axis"
 import {Graph_Data_of_Basic_Scatter} from '../scatter_basic/graph_data';
 
@@ -14,7 +14,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
     {
         super();
 
-        let Data_Object = new Data_for_Transactions_Bar();
+        let Data_Object = new Data_of_Transactions_Bar();
         this["X_Values"] = Data_Object.Get_Stored_X_Values;
 
         this.Generate_Values_for_Axis();
