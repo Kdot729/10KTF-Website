@@ -57,13 +57,13 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
         let Arrow_Function_for_Plotting_X_Coordinates = (data: any) => 
                                                         {
-                                                            console.log("x", this["Axis_Generator"](data["Address"]))
+                                                            // console.log("x", this["Axis_Generator"](data["Address"]))
                                                             return this["Axis_Generator"](data["Address"]);
                                                         }
 
         let Arrow_Function_for_Plotting_Y_Coordinates = (data: any) => 
                                                         {
-                                                            console.log("y",Y_Axis_Generator(data["Total Transactions"]))
+                                                            // console.log("y",Y_Axis_Generator(data["Total Transactions"]))
                                                             return Y_Axis_Generator(data["Total Transactions"]);
                                                         }
 
@@ -78,7 +78,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                                                 return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                                             }
     
-        console.table(this["svg"].selectAll(".text"))
+        console.log(this["svg"].selectAll(".text"))
         this["svg"].selectAll(".text")
                     .data(data)
                     .enter()  
@@ -93,6 +93,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                     
                     .text(Arrow_Function_for_Text_Labels)
                     .attr("transform", Arrow_Function_to_Rotate_Text)
+                    // .attr("font-size", "10px")
 
     }
 
