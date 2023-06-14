@@ -21,7 +21,7 @@ export class Coordinates_of_Heatmap extends Coordinates
         let X_Axis_Generator = X_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>;
 
         let Y_Axis_Object = new Y_Axis_of_Heatmap();
-        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
+        let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>;
 
         let svg = new Page_Container().Get_svg;
 
