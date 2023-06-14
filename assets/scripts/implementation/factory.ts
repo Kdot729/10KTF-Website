@@ -16,7 +16,7 @@ export class Graph_Builder
 
         `${Graph_Object["Y_Axis_Class"].Render_Axis()}`;
 
-        // `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
+        `${Graph_Object["Coordinates_Class"].Plot_Coordinates()}`;
 
     }
 
