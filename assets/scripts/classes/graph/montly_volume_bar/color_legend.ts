@@ -1,5 +1,5 @@
-import {Color_Legend} from "../color_legend"
-import {Data_for_Monthly_Volume} from "../../graph_data/subclasses/montly_volume_bar"
+import {Color_Legend} from "../../superclass/color_legend"
+import {Data_for_Monthly_Volume} from "./graph_data"
 import * as d3 from 'd3';
 
 export class Color_Legend_of_Monthly_Volume_Bar extends Color_Legend

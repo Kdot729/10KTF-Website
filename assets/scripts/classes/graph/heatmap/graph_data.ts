@@ -1,4 +1,4 @@
-import {Graph_Data} from "../graph_data"
+import {Graph_Data} from "../../superclass/graph_data"
 
 export class Graph_Data_of_Basic_Scatter extends Graph_Data
 {

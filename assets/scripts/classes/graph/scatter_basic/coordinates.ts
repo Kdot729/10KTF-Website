@@ -1,10 +1,10 @@
 import {Data_Format_of_Basic_Scatter} from "../../../type_casting/interface"
-import {X_Axis_of_Basic_Scatter} from "../../axis/x_axis/subclasses/basic_scatter"
-import {Y_Axis_of_Basic_Scatter} from "../../axis/y_axis/subclasses/basic_scatter"
+import {X_Axis_of_Basic_Scatter} from "./x_axis"
+import {Y_Axis_of_Basic_Scatter} from "./y_axis"
 import {Page_Container} from "../../page_container"
 import * as d3 from 'd3';
-import {Coordinates} from "../coordinates"
-import {Graph_Data_of_Basic_Scatter} from "../../graph_data/subclasses/basic_scatter"
+import {Coordinates} from "../../superclass/coordinates"
+import {Graph_Data_of_Basic_Scatter} from "./graph_data"
 
 export class Coordinates_of_Basic_Scatter extends Coordinates
 {

@@ -1,7 +1,7 @@
-import {Graph} from "../../type_casting/graph_interfaces"
-import {Coordinates_of_Basic_Scatter} from "../coordinates/subclasses/basic_scatter"
-import {X_Axis_of_Basic_Scatter} from "../axis/x_axis/subclasses/basic_scatter"
-import {Y_Axis_of_Basic_Scatter} from "../axis/y_axis/subclasses/basic_scatter"
+import {Graph} from "../../../type_casting/graph_interfaces"
+import {Coordinates_of_Basic_Scatter} from "./coordinates"
+import {X_Axis_of_Basic_Scatter} from "./x_axis"
+import {Y_Axis_of_Basic_Scatter} from "./y_axis"
 
 export class Graph_of_Basic_Scatter implements Graph
 {

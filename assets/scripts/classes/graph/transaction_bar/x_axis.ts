@@ -1,9 +1,9 @@
 import * as d3 from 'd3';
-import {Data_for_Transactions_Bar} from "../../../graph_data/subclasses/transactions_bar"
-import {X_Axis} from "../x_axis"
-import {Graph_Data_of_Basic_Scatter} from '../../../graph_data/subclasses/basic_scatter';
+import {Data_for_Transactions_Bar} from "./graph_data"
+import {X_Axis} from "../../subclasses/x_axis"
+import {Graph_Data_of_Basic_Scatter} from '../scatter_basic/graph_data';
 
-import {Y_Axis_of_Transactions_Bar} from "../../../axis/y_axis/subclasses/transactions_bar"
+import {Y_Axis_of_Transactions_Bar} from "./y_axis"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis
 {

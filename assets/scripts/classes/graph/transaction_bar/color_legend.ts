@@ -1,6 +1,6 @@
-import {Color_Legend} from "../color_legend"
+import {Color_Legend} from "../../superclass/color_legend"
 import * as d3 from 'd3';
-import {Data_for_Transactions_Bar} from "../../graph_data/subclasses/transactions_bar"
+import {Data_for_Transactions_Bar} from "./graph_data"
 
 export class Color_Legend_of_Transactions_Bar extends Color_Legend
 {

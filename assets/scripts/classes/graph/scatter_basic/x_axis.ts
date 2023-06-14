@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {X_Axis} from "../x_axis"
+import {X_Axis} from "../../subclasses/x_axis"
 export class X_Axis_of_Basic_Scatter extends X_Axis
 {
     public Axis_Generator: d3.ScaleTime<number, number, never>;

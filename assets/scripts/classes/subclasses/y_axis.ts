@@ -1,6 +1,6 @@
 import * as d3 from 'd3';
-import {Setup_Axis} from "../../../type_casting/graph_interfaces"
-import {Axis} from "../axis"
+import {Setup_Axis} from "../../type_casting/graph_interfaces"
+import {Axis} from "../superclass/axis"
 
 export abstract class Y_Axis extends Axis implements Setup_Axis
 {    

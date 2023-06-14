@@ -1,4 +1,4 @@
-import {Graph} from "../../type_casting/graph_interfaces"
+import {Graph} from "../../../type_casting/graph_interfaces"
 
 
 export class Graph_of_Heatmap

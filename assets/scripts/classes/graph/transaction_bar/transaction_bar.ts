@@ -1,7 +1,7 @@
-import {Graph} from "../../type_casting/graph_interfaces"
-import {Coordinates_of_Transactions_Bar} from "../coordinates/subclasses/transactions_bar"
-import {X_Axis_of_Transactions_Bar} from "../axis/x_axis/subclasses/transactions_bar"
-import {Y_Axis_of_Transactions_Bar} from "../axis/y_axis/subclasses/transactions_bar"
+import {Graph} from "../../../type_casting/graph_interfaces"
+import {Coordinates_of_Transactions_Bar} from "./coordinates"
+import {X_Axis_of_Transactions_Bar} from "./x_axis"
+import {Y_Axis_of_Transactions_Bar} from "./y_axis"
 
 export class Graph_of_Transactions_Bar implements Graph
 {

@@ -1,6 +1,6 @@
 import * as d3 from 'd3';
-import {Graph_Data_of_Basic_Scatter} from "../../../graph_data/subclasses/basic_scatter"
-import {Y_Axis} from "../y_axis"
+import {Graph_Data_of_Basic_Scatter} from "./graph_data"
+import {Y_Axis} from "../../subclasses/y_axis"
 
 export class Y_Axis_of_Basic_Scatter extends Y_Axis
 {

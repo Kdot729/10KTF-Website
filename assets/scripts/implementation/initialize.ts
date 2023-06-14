@@ -1,4 +1,4 @@
-import {Graph_Data} from "../classes/graph_data/graph_data"
+import {Graph_Data} from "../classes/superclass/graph_data"
 import {Url} from "../classes/url"
 import {Titles} from "../classes/title"
 import {Graph_Builder} from "./factory"

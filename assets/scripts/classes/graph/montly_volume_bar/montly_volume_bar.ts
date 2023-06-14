@@ -1,7 +1,7 @@
-import {Graph} from "../../type_casting/graph_interfaces"
-import {Coordinates_of_Monthly_Volume_Bar} from "../coordinates/subclasses/monthly_volume_bar"
-import {X_Axis_of_Monthly_Volume_Bar} from "../axis/x_axis/subclasses/monthly_volume_bar"
-import {Y_Axis_of_Monthly_Volume_Bar} from "../axis/y_axis/subclasses/monthly_volume_bar"
+import {Graph} from "../../../type_casting/graph_interfaces"
+import {Coordinates_of_Monthly_Volume_Bar} from "./coordinates"
+import {X_Axis_of_Monthly_Volume_Bar} from "./x_axis"
+import {Y_Axis_of_Monthly_Volume_Bar} from "./y_axis"
 
 export class Graph_of_Montly_Volume_Bar implements Graph
 {
