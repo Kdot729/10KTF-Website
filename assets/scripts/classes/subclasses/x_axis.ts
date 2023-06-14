@@ -19,7 +19,7 @@ export abstract class X_Axis extends Axis implements Setup_Axis
     {
         //Questionable Not sure if the generic is useful or not
         this["Generated_Axis"] = d3.axisBottom(this["Axis_Generator"] as unknown as Generic)
-                            .ticks(this["Number_of_Ticks"]);
+                            .ticks(this["Number_of_Ticks"])
 
                             //Note "tickSize" is the "grid lines"
                             //Important Use this if you want the "Y Grid" line
