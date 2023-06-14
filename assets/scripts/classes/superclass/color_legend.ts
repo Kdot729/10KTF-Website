@@ -1,6 +1,6 @@
 export abstract class Color_Legend
 {
-    abstract Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
+    abstract Color_Palette: any;
     abstract Stacked_Data: any;
 
     abstract Create_Color_Palette(): void
