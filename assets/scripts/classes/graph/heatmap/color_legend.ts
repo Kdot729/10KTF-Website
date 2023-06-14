@@ -19,7 +19,7 @@ export class Color_Legend_of_Heatmap extends Color_Legend
     {
         this["Color_Palette"] = d3.scaleLinear()
                                 .domain([1,100])
-                                .range(["white", "#69b3a2"] as any)
+                                .range(["#0CF97D" , "#026732"] as any)
     }
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
