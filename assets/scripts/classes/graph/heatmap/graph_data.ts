@@ -14,12 +14,10 @@ export class Graph_Data_of_Heatmap extends Graph_Data
 
         this["Stored_X_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_X_Axis"])
         let k;
-        k = this["Stored_X_Values"].filter((item: any, index) => this["Stored_X_Values"].indexOf(item) === index);
-        // this["Stored_Y_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"]);
-        // this["Stored_Z_Values"] = this.Loop_Through_Values<number>(this["Key_to_Loop_Z_Axis"]);
+        k = this["Stored_X_Values"].filter((item: never, index: number) => this["Stored_X_Values"].indexOf(item) === index);
+
         console.log(k)
-        // this.Find_Maximum_Value();
-        // console.log(this["Maximum_Value"])
+
     }
 
 }
