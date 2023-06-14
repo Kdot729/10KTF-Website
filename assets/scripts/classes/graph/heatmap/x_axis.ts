@@ -26,7 +26,7 @@ export class X_Axis_of_Heatmap extends X_Axis
         this["Axis_Generator"] = d3.scaleBand()
                                     .domain(this["X_Values"])
                                     .range([0, this["Graph_Container"]["Width"] * 0.95])
-                                    .padding(0.05);
+
 
     }
 
