@@ -200,7 +200,7 @@ def Create_Heatmap_Dataframe(Dataframe):
                 #Note Put the row_list into z_axis to make it a 2D array
                 z_axis.append(row_list)
 
-        # return {"x": columns_list,"y": weekday_names_list, "z":z_axis}
+        return {"x": columns_list,"y": weekday_names_list, "z":z_axis}
 #Organization Heatmap Charts-----------------------------------------------
 
 #Organization Bar Charts---------------------------------------------------
