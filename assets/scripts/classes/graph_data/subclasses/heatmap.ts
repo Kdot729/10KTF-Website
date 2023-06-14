@@ -2,6 +2,9 @@ import {Graph_Data} from "../graph_data"
 
 export class Graph_Data_of_Basic_Scatter extends Graph_Data
 {
+    private Key_to_Loop_Z_Axis: string;
+    private Stored_Z_Values: [];
+    
     constructor()
     {
         super();
