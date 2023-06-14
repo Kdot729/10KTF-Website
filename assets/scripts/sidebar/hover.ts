@@ -36,7 +36,7 @@ function Change_Href_Value(Anchor_Elements: HTMLAnchorElement[], Hovered_Item_Te
 {
 
     //Important Everytime a new url is added, you need to add it to the array
-    let Url_Array: string[] = ["/graph/scatter/basic/", "/graph/bar/volume/", "/graph/bar/count/"]
+    let Url_Array: string[] = ["/graph/scatter/basic/", "/graph/bar/volume/", "/graph/bar/count/", "/graph/heatmap/heatmap/"]
 
     for(let i=0; i < Anchor_Elements.length; i++)
     {   
