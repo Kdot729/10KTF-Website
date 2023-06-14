@@ -21,26 +21,23 @@ export class Graph_Builder
     }
 
     static Implement_Graph(): any
-{
-    if (Url.Get_Graph_Specificity == "basic")
     {
-        new Graph_Builder(new Graph_of_Basic_Scatter());
-    }
-    else if (Url.Get_Graph_Specificity == "volume")
-    {
-        new Graph_Builder(new Graph_of_Montly_Volume_Bar()); 
-    }
-    else if (Url.Get_Graph_Specificity == "count")
-    {
-        new Graph_Builder(new Graph_of_Transactions_Bar()); 
-    }
-    else if (Url.Get_Graph_Specificity == "heatmap")
-    {
-        new Graph_Builder(new Graph_of_Heatmap()); 
-    }
 
+        switch(Url.Get_Graph_Specificity)
+        {
+            case "basic":
+            return new Graph_Builder(new Graph_of_Basic_Scatter());
 
-}
+            case "volume":
+            return new Graph_Builder(new Graph_of_Montly_Volume_Bar());
+
+            case "count":
+            return new Graph_Builder(new Graph_of_Transactions_Bar());
+
+            case "heatmap":
+            return new Graph_Builder(new Graph_of_Heatmap()); 
+        }
+    }
 }
 
 
