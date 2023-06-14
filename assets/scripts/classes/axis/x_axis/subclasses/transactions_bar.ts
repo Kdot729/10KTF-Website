@@ -74,10 +74,11 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
         let Arrow_Function_to_Rotate_Text = (data: any) => 
                                             {
-                                                //Note Second number is "x". Third number is "y"
+                                                //Note First number is rotation. Second number is "x". Third number is "y"
                                                 return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                                             }
     
+        console.table(this["svg"].selectAll(".text"))
         this["svg"].selectAll(".text")
                     .data(data)
                     .enter()  
