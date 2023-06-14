@@ -116,7 +116,7 @@ def create_sunburst_Dataframe(Dataframe):
 #Organization Sunburst Charts----------------------------------------------
 
 #Organization Heatmap Charts-----------------------------------------------
-def create_heatmap_Dataframe(Dataframe):
+def Create_Heatmap_Dataframe(Dataframe):
         
         #! Might be a problem later
         #Note Ignoring the warning. Maybe solve later
@@ -200,7 +200,7 @@ def create_heatmap_Dataframe(Dataframe):
                 #Note Put the row_list into z_axis to make it a 2D array
                 z_axis.append(row_list)
 
-        return {"x": columns_list,"y": weekday_names_list, "z":z_axis}
+        # return {"x": columns_list,"y": weekday_names_list, "z":z_axis}
 #Organization Heatmap Charts-----------------------------------------------
 
 #Organization Bar Charts---------------------------------------------------

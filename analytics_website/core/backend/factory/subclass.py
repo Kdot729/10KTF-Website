@@ -36,6 +36,7 @@ class Heatmap_Graph(Graph_Factory):
 
     def Create_Dataframe(self):
         self.Dataframe = super().Create_Dataframe()
+        self.Dataframe =  Create_Dataframe.Create_Heatmap_Dataframe(self.Dataframe)
 
 class Sunburst_Graph(Graph_Factory):
     
