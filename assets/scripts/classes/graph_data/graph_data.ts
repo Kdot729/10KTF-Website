@@ -6,6 +6,7 @@ export abstract class Graph_Data
 {
     private Key_to_Loop_X_Axis: string;
     private Key_to_Loop_Y_Axis: string;
+    private Key_to_Loop_Z_Axis: string;
     private readonly Data: any = Graph_Data.Get_Data_from_Script_Tag;;
     private Maximum_Value: number;
     private Stored_X_Values: [];
