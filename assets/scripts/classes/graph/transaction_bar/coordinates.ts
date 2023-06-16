@@ -72,27 +72,32 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                                                         return `${data["key"].toLowerCase()}-bar`
                                                     }
         //Note Create Bar
-        svg.append("g")
+        let Group_Selection = svg.append("g")
                     .selectAll("g")
                     // Enter in the stack data = loop key per key = group per group
                     .data(Stacked_Data)
                     .enter()
+    
+        let Append_Group = Group_Selection
                     .append("g")
 
                     //Questionable Confused on what "color" is and how the "attr" "fill" works
                     .attr("class", Arrow_Function_for_Categorized_Bars)
                     .attr("fill", Arrow_Function_for_Fill)
+
+
+        let Rectangle_Selection = Append_Group
                     .selectAll("rect")
                     // enter a second time = loop subgroup per subgroup to add all rectangles
                     .data(Arrow_Function_for_Data)
                     .enter()
-                    .append("rect")
 
-
-                        .attr("x", Arrow_Function_for_X_Coordinates)
-                        .attr("y", Arrow_Function_for_Y_Coordinates)
-                        .attr("height", Arrow_Function_for_Height)
-                        .attr("width", X_Axis_Generator.bandwidth())
+        let Append_Rectangles = Rectangle_Selection
+                                .append("rect")
+                                .attr("x", Arrow_Function_for_X_Coordinates)
+                                .attr("y", Arrow_Function_for_Y_Coordinates)
+                                .attr("height", Arrow_Function_for_Height)
+                                .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }
