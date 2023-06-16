@@ -32,7 +32,8 @@ export class X_Axis_of_Heatmap extends X_Axis
 
     Extra_Functions_to_Modify_Axis(): void
     {
-        this["svg"].call(<any>this["Generated_Axis"].tickSize(-this["Graph_Container"]["Height"]));
+        // this["svg"].call(<any>this["Generated_Axis"].tickSize(-this["Graph_Container"]["Height"]));
+        this["svg"].call(<any>this["Generated_Axis"]);
         
     }
 }
