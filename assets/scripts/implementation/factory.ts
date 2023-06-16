@@ -1,8 +1,8 @@
 import {Url} from "../classes/url"
-import {Graph_of_Basic_Scatter} from "../classes/graph/scatter_basic/scatter_basic"
-import {Graph_of_Montly_Volume_Bar} from "../classes/graph/montly_volume_bar/montly_volume_bar"
-import {Graph_of_Transactions_Bar} from "../classes/graph/transaction_bar/transaction_bar"
-import {Graph_of_Heatmap} from "../classes/graph/heatmap/heatmap"
+import {Graph_of_Basic_Scatter} from "../classes/graph/scatter_basic/create"
+import {Graph_of_Montly_Volume_Bar} from "../classes/graph/montly_volume_bar/create"
+import {Graph_of_Transactions_Bar} from "../classes/graph/transaction_bar/create"
+import {Graph_of_Heatmap} from "../classes/graph/heatmap/create"
 export class Graph_Builder
 {
 
