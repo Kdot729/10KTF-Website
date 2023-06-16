@@ -64,9 +64,11 @@ export class Coordinates_of_Basic_Scatter extends Coordinates
                                                                                 }
         //Note Create plots
         //Note This loops 
-        svg.selectAll("circle")
+        let Circle_Selection = svg.selectAll("circle")
             .data(Basic_Scatter_Data)
             .enter()
+
+        let Append_Circles = Circle_Selection
             .append("circle")
             .attr("cx", Arrow_Function_Plotting_X)
             .attr("cy", Arrow_Function_Plotting_Y)
