@@ -32,18 +32,19 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
 
-        svg.append("g")
+        let Group_Element = svg.append("g")
             .selectAll("g")
-            // Enter in the stack data = loop key per key = group per group
             .data(data, (data: any) => 
                     {return `${data["Month Year"]}: ${data["Weekday Number"]}`}
                 )
             .enter()
-            .append("rect")
-            .attr("x", (data: any) => {return X_Axis_Generator(data["Month Year"])})
-            .attr("y", (data: any) => { return Y_Axis_Generator(data["Weekday Number"])})
-            .attr("width", X_Axis_Generator.bandwidth())
-            .attr("height", Y_Axis_Generator.bandwidth())
-            .style("fill", (data: any) => { return Color_Palette(data["ETH"] as any)} )
+
+        let Append_Rectangle = Group_Element
+                            .append("rect")
+                            .attr("x", (data: any) => {return X_Axis_Generator(data["Month Year"])})
+                            .attr("y", (data: any) => { return Y_Axis_Generator(data["Weekday Number"])})
+                            .attr("width", X_Axis_Generator.bandwidth())
+                            .attr("height", Y_Axis_Generator.bandwidth())
+                            .style("fill", (data: any) => { return Color_Palette(data["ETH"] as any)} )
     }
 }
