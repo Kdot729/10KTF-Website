@@ -1,7 +1,7 @@
 from core.backend.factory.superclass import Graph_Factory
 import pandas as panda
 import core.backend.dataframe.create as Create_Dataframe
-
+from core.backend.dataframe.sublclasses.heatmap import Create_Heatmap_Dataframe
 class Basic_Scatter_Graph(Graph_Factory):
 
     def __init__(self, graph, specificity, tool):
@@ -36,7 +36,7 @@ class Heatmap_Graph(Graph_Factory):
 
     def Create_Dataframe(self):
         self.Dataframe = super().Create_Dataframe()
-        self.Dataframe =  Create_Dataframe.Create_Heatmap_Dataframe(self.Dataframe)
+        self.Dataframe =  Create_Heatmap_Dataframe(self.Dataframe)
 
 class Sunburst_Graph(Graph_Factory):
     
