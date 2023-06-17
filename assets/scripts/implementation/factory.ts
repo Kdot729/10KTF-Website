@@ -26,16 +26,16 @@ export class Graph_Builder
         switch(Url.Get_Graph_Specificity)
         {
             case "basic":
-            return new Graph_Builder(new Graph_of_Basic_Scatter());
+                return new Graph_Builder(new Graph_of_Basic_Scatter());
 
             case "volume":
-            return new Graph_Builder(new Graph_of_Montly_Volume_Bar());
+                return new Graph_Builder(new Graph_of_Montly_Volume_Bar());
 
             case "transactions":
-            return new Graph_Builder(new Graph_of_Transactions_Bar());
+                return new Graph_Builder(new Graph_of_Transactions_Bar());
 
             case "heatmap":
-            return new Graph_Builder(new Graph_of_Heatmap()); 
+                return new Graph_Builder(new Graph_of_Heatmap()); 
         }
     }
 }
