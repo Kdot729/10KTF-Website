@@ -7,7 +7,7 @@ class Dataframe(ABC):
 
         self.tool = tool
         self.Dataframe = self.Create_Dataframe()
-        # self.Dataframe = self.Modify_Dataframe(self)
+
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
@@ -27,22 +27,25 @@ class Dataframe(ABC):
             case "sunburst":
                 pass
 
-
-
-    def Send_Dataframe_to_Frontend(self):
-        print(self.Dataframe)
-        return self.Dataframe.to_dict(orient='records')
-
     def Create_Dataframe(self):
 
         #Note Need to use "lower()" function because csv file are lowercased                     
         return panda.read_csv(f"core\\csv\\updated_{self.tool.lower()}_transactions.csv",
-                                            names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
+                                        names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
                                 )
     
     @abstractmethod
     def Modify_Dataframe(self):
         pass
+
+    def Convert_Dataframe_to_Dictionary(self):
+        self.Dictionary_of_Data = self.Dataframe.to_dict(orient='records')
+
+
+    def Send_Data_to_Frontend(self):
+        return self.Dictionary_of_Data
+
+
 
         
 
