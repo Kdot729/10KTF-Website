@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 import pandas as panda
+from .sublclasses.heatmap import Heatmap
+from .sublclasses.transaction_bar import Transactions_Bar
 
 class Dataframe(ABC):
 
@@ -12,8 +14,7 @@ class Dataframe(ABC):
     #Note This will chose which graph object to instantiate 
     @staticmethod
     def Determine_Dataframe(specificity, tool):
-        from .sublclasses.heatmap import Heatmap
-        from .sublclasses.transaction_bar import Transactions_Bar
+
         #Note import statement needs to be inside this function to avoid circular imports
 
         match specificity:
