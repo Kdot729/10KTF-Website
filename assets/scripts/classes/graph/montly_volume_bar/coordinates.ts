@@ -63,10 +63,9 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
 
         //Important Using "any" for "row" because I don't know what the value is  
         let Arrow_Function_for_Height = (row: Record<string, any>): number => 
-                                            {
-
-                                            return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
-                                            }   
+                                        {
+                                        return Y_Axis_Generator(row[0]) - Y_Axis_Generator(row[1]); 
+                                        }   
 
 
         //Note Create Bar
