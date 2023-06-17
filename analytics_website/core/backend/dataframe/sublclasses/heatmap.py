@@ -4,10 +4,12 @@ from ..superclass import Dataframe
 class Heatmap(Dataframe):
 
 
-        def __init__(self):
-                super()
+        def __init__(self, tool):
+                
+                super().__init__(tool)
+                print(self.tool)
 
-        def Create_Heatmap_Dataframe(self):
+        def Modify_Dataframe(self):
                 
                 Shorten_Date = []
                 for i in range(0, len(self.Dataframe)):
@@ -63,7 +65,6 @@ class Heatmap(Dataframe):
                 #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns to sort the dataframe, ascending
                 #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
                 self.Dataframe = self.Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
-                print(self.Dataframe)
-                # print(Dataframe.to_dict(orient='records'))
 
-                return self.Dataframe.to_dict(orient='records')
+
+                return self.Dataframe

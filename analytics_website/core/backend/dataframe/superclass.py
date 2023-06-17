@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-import core.backend.dataframe.create as Create
 import pandas as panda
 
 class Dataframe(ABC):
@@ -7,7 +6,8 @@ class Dataframe(ABC):
     def __init__(self, tool):
 
         self.tool = tool
-        self.Dataframe = self.Create_Starter_Dataframe()
+        self.Dataframe = self.Create_Dataframe()
+        # self.Dataframe = self.Modify_Dataframe(self)
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
@@ -23,22 +23,26 @@ class Dataframe(ABC):
             case "volume":
                 pass
             case "heatmap":
-                return Heatmap()
+                return Heatmap(tool)
             case "sunburst":
                 pass
 
 
 
     def Send_Dataframe_to_Frontend(self):
-        return self.Dataframe
+        print(self.Dataframe)
+        return self.Dataframe.to_dict(orient='records')
 
-    def Create_Starter_Dataframe(self):
+    def Create_Dataframe(self):
 
         #Note Need to use "lower()" function because csv file are lowercased                     
         return panda.read_csv(f"core\\csv\\updated_{self.tool.lower()}_transactions.csv",
                                             names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
                                 )
-        
+    
+    @abstractmethod
+    def Modify_Dataframe(self):
+        pass
 
         
 
