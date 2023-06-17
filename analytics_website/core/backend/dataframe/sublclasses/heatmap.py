@@ -20,27 +20,24 @@ def Create_Heatmap_Dataframe(Dataframe):
         Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Month  = [], [], [], [], []
 
         for i in range(0, len(Dataframe)):
-                split_date = Dataframe["Date"][i][:10]
+                Split_Date = Dataframe["Date"][i][:10]
 
                 #Note Get full weekday name 
-                day_of_week_number = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%w')
-                name_of_weekday = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%A')
-                #Note day_of_week_number is actually a string so were checking a string
-                #Note Sunday is default "0" so we make it a "7"
-                if day_of_week_number == "0":
-                        day_of_week_number = "7"
+                Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
+                Weekday_as_Name = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
+
 
                 #Note Get abbreviated month name
-                month_number = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%m')
+                Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
 
                 #Note Get full year
-                year = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%Y')
+                year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
-                Weekday_Numbers.append(day_of_week_number)
-                Month_Numbers.append(month_number)
+                Weekday_Numbers.append(Weekday_as_Number)
+                Month_Numbers.append(Month_as_Number)
                 Years.append(year)
-                Year_and_Month.append(f"{month_number}-{year}" )
-                Weekday_Names.append(name_of_weekday)
+                Year_and_Month.append(f"{Month_as_Number}-{year}" )
+                Weekday_Names.append(Weekday_as_Name)
 
         Dataframe.insert(2, "Year", Years, True)
         Dataframe.insert(3, "Month Number", Month_Numbers, True)
