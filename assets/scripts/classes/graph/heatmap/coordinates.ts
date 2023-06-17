@@ -31,10 +31,10 @@ export class Coordinates_of_Heatmap extends Coordinates
 
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
-        console.log(typeof(data[0]["Month Year"]))
+
         let Arrow_Function_for_Heatmap_Data = (data: any) => {
-                                                        console.log(`${data["Month Year"]}: ${data["Weekday Number"]}`)
-                                                        return `${data["Month Year"]}: ${data["Weekday Number"]}`
+                                                        // console.log(`${data["Month Year"]}: ${data["Weekday"]}`)
+                                                        return `${data["Month Year"]}: ${data["Weekday"]}`
                                                     }
         let Group_Element = svg.append("g")
             .selectAll("g")
@@ -44,7 +44,7 @@ export class Coordinates_of_Heatmap extends Coordinates
         Group_Element
             .append("rect")
             .attr("x", (data: any) => {return X_Axis_Generator(data["Month Year"])})
-            .attr("y", (data: any) => { return Y_Axis_Generator(data["Weekday Number"])})
+            .attr("y", (data: any) => { return Y_Axis_Generator(data["Weekday"])})
             .attr("width", X_Axis_Generator.bandwidth())
             .attr("height", Y_Axis_Generator.bandwidth())
             .style("fill", (data: any) => { return Color_Palette(data["ETH"] as any)} )

@@ -23,13 +23,12 @@ export class Y_Axis_of_Heatmap extends Y_Axis
 
     Generate_Values_for_Axis(): void
     {
-        let Upper_Bound_of_Domain = 7
-
 
         this["Axis_Generator"] = d3.scaleBand()
                     //Note Round the number to the nearest hundred
                     .domain(this["Stored_Y_Values"])
                     .range([this["Graph_Container"]["Height"], 0]);
+        console.log( this["Axis_Generator"].domain())
     }
 
     
