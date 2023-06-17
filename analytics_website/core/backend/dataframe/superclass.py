@@ -12,7 +12,7 @@ class Dataframe(ABC):
     #Note This will chose which graph object to instantiate 
     @staticmethod
     def Determine_Dataframe(specificity, tool):
-        
+        from .sublclasses.heatmap import Heatmap
         #Note import statement needs to be inside this function to avoid circular imports
 
         match specificity:
@@ -23,7 +23,7 @@ class Dataframe(ABC):
             case "volume":
                 pass
             case "heatmap":
-                pass
+                return Heatmap()
             case "sunburst":
                 pass
 

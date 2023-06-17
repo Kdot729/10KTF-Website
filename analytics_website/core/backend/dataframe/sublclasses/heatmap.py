@@ -3,6 +3,10 @@ import pandas as panda
 from ..superclass import Dataframe
 class Heatmap(Dataframe):
 
+
+        def __init__(self):
+                super()
+
         def Create_Heatmap_Dataframe(Dataframe):
                 
                 Shorten_Date = []
