@@ -81,14 +81,14 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
                                 //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
                                 .attr("fill", Arrow_Function_for_Fill)
 
-         let Select_All_Rectangles = Group_Element
-                                        .selectAll("rect")
-                                        // enter a second time = loop subgroup per subgroup to add all rectangles
-                                        .data(Arrow_Function_for_Data)
-                                        .enter()
+        let Select_All_Rectangles = Group_Element
+                                    .selectAll("rect")
+                                    // enter a second time = loop subgroup per subgroup to add all rectangles
+                                    .data(Arrow_Function_for_Data)
+                                    .enter()
 
 
-         Select_All_Rectangles
+        Select_All_Rectangles
             .append("rect")
             .attr("x", Arrow_Function_for_X_Coordinates)
             .attr("y", Arrow_Function_for_Y_Coordinates)
