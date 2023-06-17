@@ -2,15 +2,15 @@ import {Graph_Data} from "../../superclass/graph_data"
 
 export class Graph_Data_of_Heatmap extends Graph_Data
 {
-    // private Key_to_Loop_Z_Axis: string;
-    // private Stored_Z_Values: [];
+    private Key_to_Loop_Z_Axis: string;
+    private Stored_Z_Values: [];
     
     constructor()
     {
         super();
         this["Key_to_Loop_X_Axis"] = "Month Year"
         this["Key_to_Loop_Y_Axis"] = "Weekday"
-        // this["Key_to_Loop_Z_Axis"] = "z"
+        this["Key_to_Loop_Z_Axis"] = "ETH"
 
         let Unfiltered_X_Array = this.Loop_Through_Values<number>(this["Key_to_Loop_X_Axis"])
 
@@ -20,10 +20,6 @@ export class Graph_Data_of_Heatmap extends Graph_Data
         let Unfiltered_Y_Array =  this.Loop_Through_Values<number>(this["Key_to_Loop_Y_Axis"])
 
         this["Stored_Y_Values"] = Unfiltered_Y_Array.filter((item: never, index: number) => Unfiltered_Y_Array.indexOf(item) === index);
-
-        // this["Stored_Y_Values"] = Filtered_Y_Array.sort()
-
-
     }
 
 }
