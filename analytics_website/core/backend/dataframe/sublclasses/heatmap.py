@@ -3,11 +3,14 @@ import pandas as panda
 
 def Create_Heatmap_Dataframe(Dataframe):
         
-        #! Might be a problem later
-        #Note Ignoring the warning. Maybe solve later
-        panda.set_option('mode.chained_assignment', None)   
+        Shorten_Date = []
         for i in range(0, len(Dataframe)):
-                Dataframe["Date"].iloc[i] = Dataframe["Date"].iloc[i][:10]      
+
+                #Note Indexing the timestamp to get only the year-month-day
+                Shorten_Date.append(Dataframe["Date"].iloc[i][:10])
+
+
+        Dataframe["Date"] = Shorten_Date
 
         #Note Group by "Date" then sum their "ETH"
         Dataframe = Dataframe.groupby("Date").sum('ETH')
@@ -55,8 +58,7 @@ def Create_Heatmap_Dataframe(Dataframe):
 
         #Note Make the index as columns
         Dataframe = Dataframe.reset_index()
-   
-        
+
         Dataframe = Dataframe.sort_values(by=["Year", "Month Number", "Weekday Number"], ascending=True)
 
         #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns to sort the dataframe, ascending
