@@ -31,7 +31,7 @@ export class Graph_Builder
             case "volume":
             return new Graph_Builder(new Graph_of_Montly_Volume_Bar());
 
-            case "count":
+            case "transactions":
             return new Graph_Builder(new Graph_of_Transactions_Bar());
 
             case "heatmap":

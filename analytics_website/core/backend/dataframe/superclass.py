@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
 import pandas as panda
-from .sublclasses.heatmap import Heatmap
-from .sublclasses.transaction_bar import Transactions_Bar
 
 class Dataframe(ABC):
 
@@ -16,11 +14,13 @@ class Dataframe(ABC):
     def Determine_Dataframe(specificity, tool):
 
         #Note import statement needs to be inside this function to avoid circular imports
+        from .sublclasses.heatmap import Heatmap
+        from .sublclasses.transaction_bar import Transactions_Bar
 
         match specificity:
             case "basic":
                 pass
-            case "count":
+            case "transactions":
                 return Transactions_Bar(tool)
             case "volume":
                 pass

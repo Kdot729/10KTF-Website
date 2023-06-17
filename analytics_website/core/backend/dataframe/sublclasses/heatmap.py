@@ -3,7 +3,6 @@ import pandas as panda
 from ..superclass import Dataframe
 class Heatmap(Dataframe):
 
-
         def __init__(self, tool): 
                 super().__init__(tool)
 

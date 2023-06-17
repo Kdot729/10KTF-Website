@@ -4,6 +4,7 @@ from ..superclass import Dataframe
 
 
 class Transactions_Bar(Dataframe):
+        
         def __init__(self, tool): 
                 super().__init__(tool)
 
