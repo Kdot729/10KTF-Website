@@ -1,6 +1,6 @@
 from core.backend.dataframe.superclass import Dataframe
 
-def Load_Graph(graph_name, graph_specificity, stockroom_item):
+def Load_Graph(graph_specificity, stockroom_item):
 
 
 
