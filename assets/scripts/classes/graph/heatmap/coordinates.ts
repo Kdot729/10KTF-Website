@@ -31,12 +31,14 @@ export class Coordinates_of_Heatmap extends Coordinates
 
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
-
+        console.log(typeof(data[0]["Month Year"]))
+        let Arrow_Function_for_Heatmap_Data = (data: any) => {
+                                                        console.log(`${data["Month Year"]}: ${data["Weekday Number"]}`)
+                                                        return `${data["Month Year"]}: ${data["Weekday Number"]}`
+                                                    }
         let Group_Element = svg.append("g")
             .selectAll("g")
-            .data(data, (data: any) => 
-                    {return `${data["Month Year"]}: ${data["Weekday Number"]}`}
-                )
+            .data(data, Arrow_Function_for_Heatmap_Data)
             .enter()
 
         Group_Element
