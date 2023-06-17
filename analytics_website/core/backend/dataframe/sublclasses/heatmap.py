@@ -1,63 +1,65 @@
 import datetime
 import pandas as panda
+from ..superclass import Dataframe
+class Heatmap(Dataframe):
 
-def Create_Heatmap_Dataframe(Dataframe):
-        
-        Shorten_Date = []
-        for i in range(0, len(Dataframe)):
+        def Create_Heatmap_Dataframe(Dataframe):
+                
+                Shorten_Date = []
+                for i in range(0, len(Dataframe)):
 
-                #Note Indexing the timestamp to get only the year-month-day
-                Shorten_Date.append(Dataframe["Date"].iloc[i][:10])
-
-
-        Dataframe["Date"] = Shorten_Date
-
-        Dataframe = Dataframe.groupby("Date").sum('ETH')
-
-        #Note Make "Date" a column
-        Dataframe = Dataframe.reset_index(level=0)
-
-        Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Month  = [], [], [], [], []
-
-        for i in range(0, len(Dataframe)):
-                Split_Date = Dataframe["Date"][i][:10]
-
-                #Note Get full weekday name 
-                Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
-                Weekday_as_Name = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
+                        #Note Indexing the timestamp to get only the year-month-day
+                        Shorten_Date.append(Dataframe["Date"].iloc[i][:10])
 
 
-                #Note Get abbreviated month name
-                Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
+                Dataframe["Date"] = Shorten_Date
 
-                #Note Get full year
-                year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
+                Dataframe = Dataframe.groupby("Date").sum('ETH')
 
-                Weekday_Numbers.append(Weekday_as_Number)
-                Month_Numbers.append(Month_as_Number)
-                Years.append(year)
-                Year_and_Month.append(f"{Month_as_Number}-{year}" )
-                Weekday_Names.append(Weekday_as_Name)
+                #Note Make "Date" a column
+                Dataframe = Dataframe.reset_index(level=0)
 
-        Dataframe.insert(2, "Year", Years, True)
-        Dataframe.insert(3, "Month Number", Month_Numbers, True)
-        Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
-        Dataframe.insert(5, "Month Year", Year_and_Month, True)
-        Dataframe.insert(6, "Weekday", Weekday_Names, True)
+                Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Month  = [], [], [], [], []
+
+                for i in range(0, len(Dataframe)):
+                        Split_Date = Dataframe["Date"][i][:10]
+
+                        #Note Get full weekday name 
+                        Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
+                        Weekday_as_Name = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
 
-        #Note Sort false will preserve the order which is acendening to the current date
-        Dataframe = Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"], sort=False).sum('ETH')
+                        #Note Get abbreviated month name
+                        Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
 
-        #Note Make the index as columns
-        Dataframe = Dataframe.reset_index()
+                        #Note Get full year
+                        year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
-        Dataframe = Dataframe.sort_values(by=["Year", "Month Number", "Weekday Number"], ascending=True)
+                        Weekday_Numbers.append(Weekday_as_Number)
+                        Month_Numbers.append(Month_as_Number)
+                        Years.append(year)
+                        Year_and_Month.append(f"{Month_as_Number}-{year}" )
+                        Weekday_Names.append(Weekday_as_Name)
 
-        #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns to sort the dataframe, ascending
-        #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
-        Dataframe = Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
-        print(Dataframe)
-        # print(Dataframe.to_dict(orient='records'))
+                Dataframe.insert(2, "Year", Years, True)
+                Dataframe.insert(3, "Month Number", Month_Numbers, True)
+                Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
+                Dataframe.insert(5, "Month Year", Year_and_Month, True)
+                Dataframe.insert(6, "Weekday", Weekday_Names, True)
 
-        return Dataframe.to_dict(orient='records')
+
+                #Note Sort false will preserve the order which is acendening to the current date
+                Dataframe = Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"], sort=False).sum('ETH')
+
+                #Note Make the index as columns
+                Dataframe = Dataframe.reset_index()
+
+                Dataframe = Dataframe.sort_values(by=["Year", "Month Number", "Weekday Number"], ascending=True)
+
+                #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns to sort the dataframe, ascending
+                #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
+                Dataframe = Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
+                print(Dataframe)
+                # print(Dataframe.to_dict(orient='records'))
+
+                return Dataframe.to_dict(orient='records')
