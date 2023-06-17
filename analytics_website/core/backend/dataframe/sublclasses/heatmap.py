@@ -4,10 +4,8 @@ from ..superclass import Dataframe
 class Heatmap(Dataframe):
 
 
-        def __init__(self, tool):
-                
+        def __init__(self, tool): 
                 super().__init__(tool)
-                print(self.tool)
 
         def Modify_Dataframe(self):
                 

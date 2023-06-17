@@ -13,13 +13,14 @@ class Dataframe(ABC):
     @staticmethod
     def Determine_Dataframe(specificity, tool):
         from .sublclasses.heatmap import Heatmap
+        from .sublclasses.transaction_bar import Transactions_Bar
         #Note import statement needs to be inside this function to avoid circular imports
 
         match specificity:
             case "basic":
                 pass
             case "count":
-                pass
+                return Transactions_Bar(tool)
             case "volume":
                 pass
             case "heatmap":

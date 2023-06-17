@@ -5,12 +5,6 @@ panda.set_option('display.max_columns', None)
 panda.set_option('display.width', None)
 panda.set_option('display.max_colwidth', None)
 
-def Create_Basic_Dataframe(Tool):   
-   
-    #Note Need to use "lower()" function because csv file are lowercased                     
-    return panda.read_csv(f"core\\csv\\updated_{Tool.lower()}_transactions.csv",
-                                        names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
-                          )        
 
 
 #Organization Sunburst Charts----------------------------------------------
@@ -192,45 +186,6 @@ def Create_Volume_Dataframe(Dataframe):
         #Note Convert the rows to a list containing dictionaries of the rows
         return Sum_Volumne_Dataframe.to_dict(orient='records')
 
-def Create_Transactions_Bar_Dataframe(Dataframe):      
-        Amount_Sold = Dataframe["Seller"].value_counts()
-        Amount_Bought =  Dataframe["Buyer"].value_counts()
-
-        #Note Convert series to Dataframe
-        Amount_Sold_Dataframe = Amount_Sold.to_frame()
-        Amount_BoughtDataframe = Amount_Bought.to_frame()
-        
-        Amount_Sold_Dataframe = Amount_Sold_Dataframe.reset_index(level=0)
-        Amount_BoughtDataframe = Amount_BoughtDataframe.reset_index(level=0)
-
-        Amount_Sold_Dataframe.columns = ["Address", "Sold"]
-        Amount_BoughtDataframe.columns = ["Address", "Bought"]
-
-        Combined_Dataframe = panda.concat([Amount_Sold_Dataframe, Amount_BoughtDataframe], axis=0).fillna(0)
-        Dataframe = Combined_Dataframe.groupby(['Address']).sum().reset_index()
-        Total_Transactions = Dataframe[["Sold", "Bought"]].sum(axis=1)
-
-        Dataframe["Total Transactions"] = Total_Transactions
-        # Dataframe['Address'] = Dataframe['Address'].str.slice(0,6)
-        print(Dataframe)
-        # print(Buyer_Dataframe.join(Seller_Dataframe, how="outer"))
-        # print(panda.merge(Buyer_Dataframe, Seller_Dataframe, left_index=True, right_index=True, how='outer'))
-
-
-        # #Questionable Not sure about underneath
-        # #Note combine both Dataframe and fill the NaN values with 0
-        # result = (panda.concat([seller_count, buyer_count])).fillna(0)
-
-        # #Note Rename the columns
-        # result.columns = ["Address", "Sell", "Buy"] 
-        # result.eval('Total = Sell + Buy', inplace=True)
-
-        # #Note Group by address and sum the other columns
-        # aggregation_functions = {'Address': 'first', 'Sell': 'sum', 'Buy': 'sum', "Total": "sum"}
-        # result = result.groupby('Address', as_index=False).aggregate(aggregation_functions).reindex(columns=result.columns)
-
-        # print(result.to_dict(orient='records'))
-        return Dataframe.to_dict(orient='records')
 #Organization Bar Charts---------------------------------------------------
 
          
