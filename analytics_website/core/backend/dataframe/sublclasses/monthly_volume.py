@@ -13,25 +13,28 @@ class Monthly_Volume(Dataframe):
 
                 self.Sum_Column()
 
-                Weekday_Names, Years_and_Months = [], []
 
 
-                for i in range(0, len(self.Dataframe)):
-                        Split_Date = self.Dataframe["Date"][i][:10]
+                Weekday_Names = self.Truncate_Timestamp('%A')
+                Abbreviated_Name_of_Month = self.Truncate_Timestamp('%b')
+                Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
-                        Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
-                        Abbreviated_Name_of_Month = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%b')
+                Zip_Timestamp = list(zip(Abbreviated_Name_of_Month, Year_as_4_Digits))
+                Timestamp_Dataframe = panda.DataFrame(Zip_Timestamp,
+                                                        columns =["Month", "Year"])
+                
 
-                        Year_as_4_Digits = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
+                
 
-                        Weekday_Names.append(Name_of_Weekday)
-                        Years_and_Months.append(f"{Abbreviated_Name_of_Month} {Year_as_4_Digits}" )
+                Timestamp_Dataframe["Month Year"] = Timestamp_Dataframe["Month"] + "-" + Timestamp_Dataframe["Year"]
+                Years_and_Months = Timestamp_Dataframe["Month Year"].tolist()
 
                 #Note Insert the lists as columns
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)
                 self.Dataframe.insert(3, "Month Year", Years_and_Months, True)
 
+                print(self.Dataframe)
                 #Note Sort false will preserve the order which is acendening to the current date
                 self.Dataframe = self.Dataframe.groupby(["Day", "Month Year"], sort=False).sum('ETH')
 
@@ -68,5 +71,6 @@ class Monthly_Volume(Dataframe):
                 #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
                 self.Dataframe["Month Year"] = self.Dataframe["Month Year"].dt.strftime('%b %Y')
 
+                print(self.Dataframe)
                 #Note Convert the rows to a list containing dictionaries of the rows
                 return self.Dataframe
