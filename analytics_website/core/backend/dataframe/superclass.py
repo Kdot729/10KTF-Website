@@ -50,6 +50,14 @@ class Dataframe(ABC):
         self.Dictionary_of_Data = self.Dataframe.to_dict(orient='records')
 
 
+    def Truncate_Date_to_Year_Month_Date(self):
+        Shorten_Date = []
+        for i in range(0, len(self.Dataframe)):
+
+                #Note Indexing the timestamp to get only the year-month-day
+                Shorten_Date.append(self.Dataframe["Date"].iloc[i][:10])
+
+        self.Dataframe["Date"] = Shorten_Date
 
 
     def Send_Data_to_Frontend(self):
