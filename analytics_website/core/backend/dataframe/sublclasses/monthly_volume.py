@@ -13,24 +13,10 @@ class Monthly_Volume(Dataframe):
 
                 self.Sum_Column()
 
-
-
                 Weekday_Names = self.Truncate_Timestamp('%A')
-                Abbreviated_Name_of_Month = self.Truncate_Timestamp('%b')
-                Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
+                Years_and_Months = self.Combine_Parts_of_Timestamp()
 
-                Zip_Timestamp = list(zip(Abbreviated_Name_of_Month, Year_as_4_Digits))
-                Timestamp_Dataframe = panda.DataFrame(Zip_Timestamp,
-                                                        columns =["Month", "Year"])
-                
-
-                
-
-                Timestamp_Dataframe["Month Year"] = Timestamp_Dataframe["Month"] + "-" + Timestamp_Dataframe["Year"]
-                Years_and_Months = Timestamp_Dataframe["Month Year"].tolist()
-
-                #Note Insert the lists as columns
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)
                 self.Dataframe.insert(3, "Month Year", Years_and_Months, True)
 
