@@ -18,8 +18,8 @@ class Heatmap(Dataframe):
                         Split_Date = self.Dataframe["Date"][i][:10]
 
                         #Note Get full weekday name 
-                        Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
-                        Weekday_as_Name = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
+                        Number_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
+                        Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
 
                         #Note Get abbreviated month name
@@ -28,11 +28,11 @@ class Heatmap(Dataframe):
                         #Note Get full year
                         year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
-                        Weekday_Numbers.append(Weekday_as_Number)
+                        Weekday_Numbers.append(Number_of_Weekday)
                         Month_Numbers.append(Month_as_Number)
                         Years.append(year)
                         Years_and_Months.append(f"{Month_as_Number}-{year}" )
-                        Weekday_Names.append(Weekday_as_Name)
+                        Weekday_Names.append(Name_of_Weekday)
 
                 self.Dataframe.insert(2, "Year", Years, True)
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
