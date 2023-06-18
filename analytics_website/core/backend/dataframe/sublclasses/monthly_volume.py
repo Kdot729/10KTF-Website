@@ -9,7 +9,7 @@ class Monthly_Volume(Dataframe):
 
         def Modify_Dataframe(self):
                     
-                self.Truncate_Date_to_Year_Month_Date()
+                self.Truncate_Date_to_Year_Month_Date_in_Dataframe()
 
                 self.Sum_Column()
 
