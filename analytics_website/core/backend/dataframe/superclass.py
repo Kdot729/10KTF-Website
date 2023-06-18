@@ -17,11 +17,11 @@ class Dataframe(ABC):
         from .sublclasses.heatmap import Heatmap
         from .sublclasses.transaction_bar import Transactions_Bar
         from .sublclasses.monthly_volume import Monthly_Volume
-        
+        from .sublclasses.basic_scatter import Basic_Scatter
 
         match specificity:
             case "basic":
-                pass
+                return Basic_Scatter(tool)
             case "transactions":
                 return Transactions_Bar(tool)
             case "volume":
