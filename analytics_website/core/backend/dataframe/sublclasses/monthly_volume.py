@@ -1,7 +1,7 @@
 import datetime
 from ..superclass import Dataframe
 import pandas as panda
-class Heatmap(Dataframe):
+class Monthly_Volume(Dataframe):
 
         def __init__(self, tool): 
                 super().__init__(tool)

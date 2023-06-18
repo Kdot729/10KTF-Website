@@ -16,6 +16,8 @@ class Dataframe(ABC):
         #Note import statement needs to be inside this function to avoid circular imports
         from .sublclasses.heatmap import Heatmap
         from .sublclasses.transaction_bar import Transactions_Bar
+        from .sublclasses.monthly_volume import Monthly_Volume
+        
 
         match specificity:
             case "basic":
@@ -23,7 +25,7 @@ class Dataframe(ABC):
             case "transactions":
                 return Transactions_Bar(tool)
             case "volume":
-                pass
+                return Monthly_Volume(tool)
             case "heatmap":
                 return Heatmap(tool)
             case "sunburst":
