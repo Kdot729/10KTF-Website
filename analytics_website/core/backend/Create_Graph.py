@@ -1,14 +1,15 @@
 from core.backend.dataframe.superclass import Dataframe
 
-def Load_Graph(graph_specificity, stockroom_item):
+def Load_Graph(Graph_Specificity, Stockroom_Item):
 
 
 
 
-    #Note Url_Query_Parameters["Graph Name"] is graph specificty
-    #Note Url_Query_Parameters["Stockroom Item"] is item
-    data = Dataframe.Determine_Dataframe(graph_specificity, stockroom_item)
-    data.Modify_Dataframe()
-    data.Convert_Dataframe_to_Dictionary()
-    return data.Send_Data_to_Frontend()
+
+    Stockroom_Dataframe = Dataframe.Create_Dataframe(Stockroom_Item)
+    Graph_for_Dataframe = Dataframe.Determine_Graph_for_Dataframe(Graph_Specificity, Stockroom_Dataframe)
+    
+    Graph_for_Dataframe.Modify_Dataframe()
+    Graph_for_Dataframe.Convert_Dataframe_to_Dictionary()
+    return Graph_for_Dataframe.Send_Data_to_Frontend()
 

@@ -3,15 +3,14 @@ import pandas as panda
 
 class Dataframe(ABC):
 
-    def __init__(self, tool):
-
-        self.tool = tool
-        self.Dataframe = self.Create_Dataframe()
+    def __init__(self, Graph_for_Dataframe):
+        self.Dataframe = Graph_for_Dataframe
+        
 
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
-    def Determine_Dataframe(specificity, tool):
+    def Determine_Graph_for_Dataframe(Graph_Specificity, Graph_for_Dataframe):
 
         #Note import statement needs to be inside this function to avoid circular imports
         from .sublclasses.heatmap import Heatmap
@@ -19,22 +18,23 @@ class Dataframe(ABC):
         from .sublclasses.monthly_volume import Monthly_Volume
         from .sublclasses.basic_scatter import Basic_Scatter
 
-        match specificity:
+        match Graph_Specificity:
             case "basic":
-                return Basic_Scatter(tool)
+                return Basic_Scatter(Graph_for_Dataframe)
             case "transactions":
-                return Transactions_Bar(tool)
+                return Transactions_Bar(Graph_for_Dataframe)
             case "volume":
-                return Monthly_Volume(tool)
+                return Monthly_Volume(Graph_for_Dataframe)
             case "heatmap":
-                return Heatmap(tool)
+                return Heatmap(Graph_for_Dataframe)
             case "sunburst":
                 pass
 
-    def Create_Dataframe(self):
+    @staticmethod
+    def Create_Dataframe(Stockroom_Item):
 
         #Note Need to use "lower()" function because csv file are lowercased                     
-        return panda.read_csv(f"core\\csv\\updated_{self.tool.lower()}_transactions.csv",
+        return panda.read_csv(f"core\\csv\\updated_{Stockroom_Item.lower()}_transactions.csv",
                                         names=('Date', 'Hash', 'ETH', 'Seller', 'Buyer')
                                 )
     
