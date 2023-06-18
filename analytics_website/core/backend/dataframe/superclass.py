@@ -50,7 +50,7 @@ class Dataframe(ABC):
         self.Dictionary_of_Data = self.Dataframe.to_dict(orient='records')
 
 
-    def Truncate_Date_to_Year_Month_Date_in_Dataframe(self):
+    def Truncate_Date_to_Year_Month_Day_in_Dataframe(self):
         Shorten_Date = []
         for i in range(0, len(self.Dataframe)):
 
