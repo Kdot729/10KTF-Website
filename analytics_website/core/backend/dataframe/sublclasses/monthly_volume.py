@@ -58,3 +58,15 @@ class Monthly_Volume(Dataframe):
                 # print(self.Dataframe)
                 #Note Convert the rows to a list containing dictionaries of the rows
                 return self.Dataframe
+        
+        def Combine_Multiple_Parts_of_Timestamp(self):
+            
+            Abbreviated_Name_of_Month = self.Truncate_Timestamp('%b')
+            Year_as_4_Digits = self.Truncate_Timestamp('%Y')
+
+            Zip_Timestamp = list(zip(Abbreviated_Name_of_Month, Year_as_4_Digits))
+            Timestamp_Dataframe = panda.DataFrame(Zip_Timestamp,
+                                                        columns =["Month", "Year"])
+                
+            Timestamp_Dataframe["Month Year"] = Timestamp_Dataframe["Month"] + "-" + Timestamp_Dataframe["Year"]
+            return Timestamp_Dataframe["Month Year"].tolist()
