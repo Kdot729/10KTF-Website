@@ -6,6 +6,16 @@ class Monthly_Volume(Dataframe):
         def __init__(self, tool): 
                 super().__init__(tool)
 
+        def Truncate_Date(self):
+                Shorten_Date = []
+                for i in range(0, len(self.Dataframe)):
+
+                        #Note Indexing the timestamp to get only the year-month-day
+                        Shorten_Date.append(self.Dataframe["Date"].iloc[i][:10])
+
+
+                self.Dataframe["Date"] = Shorten_Date
+
         def Modify_Dataframe(self):
                     
             Shorten_Date = []
