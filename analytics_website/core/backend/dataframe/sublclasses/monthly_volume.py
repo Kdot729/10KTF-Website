@@ -17,19 +17,17 @@ class Monthly_Volume(Dataframe):
 
 
                 for i in range(0, len(self.Dataframe)):
-                        split_date = self.Dataframe["Date"][i][:10]
+                        Split_Date = self.Dataframe["Date"][i][:10]
 
-                        #Note Get full weekday name 
-                        day_of_week= datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%A')
+                        Name_of_Weekday= datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
-                        #Note Get abbreviated month name
-                        month = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%b')
+                        Abbreviated_Name_of_Month = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%b')
 
                         #Note Get full year
-                        year = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%Y')
+                        year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
-                        Weekday_Names.append(day_of_week)
-                        Years_and_Months.append(f"{month} {year}" )
+                        Weekday_Names.append(Name_of_Weekday)
+                        Years_and_Months.append(f"{Abbreviated_Name_of_Month} {year}" )
 
                 #Note Insert the lists as columns
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)
