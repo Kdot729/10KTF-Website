@@ -2,13 +2,8 @@ from core.backend.dataframe.superclass import Dataframe
 
 def Load_Graph(Graph_Specificity, Stockroom_Item):
 
-
-
-
-
     Stockroom_Dataframe = Dataframe.Create_Dataframe(Stockroom_Item)
     Dataframe_for_Graph = Dataframe.Determine_Dataframe_for_Graph(Graph_Specificity, Stockroom_Dataframe)
-    
     Dataframe_for_Graph.Modify_Dataframe()
     Dataframe_for_Graph.Convert_Dataframe_to_Dictionary()
     return Dataframe_for_Graph.Send_Data_to_Frontend()
