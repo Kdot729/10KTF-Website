@@ -13,7 +13,7 @@ class Monthly_Volume(Dataframe):
 
                 self.Sum_Column()
 
-                Weekday_Names, Year_and_Months = [], []
+                Weekday_Names, Years_and_Months = [], []
 
 
                 for i in range(0, len(self.Dataframe)):
@@ -29,11 +29,11 @@ class Monthly_Volume(Dataframe):
                         year = datetime.datetime.strptime(split_date, '%Y-%m-%d').strftime('%Y')
 
                         Weekday_Names.append(day_of_week)
-                        Year_and_Months.append(f"{month} {year}" )
+                        Years_and_Months.append(f"{month} {year}" )
 
                 #Note Insert the lists as columns
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)
-                self.Dataframe.insert(3, "Month Year", Year_and_Months, True)
+                self.Dataframe.insert(3, "Month Year", Years_and_Months, True)
 
                 #Note Sort false will preserve the order which is acendening to the current date
                 self.Dataframe = self.Dataframe.groupby(["Day", "Month Year"], sort=False).sum('ETH')
