@@ -42,12 +42,18 @@ class Dataframe(ABC):
     def Modify_Dataframe(self):
         pass
 
+    @property
+    def Get_Data(self):
+        return self.Dictionary_of_Data
+    
     def Convert_Dataframe_to_Dictionary(self):
         self.Dictionary_of_Data = self.Dataframe.to_dict(orient='records')
 
 
+
+
     def Send_Data_to_Frontend(self):
-        return self.Dictionary_of_Data
+        return self.Get_Data
 
 
 
