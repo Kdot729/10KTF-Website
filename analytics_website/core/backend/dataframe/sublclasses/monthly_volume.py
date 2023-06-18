@@ -19,7 +19,7 @@ class Monthly_Volume(Dataframe):
                 for i in range(0, len(self.Dataframe)):
                         Split_Date = self.Dataframe["Date"][i][:10]
 
-                        Name_of_Weekday= datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
+                        Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
                         Abbreviated_Name_of_Month = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%b')
 

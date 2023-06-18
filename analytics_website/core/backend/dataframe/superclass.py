@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 import pandas as panda
-
+import datetime
 class Dataframe(ABC):
 
     def __init__(self, Dataframe_for_Graph):
@@ -68,6 +68,17 @@ class Dataframe(ABC):
 
     def Send_Data_to_Frontend(self):
         return self.Get_Data
+    
+    def Truncate_Timestamp(self, Strftime_Parameter):
+
+        Truncated_Timestamps = []
+        for index in range(0, len(self.Dataframe)):
+            Split_Date = self.Dataframe["Date"][index][:10]
+
+            Truncated_Timestamp = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime(Strftime_Parameter)
+            Truncated_Timestamps.append(Truncated_Timestamp)
+
+        return Truncated_Timestamps
     
 
 
