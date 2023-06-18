@@ -23,11 +23,10 @@ class Monthly_Volume(Dataframe):
 
                         Abbreviated_Name_of_Month = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%b')
 
-                        #Note Get full year
-                        year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
+                        Year_as_4_Digits = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
                         Weekday_Names.append(Name_of_Weekday)
-                        Years_and_Months.append(f"{Abbreviated_Name_of_Month} {year}" )
+                        Years_and_Months.append(f"{Abbreviated_Name_of_Month} {Year_as_4_Digits}" )
 
                 #Note Insert the lists as columns
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)

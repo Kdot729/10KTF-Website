@@ -18,7 +18,7 @@ class Heatmap(Dataframe):
                         Split_Date = self.Dataframe["Date"][i][:10]
 
                         #Note Get full weekday name 
-                        Number_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
+                        Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
                         Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
 
@@ -26,12 +26,12 @@ class Heatmap(Dataframe):
                         Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
 
                         #Note Get full year
-                        year = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
+                        Year_as_4_Digits = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
-                        Weekday_Numbers.append(Number_of_Weekday)
+                        Weekday_Numbers.append(Weekday_as_Number)
                         Month_Numbers.append(Month_as_Number)
-                        Years.append(year)
-                        Years_and_Months.append(f"{Month_as_Number}-{year}" )
+                        Years.append(Year_as_4_Digits)
+                        Years_and_Months.append(f"{Month_as_Number}-{Year_as_4_Digits}" )
                         Weekday_Names.append(Name_of_Weekday)
 
                 self.Dataframe.insert(2, "Year", Years, True)
