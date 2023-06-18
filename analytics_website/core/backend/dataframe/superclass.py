@@ -61,7 +61,7 @@ class Dataframe(ABC):
 
     def Sum_Column(self):
                 
-        self.Dataframe = self.Dataframe.groupby("Date").sum('ETH')
+        self.Dataframe = self.Dataframe.groupby("Date").sum(self.Name_of_Sum_Column)
 
         #Note Make "Date" a column
         self.Dataframe = self.Dataframe.reset_index(level=0)

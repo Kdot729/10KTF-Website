@@ -5,6 +5,7 @@ class Monthly_Volume(Dataframe):
 
         def __init__(self, Dataframe_for_Graph): 
                 super().__init__(Dataframe_for_Graph)
+                self.Name_of_Sum_Column = "ETH"
 
         def Modify_Dataframe(self):
                     
