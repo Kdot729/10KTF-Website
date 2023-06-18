@@ -12,7 +12,7 @@ class Heatmap(Dataframe):
 
                 self.Sum_Column()
 
-                Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Month  = [], [], [], [], []
+                Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Months  = [], [], [], [], []
 
                 for i in range(0, len(self.Dataframe)):
                         Split_Date = self.Dataframe["Date"][i][:10]
@@ -31,13 +31,13 @@ class Heatmap(Dataframe):
                         Weekday_Numbers.append(Weekday_as_Number)
                         Month_Numbers.append(Month_as_Number)
                         Years.append(year)
-                        Year_and_Month.append(f"{Month_as_Number}-{year}" )
+                        Year_and_Months.append(f"{Month_as_Number}-{year}" )
                         Weekday_Names.append(Weekday_as_Name)
 
                 self.Dataframe.insert(2, "Year", Years, True)
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
                 self.Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
-                self.Dataframe.insert(5, "Month Year", Year_and_Month, True)
+                self.Dataframe.insert(5, "Month Year", Year_and_Months, True)
                 self.Dataframe.insert(6, "Weekday", Weekday_Names, True)
 
 
