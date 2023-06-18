@@ -3,8 +3,8 @@ from ..superclass import Dataframe
 import pandas as panda
 class Monthly_Volume(Dataframe):
 
-        def __init__(self, Graph_for_Dataframe): 
-                super().__init__(Graph_for_Dataframe)
+        def __init__(self, Dataframe_for_Graph): 
+                super().__init__(Dataframe_for_Graph)
 
         def Truncate_Date(self):
                 Shorten_Date = []

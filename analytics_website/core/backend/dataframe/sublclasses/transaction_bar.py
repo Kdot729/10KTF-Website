@@ -4,8 +4,8 @@ from ..superclass import Dataframe
 
 class Transactions_Bar(Dataframe):
         
-        def __init__(self, Graph_for_Dataframe): 
-                super().__init__(Graph_for_Dataframe)
+        def __init__(self, Dataframe_for_Graph): 
+                super().__init__(Dataframe_for_Graph)
 
         def Modify_Dataframe(self):     
             Amount_Sold = self.Dataframe["Seller"].value_counts()

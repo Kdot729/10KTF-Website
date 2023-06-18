@@ -3,14 +3,14 @@ import pandas as panda
 
 class Dataframe(ABC):
 
-    def __init__(self, Graph_for_Dataframe):
-        self.Dataframe = Graph_for_Dataframe
+    def __init__(self, Dataframe_for_Graph):
+        self.Dataframe = Dataframe_for_Graph
         
 
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
-    def Determine_Graph_for_Dataframe(Graph_Specificity, Graph_for_Dataframe):
+    def Determine_Dataframe_for_Graph(Graph_Specificity, Dataframe_for_Graph):
 
         #Note import statement needs to be inside this function to avoid circular imports
         from .sublclasses.heatmap import Heatmap
@@ -20,13 +20,13 @@ class Dataframe(ABC):
 
         match Graph_Specificity:
             case "basic":
-                return Basic_Scatter(Graph_for_Dataframe)
+                return Basic_Scatter(Dataframe_for_Graph)
             case "transactions":
-                return Transactions_Bar(Graph_for_Dataframe)
+                return Transactions_Bar(Dataframe_for_Graph)
             case "volume":
-                return Monthly_Volume(Graph_for_Dataframe)
+                return Monthly_Volume(Dataframe_for_Graph)
             case "heatmap":
-                return Heatmap(Graph_for_Dataframe)
+                return Heatmap(Dataframe_for_Graph)
             case "sunburst":
                 pass
 

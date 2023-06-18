@@ -7,9 +7,9 @@ def Load_Graph(Graph_Specificity, Stockroom_Item):
 
 
     Stockroom_Dataframe = Dataframe.Create_Dataframe(Stockroom_Item)
-    Graph_for_Dataframe = Dataframe.Determine_Graph_for_Dataframe(Graph_Specificity, Stockroom_Dataframe)
+    Dataframe_for_Graph = Dataframe.Determine_Dataframe_for_Graph(Graph_Specificity, Stockroom_Dataframe)
     
-    Graph_for_Dataframe.Modify_Dataframe()
-    Graph_for_Dataframe.Convert_Dataframe_to_Dictionary()
-    return Graph_for_Dataframe.Send_Data_to_Frontend()
+    Dataframe_for_Graph.Modify_Dataframe()
+    Dataframe_for_Graph.Convert_Dataframe_to_Dictionary()
+    return Dataframe_for_Graph.Send_Data_to_Frontend()
 
