@@ -80,7 +80,8 @@ class Dataframe(ABC):
 
         return Storing_Timestamps
     
-    def Combine_Parts_of_Timestamp(self):
+    def Combine_Multiple_Parts_of_Timestamp(self):
+            
             Abbreviated_Name_of_Month = self.Truncate_Timestamp('%b')
             Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
