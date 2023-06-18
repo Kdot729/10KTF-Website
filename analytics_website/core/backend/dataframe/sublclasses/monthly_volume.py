@@ -10,11 +10,7 @@ class Monthly_Volume(Dataframe):
                     
                 self.Truncate_Date_to_Year_Month_Date()
 
-                #Note Group by "Date" then sum their "ETH"
-                self.Dataframe = self.Dataframe.groupby("Date").sum('ETH')
-
-                #Note Make "Date" a column
-                self.Dataframe = self.Dataframe.reset_index(level=0)
+                self.Sum_Column()
 
                 day_of_week_name_list = []
                 year_and_month_list = []

@@ -59,6 +59,12 @@ class Dataframe(ABC):
 
         self.Dataframe["Date"] = Shorten_Date
 
+    def Sum_Column(self):
+                
+        self.Dataframe = self.Dataframe.groupby("Date").sum('ETH')
+
+        #Note Make "Date" a column
+        self.Dataframe = self.Dataframe.reset_index(level=0)
 
     def Send_Data_to_Frontend(self):
         return self.Get_Data

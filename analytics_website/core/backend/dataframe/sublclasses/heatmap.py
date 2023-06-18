@@ -9,10 +9,7 @@ class Heatmap(Dataframe):
                 
                 self.Truncate_Date_to_Year_Month_Date()
 
-                self.Dataframe = self.Dataframe.groupby("Date").sum('ETH')
-
-                #Note Make "Date" a column
-                self.Dataframe = self.Dataframe.reset_index(level=0)
+                self.Sum_Column()
 
                 Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Year_and_Month  = [], [], [], [], []
 
