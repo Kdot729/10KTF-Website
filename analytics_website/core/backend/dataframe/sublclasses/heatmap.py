@@ -17,15 +17,12 @@ class Heatmap(Dataframe):
                 for i in range(0, len(self.Dataframe)):
                         Split_Date = self.Dataframe["Date"][i][:10]
 
-                        #Note Get full weekday name 
                         Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
+                        
                         Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
 
-
-                        #Note Get abbreviated month name
                         Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
 
-                        #Note Get full year
                         Year_as_4_Digits = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
 
                         Weekday_Numbers.append(Weekday_as_Number)
