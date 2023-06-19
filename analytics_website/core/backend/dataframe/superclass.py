@@ -6,6 +6,10 @@ class Dataframe(ABC):
     def __init__(self, Dataframe_for_Graph):
         self.Dataframe = Dataframe_for_Graph
         
+    panda.set_option('display.max_rows', None)
+    panda.set_option('display.max_columns', None)
+    panda.set_option('display.width', None)
+    panda.set_option('display.max_colwidth', None)
 
 
     #Note This will chose which graph object to instantiate 

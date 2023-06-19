@@ -17,6 +17,7 @@ class Heatmap(Dataframe):
                 self.Check_for_Missing_Dates()
                 self.Merge_Dataframes()
 
+                print(self.Dataframe)
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
                 Weekday_Names = self.Truncate_Timestamp('%A')
                 Month_Numbers = self.Truncate_Timestamp('%m')
@@ -53,13 +54,26 @@ class Heatmap(Dataframe):
 
                 Zero_Values = numpy.full(len(Missing_Dates), 0)
 
+
                 Dictonary_for_Dataframe = {"Date": Missing_Dates, "ETH": Zero_Values}
+
+
                 self.Missing_Dates_Dataframe = panda.DataFrame(Dictonary_for_Dataframe)
-                print(self.Missing_Dates_Dataframe)
+                self.Remove_Hours_Minutes_Seconds()
+
+
+                # self.Merge_Dataframes()
+
 
         def Merge_Dataframes(self):
-                self.Merged_Dataframe = panda.concat([self.Dataframe, self.Missing_Dates_Dataframe])
-                # print(self.Merged_Dataframe)
+                self.Dataframe = panda.concat([self.Dataframe, self.Missing_Dates_Dataframe], axis=0, join='outer')
+
+
+        def Remove_Hours_Minutes_Seconds(self):
+                self.Missing_Dates_Dataframe["Date"] = panda.to_datetime(self.Missing_Dates_Dataframe["Date"])
+                self.Missing_Dates_Dataframe["Date"] = self.Missing_Dates_Dataframe["Date"].dt.strftime('%Y-%m-%d')
+                # print(self.Missing_Dates_Dataframe)
+
 
 
         
