@@ -14,7 +14,7 @@ class Monthly_Volume(Dataframe):
                 self.Sum_ETH_Amount_of_Date()
 
                 Weekday_Names = self.Truncate_Timestamp('%A')
-                Years_and_Months = self.Combine_Multiple_Parts_of_Timestamp()
+                Years_and_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
                 self.Dataframe.insert(2, "Day", Weekday_Names, True)
                 self.Dataframe.insert(3, "Month Year", Years_and_Months, True)

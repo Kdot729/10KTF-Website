@@ -19,7 +19,7 @@ class Heatmap(Dataframe):
                 Month_Numbers = self.Truncate_Timestamp('%m')
                 Years = self.Truncate_Timestamp('%Y')
 
-                Years_and_Months = self.Combine_Multiple_Parts_of_Timestamp()
+                Years_and_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
                 self.Dataframe.insert(2, "Year", Years, True)
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
