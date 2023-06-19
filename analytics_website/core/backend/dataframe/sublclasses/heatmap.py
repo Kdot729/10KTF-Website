@@ -1,5 +1,7 @@
 import datetime
+import pandas as panda
 from ..superclass import Dataframe
+import numpy as numpy
 class Heatmap(Dataframe):
 
         def __init__(self, Dataframe_for_Graph): 
@@ -7,10 +9,13 @@ class Heatmap(Dataframe):
 
 
         def Modify_Dataframe(self):
-                
+
+
                 self.Truncate_Date_to_Year_Month_Day_in_Dataframe()
 
                 self.Sum_ETH_Amount_of_Date()
+                self.Check_for_Missing_Dates()
+                self.Merge_Dataframes()
 
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
                 Weekday_Names = self.Truncate_Timestamp('%A')
@@ -35,3 +40,24 @@ class Heatmap(Dataframe):
                 self.Dataframe = self.Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
 
                 return self.Dataframe
+        
+        def Check_for_Missing_Dates(self):
+                # print(self.Dataframe)
+
+                Minimum_Date = self.Dataframe["Date"].min()
+                Maximum_Date = self.Dataframe["Date"].max()
+
+
+                All_Dates = panda.date_range(Minimum_Date, Maximum_Date, freq="D")
+                Missing_Dates = All_Dates.difference(self.Dataframe["Date"])
+
+                Zero_Values = numpy.full(len(Missing_Dates), 0)
+
+                Dictonary_for_Dataframe = {"Date": Missing_Dates, "ETH": Zero_Values}
+                self.Missing_Dates_Dataframe = panda.DataFrame(Dictonary_for_Dataframe)
+
+        def Merge_Dataframes(self):
+                pass
+
+
+        
