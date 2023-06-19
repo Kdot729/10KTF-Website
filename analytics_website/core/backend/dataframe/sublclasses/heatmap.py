@@ -17,7 +17,7 @@ class Heatmap(Dataframe1):
                 self.Check_for_Missing_Dates()
 
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
-                Weekday_Names = self.Truncate_Timestamp('%A')
+                Weekday_Names = self.Truncate_Timestamp('%a')
                 Month_Numbers = self.Truncate_Timestamp('%m')
                 Years = self.Truncate_Timestamp('%Y')
 
@@ -56,7 +56,7 @@ class Heatmap(Dataframe1):
                         Empty_List.append((panda.Timestamp(index)).strftime('%Y-%m-%d'))
 
                 for index in Empty_List:
-                        
+
                         Storing_Dictionary = {'Date': [index], "ETH": [0]}
                         New_Dataframe_to_Concat = panda.DataFrame(Storing_Dictionary)
                         self.Dataframe = panda.concat([self.Dataframe, New_Dataframe_to_Concat], ignore_index=True)
