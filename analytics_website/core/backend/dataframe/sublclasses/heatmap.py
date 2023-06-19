@@ -27,18 +27,14 @@ class Heatmap(Dataframe):
                 self.Dataframe.insert(5, "Month Year", Years_and_Months, True)
                 self.Dataframe.insert(6, "Weekday", Weekday_Names, True)
 
-
                 #Note Sort false will preserve the order which is acendening to the current date
-                self.Dataframe = self.Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"], sort=False).sum('ETH')
-
-                #Note Make the index as columns
+                self.Dataframe = self.Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"]).sum('ETH')
+                
                 self.Dataframe = self.Dataframe.reset_index()
 
-                self.Dataframe = self.Dataframe.sort_values(by=["Year", "Month Number", "Weekday Number"], ascending=True)
-
-                #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns to sort the dataframe, ascending
+                #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns for the "groupby" function
                 #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
                 self.Dataframe = self.Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
 
-
+                print(self.Dataframe)
                 return self.Dataframe
