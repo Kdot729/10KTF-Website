@@ -12,8 +12,6 @@ class Heatmap(Dataframe):
 
                 self.Sum_ETH_Amount_of_Date()
 
-                Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Years_and_Months  = [], [], [], [], []
-
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
                 Weekday_Names = self.Truncate_Timestamp('%A')
                 Month_Numbers = self.Truncate_Timestamp('%m')
