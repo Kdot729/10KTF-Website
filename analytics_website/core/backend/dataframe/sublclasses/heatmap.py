@@ -17,7 +17,7 @@ class Heatmap(Dataframe1):
                 self.Check_for_Missing_Dates()
 
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
-                Weekday_Names = self.Truncate_Timestamp('%a')
+                Weekday_Abbreviated_Names = self.Truncate_Timestamp('%a')
                 Month_Numbers = self.Truncate_Timestamp('%m')
                 Years = self.Truncate_Timestamp('%Y')
 
@@ -27,7 +27,7 @@ class Heatmap(Dataframe1):
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
                 self.Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
                 self.Dataframe.insert(5, "Month Year", Years_and_Months, True)
-                self.Dataframe.insert(6, "Weekday", Weekday_Names, True)
+                self.Dataframe.insert(6, "Weekday", Weekday_Abbreviated_Names, True)
 
                 #Note Sort false will preserve the order which is acendening to the current date
                 self.Dataframe = self.Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"]).sum('ETH')
