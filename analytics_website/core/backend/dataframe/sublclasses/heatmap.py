@@ -55,9 +55,11 @@ class Heatmap(Dataframe):
 
                 Dictonary_for_Dataframe = {"Date": Missing_Dates, "ETH": Zero_Values}
                 self.Missing_Dates_Dataframe = panda.DataFrame(Dictonary_for_Dataframe)
+                print(self.Missing_Dates_Dataframe)
 
         def Merge_Dataframes(self):
-                pass
+                self.Merged_Dataframe = panda.concat([self.Dataframe, self.Missing_Dates_Dataframe])
+                # print(self.Merged_Dataframe)
 
 
         
