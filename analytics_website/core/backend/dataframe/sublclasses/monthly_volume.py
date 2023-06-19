@@ -45,9 +45,13 @@ class Monthly_Volume(Dataframe):
                 #Note Make the "Month Year" a column
                 self.Dataframe = self.Dataframe.reset_index()
 
+                return self.Sort_Datframe_by_Acscending_Timestamp()
+        
+
+        def Sort_Datframe_by_Acscending_Timestamp(self):
                 #Note Convert "Month Year" column to "datetime"
                 #Questionable Not sure about format="mixed"
-                self.Dataframe["Month Year"] = panda.to_datetime(self.Dataframe["Month Year"],  format="mixed")
+                self.Dataframe["Month Year"] = panda.to_datetime(self.Dataframe["Month Year"], format="mixed")
 
                 #Note Sort the "Month Year" column by ascending year
                 self.Dataframe = self.Dataframe.sort_values(by='Month Year')
@@ -55,6 +59,5 @@ class Monthly_Volume(Dataframe):
                 #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
                 self.Dataframe["Month Year"] = self.Dataframe["Month Year"].dt.strftime('%b-%Y')
 
-                #Note Convert the rows to a list containing dictionaries of the rows
                 return self.Dataframe
         
