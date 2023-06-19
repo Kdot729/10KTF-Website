@@ -16,7 +16,7 @@ class Heatmap(Dataframe1):
 
                 self.Sum_ETH_Amount_of_Date()
 
-                print(self.Dataframe)
+
                 self.Check_for_Missing_Dates()
                 # self.Remove_Hours_Minutes_Seconds()
                 # self.Merge_Dataframes()
@@ -45,6 +45,7 @@ class Heatmap(Dataframe1):
                 #Note Dropping "Year", "Month Number", "Weekday Number" because we only need those columns for the "groupby" function
                 #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
                 self.Dataframe = self.Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
+
 
                 return self.Dataframe
         
@@ -77,7 +78,7 @@ class Heatmap(Dataframe1):
                         self.Dataframe = panda.concat([self.Dataframe, panda.DataFrame({'Date': [index], "ETH": [0]})], ignore_index=True)
                         # self.Dataframe = self.Dataframe.concat(panda.DataFrame({'Date': index, "ETH": 0}), ignore_index=True)
 
-                print(self.Dataframe)
+                # print(self.Dataframe)
 
                 
 
