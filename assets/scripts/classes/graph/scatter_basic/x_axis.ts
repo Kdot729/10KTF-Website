@@ -27,7 +27,7 @@ export class X_Axis_of_Basic_Scatter extends X_Axis
     Extra_Functions_to_Modify_Axis(): void
     {
         //Important Without the "any" assertion, there's an error message. Not sure what to do, yet. So just leave it there
-        this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%y')));
+        this["svg"].call(<any>this["Generated_Axis"].tickFormat(d3.timeFormat('%b-%Y')));
 
     }
 }
