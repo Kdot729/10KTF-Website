@@ -5,13 +5,13 @@ class Monthly_Volume(Dataframe):
 
         def __init__(self, Dataframe_for_Graph): 
                 super().__init__(Dataframe_for_Graph)
-                self.Name_of_Sum_Column = "ETH"
+
 
         def Modify_Dataframe(self):
                 
                 self.Truncate_Date_to_Year_Month_Day_in_Dataframe()
 
-                self.Sum_Column()
+                self.Sum_ETH_Amount_of_Date()
 
                 Weekday_Names = self.Truncate_Timestamp('%A')
                 Years_and_Months = self.Combine_Multiple_Parts_of_Timestamp()

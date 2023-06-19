@@ -59,9 +59,9 @@ class Dataframe(ABC):
 
         self.Dataframe["Date"] = Shorten_Date
 
-    def Sum_Column(self):
+    def Sum_ETH_Amount_of_Date(self):
                 
-        self.Dataframe = self.Dataframe.groupby("Date").sum(self.Name_of_Sum_Column)
+        self.Dataframe = self.Dataframe.groupby("Date").sum("ETH")
 
         #Note Make "Date" a column
         self.Dataframe = self.Dataframe.reset_index(level=0)
