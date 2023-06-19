@@ -1,8 +1,8 @@
 import datetime
 import pandas as panda
-from ..superclass import Dataframe
+from ..superclass import Dataframe as Dataframe1
 import numpy as numpy
-class Heatmap(Dataframe):
+class Heatmap(Dataframe1):
 
         def __init__(self, Dataframe_for_Graph): 
                 super().__init__(Dataframe_for_Graph)
@@ -10,14 +10,20 @@ class Heatmap(Dataframe):
 
         def Modify_Dataframe(self):
 
-
+                
                 self.Truncate_Date_to_Year_Month_Day_in_Dataframe()
 
+
                 self.Sum_ETH_Amount_of_Date()
-                self.Check_for_Missing_Dates()
-                self.Merge_Dataframes()
 
                 print(self.Dataframe)
+                self.Check_for_Missing_Dates()
+                # self.Remove_Hours_Minutes_Seconds()
+                # self.Merge_Dataframes()
+
+                # self.Dataframe['Date']= panda.to_datetime(self.Dataframe['Date'])
+
+
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
                 Weekday_Names = self.Truncate_Timestamp('%A')
                 Month_Numbers = self.Truncate_Timestamp('%m')
@@ -43,36 +49,53 @@ class Heatmap(Dataframe):
                 return self.Dataframe
         
         def Check_for_Missing_Dates(self):
-                # print(self.Dataframe)
 
                 Minimum_Date = self.Dataframe["Date"].min()
                 Maximum_Date = self.Dataframe["Date"].max()
 
 
-                All_Dates = panda.date_range(Minimum_Date, Maximum_Date, freq="D")
+                All_Dates = panda.date_range(Minimum_Date, Maximum_Date, freq="D", normalize=True)
                 Missing_Dates = All_Dates.difference(self.Dataframe["Date"])
+                Missing_Dates = Missing_Dates.tolist()
+                # print(Missing_Dates)
+                # print(type(Missing_Dates))
 
-                Zero_Values = numpy.full(len(Missing_Dates), 0)
+                Empty_List = []
+                for index in Missing_Dates:
+                        Empty_List.append((panda.Timestamp(index)).strftime('%Y-%m-%d'))
+
+                # Zero_Values = numpy.full(len(Missing_Dates), 0)
 
 
-                Dictonary_for_Dataframe = {"Date": Missing_Dates, "ETH": Zero_Values}
+
+                # Dictonary_for_Dataframe = {"Date": Empty_List, "ETH": Zero_Values}
 
 
-                self.Missing_Dates_Dataframe = panda.DataFrame(Dictonary_for_Dataframe)
-                self.Remove_Hours_Minutes_Seconds()
+                # Missing_Dates_Dataframe = panda.DataFrame(Dictonary_for_Dataframe)
+                # print(Missing_Dates_Dataframe)
+                for index in Empty_List:
+                        self.Dataframe = panda.concat([self.Dataframe, panda.DataFrame({'Date': [index], "ETH": [0]})], ignore_index=True)
+                        # self.Dataframe = self.Dataframe.concat(panda.DataFrame({'Date': index, "ETH": 0}), ignore_index=True)
 
+                print(self.Dataframe)
 
-                # self.Merge_Dataframes()
+                
+
 
 
         def Merge_Dataframes(self):
                 self.Dataframe = panda.concat([self.Dataframe, self.Missing_Dates_Dataframe], axis=0, join='outer')
+                # self.Dataframe["Date"] = panda.to_datetime(self.Dataframe["Date"])
+                # self.Dataframe["Date"] = self.Dataframe["Date"].dt.strftime('%Y-%m-%d')
+                print(self.Dataframe)
 
 
         def Remove_Hours_Minutes_Seconds(self):
                 self.Missing_Dates_Dataframe["Date"] = panda.to_datetime(self.Missing_Dates_Dataframe["Date"])
                 self.Missing_Dates_Dataframe["Date"] = self.Missing_Dates_Dataframe["Date"].dt.strftime('%Y-%m-%d')
-                # print(self.Missing_Dates_Dataframe)
+
+                # self.Missing_Dates_Dataframe["Date"] = self.Missing_Dates_Dataframe["Date"].dt.strftime('%Y-%m-%d')
+
 
 
 
