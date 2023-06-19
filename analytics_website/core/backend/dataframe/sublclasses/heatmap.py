@@ -36,5 +36,4 @@ class Heatmap(Dataframe):
                 #Note "Year", "Month Number", "Weekday Number" won't be relevant to the heatmap
                 self.Dataframe = self.Dataframe.drop(["Year", "Month Number", "Weekday Number"], axis="columns")
 
-                print(self.Dataframe)
                 return self.Dataframe
