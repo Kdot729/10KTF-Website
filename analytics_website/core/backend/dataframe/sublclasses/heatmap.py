@@ -14,22 +14,12 @@ class Heatmap(Dataframe):
 
                 Weekday_Numbers, Weekday_Names, Month_Numbers, Years, Years_and_Months  = [], [], [], [], []
 
-                for i in range(0, len(self.Dataframe)):
-                        Split_Date = self.Dataframe["Date"][i][:10]
+                Weekday_Numbers = self.Truncate_Timestamp('%w')
+                Weekday_Names = self.Truncate_Timestamp('%A')
+                Month_Numbers = self.Truncate_Timestamp('%m')
+                Years = self.Truncate_Timestamp('%Y')
 
-                        Weekday_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%w')
-                        
-                        Name_of_Weekday = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%A')
-
-                        Month_as_Number = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%m')
-
-                        Year_as_4_Digits = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime('%Y')
-
-                        Weekday_Numbers.append(Weekday_as_Number)
-                        Month_Numbers.append(Month_as_Number)
-                        Years.append(Year_as_4_Digits)
-                        Years_and_Months.append(f"{Month_as_Number}-{Year_as_4_Digits}" )
-                        Weekday_Names.append(Name_of_Weekday)
+                Years_and_Months = self.Combine_Multiple_Parts_of_Timestamp()
 
                 self.Dataframe.insert(2, "Year", Years, True)
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
