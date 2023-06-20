@@ -18,7 +18,7 @@ class Dataframe(ABC):
 
         #Note import statement needs to be inside this function to avoid circular imports
         from .sublclasses.heatmap import Heatmap
-        from .sublclasses.transaction_bar import Transactions_Bar
+        from .sublclasses.transactions_bar import Transactions_Bar
         from .sublclasses.monthly_volume import Monthly_Volume
         from .sublclasses.basic_scatter import Basic_Scatter
 
