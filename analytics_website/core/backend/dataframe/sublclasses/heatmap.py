@@ -16,18 +16,18 @@ class Heatmap(Dataframe1):
                 self.Sum_ETH_Amount_of_Date()
                 self.Add_Missing_Dates_to_Dataframe_with_Zero_as_ETH_Value()
 
-                Weekday_Numbers = self.Truncate_Timestamp('%w')
-                Weekday_Abbreviated_Names = self.Truncate_Timestamp('%a')
-                Month_Numbers = self.Truncate_Timestamp('%m')
+                The_Number_of_the_Weekdays = self.Truncate_Timestamp('%w')
+                Abbreviated_Name_of_Weekdays = self.Truncate_Timestamp('%a')
+                The_Number_of_the_Months = self.Truncate_Timestamp('%m')
                 Years = self.Truncate_Timestamp('%Y')
 
-                Years_and_Abbreviated_Name_of_Month = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
+                Years_and_Abbreviated_Name_of_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
                 self.Dataframe.insert(2, "Year", Years, True)
-                self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
-                self.Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
-                self.Dataframe.insert(5, "Month Year", Years_and_Abbreviated_Name_of_Month, True)
-                self.Dataframe.insert(6, "Weekday", Weekday_Abbreviated_Names, True)
+                self.Dataframe.insert(3, "Month Number", The_Number_of_the_Months, True)
+                self.Dataframe.insert(4, "Weekday Number", The_Number_of_the_Weekdays, True)
+                self.Dataframe.insert(5, "Month Year", Years_and_Abbreviated_Name_of_Months, True)
+                self.Dataframe.insert(6, "Weekday", Abbreviated_Name_of_Weekdays, True)
 
                 #Note Sort false will preserve the order which is acendening to the current date
                 self.Dataframe = self.Dataframe.groupby(["Year", "Month Number", "Weekday Number", "Month Year", "Weekday"]).sum('ETH')
