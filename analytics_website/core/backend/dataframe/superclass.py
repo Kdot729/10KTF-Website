@@ -95,6 +95,20 @@ class Dataframe(ABC):
             
         Timestamp_Dataframe["Month Year"] = Timestamp_Dataframe["Month"] + "-" + Timestamp_Dataframe["Year"]
         return Timestamp_Dataframe["Month Year"].tolist()
+    
+    def Sort_Dataframe_by_Acscending_Month_Year(self):
+        try:
+                #Note Convert "Month Year" column to "datetime"
+                #Questionable Not sure about format="mixed"
+                self.Dataframe["Month Year"] = panda.to_datetime(self.Dataframe["Month Year"], format="mixed")
+
+                #Note Sort the "Month Year" column by ascending year
+                self.Dataframe = self.Dataframe.sort_values(by='Month Year')
+
+                #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+                self.Dataframe["Month Year"] = self.Dataframe["Month Year"].dt.strftime('%b-%Y')
+        except:
+                print("Column 'Month Year' doesn't exist in Dataframe")
 
     
 
