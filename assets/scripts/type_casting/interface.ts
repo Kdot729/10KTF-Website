@@ -28,6 +28,7 @@ export interface Data_Format_of_Monthly_Volume
 export interface Data_Format_of_Transactions_Bar
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
     "Address": string;
     "Sold": number;
     "Bought": number;
