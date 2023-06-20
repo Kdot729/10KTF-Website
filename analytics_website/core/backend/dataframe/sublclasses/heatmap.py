@@ -21,12 +21,12 @@ class Heatmap(Dataframe1):
                 Month_Numbers = self.Truncate_Timestamp('%m')
                 Years = self.Truncate_Timestamp('%Y')
 
-                Years_and_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
+                Years_and_Abbreviated_Name_of_Month = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
                 self.Dataframe.insert(2, "Year", Years, True)
                 self.Dataframe.insert(3, "Month Number", Month_Numbers, True)
                 self.Dataframe.insert(4, "Weekday Number", Weekday_Numbers, True)
-                self.Dataframe.insert(5, "Month Year", Years_and_Months, True)
+                self.Dataframe.insert(5, "Month Year", Years_and_Abbreviated_Name_of_Month, True)
                 self.Dataframe.insert(6, "Weekday", Weekday_Abbreviated_Names, True)
 
                 #Note Sort false will preserve the order which is acendening to the current date

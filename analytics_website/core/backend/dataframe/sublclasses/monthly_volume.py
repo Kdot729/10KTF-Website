@@ -13,11 +13,11 @@ class Monthly_Volume(Dataframe):
 
                 self.Sum_ETH_Amount_of_Date()
 
-                Weekday_Names = self.Truncate_Timestamp('%A')
-                Years_and_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
+                Full_Names_of_Weekday = self.Truncate_Timestamp('%A')
+                Years_and_Abbreviated_Name_of_Month = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
-                self.Dataframe.insert(2, "Day", Weekday_Names, True)
-                self.Dataframe.insert(3, "Month Year", Years_and_Months, True)
+                self.Dataframe.insert(2, "Day", Full_Names_of_Weekday, True)
+                self.Dataframe.insert(3, "Month Year", Years_and_Abbreviated_Name_of_Month, True)
 
                 #Note Sort false will preserve the order which is acendening to the current date
                 self.Dataframe = self.Dataframe.groupby(["Day", "Month Year"], sort=False).sum('ETH')
