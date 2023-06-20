@@ -92,12 +92,12 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                     .data(Arrow_Function_for_Data)
                     .enter()
 
-        let Append_Rectangles = Rectangle_Selection
-                                .append("rect")
-                                .attr("x", Arrow_Function_for_X_Coordinates)
-                                .attr("y", Arrow_Function_for_Y_Coordinates)
-                                .attr("height", Arrow_Function_for_Height)
-                                .attr("width", X_Axis_Generator.bandwidth())
+        Rectangle_Selection
+            .append("rect")
+            .attr("x", Arrow_Function_for_X_Coordinates)
+            .attr("y", Arrow_Function_for_Y_Coordinates)
+            .attr("height", Arrow_Function_for_Height)
+            .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }

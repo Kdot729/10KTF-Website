@@ -68,19 +68,20 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
                                         }   
 
 
-        //Note Create Bar
-        let Group_Element = svg.append("g")
+        let Group_Selection = svg.append("g")
                                 .selectAll("g")
                                 // Enter in the stack data = loop key per key = group per group
                                 .data(Stacked_Data)
-                                .enter()
-                                .append("g")
 
-                                //Questionable Confused on what "color" is and how the "attr" "fill" works
-                                //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
-                                .attr("fill", Arrow_Function_for_Fill)
+        let Append_Group = Group_Selection
+                            .enter()
+                            .append("g")
 
-        let Rectangle_Selection = Group_Element
+                            //Questionable Confused on what "color" is and how the "attr" "fill" works
+                            //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
+                            .attr("fill", Arrow_Function_for_Fill)
+
+        let Rectangle_Selection = Append_Group
                                     .selectAll("rect")
                                     // enter a second time = loop subgroup per subgroup to add all rectangles
                                     .data(Arrow_Function_for_Data)
