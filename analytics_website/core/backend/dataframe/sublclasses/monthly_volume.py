@@ -35,11 +35,11 @@ class Monthly_Volume(Dataframe):
                                                         fill_value=0)
                 
                 #Note Sum the ETH for every month
-                Total_Month_Sum = self.Dataframe.sum(axis=1)
+                Total_Sum_of_Months = self.Dataframe.sum(axis="columns")
 
                 #Note Insert the Sum of ETH for every month into the Dataframe  
                 #! Error when happening when loading "thimble" data because it's missing weekdays. The the index 7 will be out of bounds
-                self.Dataframe.insert(7, "Total Month Sum", Total_Month_Sum, True)
+                self.Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Months, True)
 
 
                 #Note Make the "Month Year" a column
