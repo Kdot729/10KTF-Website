@@ -32,10 +32,17 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
 
-        let Arrow_Function_for_Heatmap_Data = (data: any) => {
-                                                        // console.log(`${data["Month Year"]}: ${data["Weekday"]}`)
-                                                        return `${data["Month Year"]}: ${data["Weekday"]}`
+        let Arrow_Function_for_Heatmap_Data = (data: any) => 
+                                                    {
+                                                        return `${data["Month Year"]}: ${data["Weekday"]}`                         
                                                     }
+
+        let Arrow_Function_for_X_Coordinates = (data: any) => {return X_Axis_Generator(data["Month Year"])}
+
+        let Arrow_Function_for_Y_Coordinates = (data: any) => { return Y_Axis_Generator(data["Weekday"])}
+
+        let Arrow_Function_for_Fill = (data: any) => { return Color_Palette(data["ETH"] as any)} 
+
         let Group_Element = svg.append("g")
             .selectAll("g")
             .data(data, Arrow_Function_for_Heatmap_Data)
@@ -43,10 +50,10 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         Group_Element
             .append("rect")
-            .attr("x", (data: any) => {return X_Axis_Generator(data["Month Year"])})
-            .attr("y", (data: any) => { return Y_Axis_Generator(data["Weekday"])})
+            .attr("x", Arrow_Function_for_X_Coordinates)
+            .attr("y", Arrow_Function_for_Y_Coordinates)
             .attr("width", X_Axis_Generator.bandwidth())
             .attr("height", Y_Axis_Generator.bandwidth())
-            .style("fill", (data: any) => { return Color_Palette(data["ETH"] as any)} )
+            .style("fill", Arrow_Function_for_Fill)
     }
 }
