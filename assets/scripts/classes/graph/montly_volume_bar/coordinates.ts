@@ -1,5 +1,5 @@
 import {Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
-import * as type_casting from "../../../type_casting/type"
+import {Hex_Color} from "../../../type_casting/type"
 import {X_Axis_of_Monthly_Volume_Bar} from "./x_axis"
 import {Y_Axis_of_Monthly_Volume_Bar} from "./y_axis"
 import {Page_Container} from "../../page_container"
@@ -33,9 +33,9 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
         
         //Note Color is dictionary that holds an array
         //Note The keys for "color" are "1, 2, 3, 4, key ,index"
-        let Arrow_Function_for_Fill = (color: Record<string, string>): type_casting.Hex_Color => 
+        let Arrow_Function_for_Fill = (color: Record<string, string>): Hex_Color => 
                                         { 
-                                            return Color_Palette(color["key"]) as type_casting.Hex_Color; 
+                                            return Color_Palette(color["key"]) as Hex_Color; 
                                         }
 
         let Arrow_Function_for_Data = (row: Record<string, string>[]): Record<string, string>[] => 
