@@ -32,17 +32,25 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
 
-        let Arrow_Function_for_Heatmap_Data = (data: Data_Format_of_Heatmap) => 
+        let Arrow_Function_for_Heatmap_Data = (data: Data_Format_of_Heatmap):string => 
                                                     {
-                                                        console.table(data)
                                                         return `${data["Month Year"]}: ${data["Weekday"]}`                         
                                                     }
 
-        let Arrow_Function_for_X_Coordinates = (data: any):number => {return X_Axis_Generator(data["Month Year"])}
+        let Arrow_Function_for_X_Coordinates = (data: Data_Format_of_Heatmap):number => 
+                                                    {
+                                                        return X_Axis_Generator(data["Month Year"])
+                                                    }
 
-        let Arrow_Function_for_Y_Coordinates = (data: any):number  => { return Y_Axis_Generator(data["Weekday"])}
+        let Arrow_Function_for_Y_Coordinates = (data: Data_Format_of_Heatmap):number  => 
+                                                    {
+                                                        return Y_Axis_Generator(data["Weekday"])
+                                                    }
 
-        let Arrow_Function_for_Fill = (data: any): Hex_Color => { return Color_Palette(data["ETH"] as any)} 
+        let Arrow_Function_for_Fill = (data: Data_Format_of_Heatmap): Hex_Color => 
+                                                    {
+                                                        return Color_Palette(data["ETH"])
+                                                    } 
 
         let Group_Element = svg.append("g")
             .selectAll("g")
