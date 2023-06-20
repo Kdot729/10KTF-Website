@@ -75,16 +75,14 @@ class Dataframe(ABC):
     
     def Truncate_Timestamp(self, Strftime_Parameter):
         # print(type(Strftime_Parameter))
-        Storing_Timestamps = []
+        Timestamps = []
         
         for index in range(0, len(self.Dataframe)):
-            Split_Date = self.Dataframe["Date"][index][:10]
-            
+            Date_Truncated = self.Dataframe["Date"][index][:10]
+            Truncated_Timestamp = datetime.datetime.strptime(Date_Truncated, '%Y-%m-%d').strftime(Strftime_Parameter)
+            Timestamps.append(Truncated_Timestamp)
 
-            Truncated_Timestamp = datetime.datetime.strptime(Split_Date, '%Y-%m-%d').strftime(Strftime_Parameter)
-            Storing_Timestamps.append(Truncated_Timestamp)
-
-        return Storing_Timestamps
+        return Timestamps
     
     def Truncate_Timestamp_for_Abbreviated_Month_and_Year(self):
             
