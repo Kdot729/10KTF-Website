@@ -1,4 +1,4 @@
-import * as type_casting from"../../type_casting/type"
+import {Y_Axis_is_String_or_Number} from "../../type_casting/type"
 import * as d3 from 'd3';
 import * as $ from "jquery";
 
@@ -25,7 +25,7 @@ export abstract class Graph_Data
 
         return this["Data"]
                 .map(
-                    (Data: type_casting.Y_Axis_is_String_or_Number): Return_Type => 
+                    (Data: Y_Axis_is_String_or_Number): Return_Type => 
                     {
                         return Data[Index_for_Dictionary] as Return_Type
                     })
