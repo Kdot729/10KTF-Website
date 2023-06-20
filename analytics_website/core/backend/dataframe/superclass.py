@@ -89,8 +89,8 @@ class Dataframe(ABC):
         Abbreviated_Name_of_Months = self.Truncate_Timestamp('%b')
         Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
-        Zip_Timestamp = list(zip(Abbreviated_Name_of_Months, Year_as_4_Digits))
-        Timestamp_Dataframe = panda.DataFrame(Zip_Timestamp,
+        Zip_Timestamps = list(zip(Abbreviated_Name_of_Months, Year_as_4_Digits))
+        Timestamp_Dataframe = panda.DataFrame(Zip_Timestamps,
                                                     columns =["Month", "Year"])
             
         Timestamp_Dataframe["Month Year"] = Timestamp_Dataframe["Month"] + "-" + Timestamp_Dataframe["Year"]
