@@ -1,4 +1,4 @@
-import {Y_Axis_is_String_or_Number} from "../../type_casting/type"
+import {Y_Axis_is_String_or_Number, Data_Type} from "../../type_casting/type"
 import * as d3 from 'd3';
 import * as $ from "jquery";
 
@@ -45,7 +45,7 @@ export abstract class Graph_Data
         }
     }
 
-    public static get Get_Data_from_Script_Tag(): any
+    public static get Get_Data_from_Script_Tag(): Data_Type
     {
 
     //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
