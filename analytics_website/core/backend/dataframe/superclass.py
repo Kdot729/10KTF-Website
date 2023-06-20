@@ -55,13 +55,13 @@ class Dataframe(ABC):
 
 
     def Truncate_Date_to_Year_Month_Day_in_Dataframe(self):
-        Shorten_Date = []
+        Year_Month_Day_Dates = []
         for i in range(0, len(self.Dataframe)):
 
                 #Note Indexing the timestamp to get only the year-month-day
-                Shorten_Date.append(self.Dataframe["Date"].iloc[i][:10])
+                Year_Month_Day_Dates.append(self.Dataframe["Date"].iloc[i][:10])
 
-        self.Dataframe["Date"] = Shorten_Date
+        self.Dataframe["Date"] = Year_Month_Day_Dates
 
     def Sum_ETH_Amount_of_Date(self):
                 
@@ -74,7 +74,6 @@ class Dataframe(ABC):
         return self.Get_Data
     
     def Truncate_Timestamp(self, Strftime_Parameter):
-        # print(type(Strftime_Parameter))
         Timestamps = []
         
         for index in range(0, len(self.Dataframe)):
