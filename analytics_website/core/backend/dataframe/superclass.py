@@ -88,10 +88,10 @@ class Dataframe(ABC):
     
     def Truncate_Timestamp_for_Abbreviated_Month_and_Year(self):
             
-        Abbreviated_Name_of_Month = self.Truncate_Timestamp('%b')
+        Abbreviated_Name_of_Months = self.Truncate_Timestamp('%b')
         Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
-        Zip_Timestamp = list(zip(Abbreviated_Name_of_Month, Year_as_4_Digits))
+        Zip_Timestamp = list(zip(Abbreviated_Name_of_Months, Year_as_4_Digits))
         Timestamp_Dataframe = panda.DataFrame(Zip_Timestamp,
                                                     columns =["Month", "Year"])
             

@@ -19,11 +19,11 @@ class Heatmap(Dataframe1):
                 The_Number_of_the_Weekdays = self.Truncate_Timestamp('%w')
                 Abbreviated_Name_of_Weekdays = self.Truncate_Timestamp('%a')
                 The_Number_of_the_Months = self.Truncate_Timestamp('%m')
-                Years = self.Truncate_Timestamp('%Y')
+                Year_as_4_Digits = self.Truncate_Timestamp('%Y')
 
                 Years_and_Abbreviated_Name_of_Months = self.Truncate_Timestamp_for_Abbreviated_Month_and_Year()
 
-                self.Dataframe.insert(2, "Year", Years, True)
+                self.Dataframe.insert(2, "Year", Year_as_4_Digits, True)
                 self.Dataframe.insert(3, "Month Number", The_Number_of_the_Months, True)
                 self.Dataframe.insert(4, "Weekday Number", The_Number_of_the_Weekdays, True)
                 self.Dataframe.insert(5, "Month Year", Years_and_Abbreviated_Name_of_Months, True)
