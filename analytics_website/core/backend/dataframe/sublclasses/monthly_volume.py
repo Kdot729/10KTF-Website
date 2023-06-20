@@ -45,19 +45,22 @@ class Monthly_Volume(Dataframe):
                 #Note Make the "Month Year" a column
                 self.Dataframe = self.Dataframe.reset_index()
 
-                return self.Sort_Dataframe_by_Acscending_Month_Year()
+                self.Sort_Dataframe_by_Acscending_Month_Year()
+                
+                return self.Dataframe
         
 
         def Sort_Dataframe_by_Acscending_Month_Year(self):
-                #Note Convert "Month Year" column to "datetime"
-                #Questionable Not sure about format="mixed"
-                self.Dataframe["Month Year"] = panda.to_datetime(self.Dataframe["Month Year"], format="mixed")
+                try:
+                        #Note Convert "Month Year" column to "datetime"
+                        #Questionable Not sure about format="mixed"
+                        self.Dataframe["Month Year"] = panda.to_datetime(self.Dataframe["Month Year"], format="mixed")
 
-                #Note Sort the "Month Year" column by ascending year
-                self.Dataframe = self.Dataframe.sort_values(by='Month Year')
+                        #Note Sort the "Month Year" column by ascending year
+                        self.Dataframe = self.Dataframe.sort_values(by='Month Year')
 
-                #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-                self.Dataframe["Month Year"] = self.Dataframe["Month Year"].dt.strftime('%b-%Y')
-
-                return self.Dataframe
+                        #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+                        self.Dataframe["Month Year"] = self.Dataframe["Month Year"].dt.strftime('%b-%Y')
+                except:
+                        print("Column 'Month Year' doesn't exist in Dataframe")
         
