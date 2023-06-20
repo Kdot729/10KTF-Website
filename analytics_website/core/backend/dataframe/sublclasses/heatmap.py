@@ -46,19 +46,18 @@ class Heatmap(Dataframe1):
                 Minimum_Date = self.Dataframe["Date"].min()
                 Maximum_Date = self.Dataframe["Date"].max()
 
-                All_Dates = panda.date_range(Minimum_Date, Maximum_Date, freq="D", normalize=True)
-                Missing_Dates = All_Dates.difference(self.Dataframe["Date"])
-                Missing_Dates = Missing_Dates.tolist()
+                Dates_Inbetween_Min_and_Max = panda.date_range(Minimum_Date, Maximum_Date, freq="D", normalize=True)
+                Dates_That_Are_Missing = Dates_Inbetween_Min_and_Max.difference(self.Dataframe["Date"])
+                Dates_That_Are_Missing = Dates_That_Are_Missing.tolist()
 
-                Empty_List = []
-                for index in Missing_Dates:
-                        Empty_List.append((panda.Timestamp(index)).strftime('%Y-%m-%d'))
+                Dates_Formatted_to_Year_Month_Day = []
+                for index in Dates_That_Are_Missing:
+                        Dates_Formatted_to_Year_Month_Day.append((panda.Timestamp(index)).strftime('%Y-%m-%d'))
 
-                for index in Empty_List:
-
-                        Storing_Dictionary = {'Date': [index], "ETH": [0]}
-                        New_Dataframe_to_Concat = panda.DataFrame(Storing_Dictionary)
-                        self.Dataframe = panda.concat([self.Dataframe, New_Dataframe_to_Concat], ignore_index=True)
+                for index in Dates_Formatted_to_Year_Month_Day:
+                        Dictionary_to_Be_Appened_to_Dataframe = {'Date': [index], "ETH": [0]}
+                        Dataframe_to_Be_Concatted = panda.DataFrame(Dictionary_to_Be_Appened_to_Dataframe)
+                        self.Dataframe = panda.concat([self.Dataframe, Dataframe_to_Be_Concatted], ignore_index=True)
 
 
 
