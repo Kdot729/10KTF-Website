@@ -14,7 +14,7 @@ class Heatmap(Dataframe1):
                 self.Truncate_Date_to_Year_Month_Day_in_Dataframe()
 
                 self.Sum_ETH_Amount_of_Date()
-                self.Check_for_Missing_Dates()
+                self.Add_Missing_Dates_to_Dataframe()
 
                 Weekday_Numbers = self.Truncate_Timestamp('%w')
                 Weekday_Abbreviated_Names = self.Truncate_Timestamp('%a')
@@ -41,7 +41,7 @@ class Heatmap(Dataframe1):
 
                 return self.Dataframe
         
-        def Check_for_Missing_Dates(self):
+        def Add_Missing_Dates_to_Dataframe(self):
 
                 Minimum_Date = self.Dataframe["Date"].min()
                 Maximum_Date = self.Dataframe["Date"].max()
