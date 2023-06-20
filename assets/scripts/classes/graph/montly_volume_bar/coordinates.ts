@@ -78,7 +78,6 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
                             .append("g")
 
                             //Questionable Confused on what "color" is and how the "attr" "fill" works
-                            //TODO Need to understand what "color" is put all arrow functions into variables to make it more readable
                             .attr("fill", Arrow_Function_for_Fill)
 
         let Rectangle_Selection = Append_Group
