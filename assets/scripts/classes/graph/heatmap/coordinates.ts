@@ -1,5 +1,5 @@
-import {Data_Format_of_Monthly_Volume} from "../../../type_casting/interface"
-import * as type_casting from "../../../type_casting/type"
+import {Data_Format_of_Heatmap} from "../../../type_casting/interface"
+import {Hex_Color} from "../../../type_casting/type"
 import {X_Axis_of_Heatmap} from "./x_axis"
 import {Y_Axis_of_Heatmap} from "./y_axis"
 import {Page_Container} from "../../page_container"
@@ -32,16 +32,17 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
 
-        let Arrow_Function_for_Heatmap_Data = (data: any) => 
+        let Arrow_Function_for_Heatmap_Data = (data: Data_Format_of_Heatmap) => 
                                                     {
+                                                        console.table(data)
                                                         return `${data["Month Year"]}: ${data["Weekday"]}`                         
                                                     }
 
-        let Arrow_Function_for_X_Coordinates = (data: any) => {return X_Axis_Generator(data["Month Year"])}
+        let Arrow_Function_for_X_Coordinates = (data: any):number => {return X_Axis_Generator(data["Month Year"])}
 
-        let Arrow_Function_for_Y_Coordinates = (data: any) => { return Y_Axis_Generator(data["Weekday"])}
+        let Arrow_Function_for_Y_Coordinates = (data: any):number  => { return Y_Axis_Generator(data["Weekday"])}
 
-        let Arrow_Function_for_Fill = (data: any) => { return Color_Palette(data["ETH"] as any)} 
+        let Arrow_Function_for_Fill = (data: any): Hex_Color => { return Color_Palette(data["ETH"] as any)} 
 
         let Group_Element = svg.append("g")
             .selectAll("g")
