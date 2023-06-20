@@ -1,6 +1,7 @@
 import {Color_Legend} from "../../superclass/color_legend"
 import * as d3 from 'd3';
 import {Graph_Data_of_Transactions_Bar} from "./graph_data"
+import {Data_Format_of_Transactions_Bar} from "../../../type_casting/interface"
 
 export class Color_Legend_of_Transactions_Bar extends Color_Legend
 {
@@ -26,7 +27,7 @@ export class Color_Legend_of_Transactions_Bar extends Color_Legend
     //Important Confused  what the return type is. So, using
     Stack_Data(): void
     {
-        let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag;
+        let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag as any;
 
         this["Stacked_Data"] = d3.stack()
                     .keys(this["Color_Palette"].domain())
