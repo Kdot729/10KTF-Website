@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Data_of_Transactions_Bar} from "./graph_data"
+import {Graph_Data_of_Transactions_Bar} from "./graph_data"
 import {Y_Axis} from "../../subclasses/y_axis"
 
 export class Y_Axis_of_Transactions_Bar extends Y_Axis
@@ -12,7 +12,7 @@ export class Y_Axis_of_Transactions_Bar extends Y_Axis
         
         super();
 
-        let Data_Object = new Data_of_Transactions_Bar();
+        let Data_Object = new Graph_Data_of_Transactions_Bar();
         this["Maximum_Value"] = Data_Object.Get_Maximum_Value;
 
         this.Generate_Values_for_Axis();

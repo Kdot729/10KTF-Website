@@ -2,6 +2,7 @@ import * as d3 from 'd3';
 import {X_Axis} from "../../subclasses/x_axis"
 import {Graph_Data_of_Transactions_Bar} from "../transactions_bar/graph_data"
 import {Y_Axis_of_Transactions_Bar} from "./y_axis"
+import {Data_Format_of_Transactions_Bar} from "../../../type_casting/interface"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis
 {
@@ -76,12 +77,8 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
                                                 return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
                                             }
     
-        console.log(this["svg"].selectAll(".text"))
         this["svg"].selectAll(".text")
-                    .data(data, (data: any) => 
-                    {
-                        console.log(data)
-                    })
+                    .data(data)
                     .enter()  
                     .append("text")
                     .attr("class", Arrow_Function_for_Class_Name)

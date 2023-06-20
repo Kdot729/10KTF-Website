@@ -45,7 +45,7 @@ export abstract class Graph_Data
         }
     }
 
-    public static get Get_Data_from_Script_Tag(): Data_Type
+    public static get Get_Data_from_Script_Tag(): any
     {
 
     //Note "JSON.parse" will convert it to an array. Each array index will hold a dictionary
