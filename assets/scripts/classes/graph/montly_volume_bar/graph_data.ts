@@ -1,6 +1,6 @@
 import {Graph_Data} from "../../superclass/graph_data"
 
-export class Data_of_Monthly_Volume extends Graph_Data
+export class Graph_Data_of_Monthly_Volume extends Graph_Data
 {
     constructor()
     {
