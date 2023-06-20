@@ -1,8 +1,6 @@
 import * as d3 from 'd3';
-import {Data_of_Transactions_Bar} from "./graph_data"
 import {X_Axis} from "../../subclasses/x_axis"
-import {Graph_Data_of_Basic_Scatter} from '../scatter_basic/graph_data';
-
+import {Graph_Data_of_Transactions_Bar} from "../transactions_bar/graph_data"
 import {Y_Axis_of_Transactions_Bar} from "./y_axis"
 
 export class X_Axis_of_Transactions_Bar extends X_Axis
@@ -14,7 +12,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
     {
         super();
 
-        let Data_Object = new Data_of_Transactions_Bar();
+        let Data_Object = new Graph_Data_of_Transactions_Bar();
         this["X_Values"] = Data_Object.Get_Stored_X_Values;
 
         this.Generate_Values_for_Axis();
@@ -48,7 +46,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
-        let data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag
+        let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag
 
         let Arrow_Function_for_Class_Name = (data: any) => 
                                                 {
@@ -80,7 +78,10 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
     
         console.log(this["svg"].selectAll(".text"))
         this["svg"].selectAll(".text")
-                    .data(data)
+                    .data(data, (data: any) => 
+                    {
+                        console.log(data)
+                    })
                     .enter()  
                     .append("text")
                     .attr("class", Arrow_Function_for_Class_Name)
