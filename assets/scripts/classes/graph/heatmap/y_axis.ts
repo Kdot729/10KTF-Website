@@ -28,7 +28,6 @@ export class Y_Axis_of_Heatmap extends Y_Axis
                     //Note Round the number to the nearest hundred
                     .domain(this["Stored_Y_Values"])
                     .range([this["Graph_Container"]["Height"], 0]);
-        console.log( this["Axis_Generator"].domain())
     }
 
     

@@ -29,12 +29,10 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let Color_Palette = Color_Object.Get_Color_Palette as d3.ScaleLinear<number, number, never>;
 
-
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag as unknown as Data_Format_of_Heatmap[]
 
         let Arrow_Function_for_Heatmap_Data = (data: Data_Format_of_Heatmap):string => 
                                                     {
-                                                        console.log(data)
                                                         return `${data["Month Year"]}: ${data["Weekday"]}`                         
                                                     }
 
@@ -50,7 +48,6 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let Arrow_Function_for_Fill = (data: Data_Format_of_Heatmap): RGB_Color => 
                                                     {
-                                                        console.log(Color_Palette(data["ETH"]))
                                                         return Color_Palette(data["ETH"]) as unknown as RGB_Color
                                                     } 
 
