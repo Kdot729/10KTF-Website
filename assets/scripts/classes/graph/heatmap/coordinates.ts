@@ -30,10 +30,11 @@ export class Coordinates_of_Heatmap extends Coordinates
         let Color_Palette: any = Color_Object.Get_Color_Palette;
 
 
-        let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag
+        let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag as unknown as Data_Format_of_Heatmap[]
 
         let Arrow_Function_for_Heatmap_Data = (data: Data_Format_of_Heatmap):string => 
                                                     {
+                                                        console.log(data)
                                                         return `${data["Month Year"]}: ${data["Weekday"]}`                         
                                                     }
 
