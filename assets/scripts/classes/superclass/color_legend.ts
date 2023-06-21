@@ -1,8 +1,6 @@
-export {Hex_or_RGB} from "../../type_casting/type"
-
 export abstract class Color_Legend
 {
-    abstract Color_Palette: Hex_or_RGB;
+    abstract Color_Palette: d3.ScaleOrdinal<string, unknown, never> | d3.ScaleLinear<number, number, never>;
 
     //Note "?" means it's optional
     Stacked_Data?: any;
