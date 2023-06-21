@@ -8,7 +8,7 @@ export abstract class Color_Legend
     abstract Create_Color_Palette(): void
     Stack_Data?(): void
 
-    public get Get_Color_Palette(): d3.ScaleOrdinal<string, unknown, never>
+    public get Get_Color_Palette(): d3.ScaleOrdinal<string, unknown, never> | d3.ScaleLinear<number, number, never>
     {
         return this["Color_Palette"]
     }
