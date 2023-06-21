@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 
 export class Color_Legend_of_Heatmap extends Color_Legend
 {
-    Color_Palette: any;
+    Color_Palette: d3.ScaleLinear<number, number, never>;
 
     constructor()
     {
