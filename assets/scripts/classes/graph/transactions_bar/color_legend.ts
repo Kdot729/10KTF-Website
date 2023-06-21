@@ -34,8 +34,6 @@ export class Color_Legend_of_Transactions_Bar extends Color_Legend
         this["Stacked_Data"] = d3.stack()
                     .keys(this["Color_Palette"].domain())
                     (data);
-
-        console.table(this["Stacked_Data"])
     }
 
 }
