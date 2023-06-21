@@ -17,15 +17,20 @@ module.exports = {
         'path': path.resolve(__dirname, 'analytics_website/core/static')
     },
 
-    //Note Resolve ".ts" file first, then everything. "..." is the spread operator
+    //Note Resolve ".tsx" file first. "..." is the spread operator
     resolve: {
-        extensions: ['.ts', '...'],
+        extensions: ['.tsx', '.ts', '.js', '...'],
     },
 
     module: 
     {
         rules: 
         [
+            {
+              test: /\.tsx?$/,
+              use: 'ts-loader',
+              exclude: '/node_modules/',
+            },
             {
                 //Note Apply the loaders to any files with .css. 
                 //Note "\ (backslash)" is used to escape the "."
@@ -37,12 +42,7 @@ module.exports = {
                 use: ["style-loader", "css-loader"]
             },
 
-            //Note Convert ".js" files to ".ts"
-            {
-                test: /\.ts$/i,
-                use: 'ts-loader',
-                exclude: '/node_modules/'
-            },
+
 
             //Organization Babel Loader
             {
