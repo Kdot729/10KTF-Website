@@ -1,5 +1,5 @@
 import {Data_Format_of_Heatmap} from "../../../type_casting/interface"
-import {Hex_Color} from "../../../type_casting/type"
+import {RGB_Color} from "../../../type_casting/type"
 import {X_Axis_of_Heatmap} from "./x_axis"
 import {Y_Axis_of_Heatmap} from "./y_axis"
 import {Page_Container} from "../../page_container"
@@ -27,7 +27,7 @@ export class Coordinates_of_Heatmap extends Coordinates
 
         let Color_Object = new Color_Legend_of_Heatmap();
 
-        let Color_Palette: any = Color_Object.Get_Color_Palette;
+        let Color_Palette = Color_Object.Get_Color_Palette as d3.ScaleLinear<number, number, never>;
 
 
         let data = Graph_Data_of_Heatmap.Get_Data_from_Script_Tag as unknown as Data_Format_of_Heatmap[]
@@ -48,9 +48,10 @@ export class Coordinates_of_Heatmap extends Coordinates
                                                         return Y_Axis_Generator(data["Weekday"])
                                                     }
 
-        let Arrow_Function_for_Fill = (data: Data_Format_of_Heatmap): Hex_Color => 
+        let Arrow_Function_for_Fill = (data: Data_Format_of_Heatmap): RGB_Color => 
                                                     {
-                                                        return Color_Palette(data["ETH"])
+                                                        console.log(Color_Palette(data["ETH"]))
+                                                        return Color_Palette(data["ETH"]) as unknown as RGB_Color
                                                     } 
 
         let Group_Element = svg.append("g")

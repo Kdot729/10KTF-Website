@@ -26,7 +26,7 @@ export class Coordinates_of_Monthly_Volume_Bar extends Coordinates
 
         let Color_Object = new Color_Legend_of_Monthly_Volume_Bar();
 
-        let Color_Palette: d3.ScaleOrdinal<string, unknown, never> = Color_Object.Get_Color_Palette;
+        let Color_Palette = Color_Object.Get_Color_Palette as d3.ScaleOrdinal<string, unknown, never>;
         let Stacked_Data = Color_Object.Get_Stack_Data;
 
 
