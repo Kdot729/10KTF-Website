@@ -51,7 +51,7 @@ export class Coordinates_of_Basic_Scatter extends Coordinates
     {
 
         let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
-        let Basic_Scatter_Data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag;
+        let Basic_Scatter_Data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag as unknown as Data_Format_of_Basic_Scatter[];
 
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                                 {
@@ -62,13 +62,12 @@ export class Coordinates_of_Basic_Scatter extends Coordinates
         let Arrow_Function_Plotting_Y = (Array_Index: Data_Format_of_Basic_Scatter) => {
                                                                                     return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
-        //Note Create plots
-        //Note This loops 
+                                    
         let Circle_Selection = svg.selectAll("circle")
             .data(Basic_Scatter_Data)
             .enter()
 
-        let Append_Circles = Circle_Selection
+        Circle_Selection
             .append("circle")
             .attr("cx", Arrow_Function_Plotting_X)
             .attr("cy", Arrow_Function_Plotting_Y)
