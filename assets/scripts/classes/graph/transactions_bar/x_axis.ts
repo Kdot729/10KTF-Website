@@ -49,32 +49,31 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
         let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag as unknown as Data_Format_of_Transactions_Bar[]
 
-        let Arrow_Function_for_Class_Name = (data: any) => 
+        let Arrow_Function_for_Class_Name = (data: Data_Format_of_Transactions_Bar): string => 
                                                 {
                                                     return `Address-${data["Address"].substring(0,5)}`
                                                 }
 
-        let Arrow_Function_for_Plotting_X_Coordinates = (data: any) => 
+        let Arrow_Function_for_Plotting_X_Coordinates = (data: Data_Format_of_Transactions_Bar): number => 
                                                         {
-                                                            // console.log("x", this["Axis_Generator"](data["Address"]))
                                                             return this["Axis_Generator"](data["Address"]);
                                                         }
 
-        let Arrow_Function_for_Plotting_Y_Coordinates = (data: any) => 
+        let Arrow_Function_for_Plotting_Y_Coordinates = (data: Data_Format_of_Transactions_Bar): number => 
                                                         {
                                                             // console.log("y",Y_Axis_Generator(data["Total Transactions"]))
-                                                            return Y_Axis_Generator(data["Total Transactions"]);
+                                                            return Y_Axis_Generator(data["Total Transactions"] as any);
                                                         }
 
-        let Arrow_Function_for_Text_Labels = (data: any) => 
+        let Arrow_Function_for_Text_Labels = (data: Data_Format_of_Transactions_Bar): string => 
                                                 {
                                                     return data["Address"].substring(0,5)
                                                 }
 
-        let Arrow_Function_to_Rotate_Text = (data: any) => 
+        let Arrow_Function_to_Rotate_Text = (data: Data_Format_of_Transactions_Bar): string => 
                                             {
                                                 //Note First number is rotation. Second number is "x". Third number is "y"
-                                                return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"])})`
+                                                return `rotate(-90, ${this["Axis_Generator"](data["Address"])}, ${Y_Axis_Generator(data["Total Transactions"] as any)})`
                                             }
     
         this["svg"].selectAll(".text")
