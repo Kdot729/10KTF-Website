@@ -9,12 +9,35 @@ import { fab } from '@fortawesome/free-brands-svg-icons'
 import {Hovering_Over_Sidebar} from "./sidebar/hover.ts"
 import {Trigger_Sidebar} from "./sidebar/interact"
 import {Initialize_Graph} from "./implementation/initialize.ts"
+import React from 'react';
+import {StrictMode} from "react";
+import {createRoot} from "react-dom/client";
+
+
+// const rootElement = document.getElementById("root");
+// const root = createRoot(rootElement);
+
+// root.render(
+//   <StrictMode>
+//     <App />
+//   </StrictMode>
+// );
 
 //TODO uncomment import to test "react"
-// import App from "./testing.js"
+import App from "./testing.js"
 
 $(document).ready(function() 
 {   
+
+    //! Testing
+    //Note $("#testing")[0] returns a HTML DOM Object
+    //Note $("#testing") returns a jQuery Object
+    let HTML_Dom_Object = $("#testing")[0]
+    let root = createRoot(HTML_Dom_Object)
+    root.render(<StrictMode>
+        <App />
+      </StrictMode>)
+    //! Testing
 
     Initialize_Graph();
 
@@ -47,25 +70,7 @@ $(document).ready(function()
         dom.i2svg();
     });
 
-    //! Testing---------------------------------
-    // class App extends Component
-    // {
-    //     constructor(props)
-    //     {
-    //         super(props);
-    //     }
-    
-    //     render()
-    //     {
-    //         return <h1>Testing react Code</h1>
-    //     }
-    // }
 
-
-    // render(<App />, $("#testing"))
-
-    // let Sidebar_Object = Sidebar_Dimensions.Determine_Sidbar()["Sidebar_Dimensions"];
-    // console.table(Sidebar_Object)
 
 });
 
