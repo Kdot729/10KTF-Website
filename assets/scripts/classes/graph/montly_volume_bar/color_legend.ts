@@ -26,11 +26,11 @@ export class Color_Legend_of_Monthly_Volume_Bar extends Color_Legend
     //Important Confused  what the return type is. So, using
     Stack_Data(): void
     {
-        let data = Graph_Data_of_Monthly_Volume.Get_Data_from_Script_Tag;
+        let data = Graph_Data_of_Monthly_Volume.Get_Data_from_Script_Tag as unknown as [];
 
         this["Stacked_Data"] = d3.stack()
                     .keys(this["Color_Palette"].domain())
-                    (data as any);
+                    (data);
     }
 
 }
