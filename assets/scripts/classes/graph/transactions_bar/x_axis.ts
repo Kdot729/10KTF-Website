@@ -47,7 +47,7 @@ export class X_Axis_of_Transactions_Bar extends X_Axis
 
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
-        let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag as any
+        let data = Graph_Data_of_Transactions_Bar.Get_Data_from_Script_Tag as unknown as Data_Format_of_Transactions_Bar[]
 
         let Arrow_Function_for_Class_Name = (data: any) => 
                                                 {
