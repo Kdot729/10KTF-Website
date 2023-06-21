@@ -1,6 +1,8 @@
+export {Hex_or_RGB} from "../../type_casting/type"
+
 export abstract class Color_Legend
 {
-    abstract Color_Palette: any;
+    abstract Color_Palette: Hex_or_RGB;
 
     //Note "?" means it's optional
     Stacked_Data?: any;

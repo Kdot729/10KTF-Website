@@ -19,3 +19,5 @@ export type Data_Type = Data_Format_of_Basic_Scatter | Data_Format_of_Monthly_Vo
 export type Hex_Color = `#${string}`;
 
 export type RGB_Color = `rgb(${number}, ${number}, ${number})`;
+
+export type Hex_or_RGB = Hex_Color | RGB_Color;
