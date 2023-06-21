@@ -6,7 +6,9 @@ import {Data_Format_of_Transactions_Bar} from "../../../type_casting/interface"
 export class Color_Legend_of_Transactions_Bar extends Color_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    Stacked_Data: any;
+
+    //Important Using "any" for "Record" because I don't know what the value is  
+    Stacked_Data: Record<string, any>;
 
 
     constructor()
@@ -32,6 +34,8 @@ export class Color_Legend_of_Transactions_Bar extends Color_Legend
         this["Stacked_Data"] = d3.stack()
                     .keys(this["Color_Palette"].domain())
                     (data);
+
+        console.table(this["Stacked_Data"])
     }
 
 }

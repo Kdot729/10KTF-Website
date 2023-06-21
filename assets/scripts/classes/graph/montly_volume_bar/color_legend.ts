@@ -5,7 +5,9 @@ import * as d3 from 'd3';
 export class Color_Legend_of_Monthly_Volume_Bar extends Color_Legend
 {
     Color_Palette: d3.ScaleOrdinal<string, unknown, never>;
-    Stacked_Data: any;
+    
+    //Important Using "any" for "Record" because I don't know what the value is  
+    Stacked_Data: Record<string, any>;
 
 
     constructor()
