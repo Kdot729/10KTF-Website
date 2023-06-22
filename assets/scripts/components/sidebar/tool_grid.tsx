@@ -2,7 +2,7 @@ export default function Tool_Grid()
 {
     return(
             <div className="collapsed-tool-grid" id="tool-grid">
-            <div className="collapsed-stockroom" id="abc">
+            <div className="collapsed-stockroom">
                 
 
                 <img className="stockroom-images" alt="tape"></img>
