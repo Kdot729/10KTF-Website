@@ -3,7 +3,7 @@ export default function Sidebar()
 {
     return(
        <div id="sidebar" className="collapsed-sidebar">
-        <Arrow_Sidebar />
+        <Arrow_Grid />
 
 
        
@@ -14,7 +14,7 @@ export default function Sidebar()
 }
 }
 
-function Arrow_Sidebar()
+function Arrow_Grid()
 {
     return(
             <div id="arrow-header" className="collapsed-arrow-header">
