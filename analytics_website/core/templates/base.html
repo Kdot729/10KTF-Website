@@ -2,28 +2,26 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="en">
+    <html lang="en">
 
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+    </head>
 
-    <!-- Delete? Ajax script -->
-    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> -->
-    
-    <!--Note Go to the static folder and render "home.js" -->
+
+
+    <div id="app">
+        
+    </div>
+
+    <!--Note Graph and everything will be here-->
+    {% block content %}
+    {% endblock %}
+
+    <!--Note Go to the static folder and render "bundle.js" -->
+    <!--Note Script needs to be at the end of the file because everything needs to load first -->
     <script src="{% static 'bundle.js' %}"></script>
-</head>
-
-
-
-<div id="app"></div>
-
-<!--Note Graph and everything will be here-->
-{% block content %}
-{% endblock %}
-
-
-
 </html>

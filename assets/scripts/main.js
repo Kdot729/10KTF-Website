@@ -1,4 +1,3 @@
-import * as $ from "jquery";
 import * as d3 from 'd3';
 import {Create_Img_Src} from "./bundler/images.ts"
 import "../styles/main.css"
@@ -14,30 +13,35 @@ import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 
 
-// const rootElement = document.getElementById("root");
-// const root = createRoot(rootElement);
 
-// root.render(
-//   <StrictMode>
-//     <App />
-//   </StrictMode>
-// );
 
 //TODO uncomment import to test "react"
 import App from "./main.tsx"
 
-$(document).ready(function() 
-{   
+  //! Testing
+  let App_Element = document.getElementById("app");
+  console.log(App_Element)
+  let Root_Container = createRoot(App_Element)
+  
+  Root_Container.render(<StrictMode>
+              <App />
+            </StrictMode>)
 
-    //! Testing
-    let App_Element = document.getElementById("app");
-    console.log(App_Element)
-    let root = createRoot(App_Element)
-    
-    root.render(<StrictMode>
-                <App />
-              </StrictMode>)
-    //! Testing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // Initialize_Graph();
 
@@ -72,5 +76,5 @@ $(document).ready(function()
 
 
 
-});
+
 
