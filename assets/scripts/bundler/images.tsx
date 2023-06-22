@@ -1,7 +1,5 @@
-import * as $ from "jquery";
-
 //Questionable Not sure what type "require" is so used the type "any"
-function Create_Img_Src(require: any): Record<string, string>
+export default function Create_Img_Src(require: any): Record<string, string>
 {
 
   let Images_URL: Record<string, string> = {};
@@ -47,5 +45,3 @@ function Append_Img_Src(Images_URL: Record<string, string>)
     $(`img[alt~=${Img_Src[i]}]`).attr("src", Images_URL[Img_Src[i]]);
   }
 }
-
-export {Create_Img_Src}
