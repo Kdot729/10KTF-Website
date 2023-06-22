@@ -24,19 +24,19 @@ import {createRoot} from "react-dom/client";
 // );
 
 //TODO uncomment import to test "react"
-import App from "./testing.tsx"
+import App from "./main.tsx"
 
 $(document).ready(function() 
 {   
 
     //! Testing
-    //Note $("#testing")[0] returns a HTML DOM Object
-    //Note $("#testing") returns a jQuery Object
-    let HTML_Dom_Object = $("#testing")[0]
-    let root = createRoot(HTML_Dom_Object)
+    let App_Element = document.getElementById("app");
+    console.log(App_Element)
+    let root = createRoot(App_Element)
+    
     root.render(<StrictMode>
-        <App />
-      </StrictMode>)
+                <App />
+              </StrictMode>)
     //! Testing
 
     // Initialize_Graph();
