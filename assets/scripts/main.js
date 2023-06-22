@@ -12,16 +12,12 @@ import React from 'react';
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 
-
-
-
-//TODO uncomment import to test "react"
 import App from "./main.tsx"
 
   //! Testing
-  let App_Element = document.getElementById("app");
-  console.log(App_Element)
-  let Root_Container = createRoot(App_Element)
+  let Root_Element = document.getElementById("root");
+  console.log(Root_Element)
+  let Root_Container = createRoot(Root_Element)
   
   Root_Container.render(<StrictMode>
               <App />
