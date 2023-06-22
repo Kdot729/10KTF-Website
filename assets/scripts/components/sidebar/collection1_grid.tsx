@@ -1,4 +1,4 @@
-export default function Tool_Grid()
+export default function Collection1_Grid()
 {
     return(
             <div className="collapsed-collection1-grid" id="collection1-grid">
