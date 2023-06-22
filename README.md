@@ -1,2 +1,2 @@
-# Django TypeScript
- Testing Django TypeScript
+# React
+ Testing React as of 6/22/2023
