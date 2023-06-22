@@ -1,5 +1,5 @@
 import * as d3 from 'd3';
-import {Create_Img_Src} from "./bundler/images.ts"
+import Create_Img_Src from "./bundler/images.tsx"
 import "../styles/main.css"
 import { library, dom } from '@fortawesome/fontawesome-svg-core'
 import { fas } from '@fortawesome/free-solid-svg-icons'
@@ -14,6 +14,7 @@ import {createRoot} from "react-dom/client";
 
 import App from "./main.tsx"
 
+  let images = Create_Img_Src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
   //! Testing
   let Root_Element = document.getElementById("root");
   console.log(Root_Element)
@@ -48,7 +49,7 @@ import App from "./main.tsx"
     // dom.i2svg(); 
 
     // // //Note Import all the images that are under the "images" folder included any subdirectories
-    // let images = Create_Img_Src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
+
     
     // // //Note Selects all "divs tag" ending with "item"
     // $("div[class$='item']").on("mouseenter", function(event) 
