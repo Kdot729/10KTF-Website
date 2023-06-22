@@ -1,4 +1,4 @@
-export default Tool_Grid()
+export default function Tool_Grid()
 {
     return(
             <div className="collapsed-tool-grid" id="tool-grid">
@@ -8,7 +8,7 @@ export default Tool_Grid()
                 <img className="stockroom-images" alt="tape"></img>
 
 
-                <span className="stockroom-text" style="display: none;">Tools</span>
+                <span className="stockroom-text" style={{display: "none"}}>Tools</span>
             </div>
             <div className="hover-sidebar">
                 <div className="stockroom-header">
@@ -59,6 +59,5 @@ export default Tool_Grid()
                 </div>
             </div>
             </div> 
-
     )
 }
