@@ -12,16 +12,19 @@
     </head>
 
 
+    <body>
+        <div id="root">
 
-    <div id="root">
+        </div>
 
-    </div>
+        <!--Note Graph and everything will be here-->
+        {% block content %}
+        {% endblock %}
 
-    <!--Note Graph and everything will be here-->
-    {% block content %}
-    {% endblock %}
+        <!--Note Go to the static folder and render "bundle.js" -->
+        <!--Note Script needs to be at the end of the file because everything needs to load first -->
+        <script src="{% static 'bundle.js' %}"></script>
 
-    <!--Note Go to the static folder and render "bundle.js" -->
-    <!--Note Script needs to be at the end of the file because everything needs to load first -->
-    <script src="{% static 'bundle.js' %}"></script>
+    </body>
 </html>
+

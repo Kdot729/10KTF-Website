@@ -6,8 +6,9 @@ import { useState, createContext } from "react";
 export default function App()
 {
 
-
-       return(<Sidebar />
+       return(
+    //    <button onClick={function() { alert("hello world"); }}>Ok</button>
+       <Sidebar />
 
     )
 

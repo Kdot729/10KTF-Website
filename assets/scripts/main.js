@@ -1,14 +1,7 @@
 import * as d3 from 'd3';
-import Create_Img_Src from "./bundler/images.tsx"
 import "../styles/main.css"
-import { library, dom } from '@fortawesome/fontawesome-svg-core'
-import { fas } from '@fortawesome/free-solid-svg-icons'
-import { far } from '@fortawesome/free-regular-svg-icons'
-import { fab } from '@fortawesome/free-brands-svg-icons'
-import {Hovering_Over_Sidebar} from "./sidebar/hover.ts"
-import {Trigger_Sidebar} from "./sidebar/interact"
-import {Initialize_Graph} from "./implementation/initialize.ts"
 import React from 'react';
+import ReactDOM from "react-dom/client";
 import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 
