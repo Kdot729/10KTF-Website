@@ -18,11 +18,11 @@ export default function Sidebar()
     return(
        <div id="sidebar" className="collapsed-sidebar">
         <Arrow_Grid />
-        <Tool_Grid />
+        {/* <Tool_Grid />
         <Collection1_Grid />
         <Collection2_Grid />
         <Collection3_Grid />
-        <Misc_Grid />
+        <Misc_Grid /> */}
 
 
        

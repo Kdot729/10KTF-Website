@@ -14,10 +14,10 @@ import {createRoot} from "react-dom/client";
 
 import App from "./main.tsx"
 
-  let images = Create_Img_Src(require.context('../images/', true, /\.(png|jpe?g|svg)$/));
+
+
   //! Testing
   let Root_Element = document.getElementById("root");
-  console.log(Root_Element)
   let Root_Container = createRoot(Root_Element)
   
   Root_Container.render(<StrictMode>

@@ -1,3 +1,5 @@
+import {createRef} from "react"
+
 //Questionable Not sure what type "require" is so used the type "any"
 export default function Create_Img_Src(require: any): Record<string, string>
 {
@@ -37,11 +39,15 @@ function Append_Img_Src(Images_URL: Record<string, string>)
 
   //Note Select all "img" tags that have a "div" tag as a parent while having a class ending with "item"
   //Note "img" src is source of the image
-  let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img.alt);
+  let Img_Src = document.querySelectorAll('collapsed-collection1-grid');
+  console.table(Img_Src)
 
-  //Note Loop through all the "Img_Src" and change the images "src" to its corresponding picture
-  for(let i=0; i < Img_Src.length; i++)
-  {
-    $(`img[alt~=${Img_Src[i]}]`).attr("src", Images_URL[Img_Src[i]]);
-  }
+
+  // let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img.alt);
+
+  // //Note Loop through all the "Img_Src" and change the images "src" to its corresponding picture
+  // for(let i=0; i < Img_Src.length; i++)
+  // {
+  //   $(`img[alt~=${Img_Src[i]}]`).attr("src", Images_URL[Img_Src[i]]);
+  // }
 }

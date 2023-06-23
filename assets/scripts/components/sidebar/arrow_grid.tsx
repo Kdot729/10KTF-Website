@@ -6,7 +6,6 @@ export default function Arrow_Grid()
                     <i id="arrow" className="fas fa-angles-right arrow-sizing"></i>
                 </button>
                 <span className="stockroom-text" style={{display: "none"}}>Collapse</span>
-
             </div>
         )
 }
