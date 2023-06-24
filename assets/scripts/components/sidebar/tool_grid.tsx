@@ -1,5 +1,9 @@
+
+
 export default function Tool_Grid()
+
 {
+    let images = require.context('../images/', true, /\.(png|jpe?g|svg)$/);
     return(
             <div className="collapsed-tool-grid" id="tool-grid">
                     <div className="collapsed-stockroom">

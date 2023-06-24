@@ -14,9 +14,9 @@ export default function Sidebar()
     return(
        <div id="sidebar" className="collapsed-sidebar">
         <Arrow_Grid />
-       {/* <button className="testing" onClick={function() { console.log("hello world"); }}>Ok</button> */}
-        {/* <Tool_Grid />
-        <Collection1_Grid />
+
+        <Tool_Grid />
+        {/* <Collection1_Grid />
         <Collection2_Grid />
         <Collection3_Grid />
         <Misc_Grid /> */}

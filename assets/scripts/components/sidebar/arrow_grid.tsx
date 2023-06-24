@@ -15,7 +15,7 @@ export default function Arrow_Grid()
                 <FontAwesomeIcon icon={faAnglesRight} id="arrow" className="arrow-sizing" onClick={sayHello}/> 
                     {/* <i id="arrow" className="fas fa-angles-right arrow-sizing"></i> */}
                 </button> 
-                {/* <span className="stockroom-text" style={{display: "none"}}>Collapse</span> */}
+                <span className="stockroom-text" style={{display: "none"}}>Collapse</span>
             </div>
         )
 }

@@ -6,13 +6,10 @@ import { useState, createContext } from "react";
 export default function App()
 {
 
-    function sayHello()
-    {
-        console.log("ok")
-    }
+
 
        return(<>
-{/* <button className="testing" onClick={sayHello}>Ok</button> */}
+
        <Sidebar />
        </>
 

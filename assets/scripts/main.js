@@ -41,7 +41,7 @@ import App from "./main.tsx"
     // //Note Automatically find any <i> tags in the page and replace those with <svg> elements
     // dom.i2svg(); 
 
-    // // //Note Import all the images that are under the "images" folder included any subdirectories
+    //Note Import all the images that are under the "images" folder included any subdirectories
 
     
     // // //Note Selects all "divs tag" ending with "item"
