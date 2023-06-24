@@ -18,8 +18,8 @@ export default function Sidebar()
         <Arrow_Grid />
 
         <Tool_Grid />
-        {/* <Collection1_Grid />
-        <Collection2_Grid />
+        <Collection1_Grid />
+        {/* <Collection2_Grid />
         <Collection3_Grid />
         <Misc_Grid /> */}
 

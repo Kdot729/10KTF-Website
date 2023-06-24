@@ -22,8 +22,7 @@ export default function Images_Generator()
     Images_URL[Cut_String_Part2] = images(item); 
 
     });
-
-    console.table(Images_URL)
+    
     return Images_URL
 
 }
