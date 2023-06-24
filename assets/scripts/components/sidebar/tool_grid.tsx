@@ -1,10 +1,10 @@
-
+import Images_Generator from "./images_generator"
 
 export default function Tool_Grid()
 
 {
 
-
+    let Images_URL = Images_Generator()
 
     return(
             <div className="collapsed-tool-grid" id="tool-grid">

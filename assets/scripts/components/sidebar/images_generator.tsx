@@ -24,4 +24,6 @@ export default function Images_Generator()
     });
 
     console.table(Images_URL)
+    return Images_URL
+
 }
