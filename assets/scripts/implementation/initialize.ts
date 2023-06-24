@@ -14,7 +14,7 @@ function Initialize_Graph(): void
     Testing_Graph.Create_X_Axis_Title();
     Testing_Graph.Create_Y_Axis_Title();
     Testing_Graph.Create_Graph_Title();
-    console.table(Graph_Data.Get_Data_from_Script_Tag)
+
 
 
     Graph_Builder.Implement_Graph();

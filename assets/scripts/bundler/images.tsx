@@ -40,7 +40,7 @@ function Append_Img_Src(Images_URL: Record<string, string>)
   //Note Select all "img" tags that have a "div" tag as a parent while having a class ending with "item"
   //Note "img" src is source of the image
   let Img_Src = document.querySelectorAll('collapsed-collection1-grid');
-  console.table(Img_Src)
+
 
 
   // let Img_Src: string[] = $.map($('div[class$="item"] > img'), (img: any)  => img.alt);
