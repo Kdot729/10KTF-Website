@@ -3,13 +3,13 @@ import Images_Generator from "./images_generator"
 export default function Collection1_Grid()
 {
     let Images_URL = Images_Generator()
-    console.log(Images_URL["high-tops"])
+    console.log(Images_URL)
 
     return(
             <div className="collapsed-collection1-grid" id="collection1-grid">
             <div className="collapsed-stockroom">
 
-                <img src={Images_URL["high-tops"]} className="stockroom-images" alt="high-tops"></img>
+                <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
                 
 
                 <span className="stockroom-text" style={{display: "none"}}>Collection 1</span>
