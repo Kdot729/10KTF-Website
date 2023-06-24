@@ -3,7 +3,7 @@ import Images_Generator from "./images_generator"
 export default function Collection2_Grid()
 {
     let Images_URL = Images_Generator()
-    console.table(Images_URL)
+
     return(
             <div className="collapsed-collection2-grid" id="collection2-grid">
                 <div className="collapsed-stockroom">
