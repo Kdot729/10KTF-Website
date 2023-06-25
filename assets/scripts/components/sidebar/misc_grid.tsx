@@ -11,7 +11,7 @@ export default function Misc_Grid()
     let Images_URL = Images_Generator()
 
     return(
-            <Parent_of_Grid grid_type="misc-grid">
+            <Parent_of_Grid grid_type="misc">
                 <div className="collapsed-stockroom">
                     <img src={Images_URL.g_tag} className="stockroom-images" alt="g-tag"></img>
                     <span className="stockroom-text">Misc</span>

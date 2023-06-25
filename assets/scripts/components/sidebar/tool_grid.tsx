@@ -7,7 +7,7 @@ export default function Tool_Grid()
     let Images_URL = Images_Generator()
     
     return(
-            <Parent_of_Grid grid_type="tool-grid">
+            <Parent_of_Grid grid_type="tool">
                         <div className="collapsed-stockroom">    
                             <img src={Images_URL.tape} className="stockroom-images" alt="tape"></img>
                             <span className="stockroom-text">Tools</span>

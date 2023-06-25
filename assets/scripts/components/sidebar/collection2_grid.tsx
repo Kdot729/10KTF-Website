@@ -6,7 +6,7 @@ export default function Collection2_Grid()
     let Images_URL = Images_Generator()
 
     return(
-            <Parent_of_Grid grid_type="collection2-grid">
+            <Parent_of_Grid grid_type="collection2">
                 <div className="collapsed-stockroom">
                     <img src={Images_URL.cat_ear_hoodie} className="stockroom-images" alt="cat-ear-hoodie"></img>
                     <span className="stockroom-text">Collection 2</span>

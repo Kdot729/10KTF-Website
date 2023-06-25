@@ -7,7 +7,7 @@ export default function Collection1_Grid()
  
 
     return(
-            <Parent_of_Grid grid_type="collection1-grid">
+            <Parent_of_Grid grid_type="collection1">
                     <div className="collapsed-stockroom">
                         <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
                         <span className="stockroom-text">Collection 1</span>
