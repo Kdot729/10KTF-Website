@@ -25,7 +25,7 @@ export default function Arrow_Grid()
     }
 
     return(
-            <Parent_of_Grid property="arrow-header">
+            <Parent_of_Grid grid_type="arrow-header">
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 

@@ -3,20 +3,20 @@ import { useState, useRef, ReactNode } from "react";
 export default function Parent_of_Grid(properties: any)
 {
 
-    console.log(properties)
-    let Element_Reference = useRef(null)
-    let [Element_ClassName, Set_Element_ClassName] = useState(true)
+    console.table(properties)
+    let Parent_Grid = useRef(null)
+    let [Parent_Grid_ClassName, Set_Parent_Grid_ClassName] = useState(true)
 
-    let Set_Element_ClassName_Arrow_Function = () => 
+    let Set_Parent_Grid_ClassName_Arrow_Function = () => 
                                             {
-                                                console.log(Element_Reference.current.id)
-                                                Set_Element_ClassName(!Element_ClassName)
+                                                console.log(Parent_Grid.current.id)
+                                                Set_Parent_Grid_ClassName(!Parent_Grid_ClassName)
                                             }
 
-    let Conditional_Statement_for_ClassName = `${Element_ClassName ? "collapsed": "expanded"}-${properties.property}`
+    let Conditional_Statement_for_ClassName = `${Parent_Grid_ClassName ? "collapsed": "expanded"}-${properties.grid_type}`
 
     return (
-        <div ref={Element_Reference} id={properties.property} className={Conditional_Statement_for_ClassName} onClick={Set_Element_ClassName_Arrow_Function}>
+        <div ref={Parent_Grid} id={properties.property} className={Conditional_Statement_for_ClassName} onClick={Set_Parent_Grid_ClassName_Arrow_Function}>
             {properties.children}
         </div>
         )
