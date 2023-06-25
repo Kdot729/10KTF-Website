@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef, MouseEvent, useEffect } from "react";
+import Parent_of_Grid from './parent_of_grid';
 
 export default function Arrow_Grid()
 {
@@ -28,6 +29,7 @@ export default function Arrow_Grid()
 
     let Set_Arrow_Header_ClassName_Arrow_Function = () => 
                                             {
+                                                // console.log(Arrow_Header_Reference.current.id)
                                                 Set_Arrow_Header_ClassName(!Arrow_Header_ClassName)
                                             }
 
@@ -35,19 +37,38 @@ export default function Arrow_Grid()
 
     useEffect(() => 
     {
-        ;
-    }, [Arrow_Icon])
+        // Arrow_Header_Reference.current.className = Conditional_Statement_for_ClassName
+        // console.log(Arrow_Header_Reference.current.className)
+    }, [])
     
 
-
+    function Testing()
+    {
+        return(<>
+            <button id="arrow-button" className="button-style">
+            <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
+        </button> 
+        <span className="stockroom-text">Collapse</span>
+        </>
+        )
+    }
 
 
     return(
-            <div id="arrow-header" className={Conditional_Statement_for_ClassName} onClick={Set_Arrow_Header_ClassName_Arrow_Function}>
+            <Parent_of_Grid property="arrow-header">
+
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
                 <span className="stockroom-text">Collapse</span>
-            </div>
+            </Parent_of_Grid> 
+            
+            // <div ref={Arrow_Header_Reference} id="arrow-header" className={Conditional_Statement_for_ClassName} onClick={Set_Arrow_Header_ClassName_Arrow_Function}>
+            //      <button id="arrow-button" className="button-style">
+            //          <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
+            //      </button> 
+            //      <span className="stockroom-text">Collapse</span>
+            //  </div> 
         )
 }
+

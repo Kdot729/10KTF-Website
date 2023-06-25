@@ -1,6 +1,11 @@
 import Images_Generator from "./images_generator"
+import { ReactNode } from "react";
 
-export default function Misc_Grid()
+type ContainerProps = {
+    children: ReactNode; //👈 children prop typr
+  };
+
+export default function Misc_Grid(props: ContainerProps)
 {
     let Images_URL = Images_Generator()
 
@@ -33,6 +38,8 @@ export default function Misc_Grid()
                         </div>
                     </div>
                 </div>
-            </div> 
+                {props.children}
+            </div>
+
     )
 }
