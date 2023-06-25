@@ -5,8 +5,9 @@ type ContainerProps = {
     children: ReactNode; //👈 children prop typr
   };
 
-export default function Misc_Grid(props: ContainerProps)
-{
+export default function Misc_Grid()
+{   
+
     let Images_URL = Images_Generator()
 
     return(
@@ -38,7 +39,6 @@ export default function Misc_Grid(props: ContainerProps)
                         </div>
                     </div>
                 </div>
-                {props.children}
             </div>
 
     )

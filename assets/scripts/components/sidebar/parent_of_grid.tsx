@@ -16,6 +16,8 @@ export default function Parent_of_Grid(properties: any)
     let Conditional_Statement_for_ClassName = `${Element_ClassName ? "collapsed": "expanded"}-${properties.property}`
 
     return (
-        <div ref={Element_Reference} id={properties.property} className={Conditional_Statement_for_ClassName} onClick={Set_Element_ClassName_Arrow_Function}></div>
+        <div ref={Element_Reference} id={properties.property} className={Conditional_Statement_for_ClassName} onClick={Set_Element_ClassName_Arrow_Function}>
+            {properties.children}
+        </div>
         )
 }

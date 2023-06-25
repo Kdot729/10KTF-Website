@@ -24,9 +24,7 @@ export default function Sidebar()
         <Collection1_Grid />
         <Collection2_Grid />
         <Collection3_Grid />
-        <Misc_Grid>
-            <div className="sdfsdf"></div>
-        </Misc_Grid>
+        <Misc_Grid />
         
 
 
