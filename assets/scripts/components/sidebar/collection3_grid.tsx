@@ -6,7 +6,7 @@ export default function Collection3_Grid()
     let Images_URL = Images_Generator()
 
     return(
-            <Parent_of_Grid grid_type="collection3">
+            <Parent_of_Grid grid_type="collection3-grid">
             <div className="collapsed-stockroom">
                 <img src={Images_URL.combat_boots} className="stockroom-images" alt="combat-boots"></img>
                 <span className="stockroom-text" style={{display: "none"}}>Collection 3</span>
