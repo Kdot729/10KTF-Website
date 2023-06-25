@@ -1,20 +1,26 @@
 import Images_Generator from "./images_generator"
+import {useState} from "react";
 
 export default function Tool_Grid()
-
 {
 
+    let [Tool_Grid_ClassName, Set_Tool_Grid_ClassName] = useState(false)
+
+    let Set_Tool_Grid_ClassName_Arrow_Function = () => 
+                                            {
+                                                Set_Tool_Grid_ClassName(!Tool_Grid_ClassName)
+                                            }
     let Images_URL = Images_Generator()
 
     return(
-            <div className="collapsed-tool-grid" id="tool-grid">
+            <div id="tool-grid" className={Tool_Grid_ClassName ? "collapsed-tool-grid": "expanded-tool-grid"} onClick={Set_Tool_Grid_ClassName_Arrow_Function}>
                     <div className="collapsed-stockroom">
                         
                         
                         <img src={Images_URL.tape} className="stockroom-images" alt="tape"></img>
 
 
-                        <span className="stockroom-text" style={{display: "none"}}>Tools</span>
+                        <span className="stockroom-text">Tools</span>
                     </div>
                     <div className="hover-sidebar">
                         <div className="stockroom-header">
