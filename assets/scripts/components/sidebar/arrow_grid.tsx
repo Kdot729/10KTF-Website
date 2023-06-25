@@ -24,7 +24,7 @@ export default function Arrow_Grid()
     }
 
     let Arrow_Header_Reference = useRef(null)
-    let [Arrow_Header_ClassName, Set_Arrow_Header_ClassName] = useState(false)
+    let [Arrow_Header_ClassName, Set_Arrow_Header_ClassName] = useState(true)
 
     let Set_Arrow_Header_ClassName_Arrow_Function = () => 
                                             {
@@ -46,7 +46,7 @@ export default function Arrow_Grid()
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
-                <span className="stockroom-text" style={{display: "none"}}>Collapse</span>
+                <span className="stockroom-text">Collapse</span>
             </div>
         )
 }
