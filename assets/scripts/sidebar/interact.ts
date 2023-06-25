@@ -39,7 +39,7 @@ function Expand_or_Collapse_Stockroom_Grid(Old_Element_Class_Name: string, New_E
 function Expand_or_Collapse_Everything_Else(Old_Element_Class_Name: string, New_Element_Class_Name: string): void
 {
   //Note List of ID's of elements that we need to swap the class
-  let ID_list: string[] = ["arrow-header", "sidebar", "sidebar-background"];
+  let ID_list: string[] = ["arrow-grid", "sidebar", "sidebar-background"];
   
   //Note Change the width of the element with that "id"
   for(let i=0; i < ID_list.length; i++)
