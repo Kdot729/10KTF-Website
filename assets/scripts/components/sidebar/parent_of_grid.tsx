@@ -1,6 +1,12 @@
 import { useState, useRef, ReactNode } from "react";
 
-export default function Parent_of_Grid(properties: any)
+interface Properties_of_Parent_Grid 
+{
+    grid_type: string;
+    children: ReactNode;
+};
+
+export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
 {
 
     console.table(properties)
@@ -9,7 +15,6 @@ export default function Parent_of_Grid(properties: any)
 
     let Set_Parent_Grid_ClassName_Arrow_Function = () => 
                                             {
-                                                console.log(Parent_Grid_Reference.current.id)
                                                 Set_Parent_Grid_ClassName(!Parent_Grid_ClassName)
                                             }
 

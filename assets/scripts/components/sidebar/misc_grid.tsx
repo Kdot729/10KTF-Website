@@ -1,9 +1,6 @@
 import Images_Generator from "./images_generator"
 import { ReactNode } from "react";
 import Parent_of_Grid from "./parent_of_grid";
-type ContainerProps = {
-    children: ReactNode; //👈 children prop typr
-  };
 
 export default function Misc_Grid()
 {   
