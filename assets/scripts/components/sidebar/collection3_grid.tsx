@@ -1,11 +1,12 @@
 import Images_Generator from "./images_generator"
+import Parent_of_Grid from './parent_of_grid';
 
 export default function Collection3_Grid()
 {
     let Images_URL = Images_Generator()
 
     return(
-            <div className="collapsed-collection3-grid" id="collection3-grid">
+            <Parent_of_Grid grid_type="collection3">
             <div className="collapsed-stockroom">
                 <img src={Images_URL.combat_boots} className="stockroom-images" alt="combat-boots"></img>
                 <span className="stockroom-text" style={{display: "none"}}>Collection 3</span>
@@ -57,6 +58,6 @@ export default function Collection3_Grid()
                     </div>
                 </div>
             </div>
-            </div> 
+            </Parent_of_Grid>
     )
 }
