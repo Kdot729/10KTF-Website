@@ -31,7 +31,8 @@ export default function Arrow_Grid()
                                                 Set_Arrow_Header_ClassName(!Arrow_Header_ClassName)
                                             }
 
-    let Conditional_Statement_for_ClassName = Arrow_Header_ClassName ? "collapsed-arrow-header": "expanded-arrow-header"
+    let Conditional_Statement_for_ClassName = `${Arrow_Header_ClassName ? "collapsed": "expanded"}-arrow-header`
+
     useEffect(() => 
     {
         ;
