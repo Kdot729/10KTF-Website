@@ -10,7 +10,7 @@ export default function Collection1_Grid()
             <Parent_of_Grid grid_type="collection1-grid">
                     <div className="collapsed-stockroom">
                         <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
-                        <span className="stockroom-text" style={{display: "none"}}>Collection 1</span>
+                        <span className="stockroom-text">Collection 1</span>
                     </div>
                     <div className="hover-sidebar">
                         <div className="stockroom-header">

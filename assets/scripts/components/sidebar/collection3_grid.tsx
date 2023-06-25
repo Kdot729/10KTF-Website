@@ -9,7 +9,7 @@ export default function Collection3_Grid()
             <Parent_of_Grid grid_type="collection3-grid">
             <div className="collapsed-stockroom">
                 <img src={Images_URL.combat_boots} className="stockroom-images" alt="combat-boots"></img>
-                <span className="stockroom-text" style={{display: "none"}}>Collection 3</span>
+                <span className="stockroom-text">Collection 3</span>
             </div>
             <div className="hover-sidebar">
                 <div className="stockroom-header">

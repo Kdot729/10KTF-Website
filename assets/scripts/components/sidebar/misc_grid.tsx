@@ -14,7 +14,7 @@ export default function Misc_Grid()
             <Parent_of_Grid grid_type="misc-grid">
                 <div className="collapsed-stockroom">
                     <img src={Images_URL.g_tag} className="stockroom-images" alt="g-tag"></img>
-                    <span className="stockroom-text" style={{display: "none"}}>Misc</span>
+                    <span className="stockroom-text">Misc</span>
                 </div>
                 <div className="hover-sidebar">
                     <div className="stockroom-header">
