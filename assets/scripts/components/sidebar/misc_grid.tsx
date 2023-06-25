@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 import { ReactNode } from "react";
-
+import Parent_of_Grid from "./parent_of_grid";
 type ContainerProps = {
     children: ReactNode; //👈 children prop typr
   };
@@ -11,7 +11,7 @@ export default function Misc_Grid()
     let Images_URL = Images_Generator()
 
     return(
-            <div className="collapsed-misc-grid" id="misc-grid">
+            <Parent_of_Grid grid_type="misc-grid">
                 <div className="collapsed-stockroom">
                     <img src={Images_URL.g_tag} className="stockroom-images" alt="g-tag"></img>
                     <span className="stockroom-text" style={{display: "none"}}>Misc</span>
@@ -39,7 +39,7 @@ export default function Misc_Grid()
                         </div>
                     </div>
                 </div>
-            </div>
+            </Parent_of_Grid>
 
     )
 }
