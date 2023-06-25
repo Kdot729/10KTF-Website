@@ -31,7 +31,7 @@ export default function Arrow_Grid()
                                                 Set_Arrow_Header_ClassName(!Arrow_Header_ClassName)
                                             }
 
-
+    let Conditional_Statement_for_ClassName = Arrow_Header_ClassName ? "collapsed-arrow-header": "expanded-arrow-header"
     useEffect(() => 
     {
         ;
@@ -42,7 +42,7 @@ export default function Arrow_Grid()
 
 
     return(
-            <div id="arrow-header" className={Arrow_Header_ClassName ? "collapsed-arrow-header": "expanded-arrow-header"} onClick={Set_Arrow_Header_ClassName_Arrow_Function}>
+            <div id="arrow-header" className={Conditional_Statement_for_ClassName} onClick={Set_Arrow_Header_ClassName_Arrow_Function}>
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 

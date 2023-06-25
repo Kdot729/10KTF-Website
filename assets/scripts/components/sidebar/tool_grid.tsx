@@ -12,9 +12,10 @@ export default function Tool_Grid()
                                             }
            
     let Images_URL = Images_Generator()
+    let Conditional_Statement_for_ClassName = Tool_Grid_ClassName ? "collapsed-tool-grid": "expanded-tool-grid"
 
     return(
-            <div id="tool-grid" className={Tool_Grid_ClassName ? "collapsed-tool-grid": "expanded-tool-grid"} onClick={Set_Tool_Grid_ClassName_Arrow_Function}>
+            <div id="tool-grid" className={Conditional_Statement_for_ClassName} onClick={Set_Tool_Grid_ClassName_Arrow_Function}>
                     <div className="collapsed-stockroom">
                         
                         
