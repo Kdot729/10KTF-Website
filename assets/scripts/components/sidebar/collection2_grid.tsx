@@ -1,17 +1,16 @@
 import Images_Generator from "./images_generator"
 import Parent_of_Grid from './parent_of_grid';
-
+import Vertical_Part from "./vertical_part";
 export default function Collection2_Grid()
 {
     let Images_URL = Images_Generator()
 
     return(
             <Parent_of_Grid grid_type="collection2">
-                <div className="collapsed-stockroom">
-                    <img src={Images_URL.cat_ear_hoodie} className="stockroom-images" alt="cat-ear-hoodie"></img>
-                    <span className="stockroom-text">Collection 2</span>
-                </div>
-                <div className="hover-sidebar">
+                    <Vertical_Part stockroom_item="cat_ear_hoodie" text_for_span="Collection 2">
+                    
+                    </Vertical_Part>
+                {/* <div className="hover-sidebar">
                     <div className="stockroom-header">
                         <div className="first-stockroom-item">
                             <img src={Images_URL.socks} className="stockroom-images" alt="socks"></img>
@@ -49,7 +48,7 @@ export default function Collection2_Grid()
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </Parent_of_Grid>
     )
 } 
