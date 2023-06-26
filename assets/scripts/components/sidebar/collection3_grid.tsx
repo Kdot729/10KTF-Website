@@ -1,5 +1,6 @@
 import Images_Generator from "./images_generator"
 import Parent_of_Grid from './parent_of_grid';
+import Vertical_Part from "./vertical_part";
 
 export default function Collection3_Grid()
 {
@@ -7,11 +8,11 @@ export default function Collection3_Grid()
 
     return(
             <Parent_of_Grid grid_type="collection3">
-            <div className="collapsed-stockroom">
-                <img src={Images_URL.combat_boots} className="stockroom-images" alt="combat-boots"></img>
-                <span className="stockroom-text">Collection 3</span>
-            </div>
-            <div className="hover-sidebar">
+                <Vertical_Part stockroom_item="combat_boots" text_for_span="Collection 3">
+                
+                </Vertical_Part>
+
+            {/* <div className="hover-sidebar">
                 <div className="stockroom-header">
                     <div className="first-stockroom-item">
                         <img src={Images_URL.combat_helmet} className="stockroom-images" alt="combat-helmet"></img>
@@ -57,7 +58,7 @@ export default function Collection3_Grid()
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> */}
             </Parent_of_Grid>
     )
 }
