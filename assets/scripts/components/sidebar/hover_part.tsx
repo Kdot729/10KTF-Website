@@ -46,10 +46,14 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         let Value_of_Alternate = tool.replaceAll('_', '-')
                                                         let Value_of_Text = tool.replaceAll('_', ' ')
                                                         let Value_of_ID = `${Value_of_Alternate}-text`
+
+                                                        //Note "charAt(0).toUpperCase()" capitalizes the first letter
+                                                        //Note "slice(1)" takes the rest of the word after the first letter
+                                                        let Capitalized_Word = Value_of_Text.charAt(0).toUpperCase() + Value_of_Text.slice(1)
                                                         return (
                                                                 <div className={`${Storing_Numbers[index]}-stockroom-item`}>
                                                                     <img src={Images_URL[tool]} className="stockroom-images" alt={Value_of_Alternate}></img>
-                                                                    <span className="stockroom-text" id={Value_of_ID}>{Value_of_Text}</span>
+                                                                    <span className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
                                                                 </div>
                                                         );
                                                     })
