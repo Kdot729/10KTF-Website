@@ -33,3 +33,29 @@ export default function Hover_Part()
             </div> 
     )
 }
+
+function Tools_of_Hover_Part(properties: any)
+{
+    let Tools_Hover_Element = properties.tools.map(function(tool)
+    {
+            return (
+                    <div className="first-stockroom-item">
+                        <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
+                        <span className="stockroom-text" id="daypack-text">Daypack</span>
+                    </div>
+            );
+    })
+    return(
+        <div className="stockroom-header">
+
+        {/* <div className="first-stockroom-item">
+            <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
+            <span className="stockroom-text" id="daypack-text">Daypack</span>
+        </div>
+        <div className="second-stockroom-item">
+            <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
+            <span className="stockroom-text" id="high-tops-text">High Tops</span>
+        </div> */}
+    </div>
+    )
+}
