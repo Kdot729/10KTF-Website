@@ -19,13 +19,18 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         //Note "charAt(0).toUpperCase()" capitalizes the first letter
                                                         //Note "slice(1)" takes the rest of the word after the first letter
                                                         let Capitalized_Word = Value_of_Text.charAt(0).toUpperCase() + Value_of_Text.slice(1)
+                                                        const words = Value_of_Text.split(" ");
+
+                                                        let Spaced_and_Capitalized_Word = words.map((word: string) => { 
+                                                            return word[0].toUpperCase() + word.substring(1); 
+                                                        }).join(" ")
 
                                                         let ClassName = `${Prefix_of_ClassName[index]}-stockroom-item`
                                                         
                                                         return (
                                                                 <div key={Prefix_of_ClassName[index]} className={ClassName}>
                                                                     <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate}></img>
-                                                                    <span className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
+                                                                    <span className="stockroom-text" id={Value_of_ID}>{Spaced_and_Capitalized_Word}</span>
                                                                 </div>
                                                         );
                                                     })
