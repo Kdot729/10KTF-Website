@@ -1,5 +1,5 @@
 import Images_Generator from "./images_generator"
-import Tools_of_Hover_Part from "./hover_part";
+
 export default function Vertical_Part(properties: any)
 {
     let Images_URL = Images_Generator();
