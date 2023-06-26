@@ -9,7 +9,7 @@ export default function Tool_Grid()
     
     return(
             <Parent_of_Grid grid_type="tool">
-                        <Vertical_Part stockroom_item="tape"/>
+                        <Vertical_Part stockroom_item="tape" text_for_span="Tool"/>
                         {/* <div className="collapsed-stockroom">    
                             <img src={Images_URL.tape} className="stockroom-images" alt="tape"></img>
                             <span className="stockroom-text">Tools</span>

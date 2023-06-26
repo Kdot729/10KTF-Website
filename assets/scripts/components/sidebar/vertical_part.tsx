@@ -12,7 +12,7 @@ export default function Vertical_Part(properties: any)
     return(
             <div className="collapsed-stockroom">    
                 <img src={Images_URL[properties.stockroom_item]} className="stockroom-images" alt={Value_of_Alternate}></img>
-                <span className="stockroom-text">Tools</span>
+                <span className="stockroom-text">{properties.text_for_span}</span>
             </div>
         )
 }

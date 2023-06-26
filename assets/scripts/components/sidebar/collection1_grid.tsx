@@ -9,7 +9,7 @@ export default function Collection1_Grid()
 
     return(
             <Parent_of_Grid grid_type="collection1">
-                    <Vertical_Part stockroom_item="high_tops">
+                    <Vertical_Part stockroom_item="high_tops" text_for_span="Collection 1">
                     
                     </Vertical_Part>
                     {/* <div className="collapsed-stockroom">
