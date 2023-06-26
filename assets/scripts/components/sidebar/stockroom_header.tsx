@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 
-export default function Tools_of_Hover_Part(properties: any): JSX.Element
+export default function Stockroom_Header(properties: any): JSX.Element
 {
     let Images_URL = Images_Generator();
 
