@@ -3,9 +3,16 @@ import { ReactNode } from "react";
 interface Properties
 {
     children: ReactNode;
-}
+};
 
 export default interface Properties_of_Parent_Grid extends Properties
 {
     grid_type: string;
+    
 };
+
+// export default interface Properties_of_Vertical_Part
+// {
+//     stockroom_item: string;
+//     text_for_span: string;
+// };
