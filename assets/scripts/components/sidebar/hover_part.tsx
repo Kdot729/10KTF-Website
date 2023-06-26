@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 
-export default function Hover_Part()
+function Hover_Part()
 {
     let Images_URL = Images_Generator()
     return(
@@ -34,7 +34,7 @@ export default function Hover_Part()
     )
 }
 
-function Tools_of_Hover_Part(properties: any)
+export default function Tools_of_Hover_Part(properties: any)
 {
     let Images_URL = Images_Generator()
     let Storing_Numbers = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
@@ -44,11 +44,12 @@ function Tools_of_Hover_Part(properties: any)
                                                         //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
                                                         //Note Remeber when indexing "Images_URL" there's a "_"
                                                         let Value_of_Alternate = tool.replaceAll('_', '-')
-
+                                                        let Value_of_Text = tool.replaceAll('_', ' ')
+                                                        let Value_of_ID = `${Value_of_Alternate}-text`
                                                         return (
                                                                 <div className={`${Storing_Numbers[index]}-stockroom-item`}>
-                                                                    <img src={Images_URL[tool]} className="stockroom-images" alt="daypack"></img>
-                                                                    <span className="stockroom-text" id="daypack-text">Daypack</span>
+                                                                    <img src={Images_URL[tool]} className="stockroom-images" alt={Value_of_Alternate}></img>
+                                                                    <span className="stockroom-text" id={Value_of_ID}>{Value_of_Text}</span>
                                                                 </div>
                                                         );
                                                     })
