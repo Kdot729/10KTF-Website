@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef, MouseEvent, useEffect } from "react";
-import Parent_of_Grid from './parent_of_grid';
+import Parent_of_Grid from '../parent_of_grid';
 
 export default function Arrow_Grid()
 {

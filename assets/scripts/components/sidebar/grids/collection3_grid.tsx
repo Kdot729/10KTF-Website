@@ -1,7 +1,7 @@
-import Images_Generator from "./images_generator"
-import Parent_of_Grid from './parent_of_grid';
-import Vertical_Part from "./vertical_part";
-import Tools_of_Hover_Part from "./hover_part";
+import Images_Generator from "../images_generator"
+import Parent_of_Grid from '../parent_of_grid';
+import Vertical_Part from "../vertical_part";
+import Tools_of_Hover_Part from "../hover_part";
 
 export default function Collection3_Grid()
 {
