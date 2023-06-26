@@ -1,6 +1,7 @@
 import Images_Generator from "./images_generator"
 import { ReactNode } from "react";
 import Parent_of_Grid from "./parent_of_grid";
+import Vertical_Part from "./vertical_part";
 
 export default function Misc_Grid()
 {   
@@ -9,11 +10,10 @@ export default function Misc_Grid()
 
     return(
             <Parent_of_Grid grid_type="misc">
-                <div className="collapsed-stockroom">
-                    <img src={Images_URL.g_tag} className="stockroom-images" alt="g-tag"></img>
-                    <span className="stockroom-text">Misc</span>
-                </div>
-                <div className="hover-sidebar">
+                <Vertical_Part stockroom_item="g_tag" text_for_span="Misc">
+                
+                </Vertical_Part>
+                {/* <div className="hover-sidebar">
                     <div className="stockroom-header">
                         <div className="first-stockroom-item">
                             <img src={Images_URL.g_tag} className="stockroom-images" alt="g-tag"></img>
@@ -35,7 +35,7 @@ export default function Misc_Grid()
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </Parent_of_Grid>
 
     )
