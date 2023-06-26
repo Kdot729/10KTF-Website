@@ -1,10 +1,5 @@
 import { useState, useRef, ReactNode } from "react";
-
-interface Properties_of_Parent_Grid 
-{
-    grid_type: string;
-    children: ReactNode;
-};
+import Properties_of_Parent_Grid from "../../type_casting/sidebar_components"
 
 export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
 {
