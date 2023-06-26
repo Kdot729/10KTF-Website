@@ -1,5 +1,6 @@
 import Images_Generator from "./images_generator"
 import Parent_of_Grid from './parent_of_grid';
+import Vertical_Part from "./vertical_part";
 
 export default function Collection1_Grid()
 {
@@ -8,7 +9,7 @@ export default function Collection1_Grid()
 
     return(
             <Parent_of_Grid grid_type="collection1">
-                    <div className="collapsed-stockroom">
+                    {/* <div className="collapsed-stockroom">
                         <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
                         <span className="stockroom-text">Collection 1</span>
                     </div>
@@ -38,7 +39,7 @@ export default function Collection1_Grid()
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
             </Parent_of_Grid>
     )
 }
