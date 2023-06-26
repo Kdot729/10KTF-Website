@@ -12,11 +12,7 @@ export default function Collection1_Grid()
                     <Vertical_Part stockroom_item="high_tops" text_for_span="Collection 1">
                     
                     </Vertical_Part>
-                    {/* <div className="collapsed-stockroom">
-                        <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
-                        <span className="stockroom-text">Collection 1</span>
-                    </div>
-                    <div className="hover-sidebar">
+                    {/* <div className="hover-sidebar">
                         <div className="stockroom-header">
                             <div className="first-stockroom-item">
                                 <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
