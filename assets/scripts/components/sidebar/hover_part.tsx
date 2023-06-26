@@ -7,7 +7,8 @@ export default function Tools_of_Hover_Part(properties: any)
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
 
-    let Tools_Hover_Element = properties.tools.map(function(tool: string, index: number)
+    let Tools_Hover_Element = properties.tools.map(
+                                                    (tool: string, index: number) =>
                                                     {
                                                         //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
                                                         //Note Remeber when indexing "Images_URL" there's a "_"
