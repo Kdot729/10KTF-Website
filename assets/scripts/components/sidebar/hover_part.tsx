@@ -25,7 +25,7 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         return (
                                                                 <div className={ClassName}>
                                                                     <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate}></img>
-                                                                    <span className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
+                                                                    <span key={`${Value_of_Alternate}-span`} className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
                                                                 </div>
                                                         );
                                                     })
