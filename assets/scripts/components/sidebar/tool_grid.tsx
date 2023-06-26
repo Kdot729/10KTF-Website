@@ -11,7 +11,7 @@ export default function Tool_Grid()
     return(
             <Parent_of_Grid grid_type="tool">
                         <Vertical_Part stockroom_item="tape" text_for_span="Tool"/>
-                        <Tools_of_Hover_Part tools={["thimble", "scissor", "tape"]}/>
+                        <Tools_of_Hover_Part stockroom_items={["thimble", "scissor", "tape"]}/>
                         {/* <div className="hover-sidebar">
                             <div className="stockroom-header">
                                 <div className="first-stockroom-item">  

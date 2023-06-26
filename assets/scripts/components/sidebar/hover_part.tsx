@@ -7,13 +7,13 @@ export default function Tools_of_Hover_Part(properties: any)
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
 
-    let Tools_Hover_Element = properties.tools.map(
-                                                    (tool: string, index: number) =>
+    let Stockroom_Items_Hover_Element = properties.stockroom_items.map(
+                                                    (item: string, index: number) =>
                                                     {
                                                         //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
                                                         //Note Remeber when indexing "Images_URL" there's a "_"
-                                                        let Value_of_Alternate = tool.replaceAll('_', '-')
-                                                        let Value_of_Text = tool.replaceAll('_', ' ')
+                                                        let Value_of_Alternate = item.replaceAll('_', '-')
+                                                        let Value_of_Text = item.replaceAll('_', ' ')
                                                         let Value_of_ID = `${Value_of_Alternate}-text`
 
                                                         //Note "charAt(0).toUpperCase()" capitalizes the first letter
@@ -24,7 +24,7 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         
                                                         return (
                                                                 <div className={ClassName}>
-                                                                    <img src={Images_URL[tool]} className="stockroom-images" alt={Value_of_Alternate}></img>
+                                                                    <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate}></img>
                                                                     <span className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
                                                                 </div>
                                                         );
@@ -32,7 +32,7 @@ export default function Tools_of_Hover_Part(properties: any)
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
-                    {Tools_Hover_Element}
+                    {Stockroom_Items_Hover_Element}
                 </div>
                 <div className="stockroom-graphs">
                     <div className="scatter-layer">
