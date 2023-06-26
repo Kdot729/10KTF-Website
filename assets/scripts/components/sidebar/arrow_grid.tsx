@@ -10,7 +10,6 @@ export default function Arrow_Grid()
 
     let Set_Arrow_Icon_Arrow_Function = () => 
     {
-        console.log(Arrow_Icon_Reference.current.className)
         let Current_Icon = Arrow_Icon_Reference.current.dataset.icon
         if (Current_Icon == "angles-right")
         {

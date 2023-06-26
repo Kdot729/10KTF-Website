@@ -9,7 +9,6 @@ interface Properties_of_Parent_Grid
 export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
 {
 
-    console.table(properties)
     let Parent_Grid_Reference = useRef(null)
     let [Parent_Grid_ClassName, Set_Parent_Grid_ClassName] = useState(true)
 

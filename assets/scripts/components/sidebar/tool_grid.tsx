@@ -1,6 +1,7 @@
 import Images_Generator from "./images_generator"
 import {useState} from "react";
 import Parent_of_Grid from './parent_of_grid';
+import Vertical_Part from "./vertical_part";
 export default function Tool_Grid()
 {
   
@@ -8,11 +9,12 @@ export default function Tool_Grid()
     
     return(
             <Parent_of_Grid grid_type="tool">
-                        <div className="collapsed-stockroom">    
+                        <Vertical_Part stockroom_item="tape"/>
+                        {/* <div className="collapsed-stockroom">    
                             <img src={Images_URL.tape} className="stockroom-images" alt="tape"></img>
                             <span className="stockroom-text">Tools</span>
-                        </div>
-                        <div className="hover-sidebar">
+                        </div> */}
+                        {/* <div className="hover-sidebar">
                             <div className="stockroom-header">
                                 <div className="first-stockroom-item">  
                                     <img src={Images_URL.thimble} className="stockroom-images" alt="thimble"></img>
@@ -48,7 +50,7 @@ export default function Tool_Grid()
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
                 </Parent_of_Grid>
     )
 }
