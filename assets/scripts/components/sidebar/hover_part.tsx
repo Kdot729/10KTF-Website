@@ -36,18 +36,25 @@ export default function Hover_Part()
 
 function Tools_of_Hover_Part(properties: any)
 {
-    let Tools_Hover_Element = properties.tools.map(function(tool)
-    {
-            return (
-                    <div className="first-stockroom-item">
-                        <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
-                        <span className="stockroom-text" id="daypack-text">Daypack</span>
-                    </div>
-            );
-    })
+    let Images_URL = Images_Generator()
+    let Storing_Numbers = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
+
+    let Tools_Hover_Element = properties.tools.map(function(tool: string, index: number)
+                                                    {
+                                                        //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
+                                                        //Note Remeber when indexing "Images_URL" there's a "_"
+                                                        let Value_of_Alternate = tool.replaceAll('_', '-')
+
+                                                        return (
+                                                                <div className={`${Storing_Numbers[index]}-stockroom-item`}>
+                                                                    <img src={Images_URL[tool]} className="stockroom-images" alt="daypack"></img>
+                                                                    <span className="stockroom-text" id="daypack-text">Daypack</span>
+                                                                </div>
+                                                        );
+                                                    })
     return(
         <div className="stockroom-header">
-
+            {Tools_Hover_Element}
         {/* <div className="first-stockroom-item">
             <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
             <span className="stockroom-text" id="daypack-text">Daypack</span>
