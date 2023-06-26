@@ -9,8 +9,8 @@ export default function Collection2_Grid()
 
     return(
             <Parent_of_Grid grid_type="collection2">
-                    <Vertical_Part stockroom_item="cat_ear_hoodie" text_for_span="Collection 2" />
-                    <Tools_of_Hover_Part stockroom_items={["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"]} />
+                <Vertical_Part stockroom_item="cat_ear_hoodie" text_for_span="Collection 2" />
+                <Tools_of_Hover_Part stockroom_items={["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"]} />
             </Parent_of_Grid>
     )
 } 
