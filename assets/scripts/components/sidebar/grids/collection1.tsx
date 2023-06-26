@@ -4,10 +4,13 @@ import Stockroom_Header from "../stockroom_header";
 
 export default function Collection1_Grid()
 {
+    let Stockroom_Items = ["daypack", "high_tops"]
+    let Last_Stockroom_Item = Stockroom_Items.slice(-1)[0]
+
     return(
             <Parent_of_Grid grid_type="collection1">
-                <Vertical_Part stockroom_item="high_tops" text_for_span="Collection 1" />
-                <Stockroom_Header stockroom_items={["daypack", "high_tops"]} />
+                <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span="Collection 1" />
+                <Stockroom_Header stockroom_items={Stockroom_Items} />
             </Parent_of_Grid>
     )
 }
