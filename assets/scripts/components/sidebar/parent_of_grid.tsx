@@ -1,6 +1,7 @@
 import { useState, useRef, ReactNode } from "react";
 import Properties_of_Parent_Grid from "../../type_casting/sidebar_components"
-
+// import Vertical_Part from "./vertical_part"
+// import Stockroom_Header from "./stockroom_header";
 export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
 {
 

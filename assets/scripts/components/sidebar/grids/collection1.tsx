@@ -1,6 +1,7 @@
 import Parent_of_Grid from '../parent_of_grid';
 import Vertical_Part from "../vertical_part";
 import Stockroom_Header from "../stockroom_header";
+
 export default function Collection1_Grid()
 {
     return(
