@@ -23,9 +23,9 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         let ClassName = `${Prefix_of_ClassName[index]}-stockroom-item`
                                                         
                                                         return (
-                                                                <div className={ClassName}>
+                                                                <div key={ClassName} className={ClassName}>
                                                                     <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate}></img>
-                                                                    <span key={`${Value_of_Alternate}-span`} className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
+                                                                    <span className="stockroom-text" id={Value_of_ID}>{Capitalized_Word}</span>
                                                                 </div>
                                                         );
                                                     })
