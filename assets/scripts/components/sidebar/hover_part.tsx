@@ -54,16 +54,18 @@ export default function Tools_of_Hover_Part(properties: any)
                                                         );
                                                     })
     return(
-        <div className="stockroom-header">
-            {Tools_Hover_Element}
-        {/* <div className="first-stockroom-item">
-            <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
-            <span className="stockroom-text" id="daypack-text">Daypack</span>
-        </div>
-        <div className="second-stockroom-item">
-            <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
-            <span className="stockroom-text" id="high-tops-text">High Tops</span>
-        </div> */}
-    </div>
+            <div className="hover-sidebar">
+                <div className="stockroom-header">
+                    {Tools_Hover_Element}
+                {/* <div className="first-stockroom-item">
+                    <img src={Images_URL.daypack} className="stockroom-images" alt="daypack"></img>
+                    <span className="stockroom-text" id="daypack-text">Daypack</span>
+                </div>
+                <div className="second-stockroom-item">
+                    <img src={Images_URL.high_tops} className="stockroom-images" alt="high-tops"></img>
+                    <span className="stockroom-text" id="high-tops-text">High Tops</span>
+                </div> */}
+                </div>
+            </div>
     )
 }
