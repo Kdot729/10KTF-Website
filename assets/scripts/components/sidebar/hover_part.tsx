@@ -1,6 +1,8 @@
+import Images_Generator from "./images_generator"
 
-export default Hover_Part()
+export default function Hover_Part()
 {
+    let Images_URL = Images_Generator()
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
