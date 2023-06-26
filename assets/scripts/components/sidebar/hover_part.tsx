@@ -3,6 +3,8 @@ import Images_Generator from "./images_generator"
 export default function Tools_of_Hover_Part(properties: any)
 {
     let Images_URL = Images_Generator()
+
+    //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
 
     let Tools_Hover_Element = properties.tools.map(function(tool: string, index: number)
