@@ -1,7 +1,7 @@
 import Images_Generator from "../images_generator"
 import Parent_of_Grid from '../parent_of_grid';
 import Vertical_Part from "../vertical_part";
-import Tools_of_Hover_Part from "../hover_part";
+import Tools_of_Hover_Part from "../stockroom_header";
 
 export default function Collection2_Grid()
 {
