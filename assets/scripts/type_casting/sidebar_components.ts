@@ -9,6 +9,7 @@ export default interface Properties_of_Parent_Grid extends Properties
 {
     grid_type: string;
     
+    
 };
 
 // export default interface Properties_of_Vertical_Part

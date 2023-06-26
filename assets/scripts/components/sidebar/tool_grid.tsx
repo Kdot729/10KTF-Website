@@ -10,7 +10,7 @@ export default function Tool_Grid()
     return(
             <Parent_of_Grid grid_type="tool">
                         <Vertical_Part stockroom_item="tape" text_for_span="Tool"/>
-                        {/* <div className="hover-sidebar">
+                        <div className="hover-sidebar">
                             <div className="stockroom-header">
                                 <div className="first-stockroom-item">  
                                     <img src={Images_URL.thimble} className="stockroom-images" alt="thimble"></img>
@@ -46,7 +46,7 @@ export default function Tool_Grid()
                                     </div>
                                 </div>
                             </div>
-                        </div> */}
+                        </div>
                 </Parent_of_Grid>
     )
 }
