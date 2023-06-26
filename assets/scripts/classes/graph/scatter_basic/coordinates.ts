@@ -1,7 +1,7 @@
 import {Data_Format_of_Basic_Scatter} from "../../../type_casting/interface"
 import {X_Axis_of_Basic_Scatter} from "./x_axis"
 import {Y_Axis_of_Basic_Scatter} from "./y_axis"
-import {Page_Container} from "../../page_container"
+// import {Page_Container} from "../../page_container"
 import * as d3 from 'd3';
 import {Coordinates} from "../../superclass/coordinates"
 import {Graph_Data_of_Basic_Scatter} from "./graph_data"
@@ -50,7 +50,7 @@ export class Coordinates_of_Basic_Scatter extends Coordinates
     Plot_Coordinates(): void
     {
 
-        let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
+        // let svg: d3.Selection<d3.BaseType, unknown, HTMLElement, any> = new Page_Container().Get_svg;
         let Basic_Scatter_Data = Graph_Data_of_Basic_Scatter.Get_Data_from_Script_Tag as unknown as Data_Format_of_Basic_Scatter[];
 
         let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
@@ -63,17 +63,17 @@ export class Coordinates_of_Basic_Scatter extends Coordinates
                                                                                     return this.Create_Y_Coordinates(Array_Index)
                                                                                 }
                                     
-        let Circle_Selection = svg.selectAll("circle")
-            .data(Basic_Scatter_Data)
-            .enter()
+        // let Circle_Selection = svg.selectAll("circle")
+        //     .data(Basic_Scatter_Data)
+        //     .enter()
 
-        Circle_Selection
-            .append("circle")
-            .attr("cx", Arrow_Function_Plotting_X)
-            .attr("cy", Arrow_Function_Plotting_Y)
-            .style("fill", "blue")
+        // Circle_Selection
+        //     .append("circle")
+        //     .attr("cx", Arrow_Function_Plotting_X)
+        //     .attr("cy", Arrow_Function_Plotting_Y)
+        //     .style("fill", "blue")
 
-            //Note Determine size of circle
-            .attr("r", 5);
+        //     //Note Determine size of circle
+        //     .attr("r", 5);
     }
 }

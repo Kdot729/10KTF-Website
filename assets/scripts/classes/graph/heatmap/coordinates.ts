@@ -2,7 +2,7 @@ import {Data_Format_of_Heatmap} from "../../../type_casting/interface"
 import {RGB_Color} from "../../../type_casting/type"
 import {X_Axis_of_Heatmap} from "./x_axis"
 import {Y_Axis_of_Heatmap} from "./y_axis"
-import {Page_Container} from "../../page_container"
+// import {Page_Container} from "../../page_container"
 import {Color_Legend_of_Heatmap} from "./color_legend"
 import * as d3 from 'd3';
 import {Coordinates} from "../../superclass/coordinates"
@@ -23,7 +23,7 @@ export class Coordinates_of_Heatmap extends Coordinates
         let Y_Axis_Object = new Y_Axis_of_Heatmap();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator as d3.ScaleBand<string>;
 
-        let svg = new Page_Container().Get_svg;
+        // let svg = new Page_Container().Get_svg;
 
         let Color_Object = new Color_Legend_of_Heatmap();
 
@@ -51,17 +51,17 @@ export class Coordinates_of_Heatmap extends Coordinates
                                                         return Color_Palette(data["ETH"]) as unknown as RGB_Color
                                                     } 
 
-        let Group_Element = svg.append("g")
-            .selectAll("g")
-            .data(data, Arrow_Function_for_Heatmap_Data)
-            .enter()
+        // let Group_Element = svg.append("g")
+        //     .selectAll("g")
+        //     .data(data, Arrow_Function_for_Heatmap_Data)
+        //     .enter()
 
-        Group_Element
-            .append("rect")
-            .attr("x", Arrow_Function_for_X_Coordinates)
-            .attr("y", Arrow_Function_for_Y_Coordinates)
-            .attr("width", X_Axis_Generator.bandwidth())
-            .attr("height", Y_Axis_Generator.bandwidth())
-            .style("fill", Arrow_Function_for_Fill)
+        // Group_Element
+        //     .append("rect")
+        //     .attr("x", Arrow_Function_for_X_Coordinates)
+        //     .attr("y", Arrow_Function_for_Y_Coordinates)
+        //     .attr("width", X_Axis_Generator.bandwidth())
+        //     .attr("height", Y_Axis_Generator.bandwidth())
+        //     .style("fill", Arrow_Function_for_Fill)
     }
 }

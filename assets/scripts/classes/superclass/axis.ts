@@ -1,6 +1,6 @@
 
 import {Axis_Generator_Type} from "../../type_casting/type"
-import {Page_Container} from "../page_container";
+// import {Page_Container} from "../page_container";
 
 export abstract class Axis
 {
@@ -13,9 +13,9 @@ export abstract class Axis
 
     constructor()
     {
-        let Container = new Page_Container(); 
-        this["Graph_Container"] = Container.Get_Graph_Container;
-        this["svg"] = Container.Get_svg;
+        // let Container = new Page_Container(); 
+        // this["Graph_Container"] = Container.Get_Graph_Container;
+        // this["svg"] = Container.Get_svg;
         
     }
 

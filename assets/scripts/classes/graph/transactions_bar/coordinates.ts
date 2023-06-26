@@ -1,7 +1,7 @@
 import * as type_casting from "../../../type_casting/type"
 import {X_Axis_of_Transactions_Bar} from "./x_axis"
 import {Y_Axis_of_Transactions_Bar} from "./y_axis"
-import {Page_Container} from "../../page_container"
+// import {Page_Container} from "../../page_container"
 import {Color_Legend_of_Transactions_Bar} from "./color_legend"
 import * as d3 from 'd3';
 import {Coordinates} from "../../superclass/coordinates"
@@ -20,7 +20,7 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
         let Y_Axis_Object = new Y_Axis_of_Transactions_Bar();
         let Y_Axis_Generator = Y_Axis_Object.Get_Axis_Generator;
 
-        let svg = new Page_Container().Get_svg;
+        // let svg = new Page_Container().Get_svg;
 
         let Color_Object = new Color_Legend_of_Transactions_Bar();
 
@@ -72,32 +72,32 @@ export class Coordinates_of_Transactions_Bar extends Coordinates
                                                         return `${data["key"].toLowerCase()}-bar`
                                                     }
         //Note Create Bar
-        let Group_Selection = svg.append("g")
-                    .selectAll("g")
-                    // Enter in the stack data = loop key per key = group per group
-                    .data(Stacked_Data)
-                    .enter()
+        // let Group_Selection = svg.append("g")
+        //             .selectAll("g")
+        //             // Enter in the stack data = loop key per key = group per group
+        //             .data(Stacked_Data)
+        //             .enter()
     
-        let Append_Group = Group_Selection
-                    .append("g")
+        // let Append_Group = Group_Selection
+        //             .append("g")
 
-                    //Questionable Confused on what "color" is and how the "attr" "fill" works
-                    .attr("class", Arrow_Function_for_Categorized_Bars)
-                    .attr("fill", Arrow_Function_for_Fill)
+        //             //Questionable Confused on what "color" is and how the "attr" "fill" works
+        //             .attr("class", Arrow_Function_for_Categorized_Bars)
+        //             .attr("fill", Arrow_Function_for_Fill)
 
 
-        let Rectangle_Selection = Append_Group
-                    .selectAll("rect")
-                    // enter a second time = loop subgroup per subgroup to add all rectangles
-                    .data(Arrow_Function_for_Data)
-                    .enter()
+        // let Rectangle_Selection = Append_Group
+        //             .selectAll("rect")
+        //             // enter a second time = loop subgroup per subgroup to add all rectangles
+        //             .data(Arrow_Function_for_Data)
+        //             .enter()
 
-        Rectangle_Selection
-            .append("rect")
-            .attr("x", Arrow_Function_for_X_Coordinates)
-            .attr("y", Arrow_Function_for_Y_Coordinates)
-            .attr("height", Arrow_Function_for_Height)
-            .attr("width", X_Axis_Generator.bandwidth())
+        // Rectangle_Selection
+        //     .append("rect")
+        //     .attr("x", Arrow_Function_for_X_Coordinates)
+        //     .attr("y", Arrow_Function_for_Y_Coordinates)
+        //     .attr("height", Arrow_Function_for_Height)
+        //     .attr("width", X_Axis_Generator.bandwidth())
 
     }
 }
