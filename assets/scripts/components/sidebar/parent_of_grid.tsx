@@ -19,8 +19,8 @@ export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
     let Grid_ClassName = `${Conditional_Statement_for_ClassName}-${Type_of_Grid}`
     
     return (
-        <div id={properties.grid_type} className={Grid_ClassName} onClick={Set_Parent_Grid_ClassName_Arrow_Function}>
-            {properties.children}
-        </div>
+            <div id={properties.grid_type} className={Grid_ClassName} onClick={Set_Parent_Grid_ClassName_Arrow_Function}>
+                {properties.children}
+            </div>
         )
 }
