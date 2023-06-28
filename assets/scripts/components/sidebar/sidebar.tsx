@@ -9,7 +9,7 @@ import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
 
 
-export default function Sidebar()
+export default function Sidebar(properties: any)
 {
     let Sidebar_Reference = useRef(null)
 
