@@ -5,7 +5,7 @@ import Collection2_Grid from "./collection2"
 import Collection3_Grid from "./collection3"
 import Misc_Grid from "./misc"
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from "react";
-import "../../../styles/main.css"
+
 
 
 export default function Grid_Container(properties: any)
@@ -18,7 +18,7 @@ export default function Grid_Container(properties: any)
 
     return(
         <div ref={Sidebar_Reference} id="sidebar" className="collapsed-sidebar">
-                {properties.children}
+            {properties.children}
         </div>
 
     )

@@ -7,30 +7,22 @@ import Misc_Grid from "./grids/misc"
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from "react";
 import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
+import "./grids/grid_container"
+import Grid_Container from "./grids/grid_container"
 
 
 export default function Sidebar(properties: any)
 {
-    let Sidebar_Reference = useRef(null)
-
-    // const InputText = React.forwardRef((props, ref) => (
-    // <input ref={ref} {...props} />
-    // ));
 
     return(
-       <div ref={Sidebar_Reference} id="sidebar" className="collapsed-sidebar">
-        <Arrow_Grid />
-        <Tool_Grid />
-        <Collection1_Grid />
-        <Collection2_Grid />
-        <Collection3_Grid />
-        <Misc_Grid />
-        
-
-
-
-       
-       </div>
+            <Grid_Container>
+                <Arrow_Grid />
+                <Tool_Grid />
+                <Collection1_Grid />
+                <Collection2_Grid />
+                <Collection3_Grid />
+                <Misc_Grid />
+            </Grid_Container>
 
     )
 
