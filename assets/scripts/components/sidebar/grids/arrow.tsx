@@ -11,7 +11,7 @@ export default function Arrow_Grid()
     let Class_Name = useSelector(
                             (state: any): any => 
                             {
-                                console.log("In Arrow Grid", state.Change.Class_Name)
+                                // console.log("In Arrow Grid", state.Change.Class_Name)
                                 return state.Change.Class_Name
                             })
 
@@ -19,7 +19,12 @@ export default function Arrow_Grid()
 
     let Arrow_Dispatch_Function = () => 
                                     {
-                                        dispatch(Expand())
+                                        if (Class_Name == "Collapse")
+                                        {dispatch(Expand())}
+                                        if (Class_Name == "Expanded")
+                                        {dispatch(Collapse())}
+
+                                        console.log(Class_Name)
                                     }
 
     let Arrow_Icon_Reference = useRef(null)
