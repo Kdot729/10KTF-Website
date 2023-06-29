@@ -11,12 +11,10 @@ export let Class_Name_Slice = createSlice({
         {
             Expand: (state) => 
             {
-                console.log("1")
                 state.Class_Name = "Expaned"
             },
             Collapse: (state) => 
             {
-                console.log("2")
                 state.Class_Name = "Collapse"
             }
             
