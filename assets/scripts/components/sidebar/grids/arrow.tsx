@@ -35,12 +35,15 @@ export default function Arrow_Grid()
         let Current_Icon = Arrow_Icon_Reference.current.dataset.icon
         if (Current_Icon == "angles-right")
         {
-            Set_Arrow_Icon(faAnglesLeft)
+            Set_Arrow_Icon(faAnglesLeft);
+            dispatch(Collapse());
+            
         }
 
         else if (Current_Icon == "angles-left")
         {
-            Set_Arrow_Icon(faAnglesRight)
+            Set_Arrow_Icon(faAnglesRight);
+            dispatch(Expand());
         }
 
     }
@@ -50,7 +53,7 @@ export default function Arrow_Grid()
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
-                <span onClick={Arrow_Dispatch_Function} className="stockroom-text">{Class_Name}</span>
+                <span className="stockroom-text">{Class_Name}</span>
             </Parent_of_Grid> 
         )
 }
