@@ -9,20 +9,23 @@ import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
 import "./grids/grid_container"
 import Grid_Container from "./grids/grid_container"
-
+import { store } from "../redux/store"
+import { Provider } from "react-redux"
 
 export default function Sidebar(properties: any)
 {
 
     return(
-            <Grid_Container>
-                <Arrow_Grid />
-                <Tool_Grid />
-                <Collection1_Grid />
-                <Collection2_Grid />
-                <Collection3_Grid />
-                <Misc_Grid />
-            </Grid_Container>
+            <Provider store={store}>
+                <Grid_Container>
+                    <Arrow_Grid />
+                    <Tool_Grid />
+                    <Collection1_Grid />
+                    <Collection2_Grid />
+                    <Collection3_Grid />
+                    <Misc_Grid />
+                </Grid_Container>
+            </Provider>
 
     )
 
