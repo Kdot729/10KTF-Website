@@ -11,10 +11,12 @@ export let Class_Name_Slice = createSlice({
         {
             Expand: (state) => 
             {
+                console.log("1")
                 state.Class_Name = "Expaned"
             },
             Collapse: (state) => 
             {
+                console.log("2")
                 state.Class_Name = "Collapse"
             }
             
@@ -22,4 +24,4 @@ export let Class_Name_Slice = createSlice({
 })
 
 export let {Expand, Collapse} = Class_Name_Slice.actions;
-export default Class_Name_Slice.reducer;
+export let Class_Name_Reducer = Class_Name_Slice.reducer;

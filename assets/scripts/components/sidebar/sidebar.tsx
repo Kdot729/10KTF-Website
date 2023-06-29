@@ -14,7 +14,7 @@ import { Provider } from "react-redux"
 
 export default function Sidebar(properties: any)
 {
-
+    console.log("In sidebar",store)
     return(
             <Provider store={store}>
                 <Grid_Container>
