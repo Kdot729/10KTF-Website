@@ -9,13 +9,17 @@ import { Expand, Collapse } from '../../redux/sidebar_slices';
 export default function Arrow_Grid()
 {
     let Class_Name = useSelector(
-                            (state: any) => 
+                            (state: any): any => 
                             {
                                 state.Change.Class_Name
                             })
 
     let dispatch = useDispatch();
 
+    let Arrow_Dispatch_Function = () => 
+                                    {
+                                        dispatch(Expand())
+                                    }
 
     let Arrow_Icon_Reference = useRef(null)
     let [Arrow_Icon, Set_Arrow_Icon] = useState(faAnglesRight);
@@ -40,7 +44,7 @@ export default function Arrow_Grid()
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
-                <span className="stockroom-text">Collapse</span>
+                <span onClick={Arrow_Dispatch_Function} className="stockroom-text">{Class_Name}</span>
             </Parent_of_Grid> 
         )
 }
