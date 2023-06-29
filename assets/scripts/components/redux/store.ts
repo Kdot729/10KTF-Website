@@ -7,6 +7,6 @@ export let store = configureStore(
                     {
                         reducer: 
                         {
-                            Change: Class_Name_Reducer
+                            Change: Class_Name_Reducer,
                         }
                     })
