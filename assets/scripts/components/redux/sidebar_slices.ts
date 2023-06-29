@@ -17,6 +17,7 @@ export let Class_Name_Slice = createSlice({
             {
                 state.Class_Name = "Collapse"
             }
+            
         }
 })
 

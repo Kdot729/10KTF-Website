@@ -8,7 +8,6 @@ export default function Vertical_Part(properties: any)
     //Note Remeber when indexing "Images_URL" there's a "_"
     let Value_of_Alternate = properties.stockroom_item.replaceAll('_', '-')
 
-    console.log(properties.stockroom_item)
     return(
             <div className="collapsed-stockroom">    
                 <img src={Images_URL[properties.stockroom_item]} className="stockroom-images" alt={Value_of_Alternate}></img>
