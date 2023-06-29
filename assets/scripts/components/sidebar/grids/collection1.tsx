@@ -1,9 +1,17 @@
 import Parent_of_Grid from '../parent_of_grid';
 import Vertical_Part from "../vertical_part";
 import Stockroom_Header from "../stockroom_header";
+import { useSelector, useDispatch } from 'react-redux';
 
 export default function Collection1_Grid()
 {
+    let Class_Name = useSelector(
+        (state: any): any => 
+        {
+            console.log("Testing", state.Change.Class_Name)
+            return state.Change.Class_Name
+        })
+
     let Stockroom_Items = ["daypack", "high_tops"]
     let Last_Stockroom_Item = Stockroom_Items.slice(-1)[0]
 
