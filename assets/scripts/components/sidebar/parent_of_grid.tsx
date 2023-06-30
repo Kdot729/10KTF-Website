@@ -9,7 +9,6 @@ export default function Parent_of_Grid(properties: any )
     let Class_Name = useSelector(
         (state: any): any => 
         {
-            console.log(state.Change.Class_Name)
             return state.Change.Class_Name
         })
 
