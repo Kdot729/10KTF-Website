@@ -6,7 +6,7 @@ let initialState = {
                     }
 
 export let Class_Name_Slice = createSlice({
-        name: "Change",
+        name: "Change_All_Sidebar_Classes",
         initialState,
         reducers:
         {
