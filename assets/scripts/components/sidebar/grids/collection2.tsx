@@ -1,5 +1,5 @@
 import Parent_of_Grid from '../parent_of_grid';
-import { Stockroom_Grid } from '../container/stockroom_grid';
+import { Stockroom_Grid } from '../container/stockroom';
 
 export default function Collection2_Grid()
 {
