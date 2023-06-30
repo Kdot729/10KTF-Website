@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 let initialState = {
+                    //Note Initial value is collapsed because all classes are "collapsed" at the start
                     Class_Name: "collapsed"
                     }
 
