@@ -8,20 +8,20 @@ import { createContext, useContext, useState, useRef, useEffect, ReactNode } fro
 import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
 import "./grids/sidebar_container"
-import Grid_Container from "./grids/sidebar_container"
+import Sidebar_Container from "./grids/sidebar_container"
 
 
 export default function Sidebar(properties: any)
 {
     return(
-                <Grid_Container>
+                <Sidebar_Container>
                     <Arrow_Grid />
                     <Tool_Grid />
                     <Collection1_Grid />
                     <Collection2_Grid />
                     <Collection3_Grid />
                     <Misc_Grid />
-                </Grid_Container>
+                </Sidebar_Container>
 
     )
 

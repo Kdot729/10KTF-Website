@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useRef, useEffect, ReactNode } fro
 import { useSelector, useDispatch } from 'react-redux';
 
 
-export default function Grid_Container(properties: any)
+export default function Sidebar_Container(properties: any)
 {
 
     let Class_Name = useSelector(
