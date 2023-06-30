@@ -7,7 +7,7 @@ import { Stockroom_Grid } from '../sidebar/container/stockroom';
 export default function Parent_of_Grid(properties: any)
 {
 
-    let Text = Configure_Text_for_Span_Element(properties.grid_type)
+    let Text = Modify_Word_for_Span_Element(properties.grid_type)
  
 
     let Class_Name = useSelector(
@@ -18,7 +18,7 @@ export default function Parent_of_Grid(properties: any)
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
 
-    //Note If "grid_type is"arrow". Render properties.children. Else render Stockroom_Grid componenet
+    //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else render Stockroom_Grid componenet
     let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : <Stockroom_Grid stockroom_items={properties.stockroom_items} text_for_span={Text}/>
     
     return (
@@ -28,27 +28,24 @@ export default function Parent_of_Grid(properties: any)
         )
 }
 
-function Configure_Text_for_Span_Element(text: string): string
+function Modify_Word_for_Span_Element(word: string): string
 {
-    let Capitalized_Text = text.charAt(0).toUpperCase() + text.slice(1)
-
-    let Last_Character = Capitalized_Text.charAt(Capitalized_Text.length - 1);
+    let Word_with_Capitalized_First_Letter = word.charAt(0).toUpperCase() + word.slice(1)
+    let Last_Character_of_Word = Word_with_Capitalized_First_Letter.charAt(Word_with_Capitalized_First_Letter.length - 1);
 
     //Note Check if the last character of the text is a number
-    if (+Last_Character)
+    if (+Last_Character_of_Word)
     {
-        let Index_to_Insert_Space = Capitalized_Text.lastIndexOf(Last_Character)
-        let Word_Before_Space = Capitalized_Text.slice(0, Index_to_Insert_Space)
-        let Number_After_Space = Capitalized_Text.slice(Index_to_Insert_Space)
-        let Text_with_Space_Inserted = Word_Before_Space + " " +  Number_After_Space
-        console.log(Text_with_Space_Inserted)
-        return Text_with_Space_Inserted
+        let Index_to_Insert_Space = Word_with_Capitalized_First_Letter.lastIndexOf(Last_Character_of_Word)
+        let Word_Before_Space = Word_with_Capitalized_First_Letter.slice(0, Index_to_Insert_Space)
+        let Number_After_Space = Word_with_Capitalized_First_Letter.slice(Index_to_Insert_Space)
+        let Word_with_Space_Inserted = Word_Before_Space + " " +  Number_After_Space
+        return Word_with_Space_Inserted
     }
 
     else
     {
-        console.log(Capitalized_Text)
-        return Capitalized_Text
+        return Word_with_Capitalized_First_Letter
     }
 
 
