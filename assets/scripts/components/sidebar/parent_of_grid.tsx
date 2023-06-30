@@ -6,8 +6,6 @@ import { Expand, Collapse } from "../redux/sidebar_slices"
 export default function Parent_of_Grid(properties: any )
 {
 
-    let dispatch = useDispatch();
-
     let Class_Name = useSelector(
         (state: any): any => 
         {
@@ -16,26 +14,6 @@ export default function Parent_of_Grid(properties: any )
         })
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
-
-    // useEffect(() => 
-    //         { 
-    //             if (Implemented_Class_Name.includes("collapsed"))
-    //             {
-    //                 console.log("Dispatch collapse");
-    //                 dispatch(Collapse());
-                    
-    //             }
-        
-    //             else if (Implemented_Class_Name.includes("expanded"))
-    //             {
-    //                 console.log("Dispatch expanded");
-    //                 dispatch(Expand());
-    //             }
-
-
-    //         }, 
-    //             [[],Class_Name]
-    //         )
 
     return (
             <div id={properties.grid_type} className={Implemented_Class_Name}>
