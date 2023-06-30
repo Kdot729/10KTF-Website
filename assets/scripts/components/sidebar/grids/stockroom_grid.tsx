@@ -3,11 +3,11 @@ import Stockroom_Header from "../stockroom_header";
 
 export function Stockroom_Grid(properties: any)
 {
-    let Last_Stockroom_Item = properties.Stockroom_Items.slice(-1)[0]
+    let Last_Stockroom_Item = properties.stockroom_items.slice(-1)[0]
     return(
         <>
-        <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span="Collection 1" />
-        <Stockroom_Header stockroom_items={properties.Stockroom_Items} />
+        <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span="Tool" />
+        <Stockroom_Header stockroom_items={properties.stockroom_items} />
         </>
         )
 }
