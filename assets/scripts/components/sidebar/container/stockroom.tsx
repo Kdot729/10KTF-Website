@@ -3,6 +3,7 @@ import Stockroom_Header from "../stockroom_header";
 
 export function Stockroom_Grid(properties: any)
 {
+    console.log("in stockroom_grid")
     let Last_Stockroom_Item = properties.stockroom_items.slice(-1)[0]
     return(
         <>
