@@ -1,8 +1,7 @@
-import { useState, useRef, ReactNode, useEffect } from "react";
-import Properties_of_Parent_Grid from "../../type_casting/sidebar_components"
-import { useSelector, useDispatch } from 'react-redux';
-import { Expand, Collapse } from "../redux/sidebar_slices"
-import { Stockroom_Grid } from '../sidebar/container/stockroom';
+
+import { useSelector } from 'react-redux';
+import Vertical_Part from "./vertical_part";
+import Stockroom_Header from "./stockroom_header";
 
 export default function Parent_of_Grid(properties: any)
 {
@@ -17,10 +16,16 @@ export default function Parent_of_Grid(properties: any)
         })
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
+    let Last_Stockroom_Item = properties.stockroom_items.slice(-1)[0]
+   
+    let Stockroom_Grid = <>
+                            <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span={properties.text_for_span} />
+                            <Stockroom_Header stockroom_items={properties.stockroom_items} />
+                        </>;
 
     //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else render Stockroom_Grid componenet
-    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : <Stockroom_Grid stockroom_items={properties.stockroom_items} text_for_span={Text}/>
-    
+    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : Stockroom_Grid
+
     return (
             <div id={properties.grid_type} className={Implemented_Class_Name}>
             {Conditional_Rendering} 
