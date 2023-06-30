@@ -8,8 +8,7 @@ export default function Sidebar_Container(properties: any)
     let Class_Name = useSelector(
         (state: any): any => 
         {
-            // console.log("In Arrow Grid", state.Change.Class_Name)
-            return state.Change.Class_Name
+            return state.Change_All_Sidebar_Classes.Class_Name
         })
 
 

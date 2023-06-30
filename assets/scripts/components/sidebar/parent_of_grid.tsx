@@ -12,7 +12,7 @@ export default function Parent_of_Grid(properties: any)
     let Class_Name = useSelector(
         (state: any): any => 
         {
-            return state.Change.Class_Name
+            return state.Change_All_Sidebar_Classes.Class_Name
         })
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
