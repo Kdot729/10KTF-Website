@@ -53,7 +53,7 @@ export default function Arrow_Grid()
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
-                <span className="stockroom-text">{Class_Name}</span>
+                <span className="stockroom-text">Collapse</span>
             </Parent_of_Grid> 
         )
 }
