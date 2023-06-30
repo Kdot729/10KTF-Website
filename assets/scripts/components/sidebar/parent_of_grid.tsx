@@ -1,4 +1,4 @@
-import { useState, useRef, ReactNode } from "react";
+import { useState, useRef, ReactNode, useEffect } from "react";
 import Properties_of_Parent_Grid from "../../type_casting/sidebar_components"
 import { useSelector, useDispatch } from 'react-redux';
 // import Vertical_Part from "./vertical_part"
@@ -16,6 +16,15 @@ export default function Parent_of_Grid(properties: any )
         })
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
+
+    useEffect(() => 
+            { 
+
+                console.log(Implemented_Class_Name);
+            }, 
+                [Class_Name]
+            )
+
     return (
             <div id={properties.grid_type} className={Implemented_Class_Name}>
                 {properties.children}
