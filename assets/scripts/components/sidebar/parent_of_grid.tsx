@@ -7,8 +7,6 @@ import { Stockroom_Grid } from '../sidebar/container/stockroom';
 export default function Parent_of_Grid(properties: any)
 {
 
-
-
     let Text = Configure_Text_for_Span_Element(properties.grid_type)
  
 
@@ -20,13 +18,12 @@ export default function Parent_of_Grid(properties: any)
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
 
-    // let Function_To_Determine_Rendering =                 if (properties.grid_type == "arrow")
-    // return properties.children
-    // <Stockroom_Grid stockroom_items={properties.stockroom_items} text_for_span={Text}/>
+    //Note If "grid_type is"arrow". Render properties.children. Else render Stockroom_Grid componenet
+    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : <Stockroom_Grid stockroom_items={properties.stockroom_items} text_for_span={Text}/>
+    
     return (
             <div id={properties.grid_type} className={Implemented_Class_Name}>
-            {/*Note If "grid_type is"arrow". Render properties.children. Else render Stockroom_Grid componenet*/}
-            {properties.grid_type == "arrow" ? properties.children : <Stockroom_Grid stockroom_items={properties.stockroom_items} text_for_span={Text}/>} 
+            {Conditional_Rendering} 
             </div>
         )
 }
