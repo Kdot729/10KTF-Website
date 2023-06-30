@@ -4,14 +4,10 @@ import Collection1_Grid from "./grids/collection1"
 import Collection2_Grid from "./grids/collection2"
 import Collection3_Grid from "./grids/collection3"
 import Misc_Grid from "./grids/misc"
-import { createContext, useContext, useState, useRef, useEffect, ReactNode } from "react";
-import Images_Generator from "./images_generator"
-import "../../../styles/main.css"
-import "./container/sidebar"
 import Sidebar_Container from "./container/sidebar"
 
 
-export default function Sidebar(properties: any)
+export default function Sidebar()
 {
     return(
                 <Sidebar_Container>
