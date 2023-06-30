@@ -16,6 +16,8 @@ export default function Parent_of_Grid(properties: any)
         })
 
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
+
+    //TODO "Last_Stockroom_Item" and "Stockroom_Grid" is giving error. Probably because of "arrow" because it doesn't use "Stockroom_Grid"
     let Last_Stockroom_Item = properties.stockroom_items.slice(-1)[0]
    
     let Stockroom_Grid = <>
