@@ -1,25 +1,23 @@
 import { useState, useRef, ReactNode } from "react";
 import Properties_of_Parent_Grid from "../../type_casting/sidebar_components"
+import { useSelector, useDispatch } from 'react-redux';
 // import Vertical_Part from "./vertical_part"
 // import Stockroom_Header from "./stockroom_header";
-export default function Parent_of_Grid(properties: Properties_of_Parent_Grid )
+export default function Parent_of_Grid(properties: any )
 {
 
     let Parent_Grid_Reference = useRef(null)
-    let [Parent_Grid_ClassName, Set_Parent_Grid_ClassName] = useState(true)
 
-    let Set_Parent_Grid_ClassName_Arrow_Function = () => 
-                                            {
-                                                Set_Parent_Grid_ClassName(!Parent_Grid_ClassName)
-                                            }
+    let Class_Name = useSelector(
+        (state: any): any => 
+        {
+            // console.log("In Arrow Grid", state.Change.Class_Name)
+            return state.Change.Class_Name
+        })
 
-
-    let Conditional_Statement_for_ClassName = `${Parent_Grid_ClassName ? "collapsed": "expanded"}`
-    let Type_of_Grid = `${properties.grid_type}-grid`
-    let Grid_ClassName = `${Conditional_Statement_for_ClassName}-${Type_of_Grid}`
-    
+    let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
     return (
-            <div id={properties.grid_type} className={Grid_ClassName} onClick={Set_Parent_Grid_ClassName_Arrow_Function}>
+            <div id={properties.grid_type} className={Implemented_Class_Name}>
                 {properties.children}
             </div>
         )

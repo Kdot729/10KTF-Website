@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 let initialState = {
-                    Class_Name: "Collapse"
+                    Class_Name: "collapsed"
                     }
 
 export let Class_Name_Slice = createSlice({
@@ -11,11 +11,11 @@ export let Class_Name_Slice = createSlice({
         {
             Expand: (state) => 
             {
-                state.Class_Name = "Expaned"
+                state.Class_Name = "expanded"
             },
             Collapse: (state) => 
             {
-                state.Class_Name = "Collapse"
+                state.Class_Name = "collapsed"
             }
             
         }

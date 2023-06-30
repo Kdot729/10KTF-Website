@@ -36,14 +36,14 @@ export default function Arrow_Grid()
         if (Current_Icon == "angles-right")
         {
             Set_Arrow_Icon(faAnglesLeft);
-            dispatch(Collapse());
+            // dispatch(Collapse());
             
         }
 
         else if (Current_Icon == "angles-left")
         {
             Set_Arrow_Icon(faAnglesRight);
-            dispatch(Expand());
+            // dispatch(Expand());
         }
 
     }
