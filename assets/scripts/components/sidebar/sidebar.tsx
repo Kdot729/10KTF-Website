@@ -7,8 +7,8 @@ import Misc_Grid from "./grids/misc"
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from "react";
 import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
-import "./grids/sidebar_container"
-import Sidebar_Container from "./grids/sidebar_container"
+import "./container/sidebar_container"
+import Sidebar_Container from "./container/sidebar_container"
 
 
 export default function Sidebar(properties: any)
