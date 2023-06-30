@@ -15,5 +15,5 @@ export default interface Properties_of_Parent_Grid extends Properties
 // export default interface Properties_of_Vertical_Part
 // {
 //     stockroom_item: string;
-//     text_for_span: string;
+//     word_for_span: string;
 // };

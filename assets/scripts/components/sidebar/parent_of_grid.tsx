@@ -19,7 +19,7 @@ export default function Parent_of_Grid(properties: any)
     let Last_Stockroom_Item = properties.stockroom_items.slice(-1)[0]
    
     let Stockroom_Grid = <>
-                            <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span={properties.text_for_span} />
+                            <Vertical_Part stockroom_item={Last_Stockroom_Item} word_for_span={properties.word_for_span} />
                             <Stockroom_Header stockroom_items={properties.stockroom_items} />
                         </>;
 

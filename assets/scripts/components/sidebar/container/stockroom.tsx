@@ -9,7 +9,7 @@ export function Stockroom_Grid(properties: any)
     
     return(
         <>
-        <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span={properties.text_for_span} />
+        <Vertical_Part stockroom_item={Last_Stockroom_Item} word_for_span={properties.word_for_span} />
         <Stockroom_Header stockroom_items={properties.stockroom_items} />
         </>
         )
