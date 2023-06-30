@@ -8,7 +8,7 @@ export default function Parent_of_Grid(properties: any )
 
 
 
-    Configure_Text_for_Span_Element(properties.grid_type)
+    let Text = Configure_Text_for_Span_Element(properties.grid_type)
  
 
     let Class_Name = useSelector(
@@ -28,8 +28,24 @@ export default function Parent_of_Grid(properties: any )
 
 function Configure_Text_for_Span_Element(text: string): string
 {
-    let Last_Character = text.charAt(text.length - 1);
-    console.log(text, Last_Character)
+    let Capitalized_Text = text.charAt(0).toUpperCase() + text.slice(1)
 
-    return Last_Character
+    let Last_Character = Capitalized_Text.charAt(Capitalized_Text.length - 1);
+
+    //Note Check if the last character of the text is a number
+    if (+Last_Character)
+    {
+        let Index_to_Insert_Space = Capitalized_Text.lastIndexOf(Last_Character)
+        let Word_Before_Space = Capitalized_Text.slice(0, Index_to_Insert_Space)
+        let Number_After_Space = Capitalized_Text.slice(Index_to_Insert_Space)
+        let Text_with_Space_Inserted = Word_Before_Space + " " +  Number_After_Space
+        return Text_with_Space_Inserted
+    }
+
+    else
+    {
+        return Capitalized_Text
+    }
+
+
 }
