@@ -1,7 +1,11 @@
-import { Provider, useSelector, useDispatch} from 'react-redux'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { configureStore } from '@reduxjs/toolkit'
-import Class_Reducer from "./reducer"
+import {configureStore} from "@reduxjs/toolkit"
+//Note Import the "default" from "./sidebar_slices"
+import {Class_Name_Reducer} from "./sidebar_slices"
 
-
-export default configureStore({ reducer: Class_Reducer })
+export let store = configureStore(
+                    {
+                        reducer: 
+                        {
+                            Change: Class_Name_Reducer,
+                        }
+                    })

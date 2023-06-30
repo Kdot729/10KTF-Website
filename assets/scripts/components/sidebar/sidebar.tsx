@@ -7,28 +7,21 @@ import Misc_Grid from "./grids/misc"
 import { createContext, useContext, useState, useRef, useEffect, ReactNode } from "react";
 import Images_Generator from "./images_generator"
 import "../../../styles/main.css"
-import "./grids/grid_container"
-import Grid_Container from "./grids/grid_container"
-import {Provider} from "react-redux";
-import store from "../redux/store"
+import "./container/sidebar"
+import Sidebar_Container from "./container/sidebar"
+
 
 export default function Sidebar(properties: any)
 {
-    useEffect(() => {
-        console.log(store)
-      })
-
     return(
-            <Provider store={store}>
-                <Grid_Container>
+                <Sidebar_Container>
                     <Arrow_Grid />
                     <Tool_Grid />
                     <Collection1_Grid />
                     <Collection2_Grid />
                     <Collection3_Grid />
                     <Misc_Grid />
-                </Grid_Container>
-            </Provider>
+                </Sidebar_Container>
 
     )
 
