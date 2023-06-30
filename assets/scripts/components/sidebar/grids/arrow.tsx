@@ -14,7 +14,7 @@ export default function Arrow_Grid()
     let Arrow_Icon_Reference = useRef(null)
     let [Arrow_Icon, Set_Arrow_Icon] = useState(faAnglesRight);
 
-    //Note "dispatch" needs to be call in this function because once the arrow's class changes. The rest of the sidebar classes will change
+    //Note "dispatch" needs to be call in this function because once the arrow's class changes. The rest of the sidebar's classes will change
     let Set_Arrow_Icon_Arrow_Function = () => 
     {
         let Current_Icon = Arrow_Icon_Reference.current.dataset.icon
