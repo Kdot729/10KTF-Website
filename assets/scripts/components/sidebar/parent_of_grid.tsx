@@ -6,6 +6,11 @@ import { Expand, Collapse } from "../redux/sidebar_slices"
 export default function Parent_of_Grid(properties: any )
 {
 
+
+
+    Configure_Text_for_Span_Element(properties.grid_type)
+ 
+
     let Class_Name = useSelector(
         (state: any): any => 
         {
@@ -19,4 +24,12 @@ export default function Parent_of_Grid(properties: any )
                 {properties.children}
             </div>
         )
+}
+
+function Configure_Text_for_Span_Element(text: string): string
+{
+    let Last_Character = text.charAt(text.length - 1);
+    console.log(text, Last_Character)
+
+    return Last_Character
 }
