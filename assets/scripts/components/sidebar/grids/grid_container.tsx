@@ -4,8 +4,6 @@ import { useSelector, useDispatch } from 'react-redux';
 
 export default function Grid_Container(properties: any)
 {
-    let Sidebar_Reference = useRef(null)
-
 
     let Class_Name = useSelector(
         (state: any): any => 
@@ -15,16 +13,8 @@ export default function Grid_Container(properties: any)
         })
 
 
-    // useEffect(() => 
-    //         { 
-
-    //             console.log("In grid container");
-    //         }, 
-    //             [Class_Name]
-    //         )
-
     return(
-        <div ref={Sidebar_Reference} id="sidebar" className={`${Class_Name}-sidebar`}>
+        <div id="sidebar" className={`${Class_Name}-sidebar`}>
             {properties.children}
         </div>
 
