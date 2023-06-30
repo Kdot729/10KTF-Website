@@ -11,8 +11,10 @@ export default function Collection1_Grid()
 
     return(
             <Parent_of_Grid grid_type="collection1">
+                <>
                 <Vertical_Part stockroom_item={Last_Stockroom_Item} text_for_span="Collection 1" />
                 <Stockroom_Header stockroom_items={Stockroom_Items} />
+                </>
             </Parent_of_Grid>
     )
 }
