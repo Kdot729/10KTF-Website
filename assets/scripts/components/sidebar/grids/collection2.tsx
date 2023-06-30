@@ -1,5 +1,4 @@
 import Parent_of_Grid from '../parent_of_grid';
-import { Stockroom_Grid } from '../container/stockroom';
 
 export default function Collection2_Grid()
 {
@@ -7,8 +6,7 @@ export default function Collection2_Grid()
 
     
     return(
-            <Parent_of_Grid grid_type="collection2">
-                <Stockroom_Grid stockroom_items={Stockroom_Items} text_for_span="Collection 2"/>
+            <Parent_of_Grid grid_type="collection2" stockroom_items={Stockroom_Items}>
             </Parent_of_Grid>
     )
 } 
