@@ -22,15 +22,14 @@ export default function Arrow_Grid()
         {
             console.log("In right")
             Set_Arrow_Icon(faAnglesLeft);
-            dispatch(Collapse());
-            
+            dispatch(Expand());  
         }
 
         else if (Current_Icon == "angles-left")
         {
             console.log("In left")
             Set_Arrow_Icon(faAnglesRight);
-            dispatch(Expand());
+            dispatch(Collapse());
         }
 
     }
