@@ -1,5 +1,5 @@
 import Parent_of_Grid from '../parent_of_grid';
-import { Stockroom_Grid } from './stockroom_grid';
+import { Stockroom_Grid } from '../container/stockroom_grid';
 
 export default function Tool_Grid()
 {
