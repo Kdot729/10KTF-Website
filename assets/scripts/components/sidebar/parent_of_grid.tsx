@@ -6,7 +6,7 @@ import Stockroom_Header from "./stockroom_header";
 export default function Parent_of_Grid(properties: any)
 {
 
-    let Text = Modify_Word_for_Span_Element(properties.grid_type)
+    let Word_for_Span = Modify_Word_for_Span_Element(properties.grid_type)
  
 
     let Class_Name = useSelector(
@@ -18,15 +18,15 @@ export default function Parent_of_Grid(properties: any)
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
 
     //TODO "Last_Stockroom_Item" and "Stockroom_Grid" is giving error. Probably because of "arrow" because it doesn't use "Stockroom_Grid"
-    // let Last_Stockroom_Item = Get_Last_Element_of_Array(properties.stockroom_items)
+    let Last_Stockroom_Item = Get_Last_Element_of_Array(properties.stockroom_items);
+
     
    
 
-    
 
     //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else render Stockroom_Grid componenet
     let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : <>
-                                                                                            <Vertical_Part stockroom_item={Get_Last_Element_of_Array(properties.stockroom_items)} word_for_span={Text} />
+                                                                                            <Vertical_Part stockroom_item={Last_Stockroom_Item} word_for_span={Word_for_Span} />
                                                                                             <Stockroom_Header stockroom_items={properties.stockroom_items} />
                                                                                         </>;
     return (
@@ -57,7 +57,14 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Last_Element_of_Array(Elements: string[]): string
+function Get_Last_Element_of_Array(Elements: string[] | string): string
 {
-    return Elements.slice(-1)[0]
+    if (Array.isArray(Elements))
+        {
+            return Elements.slice(-1)[0]
+        }
+    else if (!Array.isArray(Elements))
+        {
+            return Elements
+        }
 }
