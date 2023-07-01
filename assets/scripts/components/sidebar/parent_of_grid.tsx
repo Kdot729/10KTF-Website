@@ -18,7 +18,7 @@ export default function Parent_of_Grid(properties: any)
     let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
 
     //TODO "Last_Stockroom_Item" and "Stockroom_Grid" is giving error. Probably because of "arrow" because it doesn't use "Stockroom_Grid"
-    let Last_Stockroom_Item = Get_Last_Element_of_Array(properties.stockroom_items);
+    let Last_Stockroom_Item = Get_Last_Stockroom_Item(properties.stockroom_items);
 
     
    
@@ -57,7 +57,7 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Last_Element_of_Array(Elements: string[] | string): string
+function Get_Last_Stockroom_Item(Elements: string[] | string): string
 {
     if (Array.isArray(Elements))
         {
