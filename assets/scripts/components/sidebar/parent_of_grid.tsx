@@ -15,7 +15,7 @@ export default function Parent_of_Grid(properties: any)
             return state.Change_All_Sidebar_Classes.Class_Name
         })
 
-    let Implemented_Class_Name = `${Class_Name}-${properties.grid_type}-grid`
+    let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
     //TODO "Last_Stockroom_Item" and "Stockroom_Grid" is giving error. Probably because of "arrow" because it doesn't use "Stockroom_Grid"
     let Last_Stockroom_Item = Get_Last_Stockroom_Item(properties.stockroom_items);
@@ -30,7 +30,7 @@ export default function Parent_of_Grid(properties: any)
                                                                                             <Stockroom_Header stockroom_items={properties.stockroom_items} />
                                                                                         </>;
     return (
-            <div id={properties.grid_type} className={Implemented_Class_Name}>
+            <div id={properties.grid_type} className={ClassName_of_Grid}>
             {Conditional_Rendering} 
             </div>
         )
