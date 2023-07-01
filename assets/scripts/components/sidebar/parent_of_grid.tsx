@@ -17,16 +17,16 @@ export default function Parent_of_Grid(properties: any)
 
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
-    let Last_Stockroom_Item = Get_Last_Stockroom_Item(properties.stockroom_items);
+    let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Part(properties.stockroom_items);
 
-    let Stockroom_Grid = <>
-                            <Vertical_Part stockroom_item={Last_Stockroom_Item} word_for_span={Word_for_Span} />
+    let Stockroom_Section = <>
+                            <Vertical_Part stockroom_item={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
                             <Stockroom_Header stockroom_items={properties.stockroom_items} />
                         </>;
    
 
-    //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Grid componenet
-    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : Stockroom_Grid;
+    //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
+    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : Stockroom_Section;
 
     return (
             <div id={properties.grid_type} className={ClassName_of_Grid}>
@@ -56,7 +56,7 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Last_Stockroom_Item(Stockroom_Items: string[] | string): string
+function Get_Item_to_Be_Used_In_Vertical_Part(Stockroom_Items: string[] | string): string
 {
     if (Array.isArray(Stockroom_Items))
         {
