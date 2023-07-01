@@ -17,7 +17,7 @@ export default function Parent_of_Grid(properties: any)
 
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
-    let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Part(properties.stockroom_items);
+    let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.stockroom_items);
 
     let Stockroom_Section = <>
                                 <Vertical_Part img_to_be_used={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
@@ -56,7 +56,7 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Item_to_Be_Used_In_Vertical_Part(Stockroom_Items: string[] | string): string
+function Get_Item_to_Be_Used_In_Vertical_Sidebar(Stockroom_Items: string[] | string): string
 {
     if (Array.isArray(Stockroom_Items))
         {
