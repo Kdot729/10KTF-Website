@@ -1,4 +1,4 @@
-import Vertical_Part from "../vertical_part";
+import Vertical_Sidebar from "../vertical_sidebar";
 import Stockroom_Header from "../stockroom_header";
 
 export function Stockroom_Grid(properties: any)
@@ -9,7 +9,7 @@ export function Stockroom_Grid(properties: any)
     
     return(
         <>
-        <Vertical_Part stockroom_item={Last_Stockroom_Item} word_for_span={properties.word_for_span} />
+        <Vertical_Sidebar stockroom_item={Last_Stockroom_Item} word_for_span={properties.word_for_span} />
         <Stockroom_Header stockroom_items={properties.stockroom_items} />
         </>
         )

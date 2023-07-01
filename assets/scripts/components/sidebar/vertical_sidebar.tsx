@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 
-export default function Vertical_Part(properties: any)
+export default function Vertical_Sidebar(properties: any)
 {
     let Images_URL = Images_Generator();
 

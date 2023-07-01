@@ -12,7 +12,7 @@ export default interface Properties_of_Parent_Grid extends Properties
     
 };
 
-// export default interface Properties_of_Vertical_Part
+// export default interface Properties_of_Vertical_Sidebar
 // {
 //     stockroom_item: string;
 //     word_for_span: string;

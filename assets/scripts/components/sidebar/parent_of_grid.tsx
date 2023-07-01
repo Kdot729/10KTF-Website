@@ -1,6 +1,6 @@
 
 import { useSelector } from 'react-redux';
-import Vertical_Part from "./vertical_part";
+import Vertical_Sidebar from "./vertical_sidebar";
 import Stockroom_Header from "./stockroom_header";
 
 export default function Parent_of_Grid(properties: any)
@@ -17,10 +17,10 @@ export default function Parent_of_Grid(properties: any)
 
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
-    let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.stockroom_items);
+    let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.stockroom_items);
 
     let Stockroom_Section = <>
-                                <Vertical_Part img_to_be_used={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
+                                <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} />
                                 <Stockroom_Header stockroom_items={properties.stockroom_items} />
                             </>;
    
