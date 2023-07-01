@@ -32,6 +32,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                 <div className="stockroom-header">
                     {Stockroom_Items_Hover_Element}
                 </div>
+                {/*TODO Create a component just for the links */}
                 <div className="stockroom-graphs">
                     <div className="scatter-layer">
                         <span>Scatter</span>
