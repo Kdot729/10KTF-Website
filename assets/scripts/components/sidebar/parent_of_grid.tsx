@@ -20,9 +20,9 @@ export default function Parent_of_Grid(properties: any)
     let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Part(properties.stockroom_items);
 
     let Stockroom_Section = <>
-                            <Vertical_Part img_to_be_used={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
-                            <Stockroom_Header stockroom_items={properties.stockroom_items} />
-                        </>;
+                                <Vertical_Part img_to_be_used={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
+                                <Stockroom_Header stockroom_items={properties.stockroom_items} />
+                            </>;
    
 
     //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
