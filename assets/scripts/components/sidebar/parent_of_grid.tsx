@@ -20,7 +20,7 @@ export default function Parent_of_Grid(properties: any)
     let Image_for_Vertical_Part = Get_Item_to_Be_Used_In_Vertical_Part(properties.stockroom_items);
 
     let Stockroom_Section = <>
-                            <Vertical_Part stockroom_item={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
+                            <Vertical_Part img_to_be_used={Image_for_Vertical_Part} word_for_span={Word_for_Span} />
                             <Stockroom_Header stockroom_items={properties.stockroom_items} />
                         </>;
    
