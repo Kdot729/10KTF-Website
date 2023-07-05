@@ -8,7 +8,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
     console.log("by")
-    let Hovering_Over_Item = properties.stockroom_items.map(
+    let Hovering_Over_Item = properties.items_in_category.map(
                                         (item: string, index: number) =>
                                         {
                                             //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
