@@ -7,6 +7,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
+    console.log("by")
     let Hovering_Over_Item = properties.stockroom_items.map(
                                         (item: string, index: number) =>
                                         {
@@ -21,12 +22,14 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-item`;
                                             
                                             return (
-                                                    <div key={Prefix_of_ClassName[index]} className={ClassName_of_Div}>
+                                                    <div key={Prefix_of_ClassName[index]} className={ClassName_of_Div} onMouseEnter={() => console.log("ok")}>
                                                         <img ref={Image_Reference} src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
                                             );
                                         });
+
+
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
