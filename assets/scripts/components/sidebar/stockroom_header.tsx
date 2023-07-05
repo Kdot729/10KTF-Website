@@ -1,9 +1,9 @@
 import Images_Generator from "./images_generator"
-
+import { useRef } from "react";
 export default function Stockroom_Header(properties: any): JSX.Element
 {
     let Images_URL = Images_Generator();
-
+    let Image_Reference = useRef(null)
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
@@ -22,7 +22,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             
                                             return (
                                                     <div key={Prefix_of_ClassName[index]} className={ClassName_of_Div}>
-                                                        <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
+                                                        <img ref={Image_Reference} src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
                                             );
