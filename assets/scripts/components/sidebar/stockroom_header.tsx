@@ -7,7 +7,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
-    let Stockroom_Items_Hover_Element = properties.stockroom_items.map(
+    let Hovering_Over_Item = properties.stockroom_items.map(
                                         (item: string, index: number) =>
                                         {
                                             //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
@@ -30,7 +30,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
-                    {Stockroom_Items_Hover_Element}
+                    {Hovering_Over_Item}
                 </div>
                 {/*TODO Create a component just for the links */}
                 <div className="stockroom-graphs">

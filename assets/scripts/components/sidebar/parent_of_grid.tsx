@@ -17,11 +17,11 @@ export default function Parent_of_Grid(properties: any)
 
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
-    let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.stockroom_items);
+    let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.items_in_category);
 
     let Stockroom_Section = <>
                                 <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} />
-                                <Stockroom_Header stockroom_items={properties.stockroom_items} />
+                                <Stockroom_Header items_in_category={properties.items_in_category} />
                             </>;
    
 
@@ -56,14 +56,14 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Item_to_Be_Used_In_Vertical_Sidebar(Stockroom_Items: string[] | string): string
+function Get_Item_to_Be_Used_In_Vertical_Sidebar(items_in_category: string[] | string): string
 {
-    if (Array.isArray(Stockroom_Items))
+    if (Array.isArray(items_in_category))
         {
-            return Stockroom_Items.slice(-1)[0]
+            return items_in_category.slice(-1)[0]
         }
-    else if (!Array.isArray(Stockroom_Items))
+    else if (!Array.isArray(items_in_category))
         {
-            return Stockroom_Items
+            return items_in_category
         }
 }
