@@ -21,8 +21,8 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(item);
 
                                             let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-item`;
-                                            // console.log(item)
 
+                                            //Note Look up what "??=" means
                                             return (
                                                     <div ref={Image_and_Text_for_Item_Reference.current[item] ??= { current: null }} key={item} className={ClassName_of_Div} onMouseEnter={() => console.log(Image_and_Text_for_Item_Reference.current[item])}>
                                                         <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
