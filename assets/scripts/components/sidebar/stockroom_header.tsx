@@ -3,9 +3,11 @@ import { useRef } from "react";
 export default function Stockroom_Header(properties: any): JSX.Element
 {
     let Images_URL = Images_Generator();
-    let Image_and_Text_for_Item_Reference = useRef(null)
+    let Image_and_Text_for_Item_Reference = useRef({}) as any
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
+
+
 
     let Hovering_Over_Item = properties.items_in_category.map(
                                         (item: string, index: number) =>
@@ -19,9 +21,10 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(item);
 
                                             let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-item`;
-                                            
+                                            // console.log(item)
+
                                             return (
-                                                    <div ref={Image_and_Text_for_Item_Reference} key={Prefix_of_ClassName[index]} className={ClassName_of_Div} onMouseEnter={() => console.log(Image_and_Text_for_Item_Reference)}>
+                                                    <div ref={Image_and_Text_for_Item_Reference.current[item] ??= { current: null }} key={item} className={ClassName_of_Div} onMouseEnter={() => console.log(Image_and_Text_for_Item_Reference.current[item])}>
                                                         <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
