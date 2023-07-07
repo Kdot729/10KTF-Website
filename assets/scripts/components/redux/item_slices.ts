@@ -12,7 +12,6 @@ export let Item_Slice = createSlice({
         {
             Change_Links: (state) => 
             {
-                console.log(state.item)
                 state.item
             }
             

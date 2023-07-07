@@ -1,5 +1,6 @@
 import Images_Generator from "./images_generator"
 import { useRef } from "react";
+import { useSelector } from 'react-redux';
 export default function Stockroom_Header(properties: any): JSX.Element
 {
     let Images_URL = Images_Generator();
@@ -7,6 +8,12 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
+    let Hovered_Item = useSelector(
+        (state: any): string => 
+        {
+            return state.Active_Item.item
+            // return state.Change_All_Sidebar_Classes.Class_Name
+        })
 
 
     let Hovering_Over_Item = properties.items_in_category.map(
