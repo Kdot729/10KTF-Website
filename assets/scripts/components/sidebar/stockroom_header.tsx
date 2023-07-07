@@ -24,8 +24,9 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
                                             //Note If "Image_and_Text_for_Item_Reference.current[item]" is null then assign "current" as null
                                             //Note "{Image_and_Text_for_Item_Reference.current[item] ??= { current: null }}" can also be written as "Image_and_Text_for_Item_Reference.current[item] ?? (Image_and_Text_for_Item_Reference.current[item] = { current: null })"
+                                            let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
                                             return (
-                                                    <div ref={Image_and_Text_for_Item_Reference.current[item] ??= { current: null }} key={item} className={ClassName_of_Div} onMouseEnter={() => console.log(Image_and_Text_for_Item_Reference.current[item])}>
+                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={() => console.log(Image_and_Text_for_Item_Reference.current[item])}>
                                                         <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
