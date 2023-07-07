@@ -9,11 +9,11 @@ export default function Parent_of_Grid(properties: any)
     let Word_for_Span = Modify_Word_for_Span_Element(properties.grid_type)
  
 
-    let Class_Name = useSelector(
-        (state: any): any => 
-        {
-            return state.Change_All_Sidebar_Classes.Class_Name
-        })
+    let Class_Name = useSelector((state: any): string => 
+                                {
+                                    console.log(state)
+                                    return state.Change_All_Sidebar_Classes.Class_Name
+                                })
 
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
