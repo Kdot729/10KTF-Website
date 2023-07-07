@@ -1,8 +1,14 @@
 import Images_Generator from "./images_generator"
 import { useRef } from "react";
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { Change_Links } from "../redux/item_slices";
 export default function Stockroom_Header(properties: any): JSX.Element
 {
+    let dispatch = useDispatch();
+
+
+
+
     let Images_URL = Images_Generator();
     let Image_and_Text_for_Item_Reference = useRef({}) as any
     //Note So far there's only 7 prefix because 1 collection has 7 items
@@ -11,9 +17,12 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Hovered_Item = useSelector(
         (state: any): string => 
         {
+
             return state.Active_Item.item
             // return state.Change_All_Sidebar_Classes.Class_Name
         })
+
+
 
 
     let Hovering_Over_Item = properties.items_in_category.map(
@@ -34,7 +43,10 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             //Note "{Image_and_Text_for_Item_Reference.current[item] ??= { current: null }}" can also be written as "Image_and_Text_for_Item_Reference.current[item] ?? (Image_and_Text_for_Item_Reference.current[item] = { current: null })"
                                             let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
 
-                                            let Testing = () => console.log(Image_and_Text_for_Item_Reference.current[item])
+                                            let Testing = () => {
+                                                                    //! Testing dispatch. useState combined with mouseover for dispatch 
+                                                                    dispatch(Change_Links()); 
+                                                                }
 
                                             return (
                                                     <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Testing}>
@@ -43,7 +55,6 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                                     </div>
                                             );
                                         });
-
 
     return(
             <div className="hover-sidebar">
@@ -55,14 +66,20 @@ export default function Stockroom_Header(properties: any): JSX.Element
                     <div className="scatter-layer">
                         <span>Scatter</span>
                         <div className="graph-links">
-                            <a target="_blank">Basic</a>
+                            <a href={`/graph/scatter/basic/${Hovered_Item}`} target="_blank">Basic</a>
                         </div>
                     </div>
                     <div className="bar-layer">
                         <span>Bar</span>
                         <div className="graph-links">
-                            <a target="_blank">Volume</a>
-                            <a target="_blank">Transactions</a>
+                            <a href={`/graph/bar/volume/${Hovered_Item}`} target="_blank">Volume</a>
+                            <a href={`/graph/bar/transactions/${Hovered_Item}`} target="_blank">Transactions</a>
+                        </div>
+                    </div>
+                    <div className="heatmap-layer">
+                        <span>Heatmap</span>
+                        <div className="graph-links">
+                            <a href={`/graph/heatmap/heatmap/${Hovered_Item}`} target="_blank">Heatmap</a>
                         </div>
                     </div>
                 </div>

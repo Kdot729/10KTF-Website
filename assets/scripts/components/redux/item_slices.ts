@@ -12,11 +12,11 @@ export let Item_Slice = createSlice({
         {
             Change_Links: (state) => 
             {
-                state.item
+                state.item = "tape"
             }
             
         }
 })
 
-export let {} = Item_Slice.actions;
+export let {Change_Links} = Item_Slice.actions;
 export let Item_Reducer = Item_Slice.reducer;
