@@ -10,17 +10,14 @@ export let Item_Slice = createSlice({
         initialState,
         reducers:
         {
-            Expand: (state) => 
+            Change_Links: (state) => 
             {
-                state.item = "expanded"
-            },
-            Collapse: (state) => 
-            {
-                state.item = "collapsed"
+                console.log(state.item)
+                state.item
             }
             
         }
 })
 
-export let {Expand, Collapse} = Item_Slice.actions;
-export let Class_Name_Reducer = Item_Slice.reducer;
+export let {} = Item_Slice.actions;
+export let Item_Reducer = Item_Slice.reducer;
