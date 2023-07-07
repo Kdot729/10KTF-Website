@@ -6,7 +6,7 @@ export default function Sidebar_Container(properties: any)
 {
 
     let Class_Name = useSelector(
-        (state: any): any => 
+        (state: any): string => 
         {
             return state.Change_All_Sidebar_Classes.Class_Name
         })
