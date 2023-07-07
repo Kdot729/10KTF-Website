@@ -22,6 +22,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
                                             let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-item`;
 
+                                            
                                             //Note If "Image_and_Text_for_Item_Reference.current[item]" is null then assign "current" as null
                                             //Note "{Image_and_Text_for_Item_Reference.current[item] ??= { current: null }}" can also be written as "Image_and_Text_for_Item_Reference.current[item] ?? (Image_and_Text_for_Item_Reference.current[item] = { current: null })"
                                             let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
