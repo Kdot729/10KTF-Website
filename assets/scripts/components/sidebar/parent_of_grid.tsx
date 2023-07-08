@@ -8,8 +8,8 @@ export default function Parent_of_Grid(properties: any)
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.grid_type)
  
-    let ClassName = Selector_for_ClassName()
-    let ClassName_of_Grid = `${ClassName}-${properties.grid_type}-grid`
+    let Grid_Type = Selector_for_ClassName()
+    let ClassName_of_Grid = `${Grid_Type}-${properties.grid_type}-grid`
 
     let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.items_in_category);
 
