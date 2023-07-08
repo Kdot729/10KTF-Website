@@ -1,7 +1,9 @@
 import Images_Generator from "./images_generator"
 import { useRef } from "react";
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/item_slices";
+import { Selector_for_Current_Hovered_Item } from "../redux/selector";
+
 
 export default function Stockroom_Header(properties: any): JSX.Element
 {
@@ -12,11 +14,6 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
-    let Hovered_Item = useSelector(
-                                    (state: any): string => 
-                                    {
-                                        return state.Active_Item.item
-                                    })
 
 
 
@@ -53,6 +50,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             );
                                         });
 
+    let Hovered_Item = Selector_for_Current_Hovered_Item()
     let Current_Hovered_Item = Change_Item_for_Href(Hovered_Item)
     console.log(Current_Hovered_Item)
 
