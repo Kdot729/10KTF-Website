@@ -3,7 +3,7 @@ import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef } from "react";
 import Parent_of_Grid from '../parent_of_grid';
 
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { Expand, Collapse } from '../../redux/sidebar_slices';
 
 export default function Arrow_Grid()
