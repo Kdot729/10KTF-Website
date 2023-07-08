@@ -1,11 +1,11 @@
-import Parent_of_Grid from '../parent_of_grid';
+import Category_Container from '../container/category';
 
-export default function Tool_Grid()
+export default function Tool_Grid(): JSX.Element
 {
-    let Stockroom_Items = ["thimble", "scissor", "tape"]
+    let items_in_category = ["thimble", "scissor", "tape"];
     
     return(
-            <Parent_of_Grid grid_type="tool" stockroom_items={Stockroom_Items}>
-            </Parent_of_Grid>
-    )
+            <Category_Container category_of_grid="tool" items_in_category={items_in_category}>
+            </Category_Container>
+    );
 }

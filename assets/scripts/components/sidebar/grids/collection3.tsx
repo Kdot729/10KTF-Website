@@ -1,11 +1,11 @@
-import Parent_of_Grid from '../parent_of_grid';
+import Category_Container from '../container/category';
 
-export default function Collection3_Grid()
+export default function Collection3_Grid(): JSX.Element
 {
-    let Stockroom_Items = ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"]
+    let items_in_category = ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"];
     
     return(
-            <Parent_of_Grid grid_type="collection3" stockroom_items={Stockroom_Items}>
-            </Parent_of_Grid>
-    )
+            <Category_Container category_of_grid="collection3" items_in_category={items_in_category}>
+            </Category_Container>
+    );
 }

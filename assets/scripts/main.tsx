@@ -1,17 +1,25 @@
-// import * as React from 'react'
-// import { render } from "react-dom"
-import Sidebar from "./components/sidebar/sidebar"
-import { useState, createContext } from "react";
+import Sidebar_Container from "./components/sidebar/container/sidebar"
 import { store } from "../scripts/components/redux/store"
 import { Provider } from "react-redux"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import "../styles/main.css"
+
 export default function App()
 {
 
        return(
        <>
-            <Provider store={store}>
-                <Sidebar />
-            </Provider>
+            <BrowserRouter>
+                <Provider store={store}>
+                    <Routes>
+                        <Route path="/*" element={ <Sidebar_Container /> }>
+
+
+
+                        </Route>
+                    </Routes>
+                </Provider>
+            </BrowserRouter>
         </>
 
     )
