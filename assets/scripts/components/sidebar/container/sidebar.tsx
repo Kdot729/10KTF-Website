@@ -1,9 +1,9 @@
-import { Selector_for_ClassName } from "../../redux/selector"
+import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector"
 
 export default function Sidebar_Container(properties: any)
 {
 
-    let Width_of_Grid = Selector_for_ClassName()
+    let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar()
     let ClassName = `${Width_of_Grid}-sidebar`
 
     return(
