@@ -11,7 +11,7 @@ export default function Parent_of_Grid(properties: any)
 
     let Class_Name = useSelector((state: any): string => 
                                 {
-                                    console.log(state)
+                                    // console.log(state)
                                     return state.Change_All_Sidebar_Classes.Class_Name
                                 })
 

@@ -10,9 +10,9 @@ export let Item_Slice = createSlice({
         initialState,
         reducers:
         {
-            Change_Links: (state) => 
+            Change_Links: (state, item) => 
             {
-                state.item = "tape"
+                state.item = item as unknown as string
             }
             
         }
