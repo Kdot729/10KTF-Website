@@ -1,20 +1,13 @@
-
-import { useSelector } from 'react-redux';
 import Vertical_Sidebar from "./vertical_sidebar";
 import Stockroom_Header from "./stockroom_header";
+import { Class_Name } from '../redux/selector';
+
 
 export default function Parent_of_Grid(properties: any)
 {
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.grid_type)
  
-
-    let Class_Name = useSelector((state: any): string => 
-                                {
-                                    // console.log(state)
-                                    return state.Change_All_Sidebar_Classes.Class_Name
-                                })
-
     let ClassName_of_Grid = `${Class_Name}-${properties.grid_type}-grid`
 
     let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.items_in_category);

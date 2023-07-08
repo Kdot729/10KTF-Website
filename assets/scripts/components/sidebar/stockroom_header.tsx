@@ -2,6 +2,7 @@ import Images_Generator from "./images_generator"
 import { useRef } from "react";
 import { useSelector, useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/item_slices";
+
 export default function Stockroom_Header(properties: any): JSX.Element
 {
     let dispatch = useDispatch();
