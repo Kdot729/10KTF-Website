@@ -1,4 +1,4 @@
-import Parent_of_Grid from '../category';
+import Parent_of_Grid from '../container/category';
 
 export default function Collection3_Grid(): JSX.Element
 {

@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef } from "react";
-import Parent_of_Grid from '../category';
+import Parent_of_Grid from '../container/category';
 
 import { useDispatch } from 'react-redux';
 import { Expand, Collapse } from '../../redux/sidebar_slices';

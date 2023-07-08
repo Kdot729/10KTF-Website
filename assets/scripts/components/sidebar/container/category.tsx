@@ -1,6 +1,6 @@
-import Vertical_Sidebar from "./vertical_sidebar";
-import Stockroom_Header from "./stockroom_header";
-import { Selector_for_ClassName_for_Width_of_Sidebar } from '../redux/selector';
+import Vertical_Sidebar from "../vertical_sidebar";
+import Stockroom_Header from "../stockroom_header";
+import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
 
 
 export default function Parent_of_Grid(properties: any): JSX.Element
