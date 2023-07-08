@@ -1,6 +1,11 @@
 import { useSelector } from 'react-redux';
 
-export let Class_Name = useSelector((state: any): string => 
+export function Selector_for_ClassName()
 {
-    return state.Change_All_Sidebar_Classes.Class_Name
-})
+    let Class_Name = useSelector((state: any): string => 
+        {
+            return state.Change_All_Sidebar_Classes.Class_Name
+        })
+    
+    return Class_Name
+}
