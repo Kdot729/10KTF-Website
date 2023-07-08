@@ -13,7 +13,7 @@ export default function Sidebar_Container(): JSX.Element
     let ClassName = `${Width_of_Grid}-sidebar`;
 
     return(
-            <div id="sidebar" className={ClassName}>
+            <div id="sidebar-container" className={ClassName}>
                 <Arrow_Grid />
                 <Tool_Grid />
                 <Collection1_Grid />
