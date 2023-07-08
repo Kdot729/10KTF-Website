@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 let initialState = {
                     //Note Initial value is collapsed because all classes are "collapsed" at the start
@@ -10,9 +10,9 @@ export let Item_Slice = createSlice({
         initialState,
         reducers:
         {
-            Change_Links: (state, item) => 
+            Change_Links: (state, action: PayloadAction<string>) => 
             {
-                state.item = item as unknown as string
+                state.item = action.payload
             }
             
         }
