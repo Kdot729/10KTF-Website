@@ -1,4 +1,4 @@
-export default function Images_Generator()
+export default function Images_Generator(): Record<string, string>
 {
     let images = require.context('../../../images/', true, /\.(png|jpe?g|svg)$/);
     let Images_URL: Record<string, string> = {};
