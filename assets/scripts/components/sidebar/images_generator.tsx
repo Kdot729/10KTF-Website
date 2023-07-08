@@ -1,6 +1,6 @@
 export default function Images_Generator(): Record<string, string>
 {
-    let Webpack_Image_Function = require.context('../../../images/', true, /\.(png|jpe?g|svg)$/);
+    let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../images/', true, /\.(png|jpe?g|svg)$/);
     let Images_URL: Record<string, string> = {};
 
     Webpack_Image_Function.keys().map((Relative_Image_Path: string) => 
