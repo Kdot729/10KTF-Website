@@ -11,12 +11,9 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
     let Images_URL = Images_Generator();
     let Image_and_Text_for_Item_Reference = useRef({}) as any
+
     //Note So far there's only 7 prefix because 1 collection has 7 items
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
-
-
-
-
 
     let Hovering_Over_Item = properties.items_in_category.map(
                                         (item: string, index: number) =>

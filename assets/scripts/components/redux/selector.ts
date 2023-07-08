@@ -17,7 +17,6 @@ export function Selector_for_Current_Hovered_Item(): string
     let Hovered_Item = useSelector(
     (state: Redux_State): string => 
     {
-        console.table(state)
         return state.Active_Item.item
     });
 
