@@ -15,7 +15,6 @@ export default function Stockroom_Header(properties: any): JSX.Element
         (state: any): string => 
         {
             return state.Active_Item.item
-            // return state.Change_All_Sidebar_Classes.Class_Name
         })
 
 
@@ -40,16 +39,13 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
 
 
-                                            let Testing = () => {
-                                                                    //! Testing dispatch. useState combined with mouseover for dispatch 
-                                                                    // console.log(typeof(JSON.stringify(item)))
-                                                                    // console.log(item)
-                                                                    // console.log(dispatch(Change_Links(item)))
+                                            let Modify_Hrefs = () => {
+
                                                                     dispatch(Change_Links(item)); 
                                                                 }
 
                                             return (
-                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Testing}>
+                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Modify_Hrefs}>
                                                         <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
@@ -114,10 +110,10 @@ function Change_Item_for_Href(Hovered_Item: any): string
         let Stringify_Redux_State = JSON.stringify(Hovered_Item)
         let JSONify_Redux_State = JSON.parse(Stringify_Redux_State)
 
-        return String(JSONify_Redux_State["payload"])
+        return JSONify_Redux_State["payload"]
     }
     else
     {
-        return String(Hovered_Item)
+        return Hovered_Item
     }
 }
