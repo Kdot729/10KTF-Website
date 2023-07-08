@@ -1,4 +1,4 @@
-//TODO Create a dynamic way to render the anchor links
+//TODO Clean code up
 export function Anchor_Links_Elements(Current_Hovered_Item: string): any
 {
     let Graphs_Type = {
@@ -11,12 +11,6 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): any
 
     }
 
-    // for(let [key, val] of Object.entries(Graphs_Type)) 
-    // {
-    //     console.log(key, val);
-    // }
-    
-    //TODO Still need works because Graph_Type is an array so you to iterate over the array
     let Anchor_Elements = Object.entries(Graphs_Type)
                                 .map((Graph_Type: any) => 
                                 {
@@ -32,18 +26,17 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): any
                                             <span>{Graph_Type[0]}</span>
                                             <div className="graph-links">
                                                 {Anchor_Links}
-                                                {/* <a href={href} target="_blank">{Graph_Type[1]}</a> */}
                                             </div>
                                         </div>
                                     )
 
                                 })
 
-        return(
-        <div className="stockroom-graphs">
-            {Anchor_Elements}
-        </div>
-            )
+    return(
+            <div className="stockroom-graphs">
+                {Anchor_Elements}
+            </div>
+        )
 
 }       
 
