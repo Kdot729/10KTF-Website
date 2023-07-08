@@ -24,7 +24,7 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): any
 
                                     let ClassName_Layer = `${All_Lowercase_Graph_Type}-layer`
                                    
-                                    console.log(Graph_Type)
+                                    console.log(Graph_Type[0])
 
                                     let Anchor_Links = Loop_Through_Links(All_Lowercase_Graph_Type, Graph_Type[1], Current_Hovered_Item)
                                     return(
@@ -57,7 +57,7 @@ function Loop_Through_Links(Graph_Type: any, Array_of_Links: [], Current_Hovered
                                             let href = `/graph/${Graph_Type}/${New_Link}/${Current_Hovered_Item}`
 
                                             return(
-                                                 <a key={New_Link} href={href} target="_blank">{Graph_Type[1]}</a>
+                                                 <a key={New_Link} href={href} target="_blank">{Link}</a>
                                             )
                                         }
 
