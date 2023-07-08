@@ -6,12 +6,12 @@ import Parent_of_Grid from '../parent_of_grid';
 import { useDispatch } from 'react-redux';
 import { Expand, Collapse } from '../../redux/sidebar_slices';
 
-export default function Arrow_Grid()
+export default function Arrow_Grid(): JSX.Element
 {
 
     let dispatch = useDispatch();
 
-    let Arrow_Icon_Reference = useRef(null)
+    let Arrow_Icon_Reference = useRef(null);
     let [Arrow_Icon, Set_Arrow_Icon] = useState(faAnglesRight);
 
     //Note "dispatch" needs to be call in this function because once the arrow's class changes. The rest of the sidebar's classes will change
@@ -30,7 +30,7 @@ export default function Arrow_Grid()
             dispatch(Collapse());
         }
 
-    }
+    };
 
     return(
             <Parent_of_Grid category_of_grid="arrow">
@@ -39,6 +39,6 @@ export default function Arrow_Grid()
                 </button> 
                 <span className="stockroom-text">Collapse</span>
             </Parent_of_Grid> 
-        )
+        );
 }
 

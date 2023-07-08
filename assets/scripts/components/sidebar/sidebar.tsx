@@ -7,7 +7,7 @@ import Misc_Grid from "./grids/misc"
 import Sidebar_Container from "./container/sidebar"
 
 
-export default function Sidebar()
+export default function Sidebar(): JSX.Element
 {
     return(
                 <Sidebar_Container>
@@ -19,7 +19,7 @@ export default function Sidebar()
                     <Misc_Grid />
                 </Sidebar_Container>
 
-    )
+    );
 
 
 }

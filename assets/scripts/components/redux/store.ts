@@ -11,4 +11,4 @@ export let store = configureStore(
                             Active_Item: Item_Reducer,
 
                         }
-                    })
+                    });

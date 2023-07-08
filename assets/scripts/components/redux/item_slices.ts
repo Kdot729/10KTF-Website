@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 let initialState = {
                     //Note Initial value is collapsed because all classes are "collapsed" at the start
                     item: "thimble"
-                    }
+                    };
 
 export let Item_Slice = createSlice({
         name: "Active_Item",
@@ -16,7 +16,7 @@ export let Item_Slice = createSlice({
             }
             
         }
-})
+});
 
 export let {Change_Links} = Item_Slice.actions;
 export let Item_Reducer = Item_Slice.reducer;

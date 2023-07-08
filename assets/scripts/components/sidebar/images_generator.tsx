@@ -23,6 +23,6 @@ export default function Images_Generator()
 
     });
     
-    return Images_URL
+    return Images_URL;
 
 }
