@@ -3,7 +3,7 @@ import Stockroom_Header from "../stockroom_header";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
 
 
-export default function Parent_of_Grid(properties: any): JSX.Element
+export default function Category_Container(properties: any): JSX.Element
 {
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);

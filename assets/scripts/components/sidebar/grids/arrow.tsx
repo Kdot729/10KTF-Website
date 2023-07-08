@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef } from "react";
-import Parent_of_Grid from '../container/category';
+import Category_Container from '../container/category';
 
 import { useDispatch } from 'react-redux';
 import { Expand, Collapse } from '../../redux/sidebar_slices';
@@ -33,12 +33,12 @@ export default function Arrow_Grid(): JSX.Element
     };
 
     return(
-            <Parent_of_Grid category_of_grid="arrow">
+            <Category_Container category_of_grid="arrow">
                 <button id="arrow-button" className="button-style">
                     <FontAwesomeIcon ref={Arrow_Icon_Reference} icon={Arrow_Icon} id="arrow" className="arrow-sizing" onClick={Set_Arrow_Icon_Arrow_Function}/> 
                 </button> 
                 <span className="stockroom-text">Collapse</span>
-            </Parent_of_Grid> 
+            </Category_Container> 
         );
 }
 

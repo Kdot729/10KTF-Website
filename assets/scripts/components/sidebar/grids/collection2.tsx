@@ -1,4 +1,4 @@
-import Parent_of_Grid from '../container/category';
+import Category_Container from '../container/category';
 
 export default function Collection2_Grid(): JSX.Element
 {
@@ -6,7 +6,7 @@ export default function Collection2_Grid(): JSX.Element
 
     
     return(
-            <Parent_of_Grid category_of_grid="collection2" items_in_category={items_in_category}>
-            </Parent_of_Grid>
+            <Category_Container category_of_grid="collection2" items_in_category={items_in_category}>
+            </Category_Container>
     );
 } 
