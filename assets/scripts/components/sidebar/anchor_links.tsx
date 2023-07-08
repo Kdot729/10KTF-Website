@@ -57,7 +57,7 @@ function Loop_Through_Links(Graph_Type: any, Array_of_Links: [], Current_Hovered
                                             let href = `/graph/${Graph_Type}/${New_Link}/${Current_Hovered_Item}`
 
                                             return(
-                                                 <a href={href} target="_blank">{Graph_Type[1]}</a>
+                                                 <a key={New_Link} href={href} target="_blank">{Graph_Type[1]}</a>
                                             )
                                         }
 
