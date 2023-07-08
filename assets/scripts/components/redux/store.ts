@@ -7,7 +7,7 @@ export let store = configureStore(
                     {
                         reducer: 
                         {
-                            Change_All_Sidebar_Classes: Width_Class_Name_Reducer,
+                            Change_Width_of_Sidebar: Width_Class_Name_Reducer,
                             Active_Item: Item_Reducer,
 
                         }
