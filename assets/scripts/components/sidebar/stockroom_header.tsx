@@ -3,10 +3,11 @@ import { useRef } from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/item_slices";
 import { Selector_for_Current_Hovered_Item } from "../redux/selector";
-
+import { Anchor_Links_Elements } from "./anchor_links";
 
 export default function Stockroom_Header(properties: any): JSX.Element
 {
+    Anchor_Links_Elements();
     let dispatch = useDispatch();
 
     let Images_URL = Images_Generator();
@@ -34,23 +35,21 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                             let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
 
 
-                                            let Modify_Hrefs = () => {
+                                            let Modiyf_Hrefs = () => {
 
                                                                     dispatch(Change_Links(item)); 
                                                                 }
 
                                             return (
-                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Modify_Hrefs}>
+                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Modiyf_Hrefs}>
                                                         <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
                                             );
                                         });
 
-    let Hovered_Item = Selector_for_Current_Hovered_Item()
-    let Current_Hovered_Item = Change_Item_for_Href(Hovered_Item)
-    console.log(Current_Hovered_Item)
-
+    let Hovered_Item = Selector_for_Current_Hovered_Item();
+    let Current_Hovered_Item = Change_Item_for_Href(Hovered_Item);
 
 
     return(

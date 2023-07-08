@@ -1,22 +1,63 @@
-export function Anchor_Links_Elements(): JSX.Element
+//TODO Create a dynamic way to render the anchor links
+export function Anchor_Links_Elements(Current_Hovered_Item: string): any
 {
-    return(
-        <div className="stockroom-graphs">
-            <div className="scatter-layer">
-                <span>Scatter</span>
-                <div className="graph-links">
-                    <a target="_blank">Basic</a>
-                </div>
-            </div>
-            <div className="bar-layer">
-                <span>Bar</span>
-                <div className="graph-links">
-                    <a target="_blank">Volume</a>
-                    <a target="_blank">Transactions</a>
-                </div>
-            </div>
-        </div>
-        )
+    let Graphs_Type = {"Scatter": ["Basic"],
+                        "Bar": ["Volume", "Transactions"],
+                        "Heatmap": ["Heatmap"]
+
+    }
+    
+    //TODO Still need works because Graph_Type is an array so you to iterate over the array
+    let Anchor_Elements = Object.entries(Graphs_Type)
+                                .map((Graph_Type: any) => 
+                                {
+                                    let All_Lowercase_Graph_Type = Graph_Type[0].toLowerCase()
+
+                                    let href = `/graph/${All_Lowercase_Graph_Type}/${Graph_Type[1]}/${Current_Hovered_Item}`
+                                    console.log(Graph_Type[0], Graph_Type[1])
+
+                                    return(
+                                        <div className="scatter-layer">
+                                            <span>{Graph_Type}</span>
+                                            <div className="graph-links">
+                                                <a href={href} target="_blank">${Graph_Type[1]}</a>
+                                            </div>
+                                        </div>
+                                    )
+
+                                })
+
+    // let Anchor_Elements = Graphs_Type.map(
+    //                                     (Graph_Type: string, index: number) =>
+    //                                     {
+
+    //                                         return (<div></div>)
+    //                                     }
+                                        
+    // )
+    // return(
+        //     <div className="stockroom-graphs">
+        //     <div className="scatter-layer">
+        //         <span>Scatter</span>
+        //         <div className="graph-links">
+        //             <a href={`/graph/scatter/basic/${Current_Hovered_Item}`} target="_blank">Basic</a>
+        //         </div>
+        //     </div>
+        //     <div className="bar-layer">
+        //         <span>Bar</span>
+        //         <div className="graph-links">
+        //             <a href={`/graph/bar/volume/${Current_Hovered_Item}`} target="_blank">Volume</a>
+        //             <a href={`/graph/bar/transactions/${Current_Hovered_Item}`} target="_blank">Transactions</a>
+        //         </div>
+        //     </div>
+        //     <div className="heatmap-layer">
+        //         <span>Heatmap</span>
+        //         <div className="graph-links">
+        //             <a href={`/graph/heatmap/heatmap/${Current_Hovered_Item}`} target="_blank">Heatmap</a>
+        //         </div>
+        //     </div>
+        // </div>
+        // )
 }
 
 
