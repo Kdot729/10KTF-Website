@@ -1,4 +1,4 @@
-import Sidebar from "./components/sidebar/sidebar"
+import Sidebar_Container from "./components/sidebar/container/sidebar"
 import { store } from "../scripts/components/redux/store"
 import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
@@ -12,7 +12,7 @@ export default function App()
             <BrowserRouter>
                 <Provider store={store}>
                     <Routes>
-                        <Route path="/*" element={ <Sidebar /> }>
+                        <Route path="/*" element={ <Sidebar_Container /> }>
 
 
 
