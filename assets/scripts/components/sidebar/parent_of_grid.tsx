@@ -6,10 +6,10 @@ import { Selector_for_ClassName } from '../redux/selector';
 export default function Parent_of_Grid(properties: any)
 {
 
-    let Word_for_Span = Modify_Word_for_Span_Element(properties.grid_type)
+    let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid)
  
     let Grid_Type = Selector_for_ClassName()
-    let ClassName_of_Grid = `${Grid_Type}-${properties.grid_type}-grid`
+    let ClassName_of_Grid = `${Grid_Type}-${properties.category_of_grid}-grid`
 
     let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.items_in_category);
 
@@ -19,11 +19,11 @@ export default function Parent_of_Grid(properties: any)
                             </>;
    
 
-    //Note If "grid_type is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
-    let Conditional_Rendering = properties.grid_type == "arrow" ? properties.children : Stockroom_Section;
+    //Note If "category_of_grid is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
+    let Conditional_Rendering = properties.category_of_grid == "arrow" ? properties.children : Stockroom_Section;
 
     return (
-            <div id={properties.grid_type} className={ClassName_of_Grid}>
+            <div id={properties.category_of_grid} className={ClassName_of_Grid}>
                 {Conditional_Rendering} 
             </div>
         )

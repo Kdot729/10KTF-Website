@@ -7,7 +7,7 @@ interface Properties
 
 export default interface Properties_of_Parent_Grid extends Properties
 {
-    grid_type: string;
+    category_of_grid: string;
     
     
 };
