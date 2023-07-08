@@ -7,7 +7,7 @@ import { Anchor_Links_Elements } from "./anchor_links";
 
 export default function Stockroom_Header(properties: any): JSX.Element
 {
-    Anchor_Links_Elements();
+    
     let dispatch = useDispatch();
 
     let Images_URL = Images_Generator();
@@ -50,6 +50,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
     let Hovered_Item = Selector_for_Current_Hovered_Item();
     let Current_Hovered_Item = Change_Item_for_Href(Hovered_Item);
+    let Testing_Anchor = Anchor_Links_Elements(Current_Hovered_Item);
 
 
     return(
@@ -58,7 +59,8 @@ export default function Stockroom_Header(properties: any): JSX.Element
                     {Hovering_Over_Item}
                 </div>
                 {/*TODO Create a component just for the links */}
-                <div className="stockroom-graphs">
+                {Testing_Anchor}
+                {/* <div className="stockroom-graphs">
                     <div className="scatter-layer">
                         <span>Scatter</span>
                         <div className="graph-links">
@@ -78,7 +80,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                             <a href={`/graph/heatmap/heatmap/${Current_Hovered_Item}`} target="_blank">Heatmap</a>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </div>
     )
 }
