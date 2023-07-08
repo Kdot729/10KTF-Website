@@ -3,11 +3,11 @@ import { Selector_for_ClassName } from "../../redux/selector"
 export default function Sidebar_Container(properties: any)
 {
 
-    let ClassName = Selector_for_ClassName()
-    let Full_ClassName = `${ClassName}-sidebar`
+    let Grid_Type = Selector_for_ClassName()
+    let ClassName = `${Grid_Type}-sidebar`
 
     return(
-        <div id="sidebar" className={Full_ClassName}>
+        <div id="sidebar" className={ClassName}>
             {properties.children}
         </div>
 
