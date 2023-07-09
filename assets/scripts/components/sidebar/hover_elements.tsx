@@ -19,9 +19,9 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                    
                                     console.log(Graph_Type);
 
-                                    let Anchor_Elements = Create_Anchor_Elements_Through_Loop();
+                                    let Anchor_Elements = Create_Anchor_Elements();
                                     
-                                    function Create_Anchor_Elements_Through_Loop(): JSX.Element
+                                    function Create_Anchor_Elements(): JSX.Element
                                     {
                                                                                 
                                         let Anchor_Elements = Graph_Type[1].map((Graph_Specificity: string) =>
