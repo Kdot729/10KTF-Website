@@ -9,6 +9,7 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
     }
 
     let Anchor_Elements = Object.entries(Graphs_Type)
+                                //Note [string, []] is a tuple. First index is a String. Second index is an array
                                 .map((Graph_Type: [string, []]): JSX.Element => 
                                 {
                                     let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
