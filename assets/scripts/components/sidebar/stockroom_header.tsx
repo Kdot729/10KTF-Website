@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/item_slices";
 import { Selector_for_Current_Hovered_Item } from "../redux/selector";
-import { Create_Hoverable_Elements } from "./anchor_links";
+import { Create_Hoverable_Elements } from "./hover_elements";
 
 export default function Stockroom_Header(properties: any): JSX.Element
 {
