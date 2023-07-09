@@ -1,14 +1,15 @@
 //TODO Clean code up
 export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
 {
+    //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
                         "Scatter": ["Basic"],
                         "Bar": ["Volume", "Transactions"],
                         "Heatmap": ["Heatmap"]
 
-    }
+                        }
 
-    let Anchor_Elements = Object.entries(Graphs_Type)
+    let Container_for_Hover_Elements = Object.entries(Graphs_Type)
                                 //Note [string, []] is a tuple. First index is a String. Second index is an array
                                 .map((Graph_Type: [string, []]): JSX.Element => 
                                 {
@@ -23,19 +24,19 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
                                     function Create_Anchor_Elements_Through_Loop(): JSX.Element
                                     {
                                                                                 
-                                        let Elements = Graph_Type[1].map((Link: string) =>
+                                        let Anchor_Elements = Graph_Type[1].map((Graph_Specificity: string) =>
                                                                         {
-                                                                            let New_Link = Link.toLowerCase()
-                                                                            let href = `/graph/${Lowercase_Graph_Type}/${New_Link}/${Current_Hovered_Item}`
+                                                                            let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
+                                                                            let href = `/graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_Item}`;
 
                                                                             return(
-                                                                                    <a key={New_Link} href={href} target="_blank">{Link}</a>
-                                                                            )
+                                                                                    <a key={Lowercase_Graph_Specificity} href={href} target="_blank">{Graph_Specificity}</a>
+                                                                                    )
                                                                         }
                                                                         )
                                         return(
                                                 <>
-                                                    {Elements}
+                                                    {Anchor_Elements}
                                                 </>
                                             )
                                     }
@@ -55,7 +56,7 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
 
     return(
             <div className="stockroom-graphs">
-                {Anchor_Elements}
+                {Container_for_Hover_Elements}
             </div>
         )
 
