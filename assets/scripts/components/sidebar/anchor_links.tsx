@@ -19,6 +19,28 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
                                     console.log(Graph_Type);
 
                                     let Anchor_Elements = Create_Anchor_Elements_Through_Loop(Lowercase_Graph_Type, Graph_Type[1], Current_Hovered_Item);
+                                    
+                                    function Create_Anchor_Elements_Through_Loop(Graph_Type: any, Array_of_Links: [], Current_Hovered_Item: any): any
+                                    {
+                                                                                
+                                        let Elements = Array_of_Links.map(
+                                                                            (Link: string) =>
+                                                                            {
+                                                                                let New_Link = Link.toLowerCase()
+                                                                                let href = `/graph/${Graph_Type}/${New_Link}/${Current_Hovered_Item}`
+
+                                                                                return(
+                                                                                        <a key={New_Link} href={href} target="_blank">{Link}</a>
+                                                                                )
+                                                                            }
+                                                                        )
+                                        return(
+                                                <>
+                                                    {Elements}
+                                                </>
+                                            )
+                                    }
+                                    
                                     return(
                                         <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
                                             <span>{Graph_Type[0]}</span>
@@ -40,24 +62,5 @@ export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
 
 }  
 
-function Create_Anchor_Elements_Through_Loop(Graph_Type: any, Array_of_Links: [], Current_Hovered_Item: any): any
-{
-                                             
-    let Elements = Array_of_Links.map(
-                                        (Link: string) =>
-                                        {
-                                            let New_Link = Link.toLowerCase()
-                                            let href = `/graph/${Graph_Type}/${New_Link}/${Current_Hovered_Item}`
 
-                                            return(
-                                                    <a key={New_Link} href={href} target="_blank">{Link}</a>
-                                            )
-                                        }
-                                    )
-    return(
-            <>
-                {Elements}
-            </>
-        )
-}
 
