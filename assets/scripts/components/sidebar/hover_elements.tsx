@@ -1,4 +1,6 @@
-//TODO Clean code up
+//TODO Clean code up. Changed css class names for "stockroom-graphs" and "graph-links". 
+//TODO "stockroom-graphs" can be changed to "graph-url-container"
+//TODO "graph-links" can be changed to "anchor-container"
 export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
