@@ -1,5 +1,5 @@
 //TODO Clean code up
-export function Anchor_Links_Elements(Current_Hovered_Item: string): JSX.Element
+export function Create_Hoverable_Elements(Current_Hovered_Item: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
