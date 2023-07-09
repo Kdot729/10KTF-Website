@@ -19,9 +19,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                    
                                     console.log(Graph_Type);
 
-                                    let Anchor_Elements = Create_Anchor_Elements();
-                                    
-                                    function Create_Anchor_Elements(): JSX.Element
+                                    let Create_Anchor_Elements = (): JSX.Element =>
                                     {
                                                                                 
                                         let Anchor_Elements = Graph_Type[1].map((Graph_Specificity: string) =>
@@ -45,7 +43,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                         <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
                                             <span>{Graph_Type[0]}</span>
                                             <div className="graph-links">
-                                                {Anchor_Elements}
+                                                {Create_Anchor_Elements()}
                                             </div>
                                         </div>
                                     )
