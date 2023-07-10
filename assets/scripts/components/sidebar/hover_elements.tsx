@@ -55,7 +55,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 
 
     return(
-            <div className="stockroom-graphs">
+            <div className="graph-url-container">
                 {Container_for_Hover_Elements}
             </div>
         )

@@ -10,13 +10,13 @@ div[class$="stockroom"]:hover + .hover-sidebar,
 /*Note Keep "hover-sidebar" visible when hovering over it */
 .hover-sidebar:hover,
 
-/*Note Hovering over "stockroom-header" will display "stockroom-graphs" */
-.stockroom-header:hover + .stockroom-graphs,
+/*Note Hovering over "stockroom-header" will display "graph-url-container" */
+.stockroom-header:hover + .graph-url-container,
 
-/*Note Keep "stockroom-graphs" visible when hovering over it */
-.stockroom-graphs:hover,
+/*Note Keep "graph-url-container" visible when hovering over it */
+.graph-url-container:hover,
 
-/*Note Hovering over the "span tag" that's a child of a "div tag" will display "stockroom-graphs" */
+/*Note Hovering over the "span tag" that's a child of a "div tag" will display "graph-url-container" */
 div[class$="layer"] span:hover + div[class$="links"],
 
 /*Note Keep the class ending with "links" visible when hovering over it */
