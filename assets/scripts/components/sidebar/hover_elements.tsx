@@ -10,6 +10,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 
                         }
 
+    console.log("anchor")
     let Container_for_Hover_Elements = Object.entries(Graphs_Type)
                                 //Note [string, []] is a tuple. First index is a String. Second index is an array
                                 .map((Graph_Type: [string, []]): JSX.Element => 
