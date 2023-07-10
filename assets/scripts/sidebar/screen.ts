@@ -1,4 +1,4 @@
-// import * as $ from "jquery";
+
 
 // export abstract class Sidebar_Dimensions
 // {

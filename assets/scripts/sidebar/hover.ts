@@ -1,4 +1,4 @@
-// import * as $ from "jquery";
+
 
 // //Important "JQuery" is a "JQuery Object". For example, use type "JQuery" for $('.collapsed-misc-grid')
 // function Hovering_Over_Sidebar(Div_Element_of_Sidebar: JQuery): void

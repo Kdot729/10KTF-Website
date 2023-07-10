@@ -3,10 +3,10 @@ import { store } from "../scripts/components/redux/store"
 import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import "../styles/main.css"
-
+import { Basic_Scatter } from "./components/graph_route/basic_scatter"
 export default function App()
 {
-
+                        /* <Route path={`/graph/heatmap/heatmap/:NFT/`} element={ <Basic_Scatter /> }/> */
        return(
        <>
             <BrowserRouter>

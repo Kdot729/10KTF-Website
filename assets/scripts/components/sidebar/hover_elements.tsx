@@ -17,13 +17,12 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                     let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
                                     let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
-                                   
-                                    console.log(Graph_Type);
 
                                     let Create_Anchor_Elements = (): JSX.Element =>
                                     {
                                                                                 
-                                        let Anchor_Elements = Graph_Type[1].map((Graph_Specificity: string) =>
+                                        let Anchor_Elements = Graph_Type[1].map(
+                                                                        (Graph_Specificity: string) =>
                                                                         {
                                                                             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
                                                                             let href = `/graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_Item}`;
