@@ -44,7 +44,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                     return(
                                         <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
                                             <span>{Graph_Type[0]}</span>
-                                            <div className="graph-links">
+                                            <div className="anchor-container">
                                                 {Create_Anchor_Elements()}
                                             </div>
                                         </div>
