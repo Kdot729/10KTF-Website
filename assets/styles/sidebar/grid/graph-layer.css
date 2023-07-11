@@ -7,7 +7,7 @@
   grid-template-rows: repeat(5, 50px);
 }
 
-.graph-links
+.anchor-container
 {
   display: none;
   grid-column: 2 / span 7;

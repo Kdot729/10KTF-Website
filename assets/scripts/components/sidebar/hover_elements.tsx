@@ -1,6 +1,5 @@
-//TODO Clean code up. Changed css class names for "stockroom-graphs" and "graph-links". 
+//TODO Clean code up
 //TODO "stockroom-graphs" can be changed to "graph-url-container"
-//TODO "graph-links" can be changed to "anchor-container"
 export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
@@ -44,7 +43,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                     return(
                                         <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
                                             <span>{Graph_Type[0]}</span>
-                                            <div className="graph-links">
+                                            <div className="anchor-container">
                                                 {Create_Anchor_Elements()}
                                             </div>
                                         </div>

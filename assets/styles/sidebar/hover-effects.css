@@ -17,10 +17,10 @@ div[class$="stockroom"]:hover + .hover-sidebar,
 .stockroom-graphs:hover,
 
 /*Note Hovering over the "span tag" that's a child of a "div tag" will display "stockroom-graphs" */
-div[class$="layer"] span:hover + div[class$="links"],
+div[class$="layer"] span:hover + div[class="anchor-container"],
 
-/*Note Keep the class ending with "links" visible when hovering over it */
-div[class$="links"]:hover
+/*Note Keep the class with "anchor-container" visible when hovering over it */
+div[class="anchor-container"]:hover
 {
     display: grid;
 }
