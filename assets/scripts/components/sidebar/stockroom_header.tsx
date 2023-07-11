@@ -58,7 +58,6 @@ export default function Stockroom_Header(properties: any): JSX.Element
                 <div className="stockroom-header">
                     {Hovering_Over_Item}
                 </div>
-                {/*TODO Create a component just for the links */}
                 {Hover_Elements}
             </div>
     )

@@ -25,8 +25,8 @@ div[class$="layer"] > span
   display: flex;
 }
 
-/*Note Selects every "a tag" whose parent is a "div tag" with a class ending with "layer" */
-div[class$="links"] > a
+/*Note Selects every "a tag" whose parent is a "div tag" with a class that has class "anchor-container" */
+div[class="anchor-container"] > a
 {
   background-color: #c9c7c5;
 

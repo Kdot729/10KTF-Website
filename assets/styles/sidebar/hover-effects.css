@@ -1,26 +1,20 @@
-/*Note Hovering any part of a "div tag" with a class ending with "layer" will show all the "anchor tags" that are a parent of the "div" */
-/* div[class$="layer"]:hover div[class$="anchor"]
-{
-    display: grid;
-} */
-
 /*Note Hovering any "div tags" with a class ending with "stockroom" will display the class beginning with "hover-sidebar" */
 div[class$="stockroom"]:hover + .hover-sidebar,
 
 /*Note Keep "hover-sidebar" visible when hovering over it */
 .hover-sidebar:hover,
 
-/*Note Hovering over "stockroom-header" will display "graph-router-container" */
-.stockroom-header:hover + .graph-router-container,
+/*Note Hovering over "stockroom-header" will display "graph-url-container" */
+.stockroom-header:hover + .graph-url-container,
 
-/*Note Keep "graph-router-container" visible when hovering over it */
-.graph-router-container:hover,
+/*Note Keep "graph-url-container" visible when hovering over it */
+.graph-url-container:hover,
 
-/*Note Hovering over the "span tag" that's a child of a "div tag" will display "graph-router-container" */
-div[class$="layer"] span:hover + div[class$="links"],
+/*Note Hovering over the "span tag" that's a child of a "div tag" will display "graph-url-container" */
+div[class$="layer"] span:hover + div[class="anchor-container"],
 
-/*Note Keep the class ending with "links" visible when hovering over it */
-div[class$="links"]:hover
+/*Note Keep the class with "anchor-container" visible when hovering over it */
+div[class="anchor-container"]:hover
 {
     display: grid;
 }
