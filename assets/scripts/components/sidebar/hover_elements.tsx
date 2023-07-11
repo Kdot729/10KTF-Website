@@ -1,5 +1,3 @@
-//TODO Clean code up
-//TODO "stockroom-graphs" can be changed to "graph-url-container"
 export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
