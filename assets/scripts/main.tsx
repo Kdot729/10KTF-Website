@@ -7,7 +7,7 @@ import { Default_Scatter_Component } from "./components/graph_route/default_scat
 import { Monthly_Volume_Bar_Component } from "./components/graph_route/monthly_volume_bar"
 import { Default_Heatmap_Component } from "./components/graph_route/default_heatmap"
 import { Transactions_Bar_Component } from "./components/graph_route/transactions_bar"
-import { Graph_Component } from "./components/graph_route/svg"
+import { SVG_Component } from "./components/graph_route/svg"
 export default function App()
 {
        return(
@@ -16,7 +16,7 @@ export default function App()
                 <Provider store={store}>
                 <Sidebar_Container />
                     <Routes>
-                        <Route path="graph" element={ <Graph_Component /> }>
+                        <Route path="graph" element={ <SVG_Component /> }>
                         <Route path="scatter/basic/:NFT" element={ <Default_Scatter_Component /> }/>
                         <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
                         <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
