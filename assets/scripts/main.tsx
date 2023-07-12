@@ -12,11 +12,11 @@ export default function App()
             <BrowserRouter>
                 <Provider store={store}>
                     <Routes>
-                        <Route path="/*" element={ <Sidebar_Container /> }>
+                        {/* <Route path="/*" element={ <Sidebar_Container /> }> */}
+                        <Route path="/graph/scatter/basic/:NFT" element={ <Basic_Scatter /> }/>
 
 
-
-                        </Route>
+                        {/* </Route> */}
                     </Routes>
                 </Provider>
             </BrowserRouter>

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
@@ -8,7 +10,6 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
 
                         }
 
-    console.log("anchor")
     let Container_for_Hover_Elements = Object.entries(Graphs_Type)
                                 //Note [string, []] is a tuple. First index is a String. Second index is an array
                                 .map((Graph_Type: [string, []]): JSX.Element => 
@@ -24,10 +25,10 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                                                         (Graph_Specificity: string) =>
                                                                         {
                                                                             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
-                                                                            let href = `/graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_Item}`;
+                                                                            let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_Item}`;
 
                                                                             return(
-                                                                                    <a key={Lowercase_Graph_Specificity} href={href} target="_blank">{Graph_Specificity}</a>
+                                                                                    <Link key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity}</Link>
                                                                                     )
                                                                         }
                                                                         )
