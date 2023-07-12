@@ -16,18 +16,12 @@ export default function App()
                 <Provider store={store}>
                 <Sidebar_Container />
                     <Routes>
-                        {/* <Route path="/" element={ <Sidebar_Container /> }> */}
-
-                                <Route path="graph" element={ <Graph_Component /> }>
-
-                                <Route path="scatter/basic/:NFT" element={ <Default_Scatter_Component /> }/>
-                                <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
-                                <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
-                                <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component /> }/> 
-                                </Route>
-
-
-                        {/* </Route> */}
+                        <Route path="graph" element={ <Graph_Component /> }>
+                        <Route path="scatter/basic/:NFT" element={ <Default_Scatter_Component /> }/>
+                        <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+                        <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
+                        <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component /> }/> 
+                        </Route>
                     </Routes>
                 </Provider>
             </BrowserRouter>
