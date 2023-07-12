@@ -6,7 +6,7 @@ import "../styles/main.css"
 import { Basic_Scatter } from "./components/graph_route/basic_scatter"
 export default function App()
 {
-                        /* <Route path={`/graph/heatmap/heatmap/:NFT/`} element={ <Basic_Scatter /> }/> */
+
        return(
        <>
             <BrowserRouter>
