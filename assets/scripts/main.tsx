@@ -3,7 +3,7 @@ import { store } from "../scripts/components/redux/store"
 import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import "../styles/main.css"
-import { Default_Scatter } from "./components/graph_route/basic_scatter"
+import { Default_Scatter } from "./components/graph_route/default_scatter"
 import { Monthly_Volume_Bar } from "./components/graph_route/monthly_volume_bar"
 export default function App()
 {
