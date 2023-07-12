@@ -7,7 +7,7 @@ import { Default_Scatter_Component } from "./components/graph_route/default_scat
 import { Monthly_Volume_Bar_Component } from "./components/graph_route/monthly_volume_bar"
 import { Default_Heatmap_Component } from "./components/graph_route/default_heatmap"
 import { Transactions_Bar_Component } from "./components/graph_route/transactions_bar"
-import { Graph_Component } from "./components/graph_route/graph"
+import { Graph_Component } from "./components/graph_route/svg"
 export default function App()
 {
        return(
