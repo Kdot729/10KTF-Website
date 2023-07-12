@@ -6,7 +6,7 @@ import "../styles/main.css"
 import { Default_Scatter_Component } from "./components/graph_route/default_scatter"
 import { Monthly_Volume_Bar_Component } from "./components/graph_route/monthly_volume_bar"
 import { Default_Heatmap_Component } from "./components/graph_route/default_heatmap"
-
+import { Transactions_Bar_Component } from "./components/graph_route/transactions_bar"
 export default function App()
 {
        return(
@@ -16,9 +16,8 @@ export default function App()
                     <Routes>
                         <Route path="/" element={ <Sidebar_Container /> }>
                                 <Route path="graph/scatter/basic/:NFT" element={ <Default_Scatter_Component /> }/>
-                                <Route path="graph/bar/:bar_type/:NFT" element={ <Monthly_Volume_Bar_Component /> }>
-
-                                </Route>
+                                <Route path="graph/bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+                                <Route path="graph/bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
                                 <Route path="graph/heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component /> }/> 
 
 
