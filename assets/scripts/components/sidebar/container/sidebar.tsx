@@ -5,6 +5,7 @@ import Collection1_Grid from "../grids/collection1"
 import Collection2_Grid from "../grids/collection2"
 import Collection3_Grid from "../grids/collection3"
 import Misc_Grid from "../grids/misc"
+import { Outlet } from "react-router-dom"
 
 export default function Sidebar_Container(): JSX.Element
 {
@@ -20,6 +21,7 @@ export default function Sidebar_Container(): JSX.Element
                 <Collection2_Grid />
                 <Collection3_Grid />
                 <Misc_Grid />
+                <Outlet />
             </div>
     )
 
