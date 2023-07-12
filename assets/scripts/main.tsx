@@ -14,7 +14,10 @@ export default function App()
                     <Routes>
                         <Route path="/" element={ <Sidebar_Container /> }>
                             <Route path="/graph">
-                                <Route path="scatter/basic/:NFT" element={ <Basic_Scatter /> }/>
+                                <Route path="/scatter/basic/:NFT" element={ <Basic_Scatter /> }/>
+                                <Route path="/bar">
+                                    <Route path="/bar/:bar_type/:NFT" element={ <Basic_Scatter /> }/> 
+                                </Route>
                             </Route>
 
 
