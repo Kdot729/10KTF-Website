@@ -26,7 +26,7 @@ export function Graph_Component(): JSX.Element
             )
   
   return (<>
-            <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-container svg-graph"}></svg>
+            <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}></svg>
         </>)
 
 }
