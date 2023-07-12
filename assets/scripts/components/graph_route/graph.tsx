@@ -1,13 +1,21 @@
 import { useParams } from "react-router-dom"
-import { useRef } from "react";
-export function Graph_Component() 
+import { useRef, useEffect} from "react";
+import { select } from "d3";
+
+export function Graph_Component(): JSX.Element
 {
   let { NFT } = useParams()
-  let SVG_Reference = useRef(null)
+  let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
-  console.log("graph", )
+  useEffect(
+            () =>
+            {
+              console.log(select(SVG_Reference.current))
+            }
+            )
+  
   return (<>
-            <svg ref={SVG_Reference} className={"SVG-Container"}></svg>
+            <svg ref={SVG_Reference} className={"svg-container"}></svg>
         </>)
 
 }
