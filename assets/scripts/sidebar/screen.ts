@@ -1,14 +1,18 @@
 
 import { useRef } from 'react';
-export abstract class Sidebar_Dimensions
+export class Sidebar_Dimensions
 {
 
-    protected Current_Screen_Width: any = useRef([window.innerWidth, window.innerHeight]);
+    Current_Screen_Width: any = useRef([window.innerWidth, window.innerHeight]);
     
-    abstract Left_Sidebar_Position: number;
-    abstract Height_of_Background_Sidebar: number;
-    abstract Sidebar_Dimensions: Record<string, number>;
+    Left_Sidebar_Position: number;
+    Height_of_Background_Sidebar: number;
+    Sidebar_Dimensions: Record<string, number>;
 
+    constructor()
+    {
+        console.log(this.Current_Screen_Width)
+    }
 
     Change_Left_Position_of_Graph(): void
     {
@@ -20,10 +24,10 @@ export abstract class Sidebar_Dimensions
         // $(".collapsed-background").css("height", this["Height_of_Background_Sidebar"]);
     }
 
-    abstract Check_Monitor_Dimensions(): void
+    // Check_Monitor_Dimensions(): void
 
-    static Determine_Sidbar(): any
-    {    
+    // Determine_Sidbar(): any
+    // {    
         // let ID_of_Sidebar: string = $("#sidebar").attr("class");
         // if (ID_of_Sidebar == "collapsed-sidebar")
         // { 
@@ -34,7 +38,7 @@ export abstract class Sidebar_Dimensions
         // {
         //     return new Expanded_Sidebar();
         // }
-    }
+    // }
 
     public get Get_New_Sidebar_Dimensions(): Record<string, number>
     {
