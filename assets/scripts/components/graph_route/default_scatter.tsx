@@ -41,7 +41,7 @@ export function Default_Scatter_Component(props: any)
                     .append("text")
                     .attr("class", "graph-title")
                     .attr("x", 1656 / 2)
-                    .attr("y", -15)
+                    .attr("y", -25)
                     .text("Tool"); 
 
 
