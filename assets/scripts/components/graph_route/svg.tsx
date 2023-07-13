@@ -12,12 +12,14 @@ import { Outlet } from "react-router-dom"
 
 export function SVG_Component(): JSX.Element
 {
+
   let Dimensions = new Sidebar_Dimensions();
   let Screen_Width = Dimensions.Current_Screen_Width.current[0];
   let Width_of_Height = Dimensions.Current_Screen_Width.current[1];
   let Left_Position_for_SVG = Get_Left_Position_for_SVG();
   let Width_of_SVG = Screen_Width - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
+
 
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)

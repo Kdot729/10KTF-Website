@@ -17,10 +17,28 @@ export function Default_Scatter_Component(props: any)
               // console.log(select(SVG_Reference.current))
 
               SVG_Selection
-                        .append("rect")
-                        .attr("width", Width)
-                        .attr("height", Height)
-                        .attr("fill", "blue")
+                        // .append("rect")
+                        .attr('width', Width)
+                        .attr('height', Height)
+                        // .attr("fill", "#E4ECE8")
+                        .append('g')
+                        .attr("transform", `translate(${50}, ${50})`)
+
+                      //Note Add y-axis title
+                      .append("text")
+                     .attr("class", "y-axis-title")
+                     .attr("fill", "black")
+                     .text("ETH")
+
+                     //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
+                     .attr("transform", `translate(${-(50 / 2)}, ${(Height / 2)}) rotate(-90)`)
+
+                    //Note Add x-axis title
+                    .append("text")
+                    .attr("class", "graph-title")
+                    .attr("x", Width / 2)
+                    .attr("y", -15)
+                    .text("Tool"); 
             }
   )
 
