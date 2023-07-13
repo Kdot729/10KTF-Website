@@ -9,6 +9,7 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
+
 export function SVG_Component(): JSX.Element
 {
   let Dimensions = new Sidebar_Dimensions();
@@ -22,22 +23,6 @@ export function SVG_Component(): JSX.Element
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
 
-  useEffect(
-            () =>
-            {
-              let SVG_Selection = select(SVG_Reference.current)
-              // console.log(select(SVG_Reference.current))
-
-              SVG_Selection
-                        .append("rect")
-                        .attr("width", Width_of_SVG)
-                        .attr("height", Width_of_Height)
-                        .attr("fill", "blue")
-
-              // SVG_Selection
-
-            }
-            )
   
   return (<>
 
