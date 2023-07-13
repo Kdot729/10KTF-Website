@@ -1,9 +1,11 @@
-import { useParams } from "react-router-dom"
+import { useParams, useOutletContext } from "react-router-dom"
 
-export function Default_Scatter_Component() 
+
+export function Default_Scatter_Component(props: any) 
 {
   let { NFT } = useParams()
-  console.log("sdfsdsfs", )
+  console.log(props.svg_ref)
+  // console.log("sdfsdsfs", context)
   return (<></>)
 
 }
