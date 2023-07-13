@@ -25,7 +25,7 @@ export function Default_Scatter_Component(props: any)
                         .append('g')
                         .attr("transform", `translate(${50}, ${50})`)
 
-              SVG_Selection_Container
+                      SVG_Selection_Container
                       //Note Add y-axis title
                       .append("text")
                       .attr("class", "y-axis-title")
@@ -45,14 +45,13 @@ export function Default_Scatter_Component(props: any)
                     .text("Tool"); 
 
 
-                    SVG_Selection_Container.append("text")
-                     .attr("class", "x-axis-title")
+                    SVG_Selection_Container
+                    .append("text")
+                    .attr("class", "x-axis-title")
                      // .attr("fill", "black")
                     .attr("x", 1656 / 2)
-
-                     //Important "main" branch has "+45" and x axis fits on screen, instead of "-55" . Not sure why layout is different
-                     .attr("y", 960 - 55)
-                     .text("Date"); 
+                    .attr("y", 960 - 55)
+                    .text("Date"); 
             }
   )
 
