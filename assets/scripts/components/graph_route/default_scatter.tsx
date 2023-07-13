@@ -25,7 +25,7 @@ export function Default_Scatter_Component(props: any)
                         .append('g')
                         .attr("transform", `translate(${50}, ${50})`)
 
-                      SVG_Selection_Container
+              let Y =        SVG_Selection_Container
                       //Note Add y-axis title
                       .append("text")
                       .attr("class", "y-axis-title")
@@ -36,7 +36,7 @@ export function Default_Scatter_Component(props: any)
                       .attr("transform", `translate(${-(50 / 2)}, ${(960 / 2)}) rotate(-90)`)
                       
                       
-                    SVG_Selection_Container
+                      let Title =     SVG_Selection_Container
                     //Note Add graph title
                     .append("text")
                     .attr("class", "graph-title")
@@ -45,13 +45,21 @@ export function Default_Scatter_Component(props: any)
                     .text("Tool"); 
 
 
-                    SVG_Selection_Container
+                    let X =   SVG_Selection_Container
                     .append("text")
                     .attr("class", "x-axis-title")
                      // .attr("fill", "black")
                     .attr("x", 1656 / 2)
                     .attr("y", 960 - 55)
                     .text("Date"); 
+
+                    SVG_Selection_Container                        
+                    .append("rect")
+                    .attr('width', 1656)
+                    .attr('height', 960)
+                    .attr("fill", "#E4ECE8")
+                    .lower()
+
             }
   )
 
