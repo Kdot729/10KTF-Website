@@ -5,11 +5,12 @@ import { Sidebar_Dimensions } from "../../sidebar/screen";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 export function SVG_Component(): JSX.Element
 {
-  let Dim = new Sidebar_Dimensions();
-  let Screen_Width = Dim.Current_Screen_Width.current[0]
-  let Screen_Height = Dim.Current_Screen_Width.current[1]
-
+  let Dimensions = new Sidebar_Dimensions();
+  let Screen_Width = Dimensions.Current_Screen_Width.current[0];
+  let Width_of_Height = Dimensions.Current_Screen_Width.current[1];
   let Left_Position_for_SVG = Get_Left_Position_for_SVG();
+  let Width_of_SVG = Screen_Width - Left_Position_for_SVG;
+  let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
 
   //TODO USE the inner.width and inner.height and subtract 50 or 150 based on sidebar instead of hard coding it
   //TODO Need to find a way to get to sidebar width instead of hard coding it
@@ -17,31 +18,26 @@ export function SVG_Component(): JSX.Element
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
-  let Width_of_SVG = Screen_Width - Left_Position_for_SVG
-  let Height_of_SVG = Screen_Height - Left_Position_for_SVG
 
-  let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Height_of_SVG}`, left: `${Left_Position_for_SVG}`}
   useEffect(
             () =>
             {
               let SVG_Selection = select(SVG_Reference.current)
               // console.log(select(SVG_Reference.current))
 
-              // SVG_Selection
-              //           .append("rect")
-              //           .attr("width", 100)
-              //           .attr("height", 100)
-              //           .attr("fill", "blue")
-
               SVG_Selection
+                        .append("rect")
+                        .attr("width", Width_of_SVG)
+                        .attr("height", Width_of_Height)
+                        .attr("fill", "blue")
+
+              // SVG_Selection
 
             }
             )
   
   return (<>
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}></svg>
-            <h1>{Screen_Width}</h1>
-            <h1>{Screen_Height}</h1>
         </>)
 
 }
