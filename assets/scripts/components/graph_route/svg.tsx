@@ -12,9 +12,6 @@ export function SVG_Component(): JSX.Element
   let Width_of_SVG = Screen_Width - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
 
-  //TODO USE the inner.width and inner.height and subtract 50 or 150 based on sidebar instead of hard coding it
-  //TODO Need to find a way to get to sidebar width instead of hard coding it
-  //TODO Use the "useSelector" to get the class of the sidebar which you can then tell the left position by the class name
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
@@ -45,7 +42,6 @@ export function SVG_Component(): JSX.Element
 function Get_Left_Position_for_SVG(): number
 {
   let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
-  console.log("width", Width_of_Grid)
 
   if (Width_of_Grid == "collapsed")
   {
