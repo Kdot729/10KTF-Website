@@ -57,3 +57,4 @@ function Get_Left_Position_for_SVG(): number
     return 150;
   }
 }
+
