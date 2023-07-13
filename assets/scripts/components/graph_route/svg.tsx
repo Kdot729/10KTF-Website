@@ -7,12 +7,12 @@ export function SVG_Component(): JSX.Element
   let Dim = new Sidebar_Dimensions();
   let width = Dim.Current_Screen_Width.current[0]
   let height = Dim.Current_Screen_Width.current[1]
-  //TODO Large Screen: width 1423, height 731. Only on Google
-  //TODO Small Screen: width 1067, height 531. Only on Google
+  //TODO USE the inner.width and inner.height and subtract 50 or 150 based on sidebar instead of hard coding it
+  //TODO Need to find a way to get to sidebar width instead of hard coding it
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
-  let SVG_Dimensions = {width: `${1983}px`, height: `${1080}px`, left: `${50}px`}
+  let SVG_Dimensions = {width: `${width - 50}px`, height: `${height}px`, left: `${50}px`}
   useEffect(
             () =>
             {
