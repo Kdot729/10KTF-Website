@@ -11,6 +11,7 @@ export function Default_Scatter_Component(props: any)
               let Width = props.svg_ref.current.style.width;
               let Height = props.svg_ref.current.style.height;
 
+              //TODO Width and Height has "px" included which is why we can't used in the arithmetic operation
               console.log(Width, Height)
 
               let SVG_Selection = select(props.svg_ref.current)
