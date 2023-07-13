@@ -3,6 +3,11 @@ import { useRef, useEffect} from "react";
 import { select } from "d3";
 import { Sidebar_Dimensions } from "../../sidebar/screen";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
+import { Default_Scatter_Component } from "./default_scatter"
+import { Monthly_Volume_Bar_Component } from "./monthly_volume_bar"
+import { Default_Heatmap_Component } from "./default_heatmap"
+import { Transactions_Bar_Component } from "./transactions_bar"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 export function SVG_Component(): JSX.Element
 {
   let Dimensions = new Sidebar_Dimensions();
@@ -35,6 +40,13 @@ export function SVG_Component(): JSX.Element
   
   return (<>
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}></svg>
+            <Routes>
+            <Route path="scatter/basic/:NFT" element={ <Default_Scatter_Component /> }/>
+            <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+            <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
+            <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component /> }/> 
+            </Routes>
+                    
         </>)
 
 }
