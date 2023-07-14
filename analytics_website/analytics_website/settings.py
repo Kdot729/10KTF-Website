@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'livereload',
     'django.contrib.staticfiles',
     #Note Add "core" to our application
-    'core'
+    'core',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [
