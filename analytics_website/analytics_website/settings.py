@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'livereload',
     'django.contrib.staticfiles',
-    #Note Add "core" to our application
+    #Note Add "core" and "rest_framework" to our application
     'core',
     'rest_framework'
 ]
