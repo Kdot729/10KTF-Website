@@ -13,6 +13,7 @@ import { Outlet } from "react-router-dom"
 export function SVG_Component(): JSX.Element
 {
 
+  Load_Data();
   let Dimensions = new Sidebar_Dimensions();
   let Screen_Width = Dimensions.Current_Screen_Width.current[0];
   let Width_of_Height = Dimensions.Current_Screen_Width.current[1];
@@ -58,3 +59,10 @@ function Get_Left_Position_for_SVG(): number
   }
 }
 
+async function Load_Data(): Promise<any>
+{
+    const res = await fetch('http://localhost:8000/data/');
+const todoList = await res.json();
+
+console.table(todoList)  
+}
