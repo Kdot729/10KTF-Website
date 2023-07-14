@@ -41,7 +41,7 @@ INSTALLED_APPS = [
     #Note Add "core", "rest_framework", and "corsheaders" to our application
     'core',
     'rest_framework',
-    "corsheaders"
+    'corsheaders'
 ]
 
 MIDDLEWARE = [
@@ -58,7 +58,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'analytics_website.urls'
-CORS_ALLOWED_ORIGINS = True
+CORS_ALLOW_ALL_ORIGINS = True
 
 TEMPLATES = [
     {
