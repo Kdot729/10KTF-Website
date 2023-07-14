@@ -38,14 +38,17 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'livereload',
     'django.contrib.staticfiles',
-    #Note Add "core" and "rest_framework" to our application
+    #Note Add "core", "rest_framework", and "corsheaders" to our application
     'core',
-    'rest_framework'
+    'rest_framework',
+    "corsheaders"
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -55,6 +58,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'analytics_website.urls'
+CORS_ALLOWED_ORIGINS = True
 
 TEMPLATES = [
     {
