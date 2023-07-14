@@ -11,8 +11,14 @@ export function Default_Scatter_Component(props: any)
               let Width = props.svg_ref.current.style.width;
               let Height = props.svg_ref.current.style.height;
 
+              //Note Get rid of the "px" in the string
+              Width = Number(Width.replace(/[^0-9]/g, ''));
+              Height = Number(Height.replace(/[^0-9]/g, ''));
+              
               //TODO Width and Height has "px" included which is why we can't used in the arithmetic operation
               console.log(Width, Height)
+
+
 
               let SVG_Selection = select(props.svg_ref.current)
 
@@ -34,14 +40,14 @@ export function Default_Scatter_Component(props: any)
                       .text("ETH")
 
                       //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-                      .attr("transform", `translate(${-(50 / 2)}, ${(960 / 2)}) rotate(-90)`)
+                      .attr("transform", `translate(${-(50 / 2)}, ${(Height / 2)}) rotate(-90)`)
                       
                       
                       let Graph_Title = Append_Group
                     //Note Add graph title
                     .append("text")
                     .attr("class", "graph-title")
-                    .attr("x", 1656 / 2)
+                    .attr("x", Width / 2)
                     .attr("y", -25)
                     .text("Tool"); 
 
@@ -50,14 +56,14 @@ export function Default_Scatter_Component(props: any)
                     .append("text")
                     .attr("class", "x-axis-title")
                      // .attr("fill", "black")
-                    .attr("x", 1656 / 2)
-                    .attr("y", 960 - 55)
+                    .attr("x", Width / 2)
+                    .attr("y", Height - 55)
                     .text("Date"); 
 
                     SVG_Selection_Container                       
                     .append("rect")
                     .attr('width', Width)
-                    .attr('height', 960)
+                    .attr('height', Height)
                     .attr("fill", "#E4ECE8")  
                     .lower()
 
