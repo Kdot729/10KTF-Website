@@ -16,6 +16,5 @@ def route_graph(request, graph_name, graph_specificity, stockroom_item):
 # TODO Harded the data path for now
 class MyOwnView(APIView):
 
-    def get(self, request):
-        print(request)
-        return Response({"Data": Initialize_Dataframe.Call_Functions_for_Dataframe("basic", "thimble")})
+    def get(self, request, graph_specificity, stockroom_item):
+        return Response({"Data": Initialize_Dataframe.Call_Functions_for_Dataframe(graph_specificity, stockroom_item)})

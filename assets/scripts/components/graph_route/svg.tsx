@@ -61,7 +61,9 @@ function Get_Left_Position_for_SVG(): number
 
 async function Load_Data(): Promise<any>
 {
-    const res = await fetch('http://localhost:8000/data/');
+let graph = "basic";
+let NFT = "thimble"
+const res = await fetch(`http://localhost:8000/data/${graph}/${NFT}`);
 const todoList = await res.json();
 
 console.table(todoList)  
