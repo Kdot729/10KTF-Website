@@ -6,6 +6,7 @@ import * as d3 from "d3";
 import { Create_Y_Title } from "../graph_UI/title/y_title";
 import { Create_Graph_Title } from "../graph_UI/title/graph_title";
 import { Create_X_Title } from "../graph_UI/title/x_title";
+import { Create_X_Axis } from "../graph_UI/title/axis/x_axis";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -42,18 +43,7 @@ export function Default_Scatter_Component(props: any)
               Create_Y_Title(Group_Selection, Height);
               Create_Graph_Title(Group_Selection, Width);
 
-              let X_Axis_Generator = d3.scaleTime()          
-                                    .domain([new Date("2021-10-08T00:00"), new Date()])
-                                                
-                                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                                    .range([0, Width * 0.95]);
-
-              Group_Selection
-                .append('g')
-                .attr('class', "x-axis")
-                //Note Position x-axis at the bottom of the graph
-                .attr("transform", `translate(0, ${Height - 95})`)
-                .call(d3.axisBottom(X_Axis_Generator as any))
+              Create_X_Axis(Group_Selection, Width, Height);
 
               let Y_Axis_Generator = d3.scaleLinear()
                     .domain([0, 1])
