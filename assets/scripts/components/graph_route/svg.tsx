@@ -9,6 +9,7 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
+import { Load_Data } from "../data/data";
 
 export function SVG_Component(): JSX.Element
 {
@@ -57,14 +58,4 @@ function Get_Left_Position_for_SVG(): number
   {
     return 150;
   }
-}
-
-async function Load_Data(): Promise<any>
-{
-let graph = "basic";
-let NFT = "thimble"
-const res = await fetch(`http://localhost:8000/data/${graph}/${NFT}`);
-const todoList = await res.json();
-
-console.table(todoList)  
 }
