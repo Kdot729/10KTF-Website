@@ -7,7 +7,7 @@ export function Default_Scatter_Component(props: any)
 
 
   let { NFT } = useParams()
-  Load_Data();
+  Load_Data(NFT);
 
   useEffect(() =>
             {
@@ -26,9 +26,8 @@ export function Default_Scatter_Component(props: any)
               let SVG_Selection = select(props.svg_ref.current)
 
               let SVG_Selection_Container = SVG_Selection
-
-                        .attr('width', Width)
-                        .attr('height', Height)
+                                            .attr('width', Width)
+                                            .attr('height', Height)
 
 
               let Append_Group = SVG_Selection_Container
@@ -46,7 +45,7 @@ export function Default_Scatter_Component(props: any)
                       .attr("transform", `translate(${-(50 / 2)}, ${(Height / 2)}) rotate(-90)`)
                       
                       
-                      let Graph_Title = Append_Group
+              let Graph_Title = Append_Group
                     //Note Add graph title
                     .append("text")
                     .attr("class", "graph-title")
@@ -55,7 +54,7 @@ export function Default_Scatter_Component(props: any)
                     .text("Tool"); 
 
 
-                    let X_Title = Append_Group
+              let X_Title = Append_Group
                     .append("text")
                     .attr("class", "x-axis-title")
                      // .attr("fill", "black")
@@ -63,7 +62,7 @@ export function Default_Scatter_Component(props: any)
                     .attr("y", Height - 55)
                     .text("Date"); 
 
-                    SVG_Selection_Container                       
+              SVG_Selection_Container                       
                     .append("rect")
                     .attr('width', Width)
                     .attr('height', Height)
