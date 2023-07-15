@@ -52,16 +52,17 @@ export function Default_Scatter_Component(props: any)
                 .append('g')
                 .attr('class', "x-axis")
                 //Note Position x-axis at the bottom of the graph
-                .attr("transform", `translate(0, ${Height - 90})`)
+                .attr("transform", `translate(0, ${Height - 95})`)
                 .call(d3.axisBottom(X_Axis_Generator as any))
 
               let Y_Axis_Generator = d3.scaleLinear()
-                    .domain([0, 5])
-                    .range([Height, 0]);
+                    .domain([0, 1])
+                    .range([Height - 95, 0]);
 
               Group_Selection
               .append('g')
               .attr('class', "y-axis")
+              .attr("transform", `translate(0, 0)`)
               .call(d3.axisLeft(Y_Axis_Generator as any))
 
               SVG_Selection_Container                       
