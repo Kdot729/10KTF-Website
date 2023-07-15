@@ -42,25 +42,24 @@ export function Default_Scatter_Component(props: any)
               Create_Y_Title(Group_Selection, Height);
               Create_Graph_Title(Group_Selection, Width);
 
-
-
-
-
-
-              
               let X_Axis_Generator = d3.scaleTime()          
                                     .domain([new Date("2021-10-08T00:00"), new Date()])
                                                 
                                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
-                                    .range([0, Width* 0.95]);
+                                    .range([0, Width * 0.95]);
 
-              console.log(X_Axis_Generator.domain())
               SVG_Selection_Container
-              .append('g')
-              .attr('class', "x-axis")
-              //Note Position x-axis at the bottom of the graph
-              .attr("transform", `translate(0, ${Height})`)
-              .call(X_Axis_Generator as any)
+                                    .append('g')
+                                    .attr('class', "x-axis")
+                                    //Note Position x-axis at the bottom of the graph
+                                    .attr("transform", `translate(0, ${Height})`)
+                                    .call(d3.axisBottom(X_Axis_Generator as any))
+              console.log(X_Axis_Generator.domain())
+
+
+
+
+
 
               let Y_Axis_Generator = d3.scaleLinear()
                     .domain([0, 50])
@@ -70,7 +69,7 @@ export function Default_Scatter_Component(props: any)
               .append('g')
               .attr('class', "y-axis")
               .attr("transform", `translate(0, 0)`)
-              .call(Y_Axis_Generator as any)
+              .call(d3.axisLeft(Y_Axis_Generator as any))
 
               SVG_Selection_Container                       
               .append("rect")
