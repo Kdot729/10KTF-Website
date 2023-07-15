@@ -7,6 +7,7 @@ import { Create_Y_Title } from "../graph_UI/title/y_title";
 import { Create_Graph_Title } from "../graph_UI/title/graph_title";
 import { Create_X_Title } from "../graph_UI/title/x_title";
 import { Create_X_Axis } from "../graph_UI/title/axis/x_axis";
+import { Create_Y_Axis } from "../graph_UI/title/axis/y_axis";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -45,15 +46,7 @@ export function Default_Scatter_Component(props: any)
 
               Create_X_Axis(Group_Selection, Width, Height);
 
-              let Y_Axis_Generator = d3.scaleLinear()
-                    .domain([0, 1])
-                    .range([Height - 95, 0]);
-
-              Group_Selection
-              .append('g')
-              .attr('class', "y-axis")
-              .attr("transform", `translate(0, 0)`)
-              .call(d3.axisLeft(Y_Axis_Generator as any))
+              Create_Y_Axis(Group_Selection, Height);
 
               SVG_Selection_Container                       
               .append("rect")
