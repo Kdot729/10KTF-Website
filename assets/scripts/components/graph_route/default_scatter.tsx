@@ -2,6 +2,9 @@ import { useParams, useOutletContext } from "react-router-dom"
 import { select } from "d3";
 import { useEffect } from "react";
 import { Load_Data } from "../data/data";
+import * as d3 from "d3";
+import { Create_Y_Title } from "../graph_UI/y_title";
+import { Create_Graph_Title } from "../graph_UI/x_title";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -30,31 +33,17 @@ export function Default_Scatter_Component(props: any)
                                             .attr('height', Height)
 
 
-              let Append_Group = SVG_Selection_Container
+              let Group_Selection = SVG_Selection_Container
                         .append('g')
-                        .attr("transform", `translate(${50}, ${50})`)
+                        .attr("transform", `translate(${50}, ${50})`);
 
-              let Y_Title = Append_Group
-                      //Note Add y-axis title
-                      .append("text")
-                      .attr("class", "y-axis-title")
-                      .attr("fill", "black")
-                      .text("ETH")
-
-                      //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-                      .attr("transform", `translate(${-(50 / 2)}, ${(Height / 2)}) rotate(-90)`)
+              Create_Y_Title(Group_Selection, Height);
                       
                       
-              let Graph_Title = Append_Group
-                    //Note Add graph title
-                    .append("text")
-                    .attr("class", "graph-title")
-                    .attr("x", Width / 2)
-                    .attr("y", -25)
-                    .text("Tool"); 
+              Create_Graph_Title(Group_Selection, Width)
 
 
-              let X_Title = Append_Group
+              let X_Title = Group_Selection
                     .append("text")
                     .attr("class", "x-axis-title")
                      // .attr("fill", "black")
@@ -62,12 +51,39 @@ export function Default_Scatter_Component(props: any)
                     .attr("y", Height - 55)
                     .text("Date"); 
 
+
+
+              
+              let X_Axis_Generator = d3.scaleTime()          
+                                    .domain([new Date("2021-10-08T00:00"), new Date()])
+                                                
+                                    //! Times 0.95 to fit as many dates as possible. Hardcoded it
+                                    .range([0, Width* 0.95]);
+
+              console.log(X_Axis_Generator.domain())
+              SVG_Selection_Container
+              .append('g')
+              .attr('class', "x-axis")
+              //Note Position x-axis at the bottom of the graph
+              .attr("transform", `translate(0, ${Height})`)
+              .call(X_Axis_Generator as any)
+
+              let Y_Axis_Generator = d3.scaleLinear()
+                    .domain([0, 50])
+                    .range([Height, 0]);
+
+              SVG_Selection_Container
+              .append('g')
+              .attr('class', "y-axis")
+              .attr("transform", `translate(0, 0)`)
+              .call(Y_Axis_Generator as any)
+
               SVG_Selection_Container                       
-                    .append("rect")
-                    .attr('width', Width)
-                    .attr('height', Height)
-                    .attr("fill", "#E4ECE8")  
-                    .lower()
+              .append("rect")
+              .attr('width', Width)
+              .attr('height', Height)
+              .attr("fill", "#E4ECE8")  
+              .lower()
 
             }
   )
