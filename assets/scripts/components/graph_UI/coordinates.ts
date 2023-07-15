@@ -25,7 +25,6 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
 
     let Arrow_Function_Plotting_X = (Array_Index: Data_Format_of_Basic_Scatter) => 
                                                                             {
-                                                                                console.log("array", Array_Index)
                                                                                 return Create_X_Coordinates(X_Axis_Generator, Array_Index)
                                                                             }
 
@@ -33,8 +32,7 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
                                                                                 return Create_Y_Coordinates(Y_Axis_Generator, Array_Index)
                                                                             }
     
-    console.log("Testing plotting")
-    console.table(await data)                                                                    
+                                                               
     let Circle_Selection = Group_Selection
                             .selectAll("circle")
                             .data(await data)

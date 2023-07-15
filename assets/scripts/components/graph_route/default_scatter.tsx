@@ -9,12 +9,19 @@ import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 import { Plot_Coordinates } from "../graph_UI/coordinates";
+import { Get_Max_Value_from_Data } from "../data/manipulation";
 export function Default_Scatter_Component(props: any) 
 {
 
 
   let { NFT } = useParams()
+  
+
   let data = Load_Data(NFT);
+  // console.log(data[0])
+  // console.log(data)
+  //TODO Fix Getting the max value
+  Get_Max_Value_from_Data(data);
 
   useEffect(() =>
             {
