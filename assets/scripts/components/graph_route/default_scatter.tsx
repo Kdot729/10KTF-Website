@@ -5,6 +5,7 @@ import { Load_Data } from "../data/data";
 import * as d3 from "d3";
 import { Create_Y_Title } from "../graph_UI/y_title";
 import { Create_Graph_Title } from "../graph_UI/graph_title";
+import { Create_X_Title } from "../graph_UI/x_title";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -37,19 +38,12 @@ export function Default_Scatter_Component(props: any)
                         .append('g')
                         .attr("transform", `translate(${50}, ${50})`);
 
+              Create_X_Title(Group_Selection, Width, Height)
               Create_Y_Title(Group_Selection, Height);
-                      
-                      
-              Create_Graph_Title(Group_Selection, Width)
+              Create_Graph_Title(Group_Selection, Width);
 
 
-              let X_Title = Group_Selection
-                    .append("text")
-                    .attr("class", "x-axis-title")
-                     // .attr("fill", "black")
-                    .attr("x", Width / 2)
-                    .attr("y", Height - 55)
-                    .text("Date"); 
+
 
 
 
