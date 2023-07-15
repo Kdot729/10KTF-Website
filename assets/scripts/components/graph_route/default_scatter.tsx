@@ -5,9 +5,9 @@ import { Load_Data } from "../data/data";
 import { Create_Y_Title } from "../graph_UI/title/y_title";
 import { Create_Graph_Title } from "../graph_UI/title/graph_title";
 import { Create_X_Title } from "../graph_UI/title/x_title";
-import { Create_X_Axis } from "../graph_UI/title/axis/x_axis";
-import { Create_Y_Axis } from "../graph_UI/title/axis/y_axis";
-
+import { Create_X_Axis } from "../graph_UI/axis/x_axis";
+import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
+import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -43,12 +43,7 @@ export function Default_Scatter_Component(props: any)
 
               Create_Y_Axis(Group_Selection, Height);
 
-              SVG_Selection_Container                       
-              .append("rect")
-              .attr('width', Width)
-              .attr('height', Height)
-              .attr("fill", "#E4ECE8")  
-              .lower()
+              Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
 
             }
   )
