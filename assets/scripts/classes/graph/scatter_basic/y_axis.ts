@@ -26,7 +26,7 @@
 //                     .domain([0, Upper_Bound_of_Domain])
 //                     .range([this["Graph_Container"]["Height"], 0]);
 
-fgf
+
 //     }
 
 // }
