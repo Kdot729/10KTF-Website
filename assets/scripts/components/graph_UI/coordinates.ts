@@ -32,9 +32,10 @@ export function Plot_Coordinates(Group_Selection: any, data: any): void
                                                                                 return Create_Y_Coordinates(Array_Index)
                                                                             }
                                 
-    let Circle_Selection = Group_Selection.selectAll("circle")
-        .data(data)
-        .enter()
+    let Circle_Selection = Group_Selection
+                            .selectAll("circle")
+                            .data(data)
+                            .enter()
 
     Circle_Selection
         .append("circle")
