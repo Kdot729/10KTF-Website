@@ -55,15 +55,14 @@ export function Default_Scatter_Component(props: any)
                 .attr("transform", `translate(0, ${Height - 90})`)
                 .call(d3.axisBottom(X_Axis_Generator as any))
 
-              // let Y_Axis_Generator = d3.scaleLinear()
-              //       .domain([0, 10])
-              //       .range([Height, 0]);
+              let Y_Axis_Generator = d3.scaleLinear()
+                    .domain([0, 5])
+                    .range([Height, 0]);
 
-              // Group_Selection
-              // .append('g')
-              // .attr('class', "y-axis")
-              // .attr("transform", `translate(0, 0)`)
-              // .call(d3.axisLeft(Y_Axis_Generator as any))
+              Group_Selection
+              .append('g')
+              .attr('class', "y-axis")
+              .call(d3.axisLeft(Y_Axis_Generator as any))
 
               SVG_Selection_Container                       
               .append("rect")
