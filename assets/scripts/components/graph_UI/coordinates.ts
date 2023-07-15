@@ -18,7 +18,7 @@ function Create_Y_Coordinates(Y_Axis_Generator: any, Array_Index: Data_Format_of
 
 
 
-export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_Generator: any, Y_Axis_Generator: any): void
+export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_Generator: any, Y_Axis_Generator: any)
 {
 
    
