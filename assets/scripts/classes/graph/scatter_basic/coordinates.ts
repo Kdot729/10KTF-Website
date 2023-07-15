@@ -63,17 +63,17 @@
 //                                                                                     return this.Create_Y_Coordinates(Array_Index)
 //                                                                                 }
                                     
-//         // let Circle_Selection = svg.selectAll("circle")
-//         //     .data(Basic_Scatter_Data)
-//         //     .enter()
+//         let Circle_Selection = svg.selectAll("circle")
+//             .data(Basic_Scatter_Data)
+//             .enter()
 
-//         // Circle_Selection
-//         //     .append("circle")
-//         //     .attr("cx", Arrow_Function_Plotting_X)
-//         //     .attr("cy", Arrow_Function_Plotting_Y)
-//         //     .style("fill", "blue")
+//         Circle_Selection
+//             .append("circle")
+//             .attr("cx", Arrow_Function_Plotting_X)
+//             .attr("cy", Arrow_Function_Plotting_Y)
+//             .style("fill", "blue")
 
-//         //     //Note Determine size of circle
-//         //     .attr("r", 5);
+//             //Note Determine size of circle
+//             .attr("r", 5);
 //     }
 // }
