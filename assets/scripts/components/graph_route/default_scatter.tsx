@@ -48,28 +48,22 @@ export function Default_Scatter_Component(props: any)
                                     //! Times 0.95 to fit as many dates as possible. Hardcoded it
                                     .range([0, Width * 0.95]);
 
-              SVG_Selection_Container
-                                    .append('g')
-                                    .attr('class', "x-axis")
-                                    //Note Position x-axis at the bottom of the graph
-                                    .attr("transform", `translate(0, ${Height})`)
-                                    .call(d3.axisBottom(X_Axis_Generator as any))
-              console.log(X_Axis_Generator.domain())
+              Group_Selection
+                .append('g')
+                .attr('class', "x-axis")
+                //Note Position x-axis at the bottom of the graph
+                .attr("transform", `translate(0, ${Height - 90})`)
+                .call(d3.axisBottom(X_Axis_Generator as any))
 
+              // let Y_Axis_Generator = d3.scaleLinear()
+              //       .domain([0, 10])
+              //       .range([Height, 0]);
 
-
-
-
-
-              let Y_Axis_Generator = d3.scaleLinear()
-                    .domain([0, 50])
-                    .range([Height, 0]);
-
-              SVG_Selection_Container
-              .append('g')
-              .attr('class', "y-axis")
-              .attr("transform", `translate(0, 0)`)
-              .call(d3.axisLeft(Y_Axis_Generator as any))
+              // Group_Selection
+              // .append('g')
+              // .attr('class', "y-axis")
+              // .attr("transform", `translate(0, 0)`)
+              // .call(d3.axisLeft(Y_Axis_Generator as any))
 
               SVG_Selection_Container                       
               .append("rect")
