@@ -12,4 +12,5 @@ export function Create_Y_Axis(Group_Selection: any, Height: number)
     .attr("transform", `translate(0, 0)`)
     .call(axisLeft(Y_Axis_Generator as any))
 
+    return Y_Axis_Generator
 }

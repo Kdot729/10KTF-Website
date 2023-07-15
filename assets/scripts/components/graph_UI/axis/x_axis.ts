@@ -14,4 +14,6 @@ export function Create_X_Axis(Group_Selection: any, Width: number, Height: numbe
     //Note Position x-axis at the bottom of the graph
     .attr("transform", `translate(0, ${Height - 95})`)
     .call(axisBottom(X_Axis_Generator as any).tickFormat(timeFormat('%b-%Y')))
+
+    return X_Axis_Generator
 }

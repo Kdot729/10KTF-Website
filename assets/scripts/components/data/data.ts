@@ -5,5 +5,6 @@ let graph = "basic";
 let response = await fetch(`http://localhost:8000/data/${graph}/${NFT}`);
 let data = await response.json();
 
-return data
+// console.table(data["Data"])
+return data["Data"]
 }

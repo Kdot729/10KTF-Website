@@ -40,12 +40,12 @@ export function Default_Scatter_Component(props: any)
               Create_Y_Title(Group_Selection, Height);
               Create_Graph_Title(Group_Selection, Width);
 
-              Create_X_Axis(Group_Selection, Width, Height);
+              let X_Axis_Generator = Create_X_Axis(Group_Selection, Width, Height);
 
-              Create_Y_Axis(Group_Selection, Height);
+              let Y_Axis_Generator = Create_Y_Axis(Group_Selection, Height);
 
               Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
-              Plot_Coordinates(Group_Selection, data)
+              Plot_Coordinates(Group_Selection, data, X_Axis_Generator, Y_Axis_Generator);
             }
   )
 

@@ -11,7 +11,7 @@ export class Sidebar_Dimensions
 
     constructor()
     {
-        console.log(this.Current_Screen_Width)
+        // console.log(this.Current_Screen_Width)
     }
 
     Change_Left_Position_of_Graph(): void
