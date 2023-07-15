@@ -1,4 +1,4 @@
-import { scaleTime, axisBottom } from "d3";
+import { scaleTime, axisBottom, timeFormat} from "d3";
 
 export function Create_X_Axis(Group_Selection: any, Width: number, Height: number)
 {
@@ -13,5 +13,5 @@ export function Create_X_Axis(Group_Selection: any, Width: number, Height: numbe
     .attr('class', "x-axis")
     //Note Position x-axis at the bottom of the graph
     .attr("transform", `translate(0, ${Height - 95})`)
-    .call(axisBottom(X_Axis_Generator as any))
+    .call(axisBottom(X_Axis_Generator as any).tickFormat(timeFormat('%b-%Y')))
 }
