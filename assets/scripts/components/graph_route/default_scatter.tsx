@@ -8,12 +8,13 @@ import { Create_X_Title } from "../graph_UI/title/x_title";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
+import { Plot_Coordinates } from "../graph_UI/coordinates";
 export function Default_Scatter_Component(props: any) 
 {
 
 
   let { NFT } = useParams()
-  Load_Data(NFT);
+  let data = Load_Data(NFT);
 
   useEffect(() =>
             {
@@ -44,7 +45,7 @@ export function Default_Scatter_Component(props: any)
               Create_Y_Axis(Group_Selection, Height);
 
               Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
-
+              Plot_Coordinates(Group_Selection, data)
             }
   )
 
