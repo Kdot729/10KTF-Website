@@ -9,12 +9,12 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
-import { Load_Data } from "../data/data";
+
 
 export function SVG_Component(): JSX.Element
 {
 
-  Load_Data();
+
   let Dimensions = new Sidebar_Dimensions();
   let Screen_Width = Dimensions.Current_Screen_Width.current[0];
   let Width_of_Height = Dimensions.Current_Screen_Width.current[1];

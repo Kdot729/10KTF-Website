@@ -1,10 +1,13 @@
 import { useParams, useOutletContext } from "react-router-dom"
 import { select } from "d3";
 import { useEffect } from "react";
-
+import { Load_Data } from "../data/data";
 export function Default_Scatter_Component(props: any) 
 {
+
+
   let { NFT } = useParams()
+  Load_Data();
 
   useEffect(() =>
             {
