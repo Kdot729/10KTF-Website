@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { Load_Data } from "../data/data";
 import * as d3 from "d3";
 import { Create_Y_Title } from "../graph_UI/y_title";
-import { Create_Graph_Title } from "../graph_UI/x_title";
+import { Create_Graph_Title } from "../graph_UI/graph_title";
 export function Default_Scatter_Component(props: any) 
 {
 
