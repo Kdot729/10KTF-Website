@@ -1,8 +1,8 @@
-import * as d3 from "d3";
+import { scaleTime, axisBottom } from "d3";
 
 export function Create_X_Axis(Group_Selection: any, Width: number, Height: number)
 {
-    let X_Axis_Generator = d3.scaleTime()          
+    let X_Axis_Generator = scaleTime()          
     .domain([new Date("2021-10-08T00:00"), new Date()])
                 
     //! Times 0.95 to fit as many dates as possible. Hardcoded it
@@ -13,5 +13,5 @@ export function Create_X_Axis(Group_Selection: any, Width: number, Height: numbe
     .attr('class', "x-axis")
     //Note Position x-axis at the bottom of the graph
     .attr("transform", `translate(0, ${Height - 95})`)
-    .call(d3.axisBottom(X_Axis_Generator as any))
+    .call(axisBottom(X_Axis_Generator as any))
 }
