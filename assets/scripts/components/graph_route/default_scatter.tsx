@@ -19,8 +19,10 @@ export function Default_Scatter_Component(props: any)
 
   let data = Load_Data(NFT);
 
+
   //TODO Fix Getting the max value
-  Extract_Upper_Bound_of_Data(data, "ETH");
+  let Upper_Bound = Extract_Upper_Bound_of_Data(data, "ETH");
+
 
   useEffect(() =>
             {
@@ -48,13 +50,20 @@ export function Default_Scatter_Component(props: any)
 
               let X_Axis_Generator = Create_X_Axis(Group_Selection, Width, Height);
 
-              let Y_Axis_Generator = Create_Y_Axis(Group_Selection, Height);
+              let Y_Axis_Generator = Create_Y_Axis(Group_Selection, Height, Upper_Bound);
 
               Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
-              Plot_Coordinates(Group_Selection, data, X_Axis_Generator, Y_Axis_Generator);
+              // Plot_Coordinates(Group_Selection, data, X_Axis_Generator, Y_Axis_Generator);
             }
   )
 
   return (<></>)
 
+}
+
+async function Bridge_for_Upper_Bound(data: any)
+{
+  let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
+
+  return Upper_Bound
 }

@@ -4,10 +4,8 @@ export async function Extract_Upper_Bound_of_Data(scatter_data: any, Variable_to
 {
   
   let ETH_Array = await Loop_Through_Data(await scatter_data, Variable_to_Index_Column);
-  let Upper_Bound = max(ETH_Array);
 
-  console.log(Upper_Bound)
-  return Upper_Bound
+  return max(ETH_Array);
 
 }
 
