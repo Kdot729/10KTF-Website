@@ -9,7 +9,7 @@ import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 import { Plot_Coordinates } from "../graph_UI/coordinates";
-import { Extract_Upper_Bound_of_Data } from "../data/manipulation";
+import { Extract_Upper_Bound_of_Data, Loop_Through_Data } from "../data/manipulation";
 export function Default_Scatter_Component(props: any) 
 {
 
@@ -18,10 +18,9 @@ export function Default_Scatter_Component(props: any)
   
 
   let data = Load_Data(NFT);
-  // console.log(data[0])
-  // console.log(data)
+
   //TODO Fix Getting the max value
-  Extract_Upper_Bound_of_Data(data);
+  Extract_Upper_Bound_of_Data(data, "ETH");
 
   useEffect(() =>
             {
