@@ -20,7 +20,7 @@ export function Default_Scatter_Component(props: any)
   let data = Load_Data(NFT);
 
 
-  //TODO Fix Getting the max value
+
   let Upper_Bound = Extract_Upper_Bound_of_Data(data, "ETH");
 
 
