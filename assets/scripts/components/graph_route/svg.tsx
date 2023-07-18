@@ -11,6 +11,7 @@ import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
 import { Graph_Title } from "../graph_UI/title/graph_title";
 import { X_Title } from "../graph_UI/title/x_title";
+import { Y_Title } from "../graph_UI/title/y_title";
 // import { Group_Titles_Component } from "../graph_UI/group";
 
 export function SVG_Component(): JSX.Element
@@ -42,6 +43,7 @@ export function SVG_Component(): JSX.Element
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Graph_Title />
                 <X_Title />
+                <Y_Title />
               </g>
             </svg>
 
