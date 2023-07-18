@@ -41,9 +41,11 @@ export function SVG_Component(): JSX.Element
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
               <g className={"transforming-container"} style={Transforming_and_Translating}>
+                <g className="graph-titles">
                 <Graph_Title />
                 <X_Title />
                 <Y_Title />
+                </g>
               </g>
             </svg>
 
