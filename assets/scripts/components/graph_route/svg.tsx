@@ -9,7 +9,7 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
-
+import { Group_Titles_Component } from "../graph_UI/group";
 
 export function SVG_Component(): JSX.Element
 {
@@ -28,20 +28,17 @@ export function SVG_Component(): JSX.Element
 
   let transform = { transform: `translate(${50}px, ${50}px)` }
 
+  let Style = {
+    bottom: "0px",
+    left: "50%",
+    maxWidth:'450px',
+    zIndex: 1,
+  }
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
-            <g style={transform}>
-              <text className={"graph-title"} style={{
-  position: "fixed",
-  bottom: "0px",
-  left: "50%",
-  maxWidth:'450px',
-  zIndex: 1,
-}}>sdfsd</text>
-            </g>
+              <Group_Titles_Component />
             </svg>
-
 
 
 
