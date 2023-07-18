@@ -31,20 +31,14 @@ export function SVG_Component(): JSX.Element
 
   let Transforming_and_Translating = { transform: `translate(${50}px, ${50}px)` }
 
-  // let Style = {
-  //   bottom: "0px",
-  //   left: "50%",
-  //   maxWidth:'450px',
-  //   zIndex: 1,
-  // }
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <g className="graph-titles">
-                <Graph_Title />
-                <X_Title />
-                <Y_Title />
+                  <Graph_Title />
+                  <X_Title />
+                  <Y_Title />
                 </g>
               </g>
             </svg>

@@ -1,16 +1,8 @@
-export function Y_Title(Group_Selection: any, Height: number)
+export function Y_Title(): JSX.Element
 {
-    // Group_Selection
-    //                   //Note Add y-axis title
-    //                   .append("text")
-    //                   .attr("class", "y-axis-title")
-    //                   .attr("fill", "black")
-    //                   .text("ETH")
 
-    //                   //Note Rotate y-axis title. First, "translate" it into the position you want, then "rotate" it
-    //                   .attr("transform", `translate(${-(50 / 2)}, ${(Height / 2)}) rotate(-90)`)
 
-    // let Transforming_and_Translating_Y_Axis_Title = `translate(${-(50 / 2)}px, ${innerHeight / 2}px) rotate(-90)`
+    //Note It "translate", first. Then, "rotate" 
     let Translate_and_Rotate_Y_Axis_Title = `translate(${-(50 / 2)},${innerHeight /2}) rotate(-90)`
 
 
