@@ -38,7 +38,7 @@ export function SVG_Component(): JSX.Element
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
-              <g className={"transforming-container"}style={Transforming_and_Translating}>
+              <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Graph_Title />
               </g>
             </svg>
