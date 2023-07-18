@@ -40,17 +40,28 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
                                                                             }
     
                                                                
-    let Circle_Selection = Group_Selection
-                            .selectAll("circle")
-                            .data(await data)
-                            .enter()
+    // let Circle_Selection = Group_Selection
+    //                         .selectAll("circle")
+    //                         .data(await data)
+    //                         .enter()
     //TODO NEed to impement a Promise.all somewhere in this file, I think
-    Promise.all(Circle_Selection
-        .append("circle")
-        .attr("cx", Arrow_Function_Plotting_X)
-        .attr("cy", Arrow_Function_Plotting_Y)
-        .style("fill", "blue")
+    // Promise.all(Circle_Selection
+    //     .append("circle")
+    //     .attr("cx", Arrow_Function_Plotting_X)
+    //     .attr("cy", Arrow_Function_Plotting_Y)
+    //     .style("fill", "blue")
 
-        //Note Determine size of circle
-        .attr("r", 5))
+    //     //Note Determine size of circle
+    //     .attr("r", 5))
+
+    return data.map((data_row:any) => (
+        <circle
+          className="mark"
+          cx={Arrow_Function_Plotting_X(data_row)}
+          cy={yScale(yValue(data_row))}
+          r={5}
+        >
+        </circle>
+      ))
+    
 }
