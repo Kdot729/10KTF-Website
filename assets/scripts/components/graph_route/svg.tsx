@@ -10,7 +10,7 @@ import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
-
+import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 export function SVG_Component(): JSX.Element
 {
 
@@ -31,6 +31,7 @@ export function SVG_Component(): JSX.Element
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
+              <Create_Background_for_Graph />
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Create_Titles_for_Graph />
               </g>
