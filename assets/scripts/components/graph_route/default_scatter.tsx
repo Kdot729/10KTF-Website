@@ -1,14 +1,14 @@
 import { useParams, useOutletContext } from "react-router-dom"
-import { select } from "d3";
+// import { select } from "d3";
 import { useEffect } from "react";
 import { Load_Data } from "../data/data";
-import { Create_Y_Title } from "../graph_UI/title/y_title";
-import { Create_Graph_Title } from "../graph_UI/title/graph_title";
-import { Create_X_Title } from "../graph_UI/title/x_title";
-import { Create_X_Axis, Generate_X_Axis } from "../graph_UI/axis/x_axis";
-import { Create_Y_Axis, Generate_Y_Axis } from "../graph_UI/axis/y_axis";
-import { Create_Background_for_Graph } from "../graph_UI/graph_background";
-import { Plot_Coordinates } from "../graph_UI/coordinates";
+// import { Create_Y_Title } from "../graph_UI/title/y_title";
+// import { Graph_Title } from "../graph_UI/title/graph_title";
+// import { Create_X_Title } from "../graph_UI/title/x_title";
+// import { Create_X_Axis, Generate_X_Axis } from "../graph_UI/axis/x_axis";
+// import { Create_Y_Axis, Generate_Y_Axis } from "../graph_UI/axis/y_axis";
+// import { Create_Background_for_Graph } from "../graph_UI/graph_background";
+// import { Plot_Coordinates } from "../graph_UI/coordinates";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
 export function Default_Scatter_Component(props: any) 
 {
