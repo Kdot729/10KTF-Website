@@ -9,10 +9,7 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
-import { Graph_Title } from "../graph_UI/title/graph_title";
-import { X_Title } from "../graph_UI/title/x_title";
-import { Y_Title } from "../graph_UI/title/y_title";
-// import { Group_Titles_Component } from "../graph_UI/group";
+import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 
 export function SVG_Component(): JSX.Element
 {
@@ -35,11 +32,7 @@ export function SVG_Component(): JSX.Element
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
               <g className={"transforming-container"} style={Transforming_and_Translating}>
-                <g className="graph-titles">
-                  <Graph_Title />
-                  <X_Title />
-                  <Y_Title />
-                </g>
+                <Create_Titles_for_Graph />
               </g>
             </svg>
 
