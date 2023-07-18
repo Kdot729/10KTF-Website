@@ -1,4 +1,4 @@
-export function Create_X_Title(Group_Selection: any, Width: number, Height: number)
+export function _X_Title(Group_Selection: any, Width: number, Height: number)
 {
     Group_Selection
     .append("text")
