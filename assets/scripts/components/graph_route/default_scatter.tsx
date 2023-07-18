@@ -26,36 +26,36 @@ export function Default_Scatter_Component(props: any)
 
   useEffect(() =>
             {
-              let Width = props.svg_ref.current.style.width;
-              let Height = props.svg_ref.current.style.height;
+              // let Width = props.svg_ref.current.style.width;
+              // let Height = props.svg_ref.current.style.height;
 
-              //Note Get rid of the "px" in the string
-              Width = Number(Width.replace(/[^0-9]/g, ''));
-              Height = Number(Height.replace(/[^0-9]/g, ''));
+              // //Note Get rid of the "px" in the string
+              // Width = Number(Width.replace(/[^0-9]/g, ''));
+              // Height = Number(Height.replace(/[^0-9]/g, ''));
               
-              let SVG_Selection = select(props.svg_ref.current)
+              // let SVG_Selection = select(props.svg_ref.current)
 
-              let SVG_Selection_Container = SVG_Selection
-                                            .attr('width', Width)
-                                            .attr('height', Height)
-
-
-              let Group_Selection = SVG_Selection_Container
-                        .append('g')
-                        .attr("transform", `translate(${50}, ${50})`);
-
-              Create_X_Title(Group_Selection, Width, Height)
-              Create_Y_Title(Group_Selection, Height);
-              Create_Graph_Title(Group_Selection, Width);
+              // let SVG_Selection_Container = SVG_Selection
+              //                               .attr('width', Width)
+              //                               .attr('height', Height)
 
 
-              let X_Axis_Generator = Generate_X_Axis(Width);
-              Create_X_Axis(Group_Selection, Height, X_Axis_Generator);
+              // let Group_Selection = SVG_Selection_Container
+              //           .append('g')
+              //           .attr("transform", `translate(${50}, ${50})`);
 
-              let Y_Axis_Generator = Generate_Y_Axis(Height, Upper_Bound)
-              Create_Y_Axis(Group_Selection, Y_Axis_Generator);
+              // Create_X_Title(Group_Selection, Width, Height)
+              // Create_Y_Title(Group_Selection, Height);
+              // Create_Graph_Title(Group_Selection, Width);
 
-              Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
+
+              // let X_Axis_Generator = Generate_X_Axis(Width);
+              // Create_X_Axis(Group_Selection, Height, X_Axis_Generator);
+
+              // let Y_Axis_Generator = Generate_Y_Axis(Height, Upper_Bound)
+              // Create_Y_Axis(Group_Selection, Y_Axis_Generator);
+
+              // Create_Background_for_Graph(SVG_Selection_Container, Width, Height);
               // Plot_Coordinates(Group_Selection, data, X_Axis_Generator, Y_Axis_Generator);
             }
   )

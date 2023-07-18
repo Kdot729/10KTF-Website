@@ -26,19 +26,39 @@ export function SVG_Component(): JSX.Element
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
+  let transform = { transform: `translate(${50}px, ${50}px)` }
 
-  
   return (<>
 
-            <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}></svg>
+            <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
+            <g style={transform}>
+              <text className={"graph-title"} style={{
+  position: "fixed",
+  bottom: "0px",
+  left: "50%",
+  maxWidth:'450px',
+  zIndex: 1,
+}}>sdfsd</text>
+            </g>
+            </svg>
+
+
+
+
+
+
+
+
+
+
             
-            <Routes>
+            {/* <Routes>
             
             <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component svg_ref={SVG_Reference} /> }/>
             <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component svg_ref={SVG_Reference} /> }/>
             <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component svg_ref={SVG_Reference} /> }/>
             <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component svg_ref={SVG_Reference} /> }/> 
-            </Routes>
+            </Routes> */}
             
             
                     
