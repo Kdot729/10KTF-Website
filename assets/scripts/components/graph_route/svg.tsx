@@ -9,7 +9,8 @@ import { Default_Heatmap_Component } from "./default_heatmap"
 import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
-import { Group_Titles_Component } from "../graph_UI/group";
+import { Graph_Title } from "../graph_UI/title/graph_title";
+// import { Group_Titles_Component } from "../graph_UI/group";
 
 export function SVG_Component(): JSX.Element
 {
@@ -26,18 +27,20 @@ export function SVG_Component(): JSX.Element
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
-  let transform = { transform: `translate(${50}px, ${50}px)` }
+  let Transforming_and_Translating = { transform: `translate(${50}px, ${50}px)` }
 
-  let Style = {
-    bottom: "0px",
-    left: "50%",
-    maxWidth:'450px',
-    zIndex: 1,
-  }
+  // let Style = {
+  //   bottom: "0px",
+  //   left: "50%",
+  //   maxWidth:'450px',
+  //   zIndex: 1,
+  // }
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
-              <Group_Titles_Component />
+              <g className={"transforming-container"}style={Transforming_and_Translating}>
+                <Graph_Title />
+              </g>
             </svg>
 
 
