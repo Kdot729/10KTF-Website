@@ -28,7 +28,7 @@ export function X_Axis()
     //                           <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight}></text>
     //                         </g>
     //                         ))
-
+    console.log(innerHeight)
     // console.table(Testing)
     return (<>
 
@@ -38,8 +38,9 @@ export function X_Axis()
         X_Axis_Generater.ticks()
         .map(tickValue => 
         (
+ 
         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - 50}, 0)`}>
-          <line y2={innerHeight} stroke={"#4A4A4A"} stroke-width={"1"}/>
+          <line y2={innerHeight} stroke={"#4A4A4A"} strokeWidth={"1"}/>
           <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{Formatting_Date(tickValue)}</text>
           {/* {tickFormat(tickValue)} */}
         </g>
