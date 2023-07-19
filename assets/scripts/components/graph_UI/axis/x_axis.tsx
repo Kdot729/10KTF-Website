@@ -19,17 +19,10 @@ export function X_Axis()
 
     let X_Axis_Generater = Generate_X_Axis();
 
-    let range = X_Axis_Generater.range()
-    // X_Axis_Generater.ticks()
-    //                         .map(tickValue => 
-    //                         (
-    //                         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue)},0)`}>
-    //                           <line y2={innerHeight} />
-    //                           <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight}></text>
-    //                         </g>
-    //                         ))
-    console.log(innerHeight)
-    // console.table(Testing)
+
+    let Height = innerHeight - 85;
+
+
     return (<>
 
           {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
@@ -40,8 +33,8 @@ export function X_Axis()
         (
  
         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - 50}, 0)`}>
-          <line y2={innerHeight - 85} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-          <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{Formatting_Date(tickValue)}</text>
+          <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+          <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
           {/* {tickFormat(tickValue)} */}
         </g>
         ))
