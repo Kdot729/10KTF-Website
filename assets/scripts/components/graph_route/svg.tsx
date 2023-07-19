@@ -11,6 +11,7 @@ import { Routes, Route } from "react-router-dom"
 import { Outlet } from "react-router-dom"
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
+import { X_Axis } from "../graph_UI/axis/x_axis";
 export function SVG_Component(): JSX.Element
 {
 
@@ -31,9 +32,10 @@ export function SVG_Component(): JSX.Element
   return (<>
 
             <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
-              <Create_Background_for_Graph />
+              {/* <Create_Background_for_Graph /> */}
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Create_Titles_for_Graph />
+                < X_Axis />
               </g>
             </svg>
 
@@ -48,11 +50,11 @@ export function SVG_Component(): JSX.Element
             
             {/* <Routes>
             
-            <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component svg_ref={SVG_Reference} /> }/>
-            <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component svg_ref={SVG_Reference} /> }/>
+            <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component /> }/> */}
+            {/* <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component svg_ref={SVG_Reference} /> }/>
             <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component svg_ref={SVG_Reference} /> }/>
-            <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component svg_ref={SVG_Reference} /> }/> 
-            </Routes> */}
+            <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component svg_ref={SVG_Reference} /> }/>  */}
+            {/* </Routes> */}
             
             
                     

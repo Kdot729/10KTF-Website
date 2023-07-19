@@ -1,0 +1,57 @@
+import { scaleTime, axisBottom, timeFormat} from "d3";
+
+export function Generate_X_Axis()
+{
+    return scaleTime()          
+            .domain([new Date("2021-10-08T00:00"), new Date()])
+                        
+            //! Times 0.95 to fit as many dates as possible. Hardcoded it
+            .range([0, innerWidth * 0.95]);
+
+}
+
+export function X_Axis()
+{
+
+
+    let X_Axis_Generater = Generate_X_Axis();
+
+    let range = X_Axis_Generater.range()
+    // X_Axis_Generater.ticks()
+    //                         .map(tickValue => 
+    //                         (
+    //                         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue)},0)`}>
+    //                           <line y2={innerHeight} />
+    //                           <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight}></text>
+    //                         </g>
+    //                         ))
+
+    // console.table(Testing)
+    return (<>
+
+          {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
+
+       {
+        X_Axis_Generater.ticks()
+        .map(tickValue => 
+        (
+        <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) }, 0)`}>
+          <line y2={innerHeight} />
+          <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{`${tickValue}`}</text>
+          {/* {tickFormat(tickValue)} */}
+        </g>
+        ))
+      } 
+      </>
+    )
+
+    
+    // Group_Selection
+    // .append('g')
+    // .attr('class', "x-axis")
+    // //Note Position x-axis at the bottom of the graph
+    // .attr("transform", `translate(0, ${Height - 95})`)
+    // .call(axisBottom(X_Axis_Generator as any).tickFormat(timeFormat('%b-%Y')))
+
+}
+

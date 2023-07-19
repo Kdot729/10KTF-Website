@@ -54,14 +54,14 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
     //     //Note Determine size of circle
     //     .attr("r", 5))
 
-    return data.map((data_row:any) => (
-        <circle
-          className="mark"
-          cx={Arrow_Function_Plotting_X(data_row)}
-          cy={yScale(yValue(data_row))}
-          r={5}
-        >
-        </circle>
-      ))
+    // return data.map((data_row:any) => (
+    //     <circle
+    //       className="mark"
+    //       cx={Arrow_Function_Plotting_X(data_row)}
+    //       cy={yScale(yValue(data_row))}
+    //       r={5}
+    //     >
+    //     </circle>
+    //   ))
     
 }
