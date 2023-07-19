@@ -1,5 +1,5 @@
-import { scaleTime, axisBottom, timeFormat} from "d3";
-
+import { scaleTime, axisBottom, timeFormat, tickFormat} from "d3";
+// .tickFormat(d3.timeFormat('%b-%y'));
 export function Generate_X_Axis()
 {
     return scaleTime()          
@@ -9,7 +9,10 @@ export function Generate_X_Axis()
             .range([0, innerWidth * 0.95]);
 
 }
-
+function Formatting_Date(tickValue: any)
+{
+  return tickValue.toISOString().split('T')[0];
+}
 export function X_Axis()
 {
 
@@ -37,7 +40,7 @@ export function X_Axis()
         (
         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) }, 0)`}>
           <line y2={innerHeight} stroke={"#4A4A4A"} stroke-width={"1"}/>
-          <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{`${tickValue}`}</text>
+          <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{Formatting_Date(tickValue)}</text>
           {/* {tickFormat(tickValue)} */}
         </g>
         ))
