@@ -1,5 +1,5 @@
 import { scaleTime, axisBottom, timeFormat, tickFormat} from "d3";
-// .tickFormat(d3.timeFormat('%b-%y'));
+import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 export function Generate_X_Axis()
 {
     return scaleTime()          
@@ -22,7 +22,8 @@ export function X_Axis()
 
     let Height = innerHeight - 85;
 
-
+    let Left_Position = Get_Left_Position_for_SVG()
+    console.log(Left_Position)
     return (<>
           {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
 
@@ -30,7 +31,7 @@ export function X_Axis()
               X_Axis_Generater.ticks()
                   .map(tickValue => 
                   (
-                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - 50}, 0)`}>
+                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - Left_Position}, 0)`}>
                     <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
                   </g>
@@ -49,3 +50,19 @@ export function X_Axis()
 
 }
 
+function Get_Left_Position_for_SVG(): number
+{
+  let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
+
+  //Note this is suppose to "counter" Get_Left_Position_for_SVG from "svg.tsx"
+  //TODO Need to look at the graph size should change when clicking the expanded button
+  if (Width_of_Grid == "collapsed")
+  {
+    return 150;
+  }
+  else if (Width_of_Grid == "expanded")
+  {
+    console.log("in expanded")
+    return 50;
+  }
+}
