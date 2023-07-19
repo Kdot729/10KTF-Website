@@ -9,10 +9,12 @@ export function Generate_X_Axis()
             .range([0, innerWidth * 0.95]);
 
 }
+
 function Formatting_Date(tickValue: any)
 {
   return tickValue.toISOString().split('T')[0];
 }
+
 export function X_Axis()
 {
 
