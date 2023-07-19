@@ -24,21 +24,18 @@ export function X_Axis()
 
 
     return (<>
-
           {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
 
-       {
-        X_Axis_Generater.ticks()
-        .map(tickValue => 
-        (
- 
-        <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - 50}, 0)`}>
-          <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-          <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
-          {/* {tickFormat(tickValue)} */}
-        </g>
-        ))
-      } 
+            {
+              X_Axis_Generater.ticks()
+                  .map(tickValue => 
+                  (
+                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - 50}, 0)`}>
+                    <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                    <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
+                  </g>
+                  ))
+            } 
       </>
     )
 
