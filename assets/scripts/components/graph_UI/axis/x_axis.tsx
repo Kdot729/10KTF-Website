@@ -36,7 +36,7 @@ export function X_Axis()
         .map(tickValue => 
         (
         <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) }, 0)`}>
-          <line y2={innerHeight} />
+          <line y2={innerHeight} stroke={"#4A4A4A"} stroke-width={"1"}/>
           <text style={{ textAnchor: 'middle' }} dy=".71em" y={innerHeight - 85}>{`${tickValue}`}</text>
           {/* {tickFormat(tickValue)} */}
         </g>
