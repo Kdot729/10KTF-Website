@@ -22,8 +22,8 @@ export function X_Axis()
 
     let Height = innerHeight - 85;
 
-    let Left_Position = Get_Left_Position_for_SVG()
-    console.log(Left_Position)
+    let Testing = Testing_Function()
+    console.log(Testing)
     return (<>
           {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
 
@@ -31,7 +31,7 @@ export function X_Axis()
               X_Axis_Generater.ticks()
                   .map(tickValue => 
                   (
-                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - Left_Position}, 0)`}>
+                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - Testing}, 0)`}>
                     <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
                   </g>
@@ -50,7 +50,7 @@ export function X_Axis()
 
 }
 
-function Get_Left_Position_for_SVG(): number
+function Testing_Function(): number
 {
   let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
 
