@@ -1,6 +1,6 @@
 import { scaleLinear, axisLeft } from "d3";
 
-export async function Generate_Y_Axis(Upper_Bound: any)
+export function Generate_Y_Axis(Upper_Bound: any)
 {
     let Y_Axis_Generator = scaleLinear()
             .domain([0, await Upper_Bound])
@@ -10,8 +10,9 @@ export async function Generate_Y_Axis(Upper_Bound: any)
 
 }
 
-export function Create_Y_Axis(Group_Selection: any, Y_Axis_Generator: any)
+export function Create_Y_Axis()
 {
+    let Y_Axis_Generater = Generate_Y_Axis(5);
     // Group_Selection
     // .append('g')
     // .attr('class', "y-axis")
