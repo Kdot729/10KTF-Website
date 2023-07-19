@@ -12,7 +12,7 @@ import { Outlet } from "react-router-dom"
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 import { X_Axis } from "../graph_UI/axis/x_axis";
-import { Y_Axis } from "../../classes/subclasses/y_axis";
+import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 export function SVG_Component(): JSX.Element
 {
 
@@ -37,7 +37,7 @@ export function SVG_Component(): JSX.Element
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Create_Titles_for_Graph />
                 <X_Axis />
-                <Y_Axis />
+                <Create_Y_Axis />
               </g>
             </svg>
 
