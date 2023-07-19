@@ -20,7 +20,7 @@ export function Create_Y_Axis()
                 Y_Axis_Generater.ticks()
                 .map(tickValue => (
                     <g className="tick" transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
-                    <line x2={innerWidth} />
+                    <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text key={tickValue} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
                     </g>
                 ))
