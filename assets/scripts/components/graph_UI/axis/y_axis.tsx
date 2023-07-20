@@ -4,8 +4,7 @@ export function Generate_Y_Axis()
 {
     let Y_Axis_Generator = scaleLinear()
             .domain([0, 20])
-            .range([innerHeight - 95, 0])
-            .nice();
+            .range([innerHeight - 95, 0]);
 
     return Y_Axis_Generator
 
