@@ -14,7 +14,7 @@ import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 export function SVG_Component(): JSX.Element
 {
 
-  let Left_Position_for_SVG = Get_Left_Position_for_SVG();
+  let Left_Position_for_SVG = Position_SVG_to_the_Left();
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${innerHeight}`, left: `${Left_Position_for_SVG}`};
 
@@ -49,7 +49,7 @@ export function SVG_Component(): JSX.Element
 
 }
 
-function Get_Left_Position_for_SVG(): number
+function Position_SVG_to_the_Left(): number
 {
   let Current_Classname_of_Sidebar = Selector_for_ClassName_for_Width_of_Sidebar();
 
