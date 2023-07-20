@@ -4,14 +4,13 @@ export function Generate_X_Axis()
 {
   
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
+  
   return scaleTime()          
           .domain([new Date("2021-10-08T00:00"), new Date()])
                       
-          //! Times 0.95 to fit as many dates as possible. Hardcoded it
           .range([0, Upper_Bound_of_Range])
 
           //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
-          //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
           .nice();
 
 }
