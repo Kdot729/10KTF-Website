@@ -31,7 +31,6 @@ export function X_Axis()
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(tickValue)}, 0)`
 
-    //TODO Fix the key
     return (
             <g className="x-tick" key={`${tickValue}-x-tick`} transform={Transforming_and_Translating}>
               <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
@@ -56,8 +55,6 @@ function Determine_Width_Accounting_for_Sidebar(): number
 {
   let Current_Classname_of_Sidebar = Selector_for_ClassName_for_Width_of_Sidebar();
 
-  //Note this is suppose to "counter" Get_Left_Position_for_SVG from "svg.tsx"
-  //TODO Need to look at the graph size should change when clicking the expanded button
   if (Current_Classname_of_Sidebar == "collapsed")
   {
     return innerWidth;

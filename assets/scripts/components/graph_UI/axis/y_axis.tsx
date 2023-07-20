@@ -23,7 +23,6 @@ export function Create_Y_Axis()
 
     let Transforming_and_Translating = `translate(0,${Y_Axis_Generater(tickValue)})`
     
-    //TODO Fix the key      
     return (
             <g className="y-tick" key={`${tickValue}-y-tick`} transform={Transforming_and_Translating}>
                 <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
