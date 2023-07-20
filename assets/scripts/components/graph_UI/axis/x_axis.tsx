@@ -14,7 +14,7 @@ export function Generate_X_Axis()
 }
 
 
-export function X_Axis()
+export function Create_X_Axis()
 {
   
   let X_Axis_Generator = Generate_X_Axis();
