@@ -27,19 +27,25 @@ export function X_Axis()
 
   let Grid_Line_Height = innerHeight - 85;
 
+
+  //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
+  let Rendered_X_Axis = X_Axis_Generater
+                        .ticks()
+                        .map(tickValue => 
+                        
+                        {
+
+                        //TODO Fix the key
+                        return (<g className="x-tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue)}, 0)`}>
+                          <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                          <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Formatting_Date_to_be_Month_and_Year(tickValue)}</text>
+                        </g>)
+                        }
+                      
+                      )
+
   return (<g className="x-tick-container">
-            {
-              //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
-              X_Axis_Generater.ticks()
-                  .map(tickValue => 
-                  (
-                  //TODO Fix the key
-                  <g className="x-tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue)}, 0)`}>
-                    <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Formatting_Date_to_be_Month_and_Year(tickValue)}</text>
-                  </g>
-                  ))
-            } 
+            {Rendered_X_Axis} 
           </g>
           )
 }
