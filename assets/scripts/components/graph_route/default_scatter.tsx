@@ -14,7 +14,8 @@ export function Default_Scatter_Component(props: any)
   
   useEffect(() => 
   {
-    let Retrieve_Data = async () => 
+    let Retrieve_Data = 
+    async () => 
     {
       let data = await Load_Data(NFT);
       Set_Scatter_Data(data);
