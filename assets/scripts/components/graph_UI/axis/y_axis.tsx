@@ -19,9 +19,11 @@ export function Create_Y_Axis()
             {
                 Y_Axis_Generater.ticks()
                 .map(tickValue => (
-                    <g className="tick" transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
+                    //TODO Fix the key
+                    <g key={`${tickValue}-y`} className="tick" transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
                     <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    <text key={tickValue} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
+                    //TODO Fix the key
+                    <text key={`${tickValue}-text`} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
                     </g>
                 ))
             }

@@ -33,7 +33,8 @@ export function X_Axis()
               X_Axis_Generater.ticks()
                   .map(tickValue => 
                   (
-                  <g className="tick" key={`${tickValue}`} transform={`translate(${X_Axis_Generater(tickValue) - Testing}, 0)`}>
+                  //TODO Fix the key
+                  <g className="tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue) - Testing}, 0)`}>
                     <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
                   </g>
