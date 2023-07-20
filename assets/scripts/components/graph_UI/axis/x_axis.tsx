@@ -6,7 +6,8 @@ export function Generate_X_Axis()
             .domain([new Date("2021-10-08T00:00"), new Date()])
                         
             //! Times 0.95 to fit as many dates as possible. Hardcoded it
-            .range([0, innerWidth * 0.95]);
+            .range([0, innerWidth * 0.95])
+            .nice();
 
 }
 
@@ -20,12 +21,12 @@ export function X_Axis()
 
 
     let X_Axis_Generater = Generate_X_Axis();
-
+  
 
     let Height = innerHeight - 85;
 
     let Testing = Testing_Function()
-    console.log(Testing)
+    console.log(X_Axis_Generater.ticks())
     return (<>
           {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
 
@@ -34,7 +35,7 @@ export function X_Axis()
                   .map(tickValue => 
                   (
                   //TODO Fix the key
-                  <g className="tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue) - Testing}, 0)`}>
+                  <g className="tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue) - 200}, 0)`}>
                     <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
                   </g>

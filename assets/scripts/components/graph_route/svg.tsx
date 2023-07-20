@@ -24,7 +24,6 @@ export function SVG_Component(): JSX.Element
   let Width_of_SVG = Screen_Width - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
 
-  console.log(innerWidth)
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 

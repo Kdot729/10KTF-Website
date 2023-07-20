@@ -5,7 +5,6 @@ import { Y_Title } from "../../graph_UI/title/y_title";
 
 export function Create_Titles_for_Graph(): JSX.Element
 {
-  console.log(innerWidth)
 
   return (
           <g className="graph-titles">
