@@ -29,6 +29,7 @@ export function X_Axis()
 
   return (<g className="x-tick-container">
             {
+              //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
               X_Axis_Generater.ticks()
                   .map(tickValue => 
                   (
