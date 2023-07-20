@@ -33,15 +33,16 @@ export function X_Axis()
 
     //TODO Fix the key
     return (
-          <g className="x-tick" key={`${tickValue}-x-tick`} transform={Transforming_and_Translating}>
-            <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-            <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Month_and_Year_Date}</text>
-          </g>
-          )
+            <g className="x-tick" key={`${tickValue}-x-tick`} transform={Transforming_and_Translating}>
+              <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+              <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Month_and_Year_Date}</text>
+            </g>
+            )
   })
 
-  return (<g className="x-tick-container">
-            {Rendered_X_Axis} 
+  return (
+          <g className="x-tick-container">
+            { Rendered_X_Axis } 
           </g>
           )
 }
