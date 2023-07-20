@@ -1,4 +1,4 @@
-import { scaleLinear, axisLeft } from "d3";
+import { scaleLinear } from "d3";
 
 export function Generate_Y_Axis()
 {
@@ -21,8 +21,10 @@ export function Create_Y_Axis()
     .map(tickValue => 
     {
 
+    let Transforming_and_Translating = `translate(0,${Y_Axis_Generater(tickValue)})`
+    
     //TODO Fix the key      
-    return (<g className="y-tick" key={`${tickValue}-y`} transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
+    return (<g className="y-tick" key={`${tickValue}-y-tick`} transform={Transforming_and_Translating}>
                 <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                 //TODO Fix the key
                 <text key={`${tickValue}-text`} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
@@ -32,13 +34,6 @@ export function Create_Y_Axis()
 
     return(<g className="y-tick-container">
             { Rendered_Y_Axis }
-    </g>)
-
-
-    // Group_Selection
-    // .append('g')
-    // .attr('class', "y-axis")
-    // .attr("transform", `translate(0, 0)`)
-    // .call(axisLeft(await Y_Axis_Generator as any))
-
+            </g>
+        )
 }
