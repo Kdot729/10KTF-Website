@@ -40,14 +40,6 @@ export function SVG_Component(): JSX.Element
               </g>
             </svg>
 
-
-
-
-
-
-
-
-
             
             {/* <Routes>
             
@@ -65,13 +57,13 @@ export function SVG_Component(): JSX.Element
 
 function Get_Left_Position_for_SVG(): number
 {
-  let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
+  let Current_Classname_of_Sidebar = Selector_for_ClassName_for_Width_of_Sidebar();
 
-  if (Width_of_Grid == "collapsed")
+  if (Current_Classname_of_Sidebar == "collapsed")
   {
     return 50;
   }
-  else if (Width_of_Grid == "expanded")
+  else if (Current_Classname_of_Sidebar == "expanded")
   {
     return 150;
   }
