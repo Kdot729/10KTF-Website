@@ -15,18 +15,23 @@ export function Create_Y_Axis()
     let Y_Axis_Generater = Generate_Y_Axis();  
 
     
+    let Rendered_Y_Axis = 
+    Y_Axis_Generater
+    .ticks()
+    .map(tickValue => 
+    {
+
+    //TODO Fix the key      
+    return (<g className="y-tick" key={`${tickValue}-y`} transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
+                <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                //TODO Fix the key
+                <text key={`${tickValue}-text`} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
+            </g>
+            )  
+    })
+
     return(<g className="y-tick-container">
-            {
-                Y_Axis_Generater.ticks()
-                .map(tickValue => (
-                    //TODO Fix the key
-                    <g className="y-tick" key={`${tickValue}-y`} transform={`translate(0,${Y_Axis_Generater(tickValue)})`}>
-                    <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    //TODO Fix the key
-                    <text key={`${tickValue}-text`} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
-                    </g>
-                ))
-            }
+            { Rendered_Y_Axis }
     </g>)
 
 
