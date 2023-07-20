@@ -22,11 +22,12 @@ export function Create_Y_Axis()
     {
 
     let Transforming_and_Translating = `translate(0,${Y_Axis_Generater(tickValue)})`
-    
+    let Key_Attribute_of_Y_Tick = `${tickValue}-y-tick`;
+
     return (
-            <g className="y-tick" key={`${tickValue}-y-tick`} transform={Transforming_and_Translating}>
-                <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                <text style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
+            <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Transforming_and_Translating }>
+                <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ tickValue }</text>
             </g>
             )  
     })
