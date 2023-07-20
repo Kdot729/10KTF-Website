@@ -1,13 +1,11 @@
-import { scaleTime, axisBottom, timeFormat, tickFormat} from "d3";
+import { scaleTime } from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 export function Generate_X_Axis()
 {
-  
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
 
   return scaleTime()          
-          .domain([new Date("2021-10-08T00:00"), new Date()])
-                      
+          .domain([new Date("2021-10-08T00:00"), new Date()])          
           .range([0, Upper_Bound_of_Range])
 
           //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
@@ -15,10 +13,6 @@ export function Generate_X_Axis()
 
 }
 
-function Formatting_Date_to_be_Month_and_Year(tickValue: any)
-{
-  return tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'})
-}
 
 export function X_Axis()
 {
@@ -28,7 +22,8 @@ export function X_Axis()
   let Grid_Line_Height = innerHeight - 85;
 
   //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
-  let Rendered_X_Axis = X_Axis_Generator
+  let Rendered_X_Axis = 
+  X_Axis_Generator
   .ticks()
   .map(tickValue => 
   {
@@ -51,6 +46,10 @@ export function X_Axis()
           )
 }
 
+function Formatting_Date_to_be_Month_and_Year(tickValue: any)
+{
+  return tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'})
+}
 
 function Determine_Width_Accounting_for_Sidebar(): number
 {
