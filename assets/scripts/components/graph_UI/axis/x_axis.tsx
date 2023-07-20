@@ -7,6 +7,8 @@ export function Generate_X_Axis()
                         
             //! Times 0.95 to fit as many dates as possible. Hardcoded it
             .range([0, innerWidth * 0.95])
+
+            //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
             .nice();
 
 }
