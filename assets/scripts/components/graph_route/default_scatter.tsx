@@ -1,36 +1,47 @@
-import { useParams, useOutletContext } from "react-router-dom"
-
+import { useParams } from "react-router-dom"
+import { useEffect, useState } from "react";
 import { Load_Data } from "../data/data";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { X_Axis } from "../graph_UI/axis/x_axis";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
-export function Default_Scatter_Component(props: any) 
+import { ReactNode } from "react";
+export function Default_Scatter_Component(props: any)
 {
 
 
+  let [Scatter_Data, Set_Scatter_Data] = useState("");
   let { NFT } = useParams()
   
+  useEffect(() => 
+  {
+    let Retrieve_Data = async () => 
+    {
+      let data = await Load_Data(NFT);
+      Set_Scatter_Data(data);
 
-  let data = Load_Data(NFT);
+    };
+    Retrieve_Data();
+  }, []);
 
+  console.log(Scatter_Data)
+  // console.table(Data_Loaded)
+  // let data = await Load_Data(NFT);
 
-
-  let Upper_Bound = Extract_Upper_Bound_of_Data(data, "ETH");
-  // let testing = <path className='ok'></path>
-
-
+  // console.table(await data)
+  // let Upper_Bound = Extract_Upper_Bound_of_Data(data, "ETH");
 
   return (
           <>
-            <X_Axis/>
+            <X_Axis />
             <Create_Y_Axis />
           </>
           )
 
 }
 
-async function Bridge_for_Upper_Bound(data: any)
+async function Bridge_Function_for_Upper_Bound(data: any)
 {
+
   let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
 
   return Upper_Bound
