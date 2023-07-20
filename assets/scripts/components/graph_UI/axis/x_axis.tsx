@@ -4,7 +4,7 @@ export function Generate_X_Axis()
 {
   
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
-  
+
   return scaleTime()          
           .domain([new Date("2021-10-08T00:00"), new Date()])
                       
@@ -15,7 +15,7 @@ export function Generate_X_Axis()
 
 }
 
-function Formatting_Date(tickValue: any)
+function Formatting_Date_to_be_Month_and_Year(tickValue: any)
 {
   return tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'})
 }
@@ -35,7 +35,7 @@ export function X_Axis()
                   //TODO Fix the key
                   <g className="x-tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue)}, 0)`}>
                     <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Formatting_Date(tickValue)}</text>
+                    <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Formatting_Date_to_be_Month_and_Year(tickValue)}</text>
                   </g>
                   ))
             } 
