@@ -31,7 +31,7 @@ export function Default_Scatter_Component(props: any)
   return (
           <>
             <Create_X_Axis />
-            <Create_Y_Axis />
+            <Create_Y_Axis max={Maximum_X_Value}/>
           </>
           )
 

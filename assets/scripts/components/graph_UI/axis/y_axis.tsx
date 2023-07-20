@@ -1,18 +1,19 @@
 import { scaleLinear } from "d3";
 
-export function Generate_Y_Axis()
+export function Generate_Y_Axis(Max_Value: any)
 {
     let Y_Axis_Generator = scaleLinear()
-            .domain([0, 20])
-            .range([innerHeight - 95, 0]);
+            .domain([0, Max_Value])
+            .range([innerHeight - 95, 0])
+            .nice();
 
     return Y_Axis_Generator
 
 }
 
-export function Create_Y_Axis()
+export function Create_Y_Axis(props: any)
 {
-    let Y_Axis_Generator = Generate_Y_Axis();  
+    let Y_Axis_Generator = Generate_Y_Axis(props.max);  
 
     let Rendered_Y_Axis = 
     Y_Axis_Generator
