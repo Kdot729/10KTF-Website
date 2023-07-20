@@ -8,7 +8,7 @@ export function Generate_X_Axis()
           .domain([new Date("2021-10-08T00:00"), new Date()])
                       
           //! Times 0.95 to fit as many dates as possible. Hardcoded it
-          .range([0, innerWidth * 0.95])
+          .range([0, Second_Parameter_of_Range * 0.85])
 
           //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
           //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
@@ -18,13 +18,8 @@ export function Generate_X_Axis()
 
 function Formatting_Date(tickValue: any)
 {
-  console.log(tickValue.toLocaleString('default', { month: 'short' , year: '2-digit'}))
-  // let Year_of_Tick_Value = tickValue.getFullYear();
-  // let Month_of_Tick_Value = tickValue.getMonth();
-
-  // console.log(Year_of_Tick_Value, Month_of_Tick_Value)
-  // return tickValue.toISOString().split('T')[0];
-  return tickValue.toLocaleString('default', { month: 'short' , year: '2-digit'})
+  console.log(tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'}))
+  return tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'})
 }
 
 export function X_Axis()
@@ -77,12 +72,12 @@ function Change_Range(): number
   //TODO Need to look at the graph size should change when clicking the expanded button
   if (Width_of_Grid == "collapsed")
   {
-    return 0.95;
+    return innerWidth;
 
   }
   else if (Width_of_Grid == "expanded")
   {
     console.log("in expanded")
-    return 0.80;
+    return innerWidth - 150;
   }
 }
