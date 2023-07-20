@@ -2,15 +2,17 @@ import { scaleTime, axisBottom, timeFormat, tickFormat} from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 export function Generate_X_Axis()
 {
-    return scaleTime()          
-            .domain([new Date("2021-10-08T00:00"), new Date()])
-                        
-            //! Times 0.95 to fit as many dates as possible. Hardcoded it
-            .range([0, innerWidth * 0.95])
+  
+  let Second_Parameter_of_Range = Change_Range();
+  return scaleTime()          
+          .domain([new Date("2021-10-08T00:00"), new Date()])
+                      
+          //! Times 0.95 to fit as many dates as possible. Hardcoded it
+          .range([0, innerWidth * Second_Parameter_of_Range])
 
-            //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
-            //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
-            .nice();
+          //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
+          //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
+          .nice();
 
 }
 
@@ -57,6 +59,23 @@ function Testing_Function(): number
   else if (Width_of_Grid == "expanded")
   {
     console.log("in expanded")
-    return -5;
+    return -10;
+  }
+}
+
+function Change_Range(): number
+{
+  let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
+
+  //Note this is suppose to "counter" Get_Left_Position_for_SVG from "svg.tsx"
+  //TODO Need to look at the graph size should change when clicking the expanded button
+  if (Width_of_Grid == "collapsed")
+  {
+    return 0.95;
+  }
+  else if (Width_of_Grid == "expanded")
+  {
+    console.log("in expanded")
+    return 0.80;
   }
 }
