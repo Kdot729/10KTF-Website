@@ -29,8 +29,14 @@ export function SVG_Component(): JSX.Element
               {/* <Create_Background_for_Graph /> */}
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Create_Titles_for_Graph />
-                <X_Axis />
-                <Create_Y_Axis />
+                  <Routes> 
+                    <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component /> }/>
+                    <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component svg_ref={SVG_Reference} /> }/>
+                    <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component svg_ref={SVG_Reference} /> }/>
+                    <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component svg_ref={SVG_Reference} /> }/>
+                  </Routes> 
+                {/* <X_Axis />
+                <Create_Y_Axis /> */}
               </g>
             </svg>
 

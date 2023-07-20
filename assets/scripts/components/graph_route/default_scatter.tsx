@@ -1,12 +1,8 @@
 import { useParams, useOutletContext } from "react-router-dom"
-// import { select } from "d3";
-import { useEffect } from "react";
-import { Load_Data } from "../data/data";
 
+import { Load_Data } from "../data/data";
+import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { X_Axis } from "../graph_UI/axis/x_axis";
-// import { Create_Y_Axis, Generate_Y_Axis } from "../graph_UI/axis/y_axis";
-// import { Create_Background_for_Graph } from "../graph_UI/graph_background";
-// import { Plot_Coordinates } from "../graph_UI/coordinates";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
 export function Default_Scatter_Component(props: any) 
 {
@@ -24,7 +20,12 @@ export function Default_Scatter_Component(props: any)
 
 
 
-  return <X_Axis/>
+  return (
+          <>
+            <X_Axis/>
+            <Create_Y_Axis />
+          </>
+          )
 
 }
 
