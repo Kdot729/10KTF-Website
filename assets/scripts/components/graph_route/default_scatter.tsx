@@ -18,18 +18,19 @@ export function Default_Scatter_Component(props: any)
     {
       let data = await Load_Data(NFT);
       Set_Scatter_Data(data);
-
+      let Upper_Bound = await Bridge_Function_for_Upper_Bound(await data);
+      console.log(Upper_Bound)
     };
     Retrieve_Data();
   }, []);
 
-  console.log(Scatter_Data)
+  // console.log(Scatter_Data)
   // console.table(Data_Loaded)
   // let data = await Load_Data(NFT);
 
   // console.table(await data)
-  // let Upper_Bound = Extract_Upper_Bound_of_Data(data, "ETH");
-
+  // let Upper_Bound = Extract_Upper_Bound_of_Data(Scatter_Data, "ETH");
+  // console.log(Upper_Bound)
   return (
           <>
             <X_Axis />
@@ -43,6 +44,7 @@ async function Bridge_Function_for_Upper_Bound(data: any)
 {
 
   let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
+
 
   return Upper_Bound
 }
