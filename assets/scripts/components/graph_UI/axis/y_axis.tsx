@@ -14,7 +14,6 @@ export function Create_Y_Axis()
 {
     let Y_Axis_Generator = Generate_Y_Axis();  
 
-    
     let Rendered_Y_Axis = 
     Y_Axis_Generator
     .ticks()
