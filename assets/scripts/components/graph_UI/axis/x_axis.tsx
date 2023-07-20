@@ -29,12 +29,13 @@ export function X_Axis()
   {
     let Month_and_Year_Date = Formatting_Date_to_be_Month_and_Year(tickValue);
     
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(tickValue)}, 0)`
-
+    let Transforming_and_Translating = `translate(${X_Axis_Generator(tickValue)}, 0)`;
+    let Key_Attribute_of_X_Tick = `${tickValue}-x-tick`;
+    
     return (
-            <g className="x-tick" key={`${tickValue}-x-tick`} transform={Transforming_and_Translating}>
-              <line y2={Height_of_Grid_Line} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-              <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height_of_Grid_Line}>{Month_and_Year_Date}</text>
+            <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
+              <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+              <text style={ { textAnchor: 'middle' } } dy=".71em" y={ Height_of_Grid_Line }>{ Month_and_Year_Date }</text>
             </g>
             )
   })

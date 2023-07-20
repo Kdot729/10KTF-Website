@@ -26,8 +26,7 @@ export function Create_Y_Axis()
     return (
             <g className="y-tick" key={`${tickValue}-y-tick`} transform={Transforming_and_Translating}>
                 <line x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                //TODO Fix the key
-                <text key={`${tickValue}-text`} style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
+                <text style={{ textAnchor: 'end' }} x={-5} dy=".32em">{tickValue}</text>
             </g>
             )  
     })
