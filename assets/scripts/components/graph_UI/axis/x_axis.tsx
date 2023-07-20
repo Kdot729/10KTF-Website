@@ -8,7 +8,7 @@ export function Generate_X_Axis()
           .domain([new Date("2021-10-08T00:00"), new Date()])
                       
           //! Times 0.95 to fit as many dates as possible. Hardcoded it
-          .range([0, innerWidth * Second_Parameter_of_Range])
+          .range([0, innerWidth * 0.95])
 
           //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
           //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
@@ -78,6 +78,7 @@ function Change_Range(): number
   if (Width_of_Grid == "collapsed")
   {
     return 0.95;
+
   }
   else if (Width_of_Grid == "expanded")
   {
