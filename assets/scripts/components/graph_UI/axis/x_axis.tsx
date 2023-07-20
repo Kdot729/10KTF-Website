@@ -19,7 +19,7 @@ export function X_Axis()
   
   let X_Axis_Generator = Generate_X_Axis();
 
-  let Grid_Line_Height = innerHeight - 85;
+  let Height_of_Grid_Line = innerHeight - 85;
 
   //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
   let Rendered_X_Axis = 
@@ -33,8 +33,8 @@ export function X_Axis()
 
     return (
             <g className="x-tick" key={`${tickValue}-x-tick`} transform={Transforming_and_Translating}>
-              <line y2={Grid_Line_Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-              <text style={{ textAnchor: 'middle' }} dy=".71em" y={Grid_Line_Height}>{Month_and_Year_Date}</text>
+              <line y2={Height_of_Grid_Line} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+              <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height_of_Grid_Line}>{Month_and_Year_Date}</text>
             </g>
             )
   })
@@ -62,7 +62,6 @@ function Determine_Width_Accounting_for_Sidebar(): number
   }
   else if (Current_Classname_of_Sidebar == "expanded")
   {
-
     return innerWidth - 150;
   }
 }
