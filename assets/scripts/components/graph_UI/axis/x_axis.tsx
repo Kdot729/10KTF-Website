@@ -9,6 +9,7 @@ export function Generate_X_Axis()
             .range([0, innerWidth * 0.95])
 
             //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
+            //Important Nice function doesn't make the grid box symmetric when the arrow button is hit
             .nice();
 
 }
@@ -20,40 +21,27 @@ function Formatting_Date(tickValue: any)
 
 export function X_Axis()
 {
-
-
-    let X_Axis_Generater = Generate_X_Axis();
   
+  let X_Axis_Generater = Generate_X_Axis();
 
-    let Height = innerHeight - 85;
+  let Height = innerHeight - 85;
 
-    let Testing = Testing_Function()
-    console.log(X_Axis_Generater.ticks())
-    return (<>
-          {/* <path d={["M", range[0], 0, "L", range[1], 0].join(" ")} fill="none" stroke="blue" /> */}
+  let Testing = Testing_Function()
 
+  return (<>
             {
               X_Axis_Generater.ticks()
                   .map(tickValue => 
                   (
                   //TODO Fix the key
-                  <g className="tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue) - 200}, 0)`}>
+                  <g className="tick" key={`${tickValue}-x`} transform={`translate(${X_Axis_Generater(tickValue) - Testing}, 0)`}>
                     <line y2={Height} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     <text style={{ textAnchor: 'middle' }} dy=".71em" y={Height}>{Formatting_Date(tickValue)}</text>
                   </g>
                   ))
             } 
-      </>
-    )
-
-    
-    // Group_Selection
-    // .append('g')
-    // .attr('class', "x-axis")
-    // //Note Position x-axis at the bottom of the graph
-    // .attr("transform", `translate(0, ${Height - 95})`)
-    // .call(axisBottom(X_Axis_Generator as any).tickFormat(timeFormat('%b-%Y')))
-
+          </>
+          )
 }
 
 function Testing_Function(): number
@@ -64,11 +52,11 @@ function Testing_Function(): number
   //TODO Need to look at the graph size should change when clicking the expanded button
   if (Width_of_Grid == "collapsed")
   {
-    return 150;
+    return 200;
   }
   else if (Width_of_Grid == "expanded")
   {
     console.log("in expanded")
-    return 50;
+    return -5;
   }
 }
