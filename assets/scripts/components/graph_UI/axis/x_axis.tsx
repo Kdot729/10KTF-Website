@@ -18,7 +18,13 @@ export function Generate_X_Axis()
 
 function Formatting_Date(tickValue: any)
 {
-  return tickValue.toISOString().split('T')[0];
+  console.log(tickValue.toLocaleString('default', { month: 'short' , year: '2-digit'}))
+  // let Year_of_Tick_Value = tickValue.getFullYear();
+  // let Month_of_Tick_Value = tickValue.getMonth();
+
+  // console.log(Year_of_Tick_Value, Month_of_Tick_Value)
+  // return tickValue.toISOString().split('T')[0];
+  return tickValue.toLocaleString('default', { month: 'short' , year: '2-digit'})
 }
 
 export function X_Axis()
