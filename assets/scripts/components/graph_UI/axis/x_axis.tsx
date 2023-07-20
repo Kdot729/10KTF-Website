@@ -25,13 +25,13 @@ export function X_Axis()
   let Rendered_X_Axis = 
   X_Axis_Generator
   .ticks()
-  .map(tickValue => 
+  .map(X_Tick_Value => 
   {
-    let Month_and_Year_Date = Formatting_Date_to_be_Month_and_Year(tickValue);
+    let Month_and_Year_Date = Formatting_Date_to_be_Month_and_Year(X_Tick_Value);
     
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(tickValue)}, 0)`;
-    let Key_Attribute_of_X_Tick = `${tickValue}-x-tick`;
-    
+    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
+    let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
+
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
               <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
@@ -47,9 +47,9 @@ export function X_Axis()
           )
 }
 
-function Formatting_Date_to_be_Month_and_Year(tickValue: any)
+function Formatting_Date_to_be_Month_and_Year(X_Tick_Value: any)
 {
-  return tickValue.toLocaleString('default', { month: 'short' , year: 'numeric'})
+  return X_Tick_Value.toLocaleString('default', { month: 'short' , year: 'numeric'})
 }
 
 function Determine_Width_Accounting_for_Sidebar(): number
