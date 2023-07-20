@@ -1,7 +1,5 @@
 import { useParams } from "react-router-dom"
 import { useRef, useEffect} from "react";
-import { select } from "d3";
-import { Sidebar_Dimensions } from "../../sidebar/screen";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Default_Scatter_Component } from "./default_scatter"
 import { Monthly_Volume_Bar_Component } from "./monthly_volume_bar"
@@ -16,13 +14,10 @@ import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 export function SVG_Component(): JSX.Element
 {
 
-
-  let Dimensions = new Sidebar_Dimensions();
-  let Screen_Width = Dimensions.Current_Screen_Width.current[0];
-  let Width_of_Height = Dimensions.Current_Screen_Width.current[1];
   let Left_Position_for_SVG = Get_Left_Position_for_SVG();
-  let Width_of_SVG = Screen_Width - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
+  let Width_of_SVG = innerWidth - Left_Position_for_SVG;
+  let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${innerHeight}`, left: `${Left_Position_for_SVG}`};
 
   let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
