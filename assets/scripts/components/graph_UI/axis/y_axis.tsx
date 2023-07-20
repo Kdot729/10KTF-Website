@@ -12,16 +12,16 @@ export function Generate_Y_Axis()
 
 export function Create_Y_Axis()
 {
-    let Y_Axis_Generater = Generate_Y_Axis();  
+    let Y_Axis_Generator = Generate_Y_Axis();  
 
     
     let Rendered_Y_Axis = 
-    Y_Axis_Generater
+    Y_Axis_Generator
     .ticks()
     .map(Y_Tick_Value => 
     {
 
-    let Transforming_and_Translating = `translate(0,${Y_Axis_Generater(Y_Tick_Value)})`
+    let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value)})`
     let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
     return (
