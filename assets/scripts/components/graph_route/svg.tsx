@@ -15,7 +15,6 @@ export function SVG_Component(): JSX.Element
 {
 
   let Left_Position_for_SVG = Get_Left_Position_for_SVG();
-  let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${Width_of_Height}`, left: `${Left_Position_for_SVG}`};
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${innerHeight}`, left: `${Left_Position_for_SVG}`};
 
