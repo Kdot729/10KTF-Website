@@ -15,7 +15,7 @@ export function Create_Y_Axis()
     let Y_Axis_Generater = Generate_Y_Axis();  
 
     
-    return(<>
+    return(<g className="y-tick-container">
             {
                 Y_Axis_Generater.ticks()
                 .map(tickValue => (
@@ -27,7 +27,7 @@ export function Create_Y_Axis()
                     </g>
                 ))
             }
-    </>)
+    </g>)
 
 
     // Group_Selection

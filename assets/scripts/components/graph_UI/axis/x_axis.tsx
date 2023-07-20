@@ -36,7 +36,7 @@ export function X_Axis()
 
   let Testing = Testing_Function()
 
-  return (<>
+  return (<g className="x-tick-container">
             {
               X_Axis_Generater.ticks()
                   .map(tickValue => 
@@ -48,7 +48,7 @@ export function X_Axis()
                   </g>
                   ))
             } 
-          </>
+          </g>
           )
 }
 
