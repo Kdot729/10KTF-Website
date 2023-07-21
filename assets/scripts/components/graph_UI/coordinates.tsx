@@ -18,10 +18,10 @@ export function Testing_Plotting_Coordinates(properties: any)
     let Y_Coordinate = Y_Axis_Generator(yValue(Data_Row));
 
     console.log(X_Coordinate)
-    let Exact_Coordinate = `${X_Coordinate}, ${Y_Coordinate}, ${Data_Row.Date}`;
+    let Key_of_Coordinates = `${X_Coordinate}, ${Y_Coordinate}, ${Data_Row.Date}`;
 
     return (
-        <circle key={Exact_Coordinate} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
+        <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
             )  
     })
 
