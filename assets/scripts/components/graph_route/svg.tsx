@@ -13,15 +13,15 @@ export function SVG_Component(): JSX.Element
 
   let Left_Position_for_SVG = Position_SVG_to_the_Left();
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
-  let CSS_of_SVG = {left: `${Left_Position_for_SVG}`};
+  let Translating_SVG = `translate(${Left_Position_for_SVG} 0)`
 
-  let Transforming_and_Translating = { transform: `translate(${50}px, ${50}px)` }
+  let Transforming_and_Translating_for_Group_Element = { transform: `translate(${50}px, ${50}px)` }
 
   return(
         <>
-            <svg width={Width_of_SVG} height={innerHeight} style={CSS_of_SVG} className={"svg-position"}>
+            <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
               {/* <Create_Background_for_Graph /> */}
-              <g className={"transforming-container"} style={Transforming_and_Translating}>
+              <g className={"transforming-container"} style={Transforming_and_Translating_for_Group_Element}>
                 <Create_Titles_for_Graph />
                   <Routes> 
                     <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component /> }/>
