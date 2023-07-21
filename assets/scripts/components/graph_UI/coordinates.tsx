@@ -75,8 +75,13 @@ export function Testing_Plotting_Coordinates(data: any, X_Axis_Generator: any, Y
 
     let xValue = (Data_Row: any) => Data_Row.Date;
     let yValue = (Data_Row: any) => Data_Row.ETH;
+    let X_Coordinate = X_Axis_Generator(xValue(Data_Row));
+    let Y_Coordinate = Y_Axis_Generator(yValue(Data_Row));
+
+    let Exact_Coordinate = `${X_Coordinate}, ${Y_Coordinate}`;
+    
     return (
-        <circle className="mark" cx={X_Axis_Generator(xValue(Data_Row))} cy={Y_Axis_Generator(yValue(Data_Row))} r={5}></circle>
+        <circle key={Exact_Coordinate} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
             )  
     })
 
