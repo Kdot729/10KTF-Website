@@ -27,7 +27,6 @@ export function Create_X_Axis()
   .ticks()
   .map(X_Tick_Value => 
   {
-    console.log(timeFormat("%b-%Y")(X_Tick_Value))
     let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
