@@ -4,7 +4,7 @@ import { Load_Data } from "../data/data";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
-import { Testing_Plotting_Coordinates } from "../graph_UI/coordinates";
+import { Create_Scatter_Coordinates } from "../graph_UI/coordinates";
 import { Generate_X_Axis } from "../graph_UI/axis/x_axis";
 import { Generate_Y_Axis } from "../graph_UI/axis/y_axis";
 export function Default_Scatter_Component(props: any)
@@ -40,7 +40,7 @@ export function Default_Scatter_Component(props: any)
           <>
             <Create_X_Axis />
             <Create_Y_Axis max={Maximum_X_Value}/>
-            {Scatter_Data ? <Testing_Plotting_Coordinates data={Scatter_Data}/> : <></>}
+            {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>}
             
           </>
           )

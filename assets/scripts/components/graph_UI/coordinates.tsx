@@ -1,7 +1,7 @@
 import { Generate_X_Axis } from "./axis/x_axis";
 import { Generate_Y_Axis } from "./axis/y_axis";
 import { Data_Format_of_Basic_Scatter } from "../../type_casting/interface";
-export function Testing_Plotting_Coordinates(properties: any)
+export function Create_Scatter_Coordinates(properties: any)
 {
     let X_Axis_Generator = Generate_X_Axis();
     let Y_Axis_Generator = Generate_Y_Axis(25);
