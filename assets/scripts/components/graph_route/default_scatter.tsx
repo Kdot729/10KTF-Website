@@ -40,7 +40,8 @@ export function Default_Scatter_Component(props: any)
           <>
             <Create_X_Axis />
             <Create_Y_Axis max={Maximum_X_Value}/>
-            {/* <Testing_Plotting_Coordinates data={Scatter_Data} X_Axis_Generator={X_Axis_Generator} Y_Axis_Generator={Y_Axis_Generator}/> */}
+            {Scatter_Data ? <Testing_Plotting_Coordinates data={Scatter_Data}/> : <></>}
+            
           </>
           )
 
