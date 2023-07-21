@@ -4,7 +4,6 @@ import { Load_Data } from "../data/data";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
-import { ReactNode } from "react";
 export function Default_Scatter_Component(props: any)
 {
 
