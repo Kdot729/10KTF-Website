@@ -25,7 +25,7 @@ export function Testing_Plotting_Coordinates(properties: any)
     })
 
     return(
-        <g className="Coordinates">
+        <g className="coordinates">
             { Coordinates }
         </g>
     )
