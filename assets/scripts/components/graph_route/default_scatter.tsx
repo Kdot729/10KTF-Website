@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react";
-import { Load_Data } from "../data/data";
+import { Retrieve_Data_from_Django_Rest_API } from "../data/data";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
@@ -23,7 +23,7 @@ export function Default_Scatter_Component(props: any)
     let Retrieve_Data = 
     async () => 
     {
-      let data = await Load_Data(NFT);
+      let data = await Retrieve_Data_from_Django_Rest_API(NFT);
       Set_Scatter_Data(await data);
 
       let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
@@ -47,7 +47,7 @@ export function Default_Scatter_Component(props: any)
 
             // console.log(Scatter_Data)
   // console.table(Data_Loaded)
-  // let data = await Load_Data(NFT);
+  // let data = await Retrieve_Data_from_Django_Rest_API(NFT);
 
   // console.table(await data)
   // let Upper_Bound = Extract_Upper_Bound_of_Data(Scatter_Data, "ETH");

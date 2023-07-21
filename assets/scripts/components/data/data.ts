@@ -1,4 +1,4 @@
-export async function Load_Data(NFT: string): Promise<any>
+export async function Retrieve_Data_from_Django_Rest_API(NFT: string): Promise<any>
 {
 let graph = "basic";
 
