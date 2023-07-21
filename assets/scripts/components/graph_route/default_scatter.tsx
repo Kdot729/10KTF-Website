@@ -30,8 +30,8 @@ export function Default_Scatter_Component(props: any)
       Set_Maximum_X_Value(Upper_Bound)
       console.log(Upper_Bound)
 
-      Set_X_Axis_Generator(Generate_X_Axis());
-      Set_Y_Axis_Generator(Generate_Y_Axis(Upper_Bound))
+      // Set_X_Axis_Generator(Generate_X_Axis());
+      // Set_Y_Axis_Generator(Generate_Y_Axis(Upper_Bound))
     };
     Retrieve_Data();
   }, []);
