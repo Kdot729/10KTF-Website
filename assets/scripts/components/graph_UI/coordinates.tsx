@@ -66,10 +66,10 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
     
 }
 
-export function Testing_Plotting_Coordinates(data: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+export function Testing_Plotting_Coordinates(properties: any)
 {
     let Coordinates = 
-    data
+    properties.data
     .map((Data_Row: any) => 
     {
 
@@ -79,7 +79,7 @@ export function Testing_Plotting_Coordinates(data: any, X_Axis_Generator: any, Y
     let Y_Coordinate = Y_Axis_Generator(yValue(Data_Row));
 
     let Exact_Coordinate = `${X_Coordinate}, ${Y_Coordinate}`;
-    
+
     return (
         <circle key={Exact_Coordinate} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
             )  
