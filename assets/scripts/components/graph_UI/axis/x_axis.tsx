@@ -1,4 +1,4 @@
-import { scaleTime } from "d3";
+import { scaleTime, timeFormat } from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 export function Generate_X_Axis()
 {
@@ -27,7 +27,8 @@ export function Create_X_Axis()
   .ticks()
   .map(X_Tick_Value => 
   {
-    let Month_and_Year_Date = Formatting_Date_to_be_Month_and_Year(X_Tick_Value);
+    console.log(timeFormat("%b-%Y")(X_Tick_Value))
+    let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
@@ -45,11 +46,6 @@ export function Create_X_Axis()
             { Rendered_X_Axis } 
           </g>
           )
-}
-
-function Formatting_Date_to_be_Month_and_Year(X_Tick_Value: any)
-{
-  return X_Tick_Value.toLocaleString('default', { month: 'short' , year: 'numeric'})
 }
 
 function Determine_Width_Accounting_for_Sidebar(): number
