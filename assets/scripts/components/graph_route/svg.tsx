@@ -15,21 +15,19 @@ export function SVG_Component(): JSX.Element
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${innerHeight}`, left: `${Left_Position_for_SVG}`};
 
-  let SVG_Reference = useRef<SVGSVGElement | null>(null)
-
   let Transforming_and_Translating = { transform: `translate(${50}px, ${50}px)` }
 
   return(
         <>
-            <svg ref={SVG_Reference} style={SVG_Dimensions} className={"svg-position"}>
+            <svg style={SVG_Dimensions} className={"svg-position"}>
               {/* <Create_Background_for_Graph /> */}
               <g className={"transforming-container"} style={Transforming_and_Translating}>
                 <Create_Titles_for_Graph />
                   <Routes> 
                     <Route path="scatter/basic/:NFT" element={<Default_Scatter_Component /> }/>
-                    <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component svg_ref={SVG_Reference} /> }/>
-                    <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component svg_ref={SVG_Reference} /> }/>
-                    <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component svg_ref={SVG_Reference} /> }/>
+                    <Route path="bar/volume/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+                    <Route path="bar/transactions/:NFT" element={ <Transactions_Bar_Component /> }/>
+                    <Route path="heatmap/heatmap/:NFT" element={ <Default_Heatmap_Component /> }/>
                   </Routes> 
               </g>
             </svg>         
