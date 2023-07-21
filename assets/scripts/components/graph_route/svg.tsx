@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom"
 import { useRef } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Default_Scatter_Component } from "./default_scatter"
@@ -16,7 +15,6 @@ export function SVG_Component(): JSX.Element
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
   let SVG_Dimensions = {width: `${Width_of_SVG}`, height: `${innerHeight}`, left: `${Left_Position_for_SVG}`};
 
-  let { NFT } = useParams()
   let SVG_Reference = useRef<SVGSVGElement | null>(null)
 
   let Transforming_and_Translating = { transform: `translate(${50}px, ${50}px)` }
