@@ -5,6 +5,8 @@ import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
 import { Testing_Plotting_Coordinates } from "../graph_UI/coordinates";
+import { Generate_X_Axis } from "../graph_UI/axis/x_axis";
+import { Generate_Y_Axis } from "../graph_UI/axis/y_axis";
 export function Default_Scatter_Component(props: any)
 {
 
@@ -22,11 +24,14 @@ export function Default_Scatter_Component(props: any)
     async () => 
     {
       let data = await Load_Data(NFT);
-      Set_Scatter_Data(data);
+      Set_Scatter_Data(await data);
 
       let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
       Set_Maximum_X_Value(Upper_Bound)
       console.log(Upper_Bound)
+
+      Set_X_Axis_Generator(Generate_X_Axis());
+      Set_Y_Axis_Generator(Generate_Y_Axis(Upper_Bound))
     };
     Retrieve_Data();
   }, []);
@@ -35,7 +40,7 @@ export function Default_Scatter_Component(props: any)
           <>
             <Create_X_Axis />
             <Create_Y_Axis max={Maximum_X_Value}/>
-            <Testing_Plotting_Coordinates data={Scatter_Data}/>
+            {/* <Testing_Plotting_Coordinates data={Scatter_Data} X_Axis_Generator={X_Axis_Generator} Y_Axis_Generator={Y_Axis_Generator}/> */}
           </>
           )
 

@@ -68,15 +68,16 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
 
 export function Testing_Plotting_Coordinates(properties: any)
 {
+    console.table(properties)
     let Coordinates = 
-    properties.data
+    properties["data"]
     .map((Data_Row: any) => 
     {
 
     let xValue = (Data_Row: any) => Data_Row.Date;
     let yValue = (Data_Row: any) => Data_Row.ETH;
-    let X_Coordinate = X_Axis_Generator(xValue(Data_Row));
-    let Y_Coordinate = Y_Axis_Generator(yValue(Data_Row));
+    let X_Coordinate = properties.X_Axis_Generator(xValue(Data_Row));
+    let Y_Coordinate = properties.Y_Axis_Generator(yValue(Data_Row));
 
     let Exact_Coordinate = `${X_Coordinate}, ${Y_Coordinate}`;
 

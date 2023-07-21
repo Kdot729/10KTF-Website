@@ -13,6 +13,7 @@ export function Generate_Y_Axis(Max_Value: any)
 
 export function Create_Y_Axis(props: any)
 {
+    console.log(props.max)
     let Y_Axis_Generator = Generate_Y_Axis(props.max);  
 
     let Rendered_Y_Axis = 
