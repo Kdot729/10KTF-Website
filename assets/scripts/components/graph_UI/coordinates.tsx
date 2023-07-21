@@ -65,3 +65,24 @@ export async function Plot_Coordinates(Group_Selection: any, data: any, X_Axis_G
     //   ))
     
 }
+
+export function Testing_Plotting_Coordinates(data: any, X_Axis_Generator: any, Y_Axis_Generator: any)
+{
+    let Coordinates = 
+    data
+    .map((Data_Row: any) => 
+    {
+
+    let xValue = (Data_Row: any) => Data_Row.Date;
+    let yValue = (Data_Row: any) => Data_Row.ETH;
+    return (
+        <circle className="mark" cx={X_Axis_Generator(xValue(Data_Row))} cy={Y_Axis_Generator(yValue(Data_Row))} r={5}></circle>
+            )  
+    })
+
+    return(
+        <g className="Coordinates">
+            { Coordinates }
+        </g>
+    )
+}
