@@ -12,11 +12,12 @@ export function Testing_Plotting_Coordinates(properties: any)
     .map((Data_Row: any) => 
     {
 
-    let xValue = (Data_Row: any) => Data_Row.Date;
+    let xValue = (Data_Row: any) => new Date(Data_Row.Date);
     let yValue = (Data_Row: any) => Data_Row.ETH;
     let X_Coordinate = X_Axis_Generator(xValue(Data_Row));
     let Y_Coordinate = Y_Axis_Generator(yValue(Data_Row));
 
+    console.log(X_Coordinate)
     let Exact_Coordinate = `${X_Coordinate}, ${Y_Coordinate}, ${Data_Row.Date}`;
 
     return (
