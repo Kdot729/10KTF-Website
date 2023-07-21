@@ -10,7 +10,6 @@ import { Generate_Y_Axis } from "../graph_UI/axis/y_axis";
 export function Default_Scatter_Component(props: any)
 {
 
-
   let [Scatter_Data, Set_Scatter_Data] = useState("");
   let [Maximum_X_Value, Set_Maximum_X_Value] = useState(null)
   let [X_Axis_Generator, Set_X_Axis_Generator] = useState(null);
@@ -44,22 +43,5 @@ export function Default_Scatter_Component(props: any)
             
           </>
           )
-
-            // console.log(Scatter_Data)
-  // console.table(Data_Loaded)
-  // let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-
-  // console.table(await data)
-  // let Upper_Bound = Extract_Upper_Bound_of_Data(Scatter_Data, "ETH");
-  // console.log(Upper_Bound)
-
 }
 
-// async function Bridge_Function_for_Upper_Bound(data: any)
-// {
-
-//   let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
-
-
-//   return Upper_Bound
-// }
