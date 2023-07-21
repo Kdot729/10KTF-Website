@@ -27,7 +27,7 @@ export function Default_Scatter_Component(props: any)
 
       let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
       Set_Maximum_X_Value(Upper_Bound)
-      console.log(Upper_Bound)
+
 
       // Set_X_Axis_Generator(Generate_X_Axis());
       // Set_Y_Axis_Generator(Generate_Y_Axis(Upper_Bound))
