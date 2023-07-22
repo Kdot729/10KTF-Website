@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react";
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data";
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
@@ -15,20 +14,6 @@ export function Default_Scatter_Component(props: any)
   let [Scatter_Data, Set_Scatter_Data] = useState("");
   let [X_Axis_Generator, Set_X_Axis_Generator] = useState(null);
   let [Y_Axis_Generator, Set_Y_Axis_Generator] = useState(null);
-  
-  let { NFT } = useParams()
-  
-  // useEffect(() => 
-  // {
-  //   let Retrieve_Data = 
-  //   async () => 
-  //   {
-  //     let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-  //     Set_Scatter_Data(await data);
-  //   };
-  //   Retrieve_Data();
-  // }, []);
-
 
   const [data] = useFetch();
   console.table(data)
