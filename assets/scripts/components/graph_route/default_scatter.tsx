@@ -1,28 +1,16 @@
-import { useEffect, useState } from "react";
-import { Retrieve_Data_from_Django_Rest_API } from "../data/data";
+
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
-import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
 import { Create_Scatter_Coordinates } from "../graph_UI/coordinates";
-import { Generate_X_Axis } from "../graph_UI/axis/x_axis";
-import { Generate_Y_Axis } from "../graph_UI/axis/y_axis";
-import { useFetch } from "../data/custom_hooks/custom_hook";
 
-export function Default_Scatter_Component(props: any)
+export function Default_Scatter_Component()
 {
 
-  let [Scatter_Data, Set_Scatter_Data] = useState("");
-  let [X_Axis_Generator, Set_X_Axis_Generator] = useState(null);
-  let [Y_Axis_Generator, Set_Y_Axis_Generator] = useState(null);
-
-  // const [data] = useFetch();
-  // console.table(data)
   return (
           <>
             <Create_X_Axis />
             <Create_Y_Axis />
-            {/* {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>} */}
-            
+            <Create_Scatter_Coordinates />
           </>
           )
 }
