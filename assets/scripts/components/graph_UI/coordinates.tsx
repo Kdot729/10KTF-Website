@@ -13,24 +13,23 @@ export function Create_Scatter_Coordinates()
 
     let Coordinates = async() => 
     {
-    await Promise.all(
-    
-    data.map((Data_Row: Data_Format_of_Basic_Scatter) => 
+        await Promise.all(
+        data.map((Data_Row: Data_Format_of_Basic_Scatter) => 
     {
 
-    console.log(Data_Row)
-    let Arrow_Function_for_X_Values = (Data_Row: Data_Format_of_Basic_Scatter) => new Date(Data_Row.Date);
-    let Arrow_Function_for_Y_Values = (Data_Row: Data_Format_of_Basic_Scatter) => Data_Row.ETH;
+        console.log(Data_Row)
+        let Arrow_Function_for_X_Values = (Data_Row: Data_Format_of_Basic_Scatter) => new Date(Data_Row.Date);
+        let Arrow_Function_for_Y_Values = (Data_Row: Data_Format_of_Basic_Scatter) => Data_Row.ETH;
 
-    let X_Coordinate = X_Axis_Generator(Arrow_Function_for_X_Values(Data_Row));
-    let Y_Coordinate = Y_Axis_Generator(Arrow_Function_for_Y_Values(Data_Row));
+        let X_Coordinate = X_Axis_Generator(Arrow_Function_for_X_Values(Data_Row));
+        let Y_Coordinate = Y_Axis_Generator(Arrow_Function_for_Y_Values(Data_Row));
 
-    let Key_of_Coordinates = `${X_Coordinate}, ${Y_Coordinate}, ${Data_Row.Date}`;
+        let Key_of_Coordinates = `${X_Coordinate}, ${Y_Coordinate}, ${Data_Row.Date}`;
 
-    return (
-        <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
-            )  
-    })
+        return (
+            <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
+                )  
+        })
     )
     }
 
