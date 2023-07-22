@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data";
-
+import { Extract_Upper_Bound_of_Data } from "../manipulation";
 export function useFetch()
 {
   const [data, setData] = useState(null);
@@ -21,3 +21,24 @@ export function useFetch()
 
   return [data];
 };
+
+
+export function useFetch_and_Get_Max_Value()
+{
+
+    const [max, setMax] = useState(null);
+    useEffect(
+    () => 
+    {
+        let Retrieve_Max_Value = 
+        async () => 
+        {
+            let data = useFetch();
+            setMax(Extract_Upper_Bound_of_Data(data, "ETH"))
+        };
+        Retrieve_Max_Value();
+
+    }, []);
+
+    return [max]
+}
