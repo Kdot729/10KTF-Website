@@ -51,12 +51,13 @@ export function useFetch_and_Get_Y_Axis_Generator()
 
     useEffect(() => 
     {
-      let Get_Max = 
+      let Get_Y_Axis_Generator = 
       async () => 
       {
-        setY_Axis_Generator(Generate_Y_Axis);
+        let Y_Axis_Generator = Generate_Y_Axis();
+        setY_Axis_Generator(Y_Axis_Generator);
       };
-      Get_Max();
+      Get_Y_Axis_Generator();
     }, []);
 
     return [Y_Axis_Generator]
