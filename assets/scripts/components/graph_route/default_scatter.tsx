@@ -7,6 +7,8 @@ import { Extract_Upper_Bound_of_Data} from "../data/manipulation";
 import { Create_Scatter_Coordinates } from "../graph_UI/coordinates";
 import { Generate_X_Axis } from "../graph_UI/axis/x_axis";
 import { Generate_Y_Axis } from "../graph_UI/axis/y_axis";
+import { useFetch } from "../data/custom_hooks/custom_hook";
+
 export function Default_Scatter_Component(props: any)
 {
 
@@ -16,22 +18,25 @@ export function Default_Scatter_Component(props: any)
   
   let { NFT } = useParams()
   
-  useEffect(() => 
-  {
-    let Retrieve_Data = 
-    async () => 
-    {
-      let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-      Set_Scatter_Data(await data);
-    };
-    Retrieve_Data();
-  }, []);
+  // useEffect(() => 
+  // {
+  //   let Retrieve_Data = 
+  //   async () => 
+  //   {
+  //     let data = await Retrieve_Data_from_Django_Rest_API(NFT);
+  //     Set_Scatter_Data(await data);
+  //   };
+  //   Retrieve_Data();
+  // }, []);
 
+
+  const [data] = useFetch();
+  console.table(data)
   return (
           <>
             <Create_X_Axis />
             <Create_Y_Axis />
-            {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>}
+            {/* {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>} */}
             
           </>
           )

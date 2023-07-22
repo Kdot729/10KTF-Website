@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data";
 
-export const useFetch = () => 
+export function useFetch()
 {
   const [data, setData] = useState(null);
 
@@ -21,5 +21,3 @@ export const useFetch = () =>
 
   return [data];
 };
-
-export default useFetch;
