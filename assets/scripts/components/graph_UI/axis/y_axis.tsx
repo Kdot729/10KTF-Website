@@ -16,24 +16,6 @@ export function Generate_Y_Axis(Max_Value: any)
 
 export function Create_Y_Axis()
 {
-//     let [Maximum_X_Value, Set_Maximum_X_Value] = useState(0)
-
-//     useEffect(() => 
-//     {
-//       let Retrieve_Data = 
-//       async () => 
-//       {
-//         let { NFT } = useParams()
-//         let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-
-  
-//         let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
-//         Set_Maximum_X_Value(Upper_Bound)
-
-//       };
-//       Retrieve_Data();
-//     }, []);
-    // console.log(props.max)
 
     let Y_Axis_Generator = scaleLinear()
             .domain([0, 25])
