@@ -55,6 +55,7 @@ export function useFetch_and_Get_Y_Axis_Generator()
       async () => 
       {
         let Y_Axis_Generator = Generate_Y_Axis();
+        
         setY_Axis_Generator(Y_Axis_Generator);
       };
       Get_Y_Axis_Generator();

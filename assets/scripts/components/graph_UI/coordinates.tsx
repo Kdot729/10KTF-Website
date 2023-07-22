@@ -10,7 +10,7 @@ export function Create_Scatter_Coordinates()
     let X_Axis_Generator = Generate_X_Axis();
     let data = useFetch();
     
-    let Y_Axis_Generator = useFetch_and_Get_Y_Axis_Generator();
+    // let Y_Axis_Generator = useFetch_and_Get_Y_Axis_Generator();
 
     let Coordinates = 
     data
