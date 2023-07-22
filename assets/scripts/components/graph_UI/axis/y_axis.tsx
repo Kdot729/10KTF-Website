@@ -1,5 +1,8 @@
 import { scaleLinear } from "d3";
-
+import { useEffect, useState } from "react";
+import { Retrieve_Data_from_Django_Rest_API } from "../../data/data";
+import { useParams } from "react-router-dom"
+import { Extract_Upper_Bound_of_Data} from "../../data/manipulation";
 export function Generate_Y_Axis(Max_Value: any)
 {
     let Y_Axis_Generator = scaleLinear()
@@ -13,8 +16,29 @@ export function Generate_Y_Axis(Max_Value: any)
 
 export function Create_Y_Axis(props: any)
 {
-    console.log(props.max)
-    let Y_Axis_Generator = Generate_Y_Axis(props.max);  
+    let [Maximum_X_Value, Set_Maximum_X_Value] = useState(0)
+
+    useEffect(() => 
+    {
+      let Retrieve_Data = 
+      async () => 
+      {
+        let { NFT } = useParams()
+        let data = await Retrieve_Data_from_Django_Rest_API(NFT);
+
+  
+        let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
+        Set_Maximum_X_Value(Upper_Bound)
+
+      };
+      Retrieve_Data();
+    }, []);
+    // console.log(props.max)
+
+    let Y_Axis_Generator = scaleLinear()
+            .domain([0, Maximum_X_Value])
+            .range([innerHeight - 95, 0])
+            .nice(); 
 
     let Rendered_Y_Axis = 
     Y_Axis_Generator
@@ -34,7 +58,8 @@ export function Create_Y_Axis(props: any)
     })
 
     return(<g className="y-tick-container">
-            { Rendered_Y_Axis }
+            {Maximum_X_Value !=0 ? Rendered_Y_Axis : <></>}
+            {/* { Rendered_Y_Axis } */}
             </g>
         )
 }
