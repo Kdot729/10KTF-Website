@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Retrieve_Data_from_Django_Rest_API } from "../../data/data";
 import { useParams } from "react-router-dom"
 import { Extract_Upper_Bound_of_Data} from "../../data/manipulation";
+import { useFetch_and_Get_Max_Value } from "../../data/custom_hooks/custom_hook";
 export function Generate_Y_Axis(Max_Value: any)
 {
     let Y_Axis_Generator = scaleLinear()
@@ -17,6 +18,8 @@ export function Generate_Y_Axis(Max_Value: any)
 export function Create_Y_Axis()
 {
 
+let [max] = useFetch_and_Get_Max_Value();
+console.log(max)
     let Y_Axis_Generator = scaleLinear()
             .domain([0, 25])
             .range([innerHeight - 95, 0])

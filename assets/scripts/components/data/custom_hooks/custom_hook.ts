@@ -27,17 +27,17 @@ export function useFetch_and_Get_Max_Value()
 {
 
     const [max, setMax] = useState(null);
-    useEffect(
-    () => 
-    {
-        let Retrieve_Max_Value = 
-        async () => 
-        {
-            let data = useFetch();
-            setMax(Extract_Upper_Bound_of_Data(data, "ETH"))
-        };
-        Retrieve_Max_Value();
+    let { NFT } = useParams()
 
+    useEffect(() => 
+    {
+      let Get_Max = 
+      async () => 
+      {
+        let data = await Retrieve_Data_from_Django_Rest_API(NFT);
+        setMax(await Extract_Upper_Bound_of_Data(await data, "ETH"));
+      };
+      Get_Max();
     }, []);
 
     return [max]

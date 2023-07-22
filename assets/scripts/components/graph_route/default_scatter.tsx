@@ -15,8 +15,8 @@ export function Default_Scatter_Component(props: any)
   let [X_Axis_Generator, Set_X_Axis_Generator] = useState(null);
   let [Y_Axis_Generator, Set_Y_Axis_Generator] = useState(null);
 
-  const [data] = useFetch();
-  console.table(data)
+  // const [data] = useFetch();
+  // console.table(data)
   return (
           <>
             <Create_X_Axis />
