@@ -2,15 +2,14 @@ import { Generate_X_Axis } from "./axis/x_axis";
 import { useFetch } from "../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis } from "./axis/y_axis";
 import { Data_Format_of_Basic_Scatter } from "../../type_casting/interface";
-import { useFetch_and_Get_Y_Axis_Generator } from "../data/custom_hooks/custom_hook";
+
 export function Create_Scatter_Coordinates()
 {
-
 
     let X_Axis_Generator = Generate_X_Axis();
     let data = useFetch();
     
-    // let Y_Axis_Generator = useFetch_and_Get_Y_Axis_Generator();
+    let Y_Axis_Generator = Generate_Y_Axis();
 
     let Coordinates = 
     data
