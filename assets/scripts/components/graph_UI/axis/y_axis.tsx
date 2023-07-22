@@ -14,7 +14,7 @@ export function Generate_Y_Axis(Max_Value: any)
 
 }
 
-export function Create_Y_Axis(props: any)
+export function Create_Y_Axis()
 {
     let [Maximum_X_Value, Set_Maximum_X_Value] = useState(0)
 

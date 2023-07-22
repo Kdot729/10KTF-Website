@@ -11,7 +11,6 @@ export function Default_Scatter_Component(props: any)
 {
 
   let [Scatter_Data, Set_Scatter_Data] = useState("");
-  let [Maximum_X_Value, Set_Maximum_X_Value] = useState(null)
   let [X_Axis_Generator, Set_X_Axis_Generator] = useState(null);
   let [Y_Axis_Generator, Set_Y_Axis_Generator] = useState(null);
   
@@ -24,13 +23,6 @@ export function Default_Scatter_Component(props: any)
     {
       let data = await Retrieve_Data_from_Django_Rest_API(NFT);
       Set_Scatter_Data(await data);
-
-      let Upper_Bound = await Extract_Upper_Bound_of_Data(await data, "ETH");
-      Set_Maximum_X_Value(Upper_Bound)
-      console.log(Upper_Bound)
-
-      // Set_X_Axis_Generator(Generate_X_Axis());
-      // Set_Y_Axis_Generator(Generate_Y_Axis(Upper_Bound))
     };
     Retrieve_Data();
   }, []);
@@ -38,7 +30,7 @@ export function Default_Scatter_Component(props: any)
   return (
           <>
             <Create_X_Axis />
-            <Create_Y_Axis max={Maximum_X_Value}/>
+            <Create_Y_Axis />
             {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>}
             
           </>
