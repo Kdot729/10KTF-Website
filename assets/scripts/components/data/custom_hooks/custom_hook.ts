@@ -24,7 +24,7 @@ export function useFetch()
 };
 
 
-export function useFetch_and_Get_Max_Value()
+export function useFetch_Upper_Bound()
 {
 
     let [Upper_Bound, Set_Upper_Bound] = useState(null);

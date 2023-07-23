@@ -1,10 +1,10 @@
 import { scaleLinear } from "d3";
-import { useFetch_and_Get_Max_Value } from "../../data/custom_hooks/custom_hook";
+import { useFetch_Upper_Bound } from "../../data/custom_hooks/custom_hook";
 
 export function Generate_Y_Axis()
 {
 
-    let [max] = useFetch_and_Get_Max_Value();
+    let [max] = useFetch_Upper_Bound();
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
             .range([innerHeight - 95, 0])
