@@ -32,13 +32,13 @@ export function useFetch_and_Get_Max_Value()
 
     useEffect(() => 
     {
-      let Get_Max = 
+      let Async_Function_to_Retrieve_Upper_Bound = 
       async () => 
       {
         let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
         Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph, "ETH"));
       };
-      Get_Max();
+      Async_Function_to_Retrieve_Upper_Bound();
     }, []);
 
     return [Upper_Bound]
