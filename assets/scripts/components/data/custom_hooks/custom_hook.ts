@@ -48,7 +48,7 @@ export function useFetch_Upper_Bound()
 export function useFetch_Array_of_Values(String_to_Index: string)
 {
 
-    let [Array_of_Values, Set_Array_of_Values] = useState(null);
+    let [Array_of_Values, Set_Array_of_Values] = useState([]);
     let { Type, NFT } = useParams()
 
     useEffect(() => 
