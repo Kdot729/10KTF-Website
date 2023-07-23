@@ -1,6 +1,7 @@
 import { scaleTime, timeFormat, scaleBand } from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
+
 export function Generate_X_Axis()
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
@@ -9,20 +10,14 @@ export function Generate_X_Axis()
           .domain([new Date("2021-10-08T00:00"), new Date()])          
           .range([0, Upper_Bound_of_Range])
           .nice();
-
-
-
 }
-
 
 export function Create_X_Axis()
 {
-  
   let X_Axis_Generator = Generate_X_Axis();
 
   let Height_of_Grid_Line = innerHeight - 85;
 
-  //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
   let Rendered_X_Axis = 
   X_Axis_Generator
   .ticks()
@@ -69,13 +64,10 @@ export function Generate_X_Axis_Bar()
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
 
   let [Array_of_Values] = useFetch_Array_of_Values("Month Year")
-  // let testing = Array_of_Values.map(d => d)
-  // console.log(testing)
 
   return scaleBand()
           .domain(Array_of_Values)
-          .range([0, Upper_Bound_of_Range])
-          .padding(0.05);
+          .range([0, Upper_Bound_of_Range]);
 
 }
 
@@ -86,14 +78,12 @@ export function Create_X_Axis_Bar()
 
   let Height_of_Grid_Line = innerHeight - 85;
 
-  //Important Might have to have ".domain" instead of ".ticks" when using "scaleBand"
   let Rendered_X_Axis = 
   X_Axis_Generator
   .domain()
   .map(X_Tick_Value => 
   {
     console.log(X_Tick_Value)
-    // let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
