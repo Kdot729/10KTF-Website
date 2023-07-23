@@ -8,14 +8,14 @@ export function useFetch_Data()
 {
   let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState(null);
 
-  let { NFT } = useParams()
+  let { Type, NFT } = useParams()
 
   useEffect(() => 
   {
     let Async_Function_to_Retrieve_Data = 
     async () => 
     {
-      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
       Set_Data_Used_to_Build_Graph(await Data_Used_to_Build_Graph);
     };
     Async_Function_to_Retrieve_Data();
@@ -29,14 +29,14 @@ export function useFetch_Upper_Bound()
 {
 
     let [Upper_Bound, Set_Upper_Bound] = useState(null);
-    let { NFT } = useParams()
+    let { Type, NFT } = useParams()
 
     useEffect(() => 
     {
       let Async_Function_to_Retrieve_Upper_Bound = 
       async () => 
       {
-        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
         Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph, "ETH"));
       };
       Async_Function_to_Retrieve_Upper_Bound();
@@ -49,14 +49,14 @@ export function useFetch_Array_of_Values(String_to_Index: string)
 {
 
     let [Array_of_Values, Set_Array_of_Values] = useState(null);
-    let { NFT } = useParams()
+    let { Type, NFT } = useParams()
 
     useEffect(() => 
     {
       let Async_Function_to_Retrieve_Array_of_Values = 
       async () => 
       {
-        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
         Set_Array_of_Values(await Loop_Through_Data(Data_Used_to_Build_Graph, String_to_Index))
 
       };

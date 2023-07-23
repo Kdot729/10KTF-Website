@@ -82,6 +82,7 @@ export function Generate_X_Axis_Bar()
 export function Create_X_Axis_Bar()
 {
   
+  console.log("in bar")
   let X_Axis_Generator = Generate_X_Axis_Bar();
 
   let Height_of_Grid_Line = innerHeight - 85;
