@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data";
 import { Extract_Upper_Bound_from_Data } from "../manipulation";
 import { Generate_Y_Axis } from "../../graph_UI/axis/y_axis";
+import { Loop_Through_Data } from "../manipulation";
 export function useFetch_Data()
 {
   let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState(null);
@@ -56,6 +57,7 @@ export function useFetch_Array_of_Values()
       async () => 
       {
         let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+        Set_Array_of_Values(await Loop_Through_Data(Data_Used_to_Build_Graph, "Date"))
 
       };
       Async_Function_to_Retrieve_Array_of_Values();
