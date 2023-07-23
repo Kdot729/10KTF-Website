@@ -5,7 +5,7 @@ import { Extract_Upper_Bound_from_Data } from "../manipulation";
 import { Generate_Y_Axis } from "../../graph_UI/axis/y_axis";
 export function useFetch()
 {
-  let [Data_to_Build_Graph, Set_Data_to_Build_Graph] = useState(null);
+  let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState(null);
 
   let { NFT } = useParams()
 
@@ -14,13 +14,13 @@ export function useFetch()
     let Async_Function_to_Retrieve_Data = 
     async () => 
     {
-      let Data_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
-      Set_Data_to_Build_Graph(await Data_to_Build_Graph);
+      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+      Set_Data_Used_to_Build_Graph(await Data_Used_to_Build_Graph);
     };
     Async_Function_to_Retrieve_Data();
   }, []);
 
-  return [Data_to_Build_Graph];
+  return [Data_Used_to_Build_Graph];
 };
 
 
@@ -35,8 +35,8 @@ export function useFetch_and_Get_Max_Value()
       let Get_Max = 
       async () => 
       {
-        let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-        Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await data, "ETH"));
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+        Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph, "ETH"));
       };
       Get_Max();
     }, []);
