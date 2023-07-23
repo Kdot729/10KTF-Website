@@ -68,7 +68,7 @@ export function Generate_X_Axis_Bar()
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
 
-  let Array_of_Values = useFetch_Array_of_Values("Date")
+  let Array_of_Values = useFetch_Array_of_Values("Month Year")
   // let testing = Array_of_Values.map(d => d)
   // console.log(testing)
 
@@ -82,7 +82,6 @@ export function Generate_X_Axis_Bar()
 export function Create_X_Axis_Bar()
 {
   
-  console.log("in bar")
   let X_Axis_Generator = Generate_X_Axis_Bar();
 
   let Height_of_Grid_Line = innerHeight - 85;
@@ -93,6 +92,7 @@ export function Create_X_Axis_Bar()
   .domain()
   .map(X_Tick_Value => 
   {
+    console.log(X_Tick_Value)
     // let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
