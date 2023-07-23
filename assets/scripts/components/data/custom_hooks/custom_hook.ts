@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data";
 import { Extract_Upper_Bound_from_Data } from "../manipulation";
 import { Generate_Y_Axis } from "../../graph_UI/axis/y_axis";
-export function useFetch()
+export function useFetch_Data()
 {
   let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState(null);
 

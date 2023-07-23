@@ -1,11 +1,11 @@
 import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
 import { Create_X_Axis } from "../graph_UI/axis/x_axis";
 import { Create_Scatter_Coordinates } from "../graph_UI/coordinates";
-import { useFetch } from "../data/custom_hooks/custom_hook";
+import { useFetch_Data } from "../data/custom_hooks/custom_hook";
 export function Default_Scatter_Component()
 {
 
-  let [Scatter_Data] = useFetch();
+  let [Scatter_Data] = useFetch_Data();
 
 
   return (
