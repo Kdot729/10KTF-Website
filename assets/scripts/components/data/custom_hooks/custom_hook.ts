@@ -11,13 +11,13 @@ export function useFetch()
 
   useEffect(() => 
   {
-    let Retrieve_Data = 
+    let Async_Function_to_Retrieve_Data = 
     async () => 
     {
       let Data_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
       Set_Data_to_Build_Graph(await Data_to_Build_Graph);
     };
-    Retrieve_Data();
+    Async_Function_to_Retrieve_Data();
   }, []);
 
   return [Data_to_Build_Graph];
