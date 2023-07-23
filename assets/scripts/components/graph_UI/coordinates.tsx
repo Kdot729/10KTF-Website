@@ -8,7 +8,7 @@ export function Create_Scatter_Coordinates(props: any)
 {
 
     let X_Axis_Generator = Generate_X_Axis();
-    let [data] = useFetch();
+    // let [data] = useFetch();
     
     let Y_Axis_Generator = Generate_Y_Axis();
 
