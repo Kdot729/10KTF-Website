@@ -27,7 +27,7 @@ export function useFetch()
 export function useFetch_and_Get_Max_Value()
 {
 
-    const [max, setMax] = useState(null);
+    let [Upper_Bound, Set_Upper_Bound] = useState(null);
     let { NFT } = useParams()
 
     useEffect(() => 
@@ -36,11 +36,11 @@ export function useFetch_and_Get_Max_Value()
       async () => 
       {
         let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-        setMax(await Extract_Upper_Bound_of_Data(await data, "ETH"));
+        Set_Upper_Bound(await Extract_Upper_Bound_of_Data(await data, "ETH"));
       };
       Get_Max();
     }, []);
 
-    return [max]
+    return [Upper_Bound]
 }
 
