@@ -29,9 +29,14 @@ export function Create_Scatter_Coordinates()
                     <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
                         )  
                 })
-        
-    
+    return(
+        <g className="coordinates">
+            { Testing }
+        </g>
+    )
+}
 
+    //Delete? Everything underneath
     // let Coordinates = 
     // async() => 
     //     {
@@ -56,9 +61,3 @@ export function Create_Scatter_Coordinates()
     //     }
 
     // console.log(Coordinates())
-    return(
-        <g className="coordinates">
-            { Testing }
-        </g>
-    )
-}
