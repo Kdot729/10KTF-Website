@@ -8,15 +8,14 @@ export function Create_Scatter_Coordinates()
 {
 
     let X_Axis_Generator = Generate_X_Axis();
-    let [data] = useFetch_Data();
+    let [Scatter_Data] = useFetch_Data();
     
     let Y_Axis_Generator = Generate_Y_Axis();
 
 
 
-    let Testing = data.map((Data_Row: Data_Format_of_Basic_Scatter, index: number) => 
+    let Scatter_Coordinates = Scatter_Data.map((Data_Row: Data_Format_of_Basic_Scatter, index: number) => 
             {
-
                 let Arrow_Function_for_X_Values = (Data_Row: Data_Format_of_Basic_Scatter) => new Date(Data_Row.Date);
                 let Arrow_Function_for_Y_Values = (Data_Row: Data_Format_of_Basic_Scatter) => Data_Row.ETH;
 
@@ -28,10 +27,11 @@ export function Create_Scatter_Coordinates()
                 return (
                     <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}></circle>
                         )  
-                })
+            })
+            
     return(
         <g className="coordinates">
-            { Testing }
+            { Scatter_Coordinates }
         </g>
     )
 }
