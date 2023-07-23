@@ -44,3 +44,23 @@ export function useFetch_Upper_Bound()
     return [Upper_Bound]
 }
 
+export function useFetch_Array_of_Values()
+{
+
+    let [Array_of_Values, Set_Array_of_Values] = useState(null);
+    let { NFT } = useParams()
+
+    useEffect(() => 
+    {
+      let Async_Function_to_Retrieve_Array_of_Values = 
+      async () => 
+      {
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+
+      };
+      Async_Function_to_Retrieve_Array_of_Values();
+    }, []);
+
+    return [Array_of_Values]
+}
+
