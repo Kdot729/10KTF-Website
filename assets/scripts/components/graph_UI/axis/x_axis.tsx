@@ -8,8 +8,13 @@ export function Generate_X_Axis()
           .domain([new Date("2021-10-08T00:00"), new Date()])          
           .range([0, Upper_Bound_of_Range])
 
-          //Important Nice function makes each grid box more symmetric. Might need to get rid of this and do the math, myself
+
           .nice();
+
+  // return scaleBand()
+  //         .domain(this["X_Values"])
+  //         .range([0, Upper_Bound_of_Range])
+  //         .padding(0.05);
 
 }
 
