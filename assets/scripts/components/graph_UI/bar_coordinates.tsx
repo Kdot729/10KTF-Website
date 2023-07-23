@@ -4,7 +4,7 @@ import { Generate_Y_Axis_Bar } from "./axis/y_axis";
 import { scaleOrdinal, stack } from "d3";
 import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
 
-export function Create_Scatter_Coordinates()
+export function Create_Bar_Coordinates()
 {
 
     let Color_Palette = scaleOrdinal()
@@ -19,7 +19,7 @@ export function Create_Scatter_Coordinates()
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
     let Stacked_Data = stack()
-                        .keys(this["Color_Palette"].domain())
+                        .keys(Color_Palette.domain())
                         (data);
 
 
@@ -30,6 +30,7 @@ export function Create_Scatter_Coordinates()
                                     {data.map(
                                         (d, index) => 
                                         {
+                                        console.log(d)
                                         let label = String(d.data["Month Year"]);
                                         let y0 = Y_Axis_Generator(d[0]);
                                         let y1 = Y_Axis_Generator(d[1]);
