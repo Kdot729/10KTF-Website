@@ -8,14 +8,9 @@ export function Generate_X_Axis()
   return scaleTime()          
           .domain([new Date("2021-10-08T00:00"), new Date()])          
           .range([0, Upper_Bound_of_Range])
-
-
           .nice();
 
-  return scaleBand()
-          .domain(this["X_Values"])
-          .range([0, Upper_Bound_of_Range])
-          .padding(0.05);
+
 
 }
 
@@ -66,4 +61,16 @@ function Determine_Width_Accounting_for_Sidebar(): number
   {
     return innerWidth - 150;
   }
+}
+
+
+export function Generate_X_Axis_Bar()
+{
+  let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
+
+  return scaleBand()
+          .domain(useFetch_Array_of_Values("Date"))
+          .range([0, Upper_Bound_of_Range])
+          .padding(0.05);
+
 }

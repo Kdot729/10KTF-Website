@@ -45,7 +45,7 @@ export function useFetch_Upper_Bound()
     return [Upper_Bound]
 }
 
-export function useFetch_Array_of_Values()
+export function useFetch_Array_of_Values(String_to_Index: string)
 {
 
     let [Array_of_Values, Set_Array_of_Values] = useState(null);
@@ -57,7 +57,7 @@ export function useFetch_Array_of_Values()
       async () => 
       {
         let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
-        Set_Array_of_Values(await Loop_Through_Data(Data_Used_to_Build_Graph, "Date"))
+        Set_Array_of_Values(await Loop_Through_Data(Data_Used_to_Build_Graph, String_to_Index))
 
       };
       Async_Function_to_Retrieve_Array_of_Values();
