@@ -4,17 +4,17 @@ import { useFetch_Data } from "../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis } from "./axis/y_axis";
 import { Data_Format_of_Basic_Scatter } from "../../type_casting/interface";
 
-export function Create_Scatter_Coordinates(props: any)
+export function Create_Scatter_Coordinates()
 {
 
     let X_Axis_Generator = Generate_X_Axis();
-    // let [data] = useFetch_Data();
+    let [data] = useFetch_Data();
     
     let Y_Axis_Generator = Generate_Y_Axis();
 
 
 
-    let Testing = props.data.map((Data_Row: Data_Format_of_Basic_Scatter, index: number) => 
+    let Testing = data.map((Data_Row: Data_Format_of_Basic_Scatter, index: number) => 
             {
 
                 let Arrow_Function_for_X_Values = (Data_Row: Data_Format_of_Basic_Scatter) => new Date(Data_Row.Date);

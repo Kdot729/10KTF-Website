@@ -6,7 +6,7 @@ import { Generate_Y_Axis } from "../../graph_UI/axis/y_axis";
 import { Loop_Through_Data } from "../manipulation";
 export function useFetch_Data()
 {
-  let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState(null);
+  let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
 
   let { Type, NFT } = useParams()
 
