@@ -5,7 +5,7 @@ import { Extract_Upper_Bound_of_Data } from "../manipulation";
 import { Generate_Y_Axis } from "../../graph_UI/axis/y_axis";
 export function useFetch()
 {
-  const [data, setData] = useState(null);
+  let [Data_to_Build_Graph, Set_Data_to_Build_Graph] = useState(null);
 
   let { NFT } = useParams()
 
@@ -14,13 +14,13 @@ export function useFetch()
     let Retrieve_Data = 
     async () => 
     {
-      let data = await Retrieve_Data_from_Django_Rest_API(NFT);
-      setData(await data);
+      let Data_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(NFT);
+      Set_Data_to_Build_Graph(await Data_to_Build_Graph);
     };
     Retrieve_Data();
   }, []);
 
-  return [data];
+  return [Data_to_Build_Graph];
 };
 
 
