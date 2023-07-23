@@ -1,5 +1,6 @@
-import { scaleTime, timeFormat } from "d3";
+import { scaleTime, timeFormat, scaleBand } from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
+import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
 export function Generate_X_Axis()
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
@@ -11,10 +12,10 @@ export function Generate_X_Axis()
 
           .nice();
 
-  // return scaleBand()
-  //         .domain(this["X_Values"])
-  //         .range([0, Upper_Bound_of_Range])
-  //         .padding(0.05);
+  return scaleBand()
+          .domain(this["X_Values"])
+          .range([0, Upper_Bound_of_Range])
+          .padding(0.05);
 
 }
 
