@@ -1,8 +1,4 @@
 import { scaleLinear } from "d3";
-import { useEffect, useState } from "react";
-import { Retrieve_Data_from_Django_Rest_API } from "../../data/data";
-import { useParams } from "react-router-dom"
-import { Extract_Upper_Bound_of_Data} from "../../data/manipulation";
 import { useFetch_and_Get_Max_Value } from "../../data/custom_hooks/custom_hook";
 
 export function Generate_Y_Axis()
@@ -40,7 +36,6 @@ export function Create_Y_Axis()
     })
 
         return(<g className="y-tick-container">
-                {/* {Maximum_X_Value !=0 ? Rendered_Y_Axis : <></>} */}
                 { Rendered_Y_Axis }
                 </g>
                 )
