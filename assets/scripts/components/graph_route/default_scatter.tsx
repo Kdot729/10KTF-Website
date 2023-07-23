@@ -12,7 +12,7 @@ export function Default_Scatter_Component()
           <>
             <Create_X_Axis />
             <Create_Y_Axis />
-          {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>} 
+            {Scatter_Data ? <Create_Scatter_Coordinates data={Scatter_Data}/> : <></>} 
           </>
           )
 }
