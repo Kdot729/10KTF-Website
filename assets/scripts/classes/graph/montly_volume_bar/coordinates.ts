@@ -68,31 +68,31 @@
 //                                         }   
 
 
-//         // let Group_Selection = svg.append("g")
-//         //                         .selectAll("g")
-//         //                         // Enter in the stack data = loop key per key = group per group
-//         //                         .data(Stacked_Data)
+        // let Group_Selection = svg.append("g")
+        //                         .selectAll("g")
+        //                         // Enter in the stack data = loop key per key = group per group
+        //                         .data(Stacked_Data)
 
-//         // let Append_Group = Group_Selection
-//         //                     .enter()
-//         //                     .append("g")
+        // let Append_Group = Group_Selection
+        //                     .enter()
+        //                     .append("g")
 
-//         //                     //Questionable Confused on what "color" is and how the "attr" "fill" works
-//         //                     .attr("fill", Arrow_Function_for_Fill)
+        //                     //Questionable Confused on what "color" is and how the "attr" "fill" works
+        //                     .attr("fill", Arrow_Function_for_Fill)
 
-//         // let Rectangle_Selection = Append_Group
-//         //                             .selectAll("rect")
-//         //                             // enter a second time = loop subgroup per subgroup to add all rectangles
-//         //                             .data(Arrow_Function_for_Data)
-//         //                             .enter()
+        // let Rectangle_Selection = Append_Group
+        //                             .selectAll("rect")
+        //                             // enter a second time = loop subgroup per subgroup to add all rectangles
+        //                             .data(Arrow_Function_for_Data)
+        //                             .enter()
 
 
-//         // Rectangle_Selection
-//         //     .append("rect")
-//         //     .attr("x", Arrow_Function_for_X_Coordinates)
-//         //     .attr("y", Arrow_Function_for_Y_Coordinates)
-//         //     .attr("height", Arrow_Function_for_Height)
-//         //     .attr("width", X_Axis_Generator.bandwidth())
+        // Rectangle_Selection
+        //     .append("rect")
+        //     .attr("x", Arrow_Function_for_X_Coordinates)
+        //     .attr("y", Arrow_Function_for_Y_Coordinates)
+        //     .attr("height", Arrow_Function_for_Height)
+        //     .attr("width", X_Axis_Generator.bandwidth())
 
 //     }
 // }
