@@ -1,6 +1,6 @@
 import { max, min } from "d3";
 
-export async function Extract_Upper_Bound_of_Data(scatter_data: any, Variable_to_Index_Column: string): Promise<number>
+export async function Extract_Upper_Bound_from_Data(scatter_data: any, Variable_to_Index_Column: string): Promise<number>
 {
   
   let ETH_Array = await Loop_Through_Data(await scatter_data, Variable_to_Index_Column);
