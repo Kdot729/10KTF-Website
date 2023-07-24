@@ -23,21 +23,23 @@ export function Create_Bar_Coordinates()
                         (data);
 
 
-    let Bar_Coordinates = Stacked_Data.map((data, index) => 
+    let Bar_Coordinates = Stacked_Data.map((data, Outer_Index: number) => 
                             {
+                            // console.log(data, "1")
                             return (
-                                <g key={`group-${index}`} fill={Color_Palette(data.key) as string}>
+                                <g key={`group-${Outer_Index}`} fill={Color_Palette(data.key) as string}>
                                     {data.map(
-                                        (d, index) => 
+                                        (d, Inner_Index: number) => 
                                         {
-                                        console.log(d)
+                                        console.log(d, "2")
+                                        // console.log(d)
                                         let label = String(d.data["Month Year"]);
                                         let y0 = Y_Axis_Generator(d[0]);
                                         let y1 = Y_Axis_Generator(d[1]);
 
                                         return (
                                             <rect
-                                            key={`rect-${index}`}
+                                            key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(label)}
                                             y={y1}
                                             width={X_Axis_Generator.bandwidth()}
