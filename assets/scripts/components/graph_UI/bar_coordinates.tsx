@@ -34,16 +34,16 @@ export function Create_Bar_Coordinates()
                                         console.log(d, "2")
                                         // console.log(d)
                                         let label = String(d.data["Month Year"]);
-                                        let y0 = Y_Axis_Generator(d[0]);
-                                        let y1 = Y_Axis_Generator(d[1]);
+                                        let Starting_Y_Coordinate = Y_Axis_Generator(d[0]);
+                                        let Ending_Y_Coordinate = Y_Axis_Generator(d[1]);
 
                                         return (
                                             <rect
                                             key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(label)}
-                                            y={y1}
+                                            y={Ending_Y_Coordinate}
                                             width={X_Axis_Generator.bandwidth()}
-                                            height={y0 - y1 || 0}
+                                            height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
                                             />
                                             );
                                         }
