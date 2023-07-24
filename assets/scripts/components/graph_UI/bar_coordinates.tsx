@@ -31,16 +31,15 @@ export function Create_Bar_Coordinates()
                                     {Outer_Row_of_Data.map(
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
-                                        console.log(Inner_Row_of_Data, "2")
-                                        // console.log(d)
-                                        let label = String(Inner_Row_of_Data.data["Month Year"]);
+                                        // console.log(Inner_Row_of_Data, "2")
+                                        let X_Tick_Values = (Inner_Row_of_Data.data["Month Year"]).toString();
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
 
                                         return (
                                             <rect
                                             key={`rect-${Inner_Index}`}
-                                            x={X_Axis_Generator(label)}
+                                            x={X_Axis_Generator(X_Tick_Values)}
                                             y={Ending_Y_Coordinate}
                                             width={X_Axis_Generator.bandwidth()}
                                             height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
