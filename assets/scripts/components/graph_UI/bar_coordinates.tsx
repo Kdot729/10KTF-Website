@@ -33,6 +33,8 @@ export function Create_Bar_Coordinates()
                                         {
                                         // console.log(Inner_Row_of_Data, "2")
                                         let X_Tick_Values = (Inner_Row_of_Data.data["Month Year"]).toString();
+
+                                        //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
 
