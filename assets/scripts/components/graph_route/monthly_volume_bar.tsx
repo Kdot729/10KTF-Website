@@ -1,5 +1,5 @@
-import { Create_X_Axis_Bar } from "../graph_UI/axis/x_axis";
-import { Create_Y_Axis_Bar } from "../graph_UI/axis/y_axis";
+import { Create_X_Axis_Bar } from "../graph_UI/axis/bar/x_axis";
+import { Create_Y_Axis_Bar } from "../graph_UI/axis/bar/y_axis";
 import { Create_Bar_Coordinates } from "../graph_UI/bar_coordinates";
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 

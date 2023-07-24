@@ -1,23 +1,6 @@
-import { scaleTime, timeFormat, scaleBand } from "d3";
-import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
-import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
-
-
-function Determine_Width_Accounting_for_Sidebar(): number
-{
-  let Current_Classname_of_Sidebar = Selector_for_ClassName_for_Width_of_Sidebar();
-
-  if (Current_Classname_of_Sidebar == "collapsed")
-  {
-    return innerWidth;
-
-  }
-  else if (Current_Classname_of_Sidebar == "expanded")
-  {
-    return innerWidth - 150;
-  }
-}
-
+import { scaleBand } from "d3";
+import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
+import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 
 export function Generate_X_Axis_Bar()
 {
