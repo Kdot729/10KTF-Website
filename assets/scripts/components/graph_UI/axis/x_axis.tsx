@@ -1,4 +1,4 @@
-import { scaleTime, timeFormat, scaleBand, paddingIner } from "d3";
+import { scaleTime, timeFormat, scaleBand } from "d3";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
 import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
 
