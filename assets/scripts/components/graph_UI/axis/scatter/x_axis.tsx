@@ -1,7 +1,7 @@
-import { scaleTime, timeFormat, scaleBand } from "d3";
+import { scaleTime, timeFormat, ScaleTime } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 
-export function Generate_X_Axis()
+export function Generate_X_Axis(): ScaleTime<number, number, never>
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
 
@@ -11,7 +11,7 @@ export function Generate_X_Axis()
           .nice();
 }
 
-export function Create_X_Axis()
+export function Create_X_Axis(): JSX.Element
 {
   let X_Axis_Generator = Generate_X_Axis();
 
@@ -20,7 +20,7 @@ export function Create_X_Axis()
   let Rendered_X_Axis = 
   X_Axis_Generator
   .ticks()
-  .map(X_Tick_Value => 
+  .map((X_Tick_Value: Date): JSX.Element => 
   {
     let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     
