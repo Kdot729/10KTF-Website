@@ -88,6 +88,7 @@ export function Create_X_Axis_Bar()
     
 
     //Note Width of rectangle is 340. Divided 340 by 2 to get 170 which should center in the the middle of the bar
+    //Important I think the default width of a rectangle is 340. //TODO Need to look into the width of a rectangle
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value) + 170}, 0)`;
     
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
