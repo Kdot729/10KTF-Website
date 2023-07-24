@@ -1,8 +1,8 @@
-import { scaleBand } from "d3";
+import { scaleBand, ScaleBand } from "d3";
 import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
 import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 
-export function Generate_X_Axis_Bar()
+export function Generate_X_Axis_Bar(): ScaleBand<string>
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
 
@@ -15,7 +15,7 @@ export function Generate_X_Axis_Bar()
 
 }
 
-export function Create_X_Axis_Bar()
+export function Create_X_Axis_Bar(): JSX.Element
 {
   
   let X_Axis_Generator = Generate_X_Axis_Bar();
@@ -25,7 +25,7 @@ export function Create_X_Axis_Bar()
   let Rendered_X_Axis = 
   X_Axis_Generator
   .domain()
-  .map(X_Tick_Value => 
+  .map((X_Tick_Value: string): JSX.Element  => 
   {
 
     let Half_of_the_Width_of_the_Rectangle = (X_Axis_Generator.bandwidth() / 2)
