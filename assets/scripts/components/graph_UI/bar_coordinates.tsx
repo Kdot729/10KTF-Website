@@ -12,7 +12,7 @@ export function Create_Bar_Coordinates()
                         .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
     
     let X_Axis_Generator = Generate_X_Axis_Bar();
-    let [data] = useFetch_Data();
+    let [Bar_Data] = useFetch_Data();
     
     let Y_Axis_Generator = Generate_Y_Axis_Bar();
 
@@ -20,15 +20,15 @@ export function Create_Bar_Coordinates()
     //Important Confused  what the return type is. So, using
     let Stacked_Data = stack()
                         .keys(Color_Palette.domain())
-                        (data);
+                        (Bar_Data);
 
 
-    let Bar_Coordinates = Stacked_Data.map((data, Outer_Index: number) => 
+    let Bar_Coordinates = Stacked_Data.map((Row_of_Data, Outer_Index: number) => 
                             {
-                            // console.log(data, "1")
+                            // console.log(Row_of_Data, "1")
                             return (
-                                <g key={`group-${Outer_Index}`} fill={Color_Palette(data.key) as string}>
-                                    {data.map(
+                                <g key={`group-${Outer_Index}`} fill={Color_Palette(Row_of_Data.key) as string}>
+                                    {Row_of_Data.map(
                                         (d, Inner_Index: number) => 
                                         {
                                         console.log(d, "2")
