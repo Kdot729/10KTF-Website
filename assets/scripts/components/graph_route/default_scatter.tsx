@@ -1,5 +1,5 @@
-import { Create_Y_Axis } from "../graph_UI/axis/y_axis";
-import { Create_X_Axis } from "../graph_UI/axis/x_axis";
+import { Create_X_Axis } from "../graph_UI/axis/scatter/x_axis";
+import { Create_Y_Axis } from "../graph_UI/axis/scatter/y_axis"; 
 import { Create_Scatter_Coordinates } from "../graph_UI/scatter_coordinates";
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 

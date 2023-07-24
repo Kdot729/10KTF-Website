@@ -1,7 +1,6 @@
-import { Generate_X_Axis } from "./axis/x_axis";
-import { useParams } from "react-router-dom"
+import { Generate_X_Axis } from "./axis/scatter/x_axis";
+import { Generate_Y_Axis } from "./axis/scatter/y_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis } from "./axis/y_axis";
 import { Data_Format_of_Basic_Scatter } from "../../type_casting/interface";
 
 export function Create_Scatter_Coordinates()
