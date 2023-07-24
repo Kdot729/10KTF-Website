@@ -22,12 +22,12 @@ export function SVG_Component(): JSX.Element
             <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
               {/* <Create_Background_for_Graph /> */}
               <g className={"transforming-container"} style={Transforming_and_Translating_for_Group_Element}>
-                <Create_Titles_for_Graph />
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
                     <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
-                    {/* <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> */}
+                    <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/>
                     <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/>
+
                   </Routes> 
               </g>
             </svg>         

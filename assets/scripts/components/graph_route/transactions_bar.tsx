@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom"
+import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 
 export function Transactions_Bar_Component(props: any) 
 {
-  let {} = useParams()
-  return (<></>)
+
+  return (<><Create_Titles_for_Graph /></>)
 
 }

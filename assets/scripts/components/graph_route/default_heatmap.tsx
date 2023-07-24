@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom"
+import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 
 export function Default_Heatmap_Component(props: any) 
 {
-  let { NFT } = useParams()
-  return (<></>)
+
+  return (<><Create_Titles_for_Graph /></>)
 
 }
