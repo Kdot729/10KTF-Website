@@ -85,7 +85,10 @@ export function Create_X_Axis_Bar()
   .map(X_Tick_Value => 
   {
 
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value) + (X_Axis_Generator.bandwidth() / 2)}, 0)`;
+    let Half_of_the_Width_of_the_Rectangle = (X_Axis_Generator.bandwidth() / 2)
+    let Center_the_Tick_in_the_Middle_of_the_Rectangle = X_Axis_Generator(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle
+    
+    let Transforming_and_Translating = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
     
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
