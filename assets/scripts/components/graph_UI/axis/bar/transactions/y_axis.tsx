@@ -4,7 +4,7 @@ import { useFetch_Upper_Bound } from "../../../../data/custom_hooks/custom_hook"
 export function Generate_Y_Axis_Bar()
 {
 
-    let [max] = useFetch_Upper_Bound("Total Month Sum");
+    let [max] = useFetch_Upper_Bound("Total Transactions");
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
             .range([innerHeight - 95, 0])

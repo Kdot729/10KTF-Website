@@ -9,7 +9,7 @@ export function Transactions_Bar_Component()
             <Create_Titles_for_Graph />
             <Create_X_Axis_Bar />
             <Create_Y_Axis_Bar />
-            <Create_Bar_Coordinates />
+            {/* <Create_Bar_Coordinates /> */}
           </>)
 
 }
