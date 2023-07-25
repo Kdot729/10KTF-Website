@@ -1,8 +1,15 @@
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
-
-export function Transactions_Bar_Component(props: any) 
+import { Create_X_Axis_Bar } from "../graph_UI/axis/bar/x_axis";
+import { Create_Y_Axis_Bar } from "../graph_UI/axis/bar/y_axis";
+import { Create_Bar_Coordinates } from "../graph_UI/bar_coordinates";
+export function Transactions_Bar_Component() 
 {
 
-  return (<><Create_Titles_for_Graph /></>)
+  return (<>
+            <Create_Titles_for_Graph />
+            <Create_X_Axis_Bar />
+            <Create_Y_Axis_Bar />
+            <Create_Bar_Coordinates />
+          </>)
 
 }
