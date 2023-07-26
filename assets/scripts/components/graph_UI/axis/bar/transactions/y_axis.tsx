@@ -23,7 +23,7 @@ export function Create_Y_Axis_Bar()
         .ticks()
         .map(Y_Tick_Value => 
         {
-            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value)})`
+            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 15})`
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
             return (
