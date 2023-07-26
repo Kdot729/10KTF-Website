@@ -24,7 +24,7 @@ export function Create_Y_Axis_Bar()
         .map(Y_Tick_Value => 
         {
             //Note Whatever number `translate(${X_Axis_Generator(X_Tick_Value)}, -15)` you're substracting for "y" plug into the y of "Transforming_and_Translating"
-            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 15})`;
+            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 35})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
