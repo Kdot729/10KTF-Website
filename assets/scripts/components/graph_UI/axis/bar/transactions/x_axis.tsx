@@ -29,7 +29,8 @@ export function Create_X_Axis_Bar(): JSX.Element
   {
 
 
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
+    //Note Whatever number `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 15})` you're substracting for "y" plug into the y of "Transforming_and_Translating"
+    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, -15)`;
     
     console.log(X_Axis_Generator(X_Tick_Value))
 
