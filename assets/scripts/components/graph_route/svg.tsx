@@ -13,7 +13,7 @@ export function SVG_Component(): JSX.Element
 
   let Left_Position_for_SVG = Position_SVG_to_the_Left();
   let Width_of_SVG = innerWidth - Left_Position_for_SVG;
-  let Translating_SVG = `translate(${Left_Position_for_SVG} 0)`
+  let Translating_SVG = `translate(${Left_Position_for_SVG}, 0)`
 
   let Transforming_and_Translating_for_Group_Element = { transform: `translate(${50}px, ${50}px)` }
 

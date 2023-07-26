@@ -25,20 +25,21 @@ export function Create_X_Axis_Bar(): JSX.Element
   let Rendered_X_Axis = 
   X_Axis_Generator
   .domain()
-  .map((X_Tick_Value: string): JSX.Element  => 
+  .map((X_Tick_Value: string, index: number): JSX.Element  => 
   {
 
 
     //Note Whatever number `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 15})` you're substracting for "y" plug into the y of "Transforming_and_Translating"
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, -35)`;
     
-    console.log(X_Axis_Generator(X_Tick_Value))
 
     let Rotating_X_Tick_Values = `translate(0, ${Height_of_Grid_Line}) rotate(-90)`
-    let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
+
 
     let Shorten_Address = X_Tick_Value.substring(0, 5);
 
+    let Key_Attribute_of_X_Tick = `${Shorten_Address}-x-tick-${index}`;
+    
     let Placeholder = <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                         <line y1={ Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
                         <text fontWeight={"bold"} dy="5px" style={{ textAnchor: 'end' }} transform={Rotating_X_Tick_Values} >{ Shorten_Address }</text>
