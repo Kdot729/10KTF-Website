@@ -34,13 +34,13 @@ export function Create_X_Axis_Bar(): JSX.Element
     let Transforming_and_Translating = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
     
     console.log(Center_the_Tick_in_the_Middle_of_the_Rectangle)
-    let Testing = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Height_of_Grid_Line}) rotate(-90)`
+    let Rotating_X_Tick_Values = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Height_of_Grid_Line}) rotate(-90)`
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
               <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-              <text style={{ textAnchor: 'middle' }} transform={Testing} >{ X_Tick_Value.substring(0, 5) }</text>
+              <text style={{ textAnchor: 'middle' }} transform={Rotating_X_Tick_Values} >{ X_Tick_Value.substring(0, 5) }</text>
             </g>
             );
   })
