@@ -21,7 +21,7 @@ export function Create_X_Axis_Bar(): JSX.Element
 
   let Height_of_Grid_Line = innerHeight - 85;
 
-  let counter = "0x2c1";
+  let counter = "0x8b6";
   let Rendered_X_Axis = 
   X_Axis_Generator
   .domain()
