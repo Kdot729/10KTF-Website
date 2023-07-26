@@ -32,7 +32,7 @@ export function Create_X_Axis_Bar(): JSX.Element
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     
     console.log(X_Axis_Generator(X_Tick_Value))
-    
+
     let Rotating_X_Tick_Values = `translate(0, ${Height_of_Grid_Line}) rotate(-90)`
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
@@ -40,7 +40,7 @@ export function Create_X_Axis_Bar(): JSX.Element
 
     let Placeholder = <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                         <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                        <text style={{ textAnchor: 'middle' }} transform={Rotating_X_Tick_Values} >{ Shorten_Address } /</text>
+                        <text fontWeight={"bold"} style={{ textAnchor: 'middle' }} transform={Rotating_X_Tick_Values} >{ Shorten_Address }</text>
                       </g>
     
     return (<>
