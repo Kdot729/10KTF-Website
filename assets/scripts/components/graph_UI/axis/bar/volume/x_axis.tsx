@@ -1,6 +1,6 @@
 import { scaleBand, ScaleBand } from "d3";
-import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
-import { Determine_Width_Accounting_for_Sidebar } from "../helper";
+import { useFetch_Array_of_Values } from "../../../../data/custom_hooks/custom_hook";
+import { Determine_Width_Accounting_for_Sidebar } from "../../helper";
 
 export function Generate_X_Axis_Bar(): ScaleBand<string>
 {

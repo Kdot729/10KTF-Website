@@ -1,6 +1,6 @@
-import { Generate_X_Axis_Bar } from "./axis/bar/x_axis";
+import { Generate_X_Axis_Bar } from "./axis/bar/volume/x_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis_Bar } from "./axis/bar/y_axis";
+import { Generate_Y_Axis_Bar } from "./axis/bar/volume/y_axis";
 import { scaleOrdinal, stack } from "d3";
 import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
 
