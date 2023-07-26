@@ -11,7 +11,7 @@ export function Generate_X_Axis_Bar(): ScaleBand<string>
   return scaleBand()
           .domain(Array_of_Values)
           .range([0, Upper_Bound_of_Range])
-          .padding(0.05);
+          .padding(0.1);
 
 }
 
@@ -33,12 +33,14 @@ export function Create_X_Axis_Bar(): JSX.Element
 
     let Transforming_and_Translating = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
     
+    console.log(Center_the_Tick_in_the_Middle_of_the_Rectangle)
+    let Testing = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Height_of_Grid_Line}) rotate(-90)`
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
               <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-              <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Height_of_Grid_Line } >{ X_Tick_Value }</text>
+              <text style={{ textAnchor: 'middle' }} transform={Testing} >{ X_Tick_Value.substring(0, 5) }</text>
             </g>
             );
   })
