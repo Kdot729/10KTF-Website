@@ -14,7 +14,7 @@ export function Generate_X_Axis_Bar(): ScaleBand<string>
 
 }
 
-export function Create_X_Axis_Bar(): JSX.Element
+export function Create_X_Axis_Transactions_Bar(): JSX.Element
 {
   
   let X_Axis_Generator = Generate_X_Axis_Bar();
@@ -39,7 +39,7 @@ export function Create_X_Axis_Bar(): JSX.Element
     let Shorten_Address = X_Tick_Value.substring(0, 5);
 
     let Key_Attribute_of_X_Tick = `${Shorten_Address}-x-tick-${index}`;
-    
+
     let Placeholder = <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                         <line y1={ Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
                         <text fontWeight={"bold"} dy="5px" style={{ textAnchor: 'end' }} transform={Rotating_X_Tick_Values} >{ Shorten_Address }</text>
