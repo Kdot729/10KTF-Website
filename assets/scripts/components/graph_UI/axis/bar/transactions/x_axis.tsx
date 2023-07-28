@@ -30,7 +30,7 @@ export function Create_X_Axis_Transactions_Bar(): JSX.Element
 
 
     //Note Whatever number `translate(0,${Y_Axis_Generator(Y_Tick_Value) - 5})` you're substracting for "y" plug into the y of "Transforming_and_Translating"
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, -5)`;
+    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, -35)`;
     
 
     let Rotating_X_Tick_Values = `translate(0, ${Height_of_Grid_Line}) rotate(-90)`
