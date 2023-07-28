@@ -1,6 +1,27 @@
+import { useParams } from "react-router-dom"
+
 export function Y_Title(): JSX.Element
 {
 
+    let { Type, NFT } = useParams();
+    let Y_Title;
+
+    switch (Type)
+    {
+        case "basic":
+        case "volume":
+            Y_Title = "ETH"
+            break;
+        case "transactions":
+            Y_Title = "Amount of Transactions"
+            break;
+        case "heatmap":
+            Y_Title = ""
+            break;
+        default:
+            Y_Title = ""
+            break;
+    }
 
     //Note It "translate", first. Then, "rotate" 
     let Translate_and_Rotate_Y_Axis_Title = `translate(${-(50 / 2)},${innerHeight /2}) rotate(-90)`
@@ -8,6 +29,6 @@ export function Y_Title(): JSX.Element
 
 
     return(
-            <text className={"y-axis-title"} transform={Translate_and_Rotate_Y_Axis_Title}>ETH</text>
+            <text className={"y-axis-title"} transform={Translate_and_Rotate_Y_Axis_Title}>{ Y_Title }</text>
     )
 }
