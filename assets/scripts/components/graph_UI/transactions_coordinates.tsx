@@ -1,8 +1,7 @@
-import { Generate_X_Axis_Bar } from "./axis/bar/volume/x_axis";
+import { Generate_X_Axis_Bar } from "./axis/bar/transactions/x_axis";
+import { Generate_Y_Axis_Bar } from "./axis/bar/transactions/y_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis_Bar } from "./axis/bar/volume/y_axis";
 import { scaleOrdinal, stack } from "d3";
-import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
 
 export function Create_Bar_Coordinates()
 {
@@ -32,7 +31,7 @@ export function Create_Bar_Coordinates()
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
                                         // console.log(Inner_Row_of_Data, "2")
-                                        let X_Tick_Values = (Inner_Row_of_Data.data["Month Year"]).toString();
+                                        let X_Tick_Values = (Inner_Row_of_Data.data["Address"]).toString();
 
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
