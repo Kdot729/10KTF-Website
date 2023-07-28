@@ -35,8 +35,7 @@ export function Create_Y_Axis_Bar()
                     </g>
                     )  
         })
-
-    let Testing = `translate(0,${innerHeight})`;
+        
     return(
             <g className="y-tick-container">
             { Rendered_Y_Axis }
