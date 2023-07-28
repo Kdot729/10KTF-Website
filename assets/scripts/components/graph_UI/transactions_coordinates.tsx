@@ -41,7 +41,7 @@ export function Create_Bar_Coordinates()
                                             <rect
                                             key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(X_Tick_Values)}
-                                            y={Ending_Y_Coordinate}
+                                            y={Ending_Y_Coordinate - 5}
                                             width={X_Axis_Generator.bandwidth()}
                                             height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
                                             />
