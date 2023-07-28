@@ -1,0 +1,62 @@
+import { Generate_X_Axis_Bar } from "./axis/bar/volume/x_axis";
+import { useFetch_Data } from "../data/custom_hooks/custom_hook";
+import { Generate_Y_Axis_Bar } from "./axis/bar/volume/y_axis";
+import { scaleOrdinal, stack } from "d3";
+import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
+
+export function Create_Bar_Coordinates()
+{
+
+    let Color_Palette = scaleOrdinal()
+                .domain(["Sold", "Bought"])
+                .range(["#F33434","#16F480"]);
+    
+    let X_Axis_Generator = Generate_X_Axis_Bar();
+    let [Bar_Data] = useFetch_Data();
+    
+    let Y_Axis_Generator = Generate_Y_Axis_Bar();
+
+    //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
+    //Important Confused  what the return type is. So, using
+    let Stacked_Data = stack()
+                        .keys(Color_Palette.domain())
+                        (Bar_Data);
+
+
+    let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data, Outer_Index: number) => 
+                            {
+                            // console.log(Outer_Row_of_Data, "1")
+                            return (
+                                <g key={`group-${Outer_Index}`} fill={Color_Palette(Outer_Row_of_Data.key) as string}>
+                                    {Outer_Row_of_Data.map(
+                                        (Inner_Row_of_Data, Inner_Index: number) => 
+                                        {
+                                        // console.log(Inner_Row_of_Data, "2")
+                                        let X_Tick_Values = (Inner_Row_of_Data.data["Month Year"]).toString();
+
+                                        //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
+                                        let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
+                                        let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
+
+                                        return (
+                                            <rect
+                                            key={`rect-${Inner_Index}`}
+                                            x={X_Axis_Generator(X_Tick_Values)}
+                                            y={Ending_Y_Coordinate}
+                                            width={X_Axis_Generator.bandwidth()}
+                                            height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
+                                            />
+                                            );
+                                        }
+                                    )}
+                                </g>
+                                );
+                            })
+        
+    
+    return(
+        <g className="coordinates">
+            { Bar_Coordinates }
+        </g>
+    )
+}
