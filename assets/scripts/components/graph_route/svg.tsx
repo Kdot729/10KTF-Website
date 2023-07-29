@@ -24,6 +24,7 @@ export function SVG_Component(): JSX.Element
               <g className={"transforming-container"} style={Transforming_and_Translating_for_Group_Element}>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
+                    {/* <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> */}
                     {/* <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/> */}
                     <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/>
                     <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/>
