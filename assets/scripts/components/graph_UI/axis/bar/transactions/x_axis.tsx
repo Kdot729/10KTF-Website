@@ -1,8 +1,4 @@
-import { scaleBand, ScaleBand } from "d3";
-import { useFetch_Array_of_Values } from "../../../../data/custom_hooks/custom_hook";
-import { Determine_Width_Accounting_for_Sidebar } from "../../helper";
 import { Generate_X_Axis_for_Bar } from "../generic_bar_x_axis";
-
 
 export function Create_X_Axis_Transactions_Bar(): JSX.Element
 {
