@@ -15,7 +15,8 @@ export function Generate_X_Axis_for_Transactions(): ScaleBand<string>
   return scaleBand()
           .domain(Array_of_Values)
           .range([0, Upper_Bound_of_Range + Extend_The_Graph])
-          .padding(0.4);
+          .paddingInner(0.03)
+          .align(0.5);
 
 }
 
