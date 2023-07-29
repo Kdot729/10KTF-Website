@@ -1,4 +1,5 @@
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector";
+import { useParams } from "react-router-dom"
 
 export function Determine_Width_Accounting_for_Sidebar(): number
 {
@@ -13,4 +14,16 @@ export function Determine_Width_Accounting_for_Sidebar(): number
   {
     return innerWidth - 150;
   }
+}
+
+export function Returning_NFT_from_useParams()
+{
+  let { Type, NFT } = useParams();
+  return NFT;
+}
+
+export function Returning_Type_from_useParams()
+{
+  let { Type, NFT } = useParams();
+  return Type;
 }
