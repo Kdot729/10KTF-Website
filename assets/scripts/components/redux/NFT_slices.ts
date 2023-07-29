@@ -2,21 +2,21 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 let initialState = {
                     //Note Initial value is collapsed because all classes are "collapsed" at the start
-                    item: "thimble"
+                    NFT: "thimble"
                     };
 
-export let Item_Slice = createSlice({
-        name: "Active_Item",
+export let NFT_Slice = createSlice({
+        name: "Active_NFT",
         initialState,
         reducers:
         {
             Change_Links: (state, action: PayloadAction<string>) => 
             {
-                state.item = action.payload
+                state.NFT = action.payload
             }
             
         }
 });
 
-export let {Change_Links} = Item_Slice.actions;
-export let Item_Reducer = Item_Slice.reducer;
+export let {Change_Links} = NFT_Slice.actions;
+export let NFT_Reducer = NFT_Slice.reducer;

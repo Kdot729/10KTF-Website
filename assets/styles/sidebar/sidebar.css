@@ -33,7 +33,7 @@
 {
   display: grid;
   /*Note First columns will be 50px because its for the image. Rest are 150px for the text */
-  /*Note 8 columns because "Collection 3" has 7 items so need to add 7 columns because that's the upper limit */
+  /*Note 8 columns because "Collection 3" has 7 NFTs so need to add 7 columns because that's the upper limit */
   grid-template-columns: 50px repeat(7, 150px);
 
   /*Note Height is around 800px when subtracting the taskbar and the tabs so you can fit around 15 rows  */

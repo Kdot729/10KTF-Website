@@ -11,11 +11,11 @@ export default function Category_Container(properties: any): JSX.Element
     let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
     let ClassName_of_Grid = `${Width_of_Grid}-${properties.category_of_grid}-grid`;
 
-    let Image_for_Vertical_Sidebar = Get_Item_to_Be_Used_In_Vertical_Sidebar(properties.items_in_category);
+    let Image_for_Vertical_Sidebar = Get_NFT_to_Be_Used_In_Vertical_Sidebar(properties.NFTs_in_category);
 
     let Stockroom_Section = <>
                                 <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} />
-                                <Stockroom_Header items_in_category={properties.items_in_category} />
+                                <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />
                             </>;
    
 
@@ -50,14 +50,14 @@ function Modify_Word_for_Span_Element(word: string): string
     }
 }
 
-function Get_Item_to_Be_Used_In_Vertical_Sidebar(items_in_category: string[] | string): string
+function Get_NFT_to_Be_Used_In_Vertical_Sidebar(NFTs_in_category: string[] | string): string
 {
-    if (Array.isArray(items_in_category))
+    if (Array.isArray(NFTs_in_category))
         {
-            return items_in_category.slice(-1)[0];
+            return NFTs_in_category.slice(-1)[0];
         }
-    else if (!Array.isArray(items_in_category))
+    else if (!Array.isArray(NFTs_in_category))
         {
-            return items_in_category;
+            return NFTs_in_category;
         }
 }

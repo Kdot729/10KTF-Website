@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
+export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
@@ -26,7 +26,7 @@ export function Create_Hover_Elements(Current_Hovered_Item: string): JSX.Element
                                             (Graph_Specificity: string) =>
                                             {
                                                 let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
-                                                let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_Item}`;
+                                                let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
                                                 return(
                                                         <Link key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity}</Link>

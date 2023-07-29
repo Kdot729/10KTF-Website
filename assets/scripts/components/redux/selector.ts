@@ -12,13 +12,13 @@ export function Selector_for_ClassName_for_Width_of_Sidebar(): string
     return Width_Class_Name
 }
 
-export function Selector_for_Current_Hovered_Item(): string
+export function Selector_for_Current_Hovered_NFT(): string
 {
-    let Hovered_Item = useSelector(
+    let Hovered_NFT = useSelector(
                                     (state: Redux_State): string => 
                                     {
-                                        return state.Active_Item.item
+                                        return state.Active_NFT.NFT
                                     });
 
-    return Hovered_Item
+    return Hovered_NFT
 }

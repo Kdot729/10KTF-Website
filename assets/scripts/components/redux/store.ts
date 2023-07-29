@@ -1,14 +1,14 @@
 import {configureStore} from "@reduxjs/toolkit"
 //Note Import the "default" from "./sidebar_slices"
 import {Width_Class_Name_Reducer} from "./sidebar_slices"
-import { Item_Reducer } from "./NFT_slices"
+import { NFT_Reducer } from "./NFT_slices"
 
 export let store = configureStore(
                     {
                         reducer: 
                         {
                             Change_Width_of_Sidebar: Width_Class_Name_Reducer,
-                            Active_Item: Item_Reducer,
+                            Active_NFT: NFT_Reducer,
 
                         }
                     });

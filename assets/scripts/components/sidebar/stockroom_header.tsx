@@ -2,7 +2,7 @@ import Images_Generator from "./images_generator"
 import { useRef } from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/NFT_slices";
-import { Selector_for_Current_Hovered_Item } from "../redux/selector";
+import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
 export default function Stockroom_Header(properties: any): JSX.Element
@@ -11,52 +11,52 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let dispatch = useDispatch();
 
     let Images_URL = Images_Generator();
-    let Image_and_Text_for_Item_Reference = useRef({}) as any
+    let Image_and_Text_for_NFT_Reference = useRef({}) as any
 
-    //Note So far there's only 7 prefix because 1 collection has 7 items
+    //Note So far there's only 7 prefix because 1 collection has 7 NFTs
     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
 
-    let Hovering_Over_Item = properties.items_in_category.map(
-                                        (item: string, index: number) =>
+    let Hovering_Over_NFT = properties.NFTs_in_category.map(
+                                        (NFT: string, index: number) =>
                                         {
                                             //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
                                             //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
-                                            let Value_of_Alternate_Text = item.replaceAll('_', '-');
+                                            let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
                                             
                                             let Value_of_ID = `${Value_of_Alternate_Text}-text`;
 
-                                            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(item);
+                                            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-                                            let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-item`;
+                                            let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-NFT`;
 
                                             
-                                            //Note If "Image_and_Text_for_Item_Reference.current[item]" is null then assign "current" as null
-                                            //Note "{Image_and_Text_for_Item_Reference.current[item] ??= { current: null }}" can also be written as "Image_and_Text_for_Item_Reference.current[item] ?? (Image_and_Text_for_Item_Reference.current[item] = { current: null })"
-                                            let Reference_of_Div = Image_and_Text_for_Item_Reference.current[item] ??= { current: null }
+                                            //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
+                                            //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
+                                            let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
 
 
                                             let Modiyf_Hrefs = () => {
 
-                                                                    dispatch(Change_Links(item)); 
+                                                                    dispatch(Change_Links(NFT)); 
                                                                 }
 
                                             return (
-                                                    <div ref={Reference_of_Div} key={item} className={ClassName_of_Div} onMouseEnter={Modiyf_Hrefs}>
-                                                        <img src={Images_URL[item]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
+                                                    <div ref={Reference_of_Div} key={NFT} className={ClassName_of_Div} onMouseEnter={Modiyf_Hrefs}>
+                                                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
                                             );
                                         });
 
-    let Hovered_Item = Selector_for_Current_Hovered_Item();
-    let Current_Hovered_Item = Change_Item_for_Href(Hovered_Item);
-    let Hover_Elements = Create_Hover_Elements(Current_Hovered_Item);
+    let Hovered_NFT = Selector_for_Current_Hovered_NFT();
+    let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
+    let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
 
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
-                    {Hovering_Over_Item}
+                    {Hovering_Over_NFT}
                 </div>
                 {Hover_Elements}
             </div>
@@ -78,17 +78,17 @@ function Capitalize_First_Letter_and_Space_Word(word: string): string
 
 }
 
-function Change_Item_for_Href(Hovered_Item: any): string
+function Change_NFT_for_Href(Hovered_NFT: any): string
 {
-    if (typeof Hovered_Item !== "string")
+    if (typeof Hovered_NFT !== "string")
     {    
-        let Stringify_Redux_State = JSON.stringify(Hovered_Item)
+        let Stringify_Redux_State = JSON.stringify(Hovered_NFT)
         let JSONify_Redux_State = JSON.parse(Stringify_Redux_State)
 
         return JSONify_Redux_State["payload"]
     }
     else
     {
-        return Hovered_Item
+        return Hovered_NFT
     }
 }
