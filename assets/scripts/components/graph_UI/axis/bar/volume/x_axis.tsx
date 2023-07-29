@@ -6,12 +6,12 @@ export function Generate_X_Axis_Bar(): ScaleBand<string>
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85;
 
-  let Extend_The_Graph = innerWidth - Upper_Bound_of_Range
+  let Extend_Range = innerWidth - Upper_Bound_of_Range
   let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
 
   return scaleBand()
           .domain(Array_of_Values)
-          .range([0, Upper_Bound_of_Range + Extend_The_Graph])
+          .range([0, Upper_Bound_of_Range + Extend_Range])
           .paddingInner(0.03)
           .align(0.5);
 

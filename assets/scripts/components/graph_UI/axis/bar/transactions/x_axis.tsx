@@ -8,13 +8,13 @@ export function Generate_X_Axis_for_Transactions(): ScaleBand<string>
 
   let [Array_of_Values] = useFetch_Array_of_Values("Address");
 
-  let Extend_The_Graph = innerWidth - Upper_Bound_of_Range
-  console.log(Extend_The_Graph)
+  let Extend_Range = innerWidth - Upper_Bound_of_Range
+  console.log(Extend_Range)
   console.log("Upper bound",Upper_Bound_of_Range)
   console.log("Inner width",innerWidth)
   return scaleBand()
           .domain(Array_of_Values)
-          .range([0, Upper_Bound_of_Range + Extend_The_Graph])
+          .range([0, Upper_Bound_of_Range + Extend_Range])
           .paddingInner(0.03)
           .align(0.5);
 
