@@ -2,14 +2,14 @@ import { scaleBand, ScaleBand } from "d3";
 import { useFetch_Array_of_Values } from "../../../../data/custom_hooks/custom_hook";
 import { Determine_Width_Accounting_for_Sidebar } from "../../helper";
 
-export function Generate_X_Axis_Bar(): ScaleBand<string>
+export function Generate_X_Axis_for_Transactions(): ScaleBand<string>
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85;
 
   let [Array_of_Values] = useFetch_Array_of_Values("Address");
 
-  console.log(Upper_Bound_of_Range)
-  console.log(innerWidth)
+  console.log("Upper bound",Upper_Bound_of_Range)
+  console.log("Inner width",innerWidth)
   return scaleBand()
           .domain(Array_of_Values)
           .range([0, Upper_Bound_of_Range + 100])
@@ -20,7 +20,7 @@ export function Generate_X_Axis_Bar(): ScaleBand<string>
 export function Create_X_Axis_Transactions_Bar(): JSX.Element
 {
   
-  let X_Axis_Generator = Generate_X_Axis_Bar();
+  let X_Axis_Generator = Generate_X_Axis_for_Transactions();
 
   let Height_of_Grid_Line = innerHeight - 85;
 
