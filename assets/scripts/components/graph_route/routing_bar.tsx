@@ -3,7 +3,7 @@ import { Transactions_Bar_Component } from "./transactions_bar"
 import {  Route } from "react-router-dom"
 import { useParams } from "react-router-dom"
 
-export function Routing_Bar() 
+export function Routing_Bar()
 {
 
     let { Type, NFT } = useParams();
@@ -11,10 +11,10 @@ export function Routing_Bar()
     switch (Type)
     {
         case "volume":
-            <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+            return <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
             break;
         case "transactions":
-            <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> 
+            return <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> 
         default:
             break;
     }
