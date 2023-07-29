@@ -1,4 +1,4 @@
-import { Generate_X_Axis_for_Transactions } from "./axis/bar/transactions/x_axis";
+import { Generate_X_Axis_for_Bar } from "./axis/bar/generic_bar_x_axis";
 import { Generate_Y_Axis_Bar } from "./axis/bar/transactions/y_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
 import { scaleOrdinal, stack } from "d3";
@@ -10,7 +10,7 @@ export function Create_Bar_Coordinates()
                 .domain(["Sold", "Bought"])
                 .range(["#F33434","#16F480"]);
     
-    let X_Axis_Generator = Generate_X_Axis_for_Transactions();
+    let X_Axis_Generator = Generate_X_Axis_for_Bar("Address");
     let [Bar_Data] = useFetch_Data();
     
     let Y_Axis_Generator = Generate_Y_Axis_Bar();
