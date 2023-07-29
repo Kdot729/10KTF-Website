@@ -11,9 +11,9 @@ export function Routing_Bar()
     switch (Type)
     {
         case "volume":
-            return <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
+            return <Monthly_Volume_Bar_Component />
         case "transactions":
-            return <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> 
+            return <Transactions_Bar_Component />
         default:
             return <></>
     }

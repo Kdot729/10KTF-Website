@@ -4,6 +4,7 @@ import { Create_Y_Axis_Bar } from "../graph_UI/axis/bar/transactions/y_axis";
 import { Create_Bar_Coordinates } from "../graph_UI/transactions_coordinates";
 export function Transactions_Bar_Component() 
 {
+  console.log("In Transactions_Bar_Component")
 
   return (<>
             <Create_Titles_for_Graph />
