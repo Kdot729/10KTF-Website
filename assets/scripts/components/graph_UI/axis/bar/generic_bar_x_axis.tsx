@@ -6,6 +6,10 @@ export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<str
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85;
   let [Array_of_Values] = useFetch_Array_of_Values(Index_Dictionary);
+
+  //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
+  Array_of_Values = Array_of_Values.slice(0, 4);
+
   let Extend_Range = innerWidth - Upper_Bound_of_Range;
 
   return scaleBand()
