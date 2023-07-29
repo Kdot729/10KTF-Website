@@ -13,7 +13,7 @@ export function Create_Bar_Coordinates()
     
     let X_Axis_Generator = Generate_X_Axis_for_Bar("Month Year");
     let [Bar_Data] = useFetch_Data();
-    console.table(Bar_Data)
+    // console.table(Bar_Data)
     Bar_Data = Bar_Data.slice(0, 4);
     let Y_Axis_Generator = Generate_Y_Axis_Bar();
 
@@ -38,7 +38,8 @@ export function Create_Bar_Coordinates()
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
-
+                                        
+                                        console.log("bar width", X_Axis_Generator.bandwidth())
                                         return (
                                             <rect
                                             key={`rect-${Inner_Index}`}

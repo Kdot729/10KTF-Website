@@ -3,7 +3,7 @@ import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 
 export function Generate_X_Axis(): ScaleTime<number, number, never>
 {
-  let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar() * 0.85
+  let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
 
   return scaleTime()          
           .domain([new Date("2021-10-08T00:00"), new Date()])          
