@@ -12,11 +12,10 @@ export function Routing_Bar()
     {
         case "volume":
             return <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
-            break;
         case "transactions":
             return <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> 
         default:
-            break;
+            return <></>
     }
 
 //   return (<>

@@ -7,7 +7,7 @@ import { Transactions_Bar_Component } from "./transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
-
+import { Routing_Bar } from "./routing_bar";
 export function SVG_Component(): JSX.Element
 {
 
@@ -24,7 +24,7 @@ export function SVG_Component(): JSX.Element
               <g className={"transforming-container"} style={Transforming_and_Translating_for_Group_Element}>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
-                    <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/>
+                    <Route path="bar/:Type/:NFT" element={ <Routing_Bar /> }/>
                     {/* <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> */}
                     {/* <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/> */}
                     <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/>
