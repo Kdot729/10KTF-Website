@@ -1,12 +1,12 @@
 import { Monthly_Volume_Bar_Component } from "./monthly_volume_bar"
 import { Transactions_Bar_Component } from "./transactions_bar"
-import {  Route } from "react-router-dom"
-import { useParams } from "react-router-dom"
+import { Returning_Graph_Type_From_useParams } from "../graph_UI/axis/helper"
 
 export function Routing_Bar()
 {
 
-    let { Type, NFT } = useParams();
+
+    let Type = Returning_Graph_Type_From_useParams();
 
     switch (Type)
     {
@@ -18,9 +18,5 @@ export function Routing_Bar()
             return <></>
     }
 
-//   return (<>
-//             <Route path="bar/:Type/:NFT" element={ <Transactions_Bar_Component /> }/> 
-//             <Route path="bar/:Type/:NFT" element={ <Monthly_Volume_Bar_Component /> }/>
-//           </>)
 
 }
