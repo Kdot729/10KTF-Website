@@ -4,7 +4,7 @@ import { scaleBand, ScaleBand } from "d3";
 
 export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<string>
 {
-  let Upper_Bound_of_Range_from_Sidebar = Determine_Width_Accounting_for_Sidebar();
+  let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
   let [Array_of_Values] = useFetch_Array_of_Values(Index_Dictionary);
 
   //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
@@ -13,7 +13,7 @@ export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<str
 
   return scaleBand()
           .domain(Array_of_Values)
-          .range([0, Upper_Bound_of_Range_from_Sidebar])
+          .range([0, Upper_Bound_Accounting_for_Sidebar_Width])
           .paddingInner(0.03)
           .align(0.5);
 
