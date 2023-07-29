@@ -1,8 +1,8 @@
-import { useParams } from "react-router-dom"
+import { Returning_NFT_From_useParams } from "../axis/helper";
 
 export function Graph_Title(): JSX.Element
 {
-    let { Type, NFT } = useParams();
+    let NFT = Returning_NFT_From_useParams();
 
     let Capitalized_First_Letter_of_NFT = NFT.charAt(0).toUpperCase() + NFT.slice(1);
 
