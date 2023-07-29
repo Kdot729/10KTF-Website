@@ -13,7 +13,8 @@ export function Create_Bar_Coordinates()
     
     let X_Axis_Generator = Generate_X_Axis_for_Bar("Month Year");
     let [Bar_Data] = useFetch_Data();
-    
+    console.table(Bar_Data)
+    Bar_Data = Bar_Data.slice(0, 4);
     let Y_Axis_Generator = Generate_Y_Axis_Bar();
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
