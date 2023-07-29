@@ -7,14 +7,16 @@ export function Determine_Width_Accounting_for_Sidebar(): number
 
   if (Current_Classname_of_Sidebar == "collapsed")
   {
-    console.log((innerWidth * 0.85))
-    return (innerWidth * 0.85);
+    let Testing = Math.floor(innerWidth * 0.85);
+    console.log("collapse", Testing)
+    return Testing;
 
   }
   else if (Current_Classname_of_Sidebar == "expanded")
   {
-    console.log((innerWidth - 150) * 0.932)
-    return (innerWidth - 150) * 0.932;
+    let Testing = Math.floor((innerWidth - 150) * 0.932);
+    console.log("expanded", Testing)
+    return Testing;
   }
 }
 
