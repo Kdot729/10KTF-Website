@@ -1,5 +1,5 @@
-import { Link, NavLink } from "react-router-dom";
-
+import { NavLink } from "react-router-dom";
+import { Hex_Color } from "../../type_casting/type";
 export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
@@ -19,14 +19,14 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
         let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
 
-        let Change_Background_Color = ({isActive}: any): Record<string, string> =>
+        let Change_Background_Color = ({isActive}: any): Record<string, Hex_Color> =>
                                 {
-                                    
                                     return {
                                                 backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
                                                 color: isActive ? "#000000 " : "#068A86"
                                             }
                                 }
+
         let Create_Anchor_Elements = (): JSX.Element =>
         {
                                                     
