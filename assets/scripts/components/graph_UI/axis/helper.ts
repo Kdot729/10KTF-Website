@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom"
 
 export function Determine_Width_Accounting_for_Sidebar(): number
 {
-  //TODO Change variable name in this function
   let Current_Classname_of_Sidebar = Selector_for_ClassName_for_Width_of_Sidebar();
   let Initial_Upper_Bound;
   let Graph_Needs_to_be_Shifted;

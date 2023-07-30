@@ -32,7 +32,6 @@ export default function Arrow_Grid(): JSX.Element
 
     };
 
-    //TODO NEed to remove the svg when clicked or everything will render over each other. Do this after rendering graph from the JSX. Might fix it because the page would reload everytime after a click
     return(
             <Category_Container category_of_grid="arrow">
                 <button id="arrow-button" className="button-style">
