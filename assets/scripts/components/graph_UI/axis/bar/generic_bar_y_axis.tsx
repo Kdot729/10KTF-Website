@@ -1,7 +1,7 @@
-import { scaleLinear } from "d3";
+import { scaleLinear, ScaleLinear } from "d3";
 import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 
-export function Generate_Y_Axis_Bar()
+export function Generate_Y_Axis_Bar(index_dictionary: string): ScaleLinear<number, number, never>
 {
 
     let [max] = useFetch_Upper_Bound("Total Transactions");
@@ -14,9 +14,9 @@ export function Generate_Y_Axis_Bar()
 
 }
 
-export function Create_Y_Axis_Bar()
+export function Create_Y_Axis_Bar(properties: any)
 {
-    let Y_Axis_Generator = Generate_Y_Axis_Bar();
+    let Y_Axis_Generator = Generate_Y_Axis_Bar(properties.index_dictionary);
 
     let Rendered_Y_Axis = 
         Y_Axis_Generator
