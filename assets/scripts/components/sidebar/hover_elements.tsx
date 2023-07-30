@@ -11,8 +11,8 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                         }
 
     let Container_for_Hover_Elements = Object.entries(Graphs_Type)
-    //Note [string, []] is a tuple. First index is a String. Second index is an array
-    .map((Graph_Type: [string, []]): JSX.Element => 
+    //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
+    .map((Graph_Type: [string, string[]]): JSX.Element => 
     {
 
         let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
