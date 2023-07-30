@@ -28,7 +28,6 @@ div[class$="layer"] > span
 /*Note Selects every "a tag" whose parent is a "div tag" with a class that has class "anchor-container" */
 div[class="anchor-container"] > a
 {
-  background-color: #c9c7c5;
 
   /*Note Align text in the center. Need all 3 statements underneath */
   align-items: center; 

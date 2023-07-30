@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
@@ -19,6 +19,10 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
         let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
 
+        let Change_Background = ({isActive}: any): any =>
+                                {
+                                    return {backgroundColor: isActive ? "pink" : "#c9c7c5"}
+                                }
         let Create_Anchor_Elements = (): JSX.Element =>
         {
                                                     
@@ -29,7 +33,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                                                 let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
                                                 return(
-                                                        <Link key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity}</Link>
+                                                        <NavLink style={Change_Background} key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity} </NavLink>
                                                         );
                                             }
                                             )
