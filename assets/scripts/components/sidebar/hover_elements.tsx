@@ -19,8 +19,9 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
         let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
 
-        let Change_Background = ({isActive}: any): any =>
+        let Change_Background_Color = ({isActive}: any): Record<string, string> =>
                                 {
+                                    
                                     return {backgroundColor: isActive ? "pink" : "#c9c7c5"}
                                 }
         let Create_Anchor_Elements = (): JSX.Element =>
@@ -33,7 +34,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                                                 let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
                                                 return(
-                                                        <NavLink style={Change_Background} key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity} </NavLink>
+                                                        <NavLink style={Change_Background_Color} key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity} </NavLink>
                                                         );
                                             }
                                             )
