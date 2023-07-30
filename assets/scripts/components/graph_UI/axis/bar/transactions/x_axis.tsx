@@ -27,7 +27,7 @@ export function Create_X_Axis_Transactions_Bar(): JSX.Element
 
     let X_Axis = <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_Group_Element }>
                         <line y1={ Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                        <text dx="2px "dy="15px" style={ { textAnchor: 'end' } } transform={ Translate_and_Rotate_X_Tick_Text } >{ Shorten_Address }</text>
+                        <text dx="2px "dy="15px" style={ { textAnchor: 'end' } } transform={ Translate_and_Rotate_X_Tick_Text } fontSize={ 20 }>{ Shorten_Address }</text>
                       </g>
     
     return (<>
