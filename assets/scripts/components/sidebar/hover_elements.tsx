@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { Hex_Color } from "../../type_casting/type";
+
 export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
@@ -8,7 +9,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                         "Bar": ["Volume", "Transactions"],
                         "Heatmap": ["Heatmap"]
 
-                        }
+                        };
 
     let Container_for_Hover_Elements = Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
@@ -26,14 +27,14 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                                     return {
                                                 backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
                                                 color: isActive ? "#000000 " : "#068A86"
-                                            }
-                                }
+                                            };
+                                };
 
         let Create_Anchor_Elements = (): JSX.Element =>
         {
                                                     
             let Anchor_Elements = Graph_Type[1].map(
-                                            (Graph_Specificity: string) =>
+                                            (Graph_Specificity: string): JSX.Element =>
                                             {
                                                 let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
                                                 let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
@@ -47,8 +48,8 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                     <>
                         {Anchor_Elements}
                     </>
-                )
-        }
+                );
+        };
 
         return(
             <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
@@ -57,7 +58,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                     {Create_Anchor_Elements()}
                 </div>
             </div>
-        )
+        );
 
     });
 
@@ -66,7 +67,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
             <div className="graph-url-container">
                 {Container_for_Hover_Elements}
             </div>
-        )
+        );
 
 }  
 
