@@ -19,7 +19,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
         let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
 
-        //Note Deconstruct "isActive". "isActive" will be a boolean
+        //Note Deconstruct "isActive". "isActive" will be a boolean. This is how you type cast a dictionary while also descontructing
         let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
                                 {
 
