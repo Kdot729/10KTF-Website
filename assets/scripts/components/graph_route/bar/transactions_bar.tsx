@@ -8,7 +8,7 @@ export function Transactions_Bar_Component()
   return (<>
             <Create_Titles_for_Graph />
             <Create_X_Axis_Transactions_Bar type="transactions" index_dictionary="Address"/>
-            <Create_Y_Axis_Bar index_dictionary="Total Transactions"/>
+            <Create_Y_Axis_Bar type="transactions" index_dictionary="Total Transactions"/>
             <Create_Bar_Coordinates />
           </>)
 
