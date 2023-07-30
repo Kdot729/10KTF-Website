@@ -1,10 +1,10 @@
 import { Generate_Bar_X_Axis } from "./axis/bar/generic_bar_x_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis_Bar } from "./axis/bar/volume/y_axis";
+import { Generate_Y_Axis_Bar } from "./axis/bar/generic_bar_y_axis";
 import { scaleOrdinal, stack } from "d3";
 import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
 
-export function Create_Bar_Coordinates()
+export function Create_Bar_Coordinates(properties: any)
 {
 
     let Color_Palette = scaleOrdinal()
@@ -15,7 +15,7 @@ export function Create_Bar_Coordinates()
     let [Bar_Data] = useFetch_Data();
     // console.table(Bar_Data)
     Bar_Data = Bar_Data.slice(0, 4);
-    let Y_Axis_Generator = Generate_Y_Axis_Bar();
+    let Y_Axis_Generator = Generate_Y_Axis_Bar(properties);
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
