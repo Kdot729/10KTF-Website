@@ -10,7 +10,6 @@ export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<str
   //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
   Array_of_Values = Array_of_Values.slice(0, 4);
 
-
   return scaleBand()
           .domain(Array_of_Values)
           .range([0, Upper_Bound_Accounting_for_Sidebar_Width])
