@@ -10,7 +10,7 @@ export function Create_X_Axis_Transactions_Bar(): JSX.Element
   let Rendered_X_Axis = 
   X_Axis_Generator
   .domain()
-  .map((X_Tick_Value: string, index: number): JSX.Element  => 
+  .map((X_Tick_Value: string): JSX.Element  => 
   {
 
     let Half_of_the_Width_of_the_Rectangle = (X_Axis_Generator.bandwidth() / 2);
@@ -23,7 +23,7 @@ export function Create_X_Axis_Transactions_Bar(): JSX.Element
 
     let Shorten_Address = X_Tick_Value.substring(0, 5);
 
-    let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick-${index}`;
+    let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     let X_Axis = <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_Group_Element }>
                         <line y1={ Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
