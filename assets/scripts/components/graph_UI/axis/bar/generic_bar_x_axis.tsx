@@ -2,7 +2,7 @@ import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
 import { scaleBand, ScaleBand } from "d3";
 
-export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<string>
+export function Generate_Bar_X_Axis(Index_Dictionary: string): ScaleBand<string>
 {
   let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
   let [Array_of_Values] = useFetch_Array_of_Values(Index_Dictionary);
@@ -21,7 +21,7 @@ export function Generate_X_Axis_for_Bar(Index_Dictionary: string): ScaleBand<str
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
   console.log(properties.index_dictionary)
-  let X_Axis_Generator = Generate_X_Axis_for_Bar(properties.index_dictionary);
+  let X_Axis_Generator = Generate_Bar_X_Axis(properties.index_dictionary);
 
   let Height_of_Grid_Line = innerHeight - 85;
 
