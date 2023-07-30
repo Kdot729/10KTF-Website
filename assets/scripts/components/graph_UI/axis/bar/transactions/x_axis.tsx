@@ -18,7 +18,7 @@ export function Create_X_Axis_Transactions_Bar(): JSX.Element
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, -35)`;
     
 
-    let Rotating_X_Tick_Values = `translate(0, ${Height_of_Grid_Line}) rotate(-90)`
+    let Rotating_X_Tick_Values = `translate(0, ${Height_of_Grid_Line}) rotate(-45)`
 
 
     let Shorten_Address = X_Tick_Value.substring(0, 5);
