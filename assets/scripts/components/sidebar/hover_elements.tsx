@@ -22,7 +22,10 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
         let Change_Background_Color = ({isActive}: any): Record<string, string> =>
                                 {
                                     
-                                    return {backgroundColor: isActive ? "#6C706E" : "#c9c7c5"}
+                                    return {
+                                                backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
+                                                color: isActive ? "#000000 " : "#068A86"
+                                            }
                                 }
         let Create_Anchor_Elements = (): JSX.Element =>
         {
