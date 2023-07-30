@@ -12,7 +12,7 @@ export function Create_Bar_Coordinates()
     
     let X_Axis_Generator = Generate_X_Axis_for_Bar("Address");
     let [Bar_Data] = useFetch_Data();
-    console.table(Bar_Data)
+    // console.table(Bar_Data)
     Bar_Data = Bar_Data.slice(0, 4);
     let Y_Axis_Generator = Generate_Y_Axis_Bar();
 
