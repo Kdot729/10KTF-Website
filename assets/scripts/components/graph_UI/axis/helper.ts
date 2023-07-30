@@ -18,6 +18,7 @@ export function Determine_Width_Accounting_for_Sidebar(): number
     Initial_Upper_Bound = Math.floor((innerWidth - 150) * 0.932);
     Graph_Needs_to_be_Shifted = 100;
   }
+  
   let The_Extra_Space_from_Graph = innerWidth - Initial_Upper_Bound;
   let Fill_Entire_Space_of_Graph = Initial_Upper_Bound + The_Extra_Space_from_Graph;
   let Final_Upper_Bound = Fill_Entire_Space_of_Graph - Graph_Needs_to_be_Shifted;
