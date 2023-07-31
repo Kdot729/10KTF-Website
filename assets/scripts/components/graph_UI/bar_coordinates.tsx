@@ -11,7 +11,7 @@ export function Create_Bar_Coordinates(properties: any)
                         .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
                         .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
     
-    let X_Axis_Generator = Generate_Bar_X_Axis("Month Year");
+    let X_Axis_Generator = Generate_Bar_X_Axis(properties.x_index_dictionary);
     let [Bar_Data] = useFetch_Data();
     // console.table(Bar_Data)
     Bar_Data = Bar_Data.slice(0, 4);
@@ -33,7 +33,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
                                         // console.log(Inner_Row_of_Data, "2")
-                                        let X_Tick_Values = (Inner_Row_of_Data.data["Month Year"]).toString();
+                                        let X_Tick_Values = (Inner_Row_of_Data.data[properties.x_index_dictionary]).toString();
 
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);

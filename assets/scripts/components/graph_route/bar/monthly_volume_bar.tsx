@@ -10,7 +10,7 @@ export function Monthly_Volume_Bar_Component()
             <Create_Titles_for_Graph />
             <Create_X_Axis_Transactions_Bar type="volume" index_dictionary="Month Year"/>
             <Create_Y_Axis_Bar type="volume" index_dictionary="Total Month Sum"/>
-            <Create_Bar_Coordinates type="volume" index_dictionary="Total Month Sum"/>
+            <Create_Bar_Coordinates type="volume" x_index_dictionary="Month Year" index_dictionary="Total Month Sum"/>
           </>
           )
 }
