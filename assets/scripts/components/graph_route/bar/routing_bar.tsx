@@ -1,22 +1,43 @@
-import { Monthly_Volume_Bar_Component } from "./monthly_volume_bar"
-import { Transactions_Bar_Component } from "./transactions_bar"
 import { Returning_Graph_Type_From_useParams } from "../../graph_UI/axis/helper"
-
+import { Create_X_Axis_Transactions_Bar } from "../../graph_UI/axis/bar/generic_bar_x_axis";
+import { Create_Y_Axis_Bar } from "../../graph_UI/axis/bar/generic_bar_y_axis";
+import { Create_Bar_Coordinates } from "../../graph_UI/coordinates.tsx/bar_coordinates";
+import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 export function Routing_Bar()
 {
 
 
+    let Data_Info = Determine_Data_Info();
+
+    return (<>
+        <Create_Titles_for_Graph />
+        <Create_X_Axis_Transactions_Bar graph_info={Data_Info}/>
+        <Create_Y_Axis_Bar graph_info={Data_Info}/>
+        <Create_Bar_Coordinates graph_info={Data_Info}/>
+      </>)
+
+
+}
+
+function Determine_Data_Info()
+{
     let Type = Returning_Graph_Type_From_useParams();
 
-    switch (Type)
+
+    if (Type == "volume")
     {
-        case "volume":
-            return <Monthly_Volume_Bar_Component />
-        case "transactions":
-            return <Transactions_Bar_Component />
-        default:
-            return <></>
+        return {
+                    Type: "volume",
+                    X_Axis_Variable: "Month Year",
+                    Y_Axis_Variable: "Total Month Sum",
+                }
     }
-
-
+    else if (Type == "transactions")
+    {
+        return {
+                    Type: "transactions",
+                    X_Axis_Variable: "Address",
+                    Y_Axis_Variable: "Total Transactions",
+                }
+    }
 }
