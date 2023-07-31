@@ -5,7 +5,7 @@ import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 
 export function Monthly_Volume_Bar_Component()
 {
-  let Specific_Data_for_Transactions_Bar = {
+  let Specific_Data_for_Volume_Bar = {
                                             Type: "volume",
                                             X_Axis_Variable: "Month Year",
                                             Y_Axis_Variable: "Total Month Sum",
@@ -14,9 +14,9 @@ export function Monthly_Volume_Bar_Component()
   return (
           <>
             <Create_Titles_for_Graph />
-            <Create_X_Axis_Transactions_Bar type="volume" index_dictionary="Month Year"/>
-            <Create_Y_Axis_Bar type="volume" index_dictionary="Total Month Sum"/>
-            <Create_Bar_Coordinates type="volume" x_index_dictionary="Month Year" index_dictionary="Total Month Sum"/>
+            <Create_X_Axis_Transactions_Bar graph_info={Specific_Data_for_Volume_Bar}/>
+            <Create_Y_Axis_Bar graph_info={Specific_Data_for_Volume_Bar}/>
+            <Create_Bar_Coordinates graph_info={Specific_Data_for_Volume_Bar}/>
           </>
           )
 }
