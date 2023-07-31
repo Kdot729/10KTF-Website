@@ -1,8 +1,8 @@
-import { Generate_Bar_X_Axis } from "./axis/bar/generic_bar_x_axis";
-import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis_Bar } from "./axis/bar/generic_bar_y_axis";
+import { Generate_Bar_X_Axis } from "../axis/bar/generic_bar_x_axis";
+import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
+import { Generate_Y_Axis_Bar } from "../axis/bar/generic_bar_y_axis";
 import { scaleOrdinal, stack } from "d3";
-import { Data_Format_of_Monthly_Volume } from "../../type_casting/interface";
+import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
 
 export function Create_Bar_Coordinates(properties: any)
 {
@@ -114,9 +114,4 @@ export function Create_Bar_Coordinates(properties: any)
 //                             })
         
     
-//     return(
-//         <g className="coordinates">
-//             { Bar_Coordinates }
-//         </g>
-//     )
 // }
