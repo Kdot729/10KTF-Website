@@ -5,7 +5,7 @@ export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number
 {
 
     let Range_Number = Determine_Number_to_Minus_from_Range(properties.graph_info.Type);
-    let [max] = useFetch_Upper_Bound(properties.graph_info.X_Axis_Variable);
+    let [max] = useFetch_Upper_Bound(properties.graph_info.Y_Axis_Variable);
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
             .range([Range_Number, 0])
@@ -17,6 +17,7 @@ export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number
 
 export function Create_Y_Axis_Bar(properties: any)
 {
+
     let Y_Axis_Generator = Generate_Y_Axis_Bar(properties);
 
     let Rendered_Y_Axis = 
