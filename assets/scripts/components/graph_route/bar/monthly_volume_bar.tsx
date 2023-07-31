@@ -5,6 +5,12 @@ import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 
 export function Monthly_Volume_Bar_Component()
 {
+  let Specific_Data_for_Transactions_Bar = {
+                                            Type: "volume",
+                                            X_Axis_Variable: "Month Year",
+                                            Y_Axis_Variable: "Total Month Sum",
+                                            }
+
   return (
           <>
             <Create_Titles_for_Graph />
