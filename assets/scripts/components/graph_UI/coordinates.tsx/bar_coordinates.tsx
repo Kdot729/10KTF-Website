@@ -1,7 +1,7 @@
 import { Generate_Bar_X_Axis } from "../axis/bar/generic_bar_x_axis";
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis_Bar } from "../axis/bar/generic_bar_y_axis";
-import { scaleOrdinal, stack } from "d3";
+import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
 
 export function Create_Bar_Coordinates(properties: any)
@@ -63,12 +63,25 @@ export function Create_Bar_Coordinates(properties: any)
     )
 }
 
+function Determine_Color_Palette(Type:string): ScaleOrdinal<string, unknown, never>
+{
+    if (Type == "transactions")
+    {
+      return scaleOrdinal()
+                .domain(["Sold", "Bought"])
+                .range(["#F33434","#16F480"]);
+    }
+    else if(Type == "volume")
+    {
+        return scaleOrdinal()
+                .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+                .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
+    }
+}
 // export function Create_Bar_Coordinates(properties: any)
 // {
 
-//     let Color_Palette = scaleOrdinal()
-//                 .domain(["Sold", "Bought"])
-//                 .range(["#F33434","#16F480"]);
+
     
 //     let X_Axis_Generator = Generate_Bar_X_Axis(properties.x_index_dictionary);
 //     let [Bar_Data] = useFetch_Data();
