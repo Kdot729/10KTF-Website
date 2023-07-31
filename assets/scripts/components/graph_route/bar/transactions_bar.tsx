@@ -6,6 +6,11 @@ import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 
 export function Transactions_Bar_Component() 
 {
+  let Specific_Data_for_Transactions_Bar = {
+                                            Type: "transactions",
+                                            X_Axis_Variable: "Address",
+                                            Y_Axis_Variable: "Total Transactions",
+                                            }
   return (<>
             <Create_Titles_for_Graph />
             <Create_X_Axis_Transactions_Bar type="transactions" index_dictionary="Address"/>
