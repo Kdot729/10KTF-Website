@@ -10,7 +10,7 @@ export function Create_Bar_Coordinates(properties: any)
                 .domain(["Sold", "Bought"])
                 .range(["#F33434","#16F480"]);
     
-    let X_Axis_Generator = Generate_Bar_X_Axis("Address");
+    let X_Axis_Generator = Generate_Bar_X_Axis(properties.x_index_dictionary);
     let [Bar_Data] = useFetch_Data();
     // console.table(Bar_Data)
     Bar_Data = Bar_Data.slice(0, 4);
@@ -32,7 +32,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
                                         // console.log(Inner_Row_of_Data, "2")
-                                        let X_Tick_Values = (Inner_Row_of_Data.data["Address"]).toString();
+                                        let X_Tick_Values = (Inner_Row_of_Data.data[properties.x_index_dictionary]).toString();
 
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
