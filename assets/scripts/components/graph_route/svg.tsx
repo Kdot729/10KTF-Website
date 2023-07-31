@@ -1,9 +1,7 @@
 import { useRef } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Default_Scatter_Component } from "./default_scatter"
-import { Monthly_Volume_Bar_Component } from "./bar/monthly_volume_bar"
 import { Default_Heatmap_Component } from "./default_heatmap"
-import { Transactions_Bar_Component } from "./bar/transactions_bar"
 import { Routes, Route } from "react-router-dom"
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
