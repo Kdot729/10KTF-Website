@@ -4,8 +4,8 @@ import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number, never>
 {
 
-    let Range_Number = Determine_Number_to_Minus_from_Range(properties.type);
-    let [max] = useFetch_Upper_Bound(properties.index_dictionary);
+    let Range_Number = Determine_Number_to_Minus_from_Range(properties.graph_info.Type);
+    let [max] = useFetch_Upper_Bound(properties.graph_info.X_Axis_Variable);
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
             .range([Range_Number, 0])
@@ -24,7 +24,7 @@ export function Create_Y_Axis_Bar(properties: any)
         .ticks()
         .map(Y_Tick_Value => 
         {
-            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Determine_Number_to_Tranlate(properties.type)})`;
+            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Determine_Number_to_Tranlate(properties.graph_info.Type)})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
