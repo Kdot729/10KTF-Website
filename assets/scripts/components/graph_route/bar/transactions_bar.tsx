@@ -13,8 +13,8 @@ export function Transactions_Bar_Component()
                                             }
   return (<>
             <Create_Titles_for_Graph />
-            <Create_X_Axis_Transactions_Bar type="transactions" index_dictionary="Address"/>
-            <Create_Y_Axis_Bar type="transactions" index_dictionary="Total Transactions"/>
-            <Create_Bar_Coordinates type="transactions" x_index_dictionary="Address" index_dictionary="Total Transactions"/>
+            <Create_X_Axis_Transactions_Bar graph_info={Specific_Data_for_Transactions_Bar}/>
+            <Create_Y_Axis_Bar graph_info={Specific_Data_for_Transactions_Bar}/>
+            <Create_Bar_Coordinates graph_info={Specific_Data_for_Transactions_Bar}/>
           </>)
 }
