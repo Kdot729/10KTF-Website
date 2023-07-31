@@ -12,5 +12,4 @@ export function Transactions_Bar_Component()
             <Create_Y_Axis_Bar type="transactions" index_dictionary="Total Transactions"/>
             <Create_Bar_Coordinates type="transactions" x_index_dictionary="Address" index_dictionary="Total Transactions"/>
           </>)
-
 }
