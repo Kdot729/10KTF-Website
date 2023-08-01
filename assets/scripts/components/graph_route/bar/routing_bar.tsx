@@ -15,8 +15,12 @@ export function Routing_Bar()
     let Generated_X_Axis = Generate_Bar_X_Axis(Data_Info.X_Axis_Variable);
     let Generated_Y_Axis = Generate_Y_Axis_Bar(Data_Info.Y_Axis_Variable, Data_Info.Upper_Bound_of_Range);
 
+    let Testing = {
+                    Function_to_Create_X_Axis: Generated_X_Axis,
+                    Function_to_Create_Y_Axis: Generated_Y_Axis
+                    }
     return(<>
-            <Graph_Context.Provider value={Data_Info}>
+            <Graph_Context.Provider value={ Testing }>
                 <Create_Titles_for_Graph />
                 <Create_X_Axis_Transactions_Bar x_axis={ Generated_X_Axis } type={ Data_Info.Type } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
                 <Create_Y_Axis_Bar y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract }/>
