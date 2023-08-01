@@ -17,7 +17,7 @@ function Determine_Variable_to_Index_for_X_Axis(): string
 
 }
 
-export function Generate_Bar_X_Axis(): ScaleBand<string>
+export function Generate_Function_to_Create_X_Axis_for_Bar(): ScaleBand<string>
 {
 
     let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
