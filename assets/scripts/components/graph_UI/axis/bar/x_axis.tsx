@@ -20,9 +20,9 @@ export function Generate_Bar_X_Axis(Index_Dictionary: string): ScaleBand<string>
 
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
-  //TODO Finish Dictionary deconstructing
+
   let {Type, X_Axis_Variable, Translate_X_Group_Y_Parameter} = properties.graph_info
-  console.log(X_Axis_Variable)
+
   let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
 
   let Height_of_Grid_Line = innerHeight - 85;
