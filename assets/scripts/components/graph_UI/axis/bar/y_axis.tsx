@@ -1,29 +1,16 @@
 import { scaleLinear, ScaleLinear } from "d3";
 import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 
-export function Generate_Y_Axis_Bar(Y_Axis_Variable: string, Upper_Bound_of_Range: number): ScaleLinear<number, number, never>
-{
-
-    let [max] = useFetch_Upper_Bound(Y_Axis_Variable);
-    let Y_Axis_Generator = scaleLinear()
-            .domain([0, max])
-            .range([Upper_Bound_of_Range, 0])
-            .nice();
-
-    return Y_Axis_Generator
-
-}
-
 export function Create_Y_Axis_Bar(properties: any)
 {
-    let {Translate_Y_Group_Number_to_Subtract} = properties
+    let {y_axis, translate} = properties
 
     let Rendered_Y_Axis = 
-        Y_Axis_Generator
+        y_axis
         .ticks()
-        .map(Y_Tick_Value => 
+        .map((Y_Tick_Value: any) => 
         {
-            let Translate_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Translate_Y_Group_Number_to_Subtract})`;
+            let Translate_Y_Group_Element = `translate(0,${y_axis(Y_Tick_Value) - translate})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
