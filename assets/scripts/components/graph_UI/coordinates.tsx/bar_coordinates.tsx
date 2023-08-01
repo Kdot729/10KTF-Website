@@ -88,7 +88,7 @@ console.table(data[0])
         .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
         .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
     }
-    else if ("Date" in data[0])
+    else if ("Address" in data[0])
     {
         return scaleOrdinal()
         .domain(["Sold", "Bought"])
