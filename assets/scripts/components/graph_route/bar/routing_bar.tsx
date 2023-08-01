@@ -30,22 +30,3 @@ export function Routing_Bar()
 
 
 }
-
-function Determine_Data_Info()
-{
-    let Type = Returning_Graph_Type_From_useParams();
-
-
-    if (Type == "volume")
-    {
-        return {
-                    Translate_Y_Group_Number_to_Subtract: 0
-                }
-    }
-    else if (Type == "transactions")
-    {
-        return {
-                    Translate_Y_Group_Number_to_Subtract: 5
-                }
-    }
-}
