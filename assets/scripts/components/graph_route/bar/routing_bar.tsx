@@ -14,10 +14,12 @@ export function Routing_Bar()
     let Function_to_Create_X_Axis = Generate_Function_to_Create_X_Axis_for_Bar();
     let Function_to_Create_Y_Axis = Generate_Function_to_Create_Y_Axis_for_Bar();
 
-    let Testing = {
-                    Function_to_Create_X_Axis: Function_to_Create_X_Axis,
-                    Function_to_Create_Y_Axis: Function_to_Create_Y_Axis
-                    }
+    // let Testing = {
+    //                 Function_to_Create_X_Axis: Function_to_Create_X_Axis,
+    //                 Function_to_Create_Y_Axis: Function_to_Create_Y_Axis
+    //                 }
+    
+    //TODO Name the props better. Get rid of the createContext?
     return(<>
             {/* <Graph_Context.Provider value={ Testing }> */}
                 <Create_Titles_for_Graph />
