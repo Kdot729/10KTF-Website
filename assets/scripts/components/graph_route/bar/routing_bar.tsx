@@ -10,7 +10,6 @@ import { createContext } from "react";
 
 export function Routing_Bar()
 {
-    let Data_Info = Determine_Data_Info();
 
     let Function_to_Create_X_Axis = Generate_Function_to_Create_X_Axis_for_Bar();
     let Function_to_Create_Y_Axis = Generate_Function_to_Create_Y_Axis_for_Bar();
