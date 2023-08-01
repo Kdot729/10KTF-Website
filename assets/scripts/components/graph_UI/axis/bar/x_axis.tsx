@@ -1,9 +1,12 @@
 import { Returning_Graph_Type_From_useParams } from "../helper";
-
+// import { Graph_Context } from "../../../graph_route/bar/routing_bar";
+import { useContext } from "react";
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
 
-  let {x_axis, translate} = properties
+  // let Trial = useContext(Graph_Context);
+  // console.log(Trial)
+  let {x_axis, translate} = properties;
 
   let Height_of_Grid_Line = innerHeight - 85;
 

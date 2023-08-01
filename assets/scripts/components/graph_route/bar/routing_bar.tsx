@@ -6,7 +6,7 @@ import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 import { Generate_Bar_X_Axis, Generate_Y_Axis_Bar } from "../../graph_UI/axis/bar/axis_generator";
 import { createContext } from "react";
 
-export let Graph_Context = createContext({});
+// export let Graph_Context = createContext({});
 
 export function Routing_Bar()
 {
@@ -20,12 +20,12 @@ export function Routing_Bar()
                     Function_to_Create_Y_Axis: Generated_Y_Axis
                     }
     return(<>
-            <Graph_Context.Provider value={ Testing }>
+            {/* <Graph_Context.Provider value={ Testing }> */}
                 <Create_Titles_for_Graph />
                 <Create_X_Axis_Transactions_Bar x_axis={ Generated_X_Axis } type={ Data_Info.Type } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
                 <Create_Y_Axis_Bar y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract }/>
                 <Create_Bar_Coordinates x_axis={ Generated_X_Axis } y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract}/>
-            </Graph_Context.Provider>  
+            {/* </Graph_Context.Provider>   */}
         </>)
 
 
