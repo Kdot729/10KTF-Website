@@ -16,8 +16,7 @@ export function Generate_Y_Axis_Bar(Y_Axis_Variable: string, Upper_Bound_of_Rang
 
 export function Create_Y_Axis_Bar(properties: any)
 {
-    let {Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
-    let Y_Axis_Generator = Generate_Y_Axis_Bar(Y_Axis_Variable, Upper_Bound_of_Range);
+    let {Translate_Y_Group_Number_to_Subtract} = properties
 
     let Rendered_Y_Axis = 
         Y_Axis_Generator
