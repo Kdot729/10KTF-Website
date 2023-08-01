@@ -31,9 +31,10 @@ export function Create_Bar_Coordinates(properties: any)
                             return (
                                 <g key={ Key_for_Group_Element } fill={ Assigned_Color }>
                                     {Outer_Row_of_Data.map(
-                                        (Inner_Row_of_Data, Inner_Index: number) => 
+                                        (Inner_Row_of_Data) => 
                                         {
-                                        let X_Tick_Values = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
+
+                                        let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
 
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
@@ -42,10 +43,13 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
+                                        let Key_for_Rectangle_Element = `${X_Tick_Value}-bar`
+                                        console.log(Inner_Row_of_Data)
+                                        console.log(Key_for_Rectangle_Element)
                                         return (
                                             <rect
-                                            key={`rect-${Inner_Index}`}
-                                            x={X_Axis_Generator(X_Tick_Values)}
+                                            key={ Key_for_Rectangle_Element } 
+                                            x={X_Axis_Generator(X_Tick_Value)}
                                             y={Y_Position}
                                             width={X_Axis_Generator.bandwidth()}
                                             height={Height_of_Bar}
