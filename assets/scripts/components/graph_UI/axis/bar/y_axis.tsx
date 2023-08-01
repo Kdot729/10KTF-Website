@@ -1,6 +1,3 @@
-import { scaleLinear, ScaleLinear } from "d3";
-import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
-
 export function Create_Y_Axis_Bar(properties: any)
 {
     let {y_axis, translate} = properties
