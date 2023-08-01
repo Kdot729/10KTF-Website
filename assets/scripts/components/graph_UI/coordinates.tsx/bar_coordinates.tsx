@@ -28,11 +28,11 @@ export function Create_Bar_Coordinates(properties: any)
 
     let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data) => 
                             {
-                            let Assigned_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
-                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Color}`;
+                            let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
+                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
                             return (
-                                <g key={ Key_for_Group_Element } fill={ Assigned_Color }>
+                                <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
                                     {Outer_Row_of_Data.map(
                                         (Inner_Row_of_Data) => 
                                         {
@@ -46,7 +46,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
-                                        let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Color}`
+                                        let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
 
                                         return (
                                             <rect
