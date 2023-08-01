@@ -3,12 +3,15 @@ import { Create_X_Axis_Transactions_Bar } from "../../graph_UI/axis/bar/x_axis";
 import { Create_Y_Axis_Bar } from "../../graph_UI/axis/bar/y_axis";
 import { Create_Bar_Coordinates } from "../../graph_UI/coordinates.tsx/bar_coordinates";
 import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
+import { Generate_Bar_X_Axis, Generate_Y_Axis_Bar } from "../../graph_UI/axis/bar/axis_generator";
+
 export function Routing_Bar()
 {
-
-
     let Data_Info = Determine_Data_Info();
 
+    let Generated_X_Axis = Generate_Bar_X_Axis(Data_Info.X_Axis_Variable);
+    let Generated_Y_Axis = Generate_Y_Axis_Bar(Data_Info.Y_Axis_Variable, Data_Info.Upper_Bound_of_Range);
+    
     return (<>
         <Create_Titles_for_Graph />
         <Create_X_Axis_Transactions_Bar graph_info={Data_Info}/>
