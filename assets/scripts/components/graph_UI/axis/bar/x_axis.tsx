@@ -32,8 +32,7 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
     let Half_of_the_Width_of_the_Rectangle = (X_Axis_Generator.bandwidth() / 2);
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = X_Axis_Generator(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Y_Parameter_for_Translate = Determine_Y_Parameter_for_Translating_Group_Element(properties.graph_info.Type);
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Y_Parameter_for_Translate})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${properties.graph_info.Translate_X_Group_Y_Parameter})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
@@ -52,20 +51,6 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
           </g>
         );
 };
-
-
-function Determine_Y_Parameter_for_Translating_Group_Element(Type: string)
-{
-
-  switch (Type)
-  {
-    case "transactions":
-      return -35;
-    case "volume":
-      return 0;
-  }
-}
-
 
 function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
 {
