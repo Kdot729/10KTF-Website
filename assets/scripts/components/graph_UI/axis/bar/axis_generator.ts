@@ -3,6 +3,20 @@ import { useFetch_Array_of_Values, useFetch_Upper_Bound } from "../../../data/cu
 import { scaleBand, ScaleBand, scaleLinear, ScaleLinear } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../helper";
 
+function Determine_Variable_to_Index_for_X_Axis(): string
+{
+    let Type = Returning_Graph_Type_From_useParams();
+    
+    switch (Type)
+    {
+        case "volume":
+            return "Month Year"
+        case "transactions":
+            return "Address"
+    }
+
+}
+
 export function Generate_Bar_X_Axis(): ScaleBand<string>
 {
 
@@ -21,29 +35,38 @@ export function Generate_Bar_X_Axis(): ScaleBand<string>
 };
 
 
-export function Generate_Y_Axis_Bar(Y_Axis_Variable: string, Upper_Bound_of_Range: number): ScaleLinear<number, number, never>
+export function Generate_Y_Axis_Bar(): ScaleLinear<number, number, never>
 {
 
-    let [max] = useFetch_Upper_Bound(Y_Axis_Variable);
+    let Y_Axis_Info = Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound();
+    let [max] = useFetch_Upper_Bound(Y_Axis_Info.Y_Axis_Variable);
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
-            .range([Upper_Bound_of_Range, 0])
+            .range([Y_Axis_Info.Upper_Bound_of_Range, 0])
             .nice();
 
     return Y_Axis_Generator
 
 }
 
-function Determine_Variable_to_Index_for_X_Axis(): string
+
+function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
 {
     let Type = Returning_Graph_Type_From_useParams();
     
-    switch (Type)
+    if (Type == "volume")
     {
-        case "volume":
-            return "Month Year"
-        case "transactions":
-            return "Address"
+        return {
+                    Y_Axis_Variable: "Total Month Sum",
+                    Upper_Bound_of_Range: innerHeight - 95
+                };
     }
+    else if (Type == "Address")
+    {
+        return {
+            Y_Axis_Variable: "Total Transactions",
+            Upper_Bound_of_Range: innerHeight - 125
+        };
+    };
 
 }
