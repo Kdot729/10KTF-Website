@@ -1,6 +1,5 @@
 import { Generate_Bar_X_Axis } from "../axis/bar/x_axis";
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
-import { Generate_Y_Axis_Bar } from "../axis/bar/y_axis";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
