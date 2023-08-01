@@ -33,12 +33,12 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = X_Axis_Generator(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
     let Y_Parameter_for_Translate = Determine_Y_Parameter_for_Translating_Group_Element(properties.graph_info.Type);
-    let Translate_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Y_Parameter_for_Translate})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Y_Parameter_for_Translate})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
         return (
-          <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_Group_Element }>
+          <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
             <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
             { Translate_and_Rotate_X_Tick_Text(properties.graph_info.Type, X_Tick_Value, Height_of_Grid_Line)}
 
