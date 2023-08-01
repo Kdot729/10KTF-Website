@@ -1,4 +1,3 @@
-import { Generate_Bar_X_Axis } from "../axis/bar/x_axis";
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
