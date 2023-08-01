@@ -7,13 +7,14 @@ import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
 export function Create_Bar_Coordinates(properties: any)
 {
 
-    let Color_Palette = Determine_Color_Palette(properties.graph_info.Type);
+    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range} = properties.graph_info
+    let Color_Palette = Determine_Color_Palette(Type);
     
-    let X_Axis_Generator = Generate_Bar_X_Axis(properties.graph_info.X_Axis_Variable);
+    let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
     let [Bar_Data] = useFetch_Data();
-    // console.table(Bar_Data)
+
     Bar_Data = Bar_Data.slice(0, 4);
-    let Y_Axis_Generator = Generate_Y_Axis_Bar(properties);
+    let Y_Axis_Generator = Generate_Y_Axis_Bar(Y_Axis_Variable, Upper_Bound_of_Range);
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
@@ -29,7 +30,7 @@ export function Create_Bar_Coordinates(properties: any)
                                     {Outer_Row_of_Data.map(
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
-                                        let X_Tick_Values = (Inner_Row_of_Data.data[properties.graph_info.X_Axis_Variable]).toString();
+                                        let X_Tick_Values = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
 
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
@@ -39,7 +40,7 @@ export function Create_Bar_Coordinates(properties: any)
                                             <rect
                                             key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(X_Tick_Values)}
-                                            y={Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Coordinate(properties.graph_info.Type)}
+                                            y={Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Coordinate(Type)}
                                             width={X_Axis_Generator.bandwidth()}
                                             height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
                                             />
