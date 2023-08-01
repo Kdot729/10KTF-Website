@@ -25,12 +25,12 @@ export function Create_Y_Axis_Bar(properties: any)
         .ticks()
         .map(Y_Tick_Value => 
         {
-            let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Determine_Number_to_Tranlate(properties.graph_info.Type)})`;
+            let Translating_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Determine_Number_to_Tranlate(properties.graph_info.Type)})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
             return (
-                    <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Transforming_and_Translating }>
+                    <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Translating_Y_Group_Element }>
                             <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
                             <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>
                     </g>
