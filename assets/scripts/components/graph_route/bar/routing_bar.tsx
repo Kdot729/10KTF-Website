@@ -39,22 +39,14 @@ function Determine_Data_Info()
     if (Type == "volume")
     {
         return {
-                    Type: "volume",
-                    X_Axis_Variable: "Month Year",
-                    Y_Axis_Variable: "Total Month Sum",
                     Translate_X_Group_Y_Parameter: 0,
-                    Upper_Bound_of_Range: innerHeight - 95,
                     Translate_Y_Group_Number_to_Subtract: 0
                 }
     }
     else if (Type == "transactions")
     {
         return {
-                    Type: "transactions",
-                    X_Axis_Variable: "Address",
-                    Y_Axis_Variable: "Total Transactions",
                     Translate_X_Group_Y_Parameter: -35,
-                    Upper_Bound_of_Range: innerHeight - 125,
                     Translate_Y_Group_Number_to_Subtract: 5
                 }
     }
