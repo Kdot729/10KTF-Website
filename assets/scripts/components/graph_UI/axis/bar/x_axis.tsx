@@ -1,12 +1,13 @@
 import { Returning_Graph_Type_From_useParams } from "../helper";
 // import { Graph_Context } from "../../../graph_route/bar/routing_bar";
 import { useContext } from "react";
+
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
 
   // let Trial = useContext(Graph_Context);
   // console.log(Trial)
-  let {x_axis, translate} = properties;
+  let {x_axis} = properties;
 
   let Height_of_Grid_Line = innerHeight - 85;
 
@@ -18,7 +19,7 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
     let Half_of_the_Width_of_the_Rectangle = (x_axis.bandwidth() / 2);
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = x_axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${translate})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Transalte()})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
@@ -53,5 +54,18 @@ function Translate_and_Rotate_X_Tick_Text(X_Tick_Value: string, Height_of_Grid_L
   {
     return <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Height_of_Grid_Line } >{ X_Tick_Value }</text>;
   }
+}
+
+function Determine_Y_Parameter_to_Transalte(): number
+{
+  let Type = Returning_Graph_Type_From_useParams();
+    
+  switch (Type)
+  {
+      case "volume":
+          return 0;
+      case "transactions":
+          return -35;
+  };
 }
 
