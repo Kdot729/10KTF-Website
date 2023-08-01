@@ -21,28 +21,26 @@ export function Generate_Bar_X_Axis(Index_Dictionary: string): ScaleBand<string>
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
 
-  let {Type, X_Axis_Variable, Translate_X_Group_Y_Parameter} = properties.graph_info
-
-  let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
+  let {x_axis, type, translate} = properties
 
   let Height_of_Grid_Line = innerHeight - 85;
 
   let Rendered_X_Axis = 
-  X_Axis_Generator
+  x_axis
   .domain()
   .map((X_Tick_Value: string): JSX.Element  => 
   {
-    let Half_of_the_Width_of_the_Rectangle = (X_Axis_Generator.bandwidth() / 2);
-    let Center_the_Tick_in_the_Middle_of_the_Rectangle = X_Axis_Generator(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+    let Half_of_the_Width_of_the_Rectangle = (x_axis.bandwidth() / 2);
+    let Center_the_Tick_in_the_Middle_of_the_Rectangle = x_axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${Translate_X_Group_Y_Parameter})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${translate})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
         return (
           <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
             <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-            { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Height_of_Grid_Line)}
+            { Translate_and_Rotate_X_Tick_Text(type, X_Tick_Value, Height_of_Grid_Line)}
 
           </g>
           );
