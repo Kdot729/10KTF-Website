@@ -1,4 +1,4 @@
-import { Generate_Bar_X_Axis } from "../axis/bar/generic_bar_x_axis";
+import { Generate_Bar_X_Axis } from "../axis/bar/x_axis";
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis_Bar } from "../axis/bar/generic_bar_y_axis";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
