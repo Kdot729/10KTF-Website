@@ -35,7 +35,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         {
 
                                         let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
-
+                                        
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
@@ -43,12 +43,12 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
-                                        let Key_for_Rectangle_Element = `${X_Tick_Value}-bar`
+                                        let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Color}`
 
                                         return (
                                             <rect
                                             key={ Key_for_Rectangle_Element } 
-                                            x={ X_Axis_Generator(X_Tick_Value) }
+                                            x={ X_Axis_Generator(X_Tick_Value)}
                                             y={ Y_Position }
                                             width={ X_Axis_Generator.bandwidth() }
                                             height={ Height_of_Bar }
