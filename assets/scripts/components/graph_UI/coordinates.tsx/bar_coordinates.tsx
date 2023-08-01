@@ -3,7 +3,7 @@ import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis_Bar } from "../axis/bar/y_axis";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
-
+import { Hex_Color } from "../../../type_casting/type";
 export function Create_Bar_Coordinates(properties: any)
 {
 
@@ -25,8 +25,11 @@ export function Create_Bar_Coordinates(properties: any)
 
     let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data, Outer_Index: number) => 
                             {
+                            
+                            let Assigned_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
+
                             return (
-                                <g key={`group-${Outer_Index}`} fill={Color_Palette(Outer_Row_of_Data.key) as string}>
+                                <g key={`group-${Outer_Index}`} fill={ Assigned_Color }>
                                     {Outer_Row_of_Data.map(
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
@@ -38,7 +41,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         
                                         let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-
+                                        
                                         return (
                                             <rect
                                             key={`rect-${Inner_Index}`}
