@@ -22,7 +22,7 @@ export function Routing_Bar()
     return(<>
             {/* <Graph_Context.Provider value={ Testing }> */}
                 <Create_Titles_for_Graph />
-                <Create_X_Axis_Transactions_Bar x_axis={ Function_to_Create_X_Axis } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
+                <Create_X_Axis_Transactions_Bar x_axis={ Function_to_Create_X_Axis }/>
                 <Create_Y_Axis_Bar y_axis={ Function_to_Create_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract }/>
                 <Create_Bar_Coordinates x_axis={ Function_to_Create_X_Axis } y_axis={ Function_to_Create_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract}/>
             {/* </Graph_Context.Provider>   */}
@@ -39,14 +39,12 @@ function Determine_Data_Info()
     if (Type == "volume")
     {
         return {
-                    Translate_X_Group_Y_Parameter: 0,
                     Translate_Y_Group_Number_to_Subtract: 0
                 }
     }
     else if (Type == "transactions")
     {
         return {
-                    Translate_X_Group_Y_Parameter: -35,
                     Translate_Y_Group_Number_to_Subtract: 5
                 }
     }
