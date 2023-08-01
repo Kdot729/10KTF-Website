@@ -14,7 +14,7 @@ export function Routing_Bar()
 
     return (<>
         <Create_Titles_for_Graph />
-        <Create_X_Axis_Transactions_Bar graph_info={Data_Info}/>
+        <Create_X_Axis_Transactions_Bar x_axis={ Generated_X_Axis } type={ Data_Info.Type } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
         <Create_Y_Axis_Bar graph_info={Data_Info}/>
         <Create_Bar_Coordinates x_axis={ Generated_X_Axis } y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract}/>
       </>)
