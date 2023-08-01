@@ -71,22 +71,6 @@ export function Create_Bar_Coordinates(properties: any)
     )
 }
 
-// function Determine_Color_Palette(Type:string): ScaleOrdinal<string, unknown, never>
-// {
-//     if (Type == "transactions")
-//     {
-//       return scaleOrdinal()
-//                 .domain(["Sold", "Bought"])
-//                 .range(["#F33434","#16F480"]);
-//     }
-//     else if(Type == "volume")
-//     {
-//         return scaleOrdinal()
-//                 .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
-//                 .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
-//     }
-// }
-
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
 function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): ScaleOrdinal<string, unknown, never>
 {
