@@ -35,7 +35,7 @@ export function Generate_Function_to_Create_X_Axis_for_Bar(): ScaleBand<string>
 };
 
 
-export function Generate_Y_Axis_Bar(): ScaleLinear<number, number, never>
+export function Generate_Function_to_Create_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
 {
 
     let Y_Axis_Info = Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound();

@@ -3,7 +3,7 @@ import { Create_X_Axis_Transactions_Bar } from "../../graph_UI/axis/bar/x_axis";
 import { Create_Y_Axis_Bar } from "../../graph_UI/axis/bar/y_axis";
 import { Create_Bar_Coordinates } from "../../graph_UI/coordinates.tsx/bar_coordinates";
 import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
-import { Generate_Function_to_Create_X_Axis_for_Bar, Generate_Y_Axis_Bar } from "../../graph_UI/axis/bar/axis_generator";
+import { Generate_Function_to_Create_X_Axis_for_Bar, Generate_Function_to_Create_Y_Axis_for_Bar } from "../../graph_UI/axis/bar/axis_generator";
 import { createContext } from "react";
 
 // export let Graph_Context = createContext({});
@@ -13,7 +13,7 @@ export function Routing_Bar()
     let Data_Info = Determine_Data_Info();
 
     let Generated_X_Axis = Generate_Function_to_Create_X_Axis_for_Bar();
-    let Generated_Y_Axis = Generate_Y_Axis_Bar();
+    let Generated_Y_Axis = Generate_Function_to_Create_Y_Axis_for_Bar();
 
     let Testing = {
                     Function_to_Create_X_Axis: Generated_X_Axis,
