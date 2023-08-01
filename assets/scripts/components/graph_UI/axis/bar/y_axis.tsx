@@ -1,13 +1,13 @@
 import { scaleLinear, ScaleLinear } from "d3";
 import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 
-export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number, never>
+export function Generate_Y_Axis_Bar(Y_Axis_Variable: string, Upper_Bound_of_Range: number): ScaleLinear<number, number, never>
 {
 
-    let [max] = useFetch_Upper_Bound(properties.graph_info.Y_Axis_Variable);
+    let [max] = useFetch_Upper_Bound(Y_Axis_Variable);
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
-            .range([properties.graph_info.Upper_Bound_of_Range, 0])
+            .range([Upper_Bound_of_Range, 0])
             .nice();
 
     return Y_Axis_Generator
@@ -16,15 +16,15 @@ export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number
 
 export function Create_Y_Axis_Bar(properties: any)
 {
-
-    let Y_Axis_Generator = Generate_Y_Axis_Bar(properties);
+    let {Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
+    let Y_Axis_Generator = Generate_Y_Axis_Bar(Y_Axis_Variable, Upper_Bound_of_Range);
 
     let Rendered_Y_Axis = 
         Y_Axis_Generator
         .ticks()
         .map(Y_Tick_Value => 
         {
-            let Translate_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - properties.graph_info.Translate_Y_Group_Number_to_Subtract})`;
+            let Translate_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Translate_Y_Group_Number_to_Subtract})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
