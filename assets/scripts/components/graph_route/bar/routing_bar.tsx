@@ -13,7 +13,7 @@ export function Routing_Bar()
     let Data_Info = Determine_Data_Info();
 
     let Generated_X_Axis = Generate_Bar_X_Axis();
-    let Generated_Y_Axis = Generate_Y_Axis_Bar(Data_Info.Y_Axis_Variable, Data_Info.Upper_Bound_of_Range);
+    let Generated_Y_Axis = Generate_Y_Axis_Bar();
 
     let Testing = {
                     Function_to_Create_X_Axis: Generated_X_Axis,
