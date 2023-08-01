@@ -24,7 +24,7 @@ export function Create_Y_Axis_Bar(properties: any)
         .ticks()
         .map(Y_Tick_Value => 
         {
-            let Translate_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - Determine_Number_to_Tranlate(properties.graph_info.Type)})`;
+            let Translate_Y_Group_Element = `translate(0,${Y_Axis_Generator(Y_Tick_Value) - properties.graph_info.Translate_Y_Group_Number_to_Subtract})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
@@ -41,17 +41,6 @@ export function Create_Y_Axis_Bar(properties: any)
             { Rendered_Y_Axis }
             </g>
             )
-}
-
-function Determine_Number_to_Tranlate(Type: string): number
-{
-    switch (Type)
-    {
-        case "transactions":
-        return 5;
-        case "volume":
-        return 0;
-    }
 }
 
 
