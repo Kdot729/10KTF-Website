@@ -44,15 +44,14 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
                                         let Key_for_Rectangle_Element = `${X_Tick_Value}-bar`
-                                        console.log(Inner_Row_of_Data)
-                                        console.log(Key_for_Rectangle_Element)
+
                                         return (
                                             <rect
                                             key={ Key_for_Rectangle_Element } 
-                                            x={X_Axis_Generator(X_Tick_Value)}
-                                            y={Y_Position}
-                                            width={X_Axis_Generator.bandwidth()}
-                                            height={Height_of_Bar}
+                                            x={ X_Axis_Generator(X_Tick_Value) }
+                                            y={ Y_Position }
+                                            width={ X_Axis_Generator.bandwidth() }
+                                            height={ Height_of_Bar }
                                             />
                                             );
                                         }
