@@ -77,14 +77,3 @@ function Determine_Color_Palette(Type:string): ScaleOrdinal<string, unknown, nev
                 .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
     }
 }
-
-function Determine_Number_to_Subtract_from_Y_Coordinate(Type:string): number
-{
-    switch (Type)
-    {
-      case "transactions":
-        return 5;
-      case "volume":
-        return 0;
-    }
-}
