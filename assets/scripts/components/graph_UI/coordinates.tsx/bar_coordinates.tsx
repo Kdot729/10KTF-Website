@@ -7,7 +7,7 @@ import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
 export function Create_Bar_Coordinates(properties: any)
 {
 
-    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range} = properties.graph_info
+    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
     let Color_Palette = Determine_Color_Palette(Type);
     
     let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
@@ -40,7 +40,7 @@ export function Create_Bar_Coordinates(properties: any)
                                             <rect
                                             key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(X_Tick_Values)}
-                                            y={Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Coordinate(Type)}
+                                            y={Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract}
                                             width={X_Axis_Generator.bandwidth()}
                                             height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
                                             />
