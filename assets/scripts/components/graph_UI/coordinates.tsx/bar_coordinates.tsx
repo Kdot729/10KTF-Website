@@ -23,13 +23,13 @@ export function Create_Bar_Coordinates(properties: any)
                         (Bar_Data);
 
 
-    let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data, Outer_Index: number) => 
+    let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data) => 
                             {
-                            
                             let Assigned_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
+                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Color}`;
 
                             return (
-                                <g key={`group-${Outer_Index}`} fill={ Assigned_Color }>
+                                <g key={ Key_for_Group_Element } fill={ Assigned_Color }>
                                     {Outer_Row_of_Data.map(
                                         (Inner_Row_of_Data, Inner_Index: number) => 
                                         {
