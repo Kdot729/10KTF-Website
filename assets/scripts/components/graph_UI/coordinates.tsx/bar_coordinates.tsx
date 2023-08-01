@@ -2,18 +2,21 @@ import { Generate_Bar_X_Axis } from "../axis/bar/x_axis";
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { Generate_Y_Axis_Bar } from "../axis/bar/y_axis";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
-import { Data_Format_of_Monthly_Volume } from "../../../type_casting/interface";
+import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
 export function Create_Bar_Coordinates(properties: any)
 {
 
-    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
-    let Color_Palette = Determine_Color_Palette(Type);
     
+    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
+
     let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
     let [Bar_Data] = useFetch_Data();
 
+    let Color_Palette = Determine_Color_Palette(Bar_Data);
     Bar_Data = Bar_Data.slice(0, 4);
+    // Testing(Bar_Data)
+    // console.table(Bar_Data)
     let Y_Axis_Generator = Generate_Y_Axis_Bar(Y_Axis_Variable, Upper_Bound_of_Range);
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
@@ -68,18 +71,45 @@ export function Create_Bar_Coordinates(properties: any)
     )
 }
 
-function Determine_Color_Palette(Type:string): ScaleOrdinal<string, unknown, never>
+// function Determine_Color_Palette(Type:string): ScaleOrdinal<string, unknown, never>
+// {
+//     if (Type == "transactions")
+//     {
+//       return scaleOrdinal()
+//                 .domain(["Sold", "Bought"])
+//                 .range(["#F33434","#16F480"]);
+//     }
+//     else if(Type == "volume")
+//     {
+//         return scaleOrdinal()
+//                 .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+//                 .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
+//     }
+// }
+
+//Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
+function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): ScaleOrdinal<string, unknown, never>
 {
-    if (Type == "transactions")
-    {
-      return scaleOrdinal()
-                .domain(["Sold", "Bought"])
-                .range(["#F33434","#16F480"]);
-    }
-    else if(Type == "volume")
+console.table(data[0])
+
+    if (data[0] === undefined)
     {
         return scaleOrdinal()
-                .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
-                .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
+        .domain([])
+        .range([]);
     }
+    else if ("Month Year" in data[0])
+    {
+        return scaleOrdinal()
+        .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
+        .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
+    }
+    else if ("Date" in data[0])
+    {
+        return scaleOrdinal()
+        .domain(["Sold", "Bought"])
+        .range(["#F33434","#16F480"]);
+    }
+
+
 }
