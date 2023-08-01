@@ -22,7 +22,7 @@ export function Routing_Bar()
     return(<>
             {/* <Graph_Context.Provider value={ Testing }> */}
                 <Create_Titles_for_Graph />
-                <Create_X_Axis_Transactions_Bar x_axis={ Generated_X_Axis } type={ Data_Info.Type } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
+                <Create_X_Axis_Transactions_Bar x_axis={ Generated_X_Axis } translate={ Data_Info.Translate_X_Group_Y_Parameter }/>
                 <Create_Y_Axis_Bar y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract }/>
                 <Create_Bar_Coordinates x_axis={ Generated_X_Axis } y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract}/>
             {/* </Graph_Context.Provider>   */}
