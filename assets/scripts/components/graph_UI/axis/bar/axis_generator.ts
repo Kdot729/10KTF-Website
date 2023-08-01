@@ -10,12 +10,11 @@ function Determine_Variable_to_Index_for_X_Axis(): string
     switch (Type)
     {
         case "volume":
-            return "Month Year"
+            return "Month Year";
         case "transactions":
-            return "Address"
-    }
-
-}
+            return "Address";
+    };
+};
 
 export function Generate_Function_to_Create_X_Axis_for_Bar(): ScaleBand<string>
 {
@@ -45,9 +44,9 @@ export function Generate_Function_to_Create_Y_Axis_for_Bar(): ScaleLinear<number
             .range([Y_Axis_Info.Upper_Bound_of_Range, 0])
             .nice();
 
-    return Y_Axis_Generator
+    return Y_Axis_Generator;
 
-}
+};
 
 
 function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
@@ -67,6 +66,20 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
             Y_Axis_Variable: "Total Transactions",
             Upper_Bound_of_Range: innerHeight - 125
         };
+    };
+
+}
+
+function Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(): number
+{
+    let Type = Returning_Graph_Type_From_useParams();
+    
+    switch (Type)
+    {
+        case "volume":
+            return 0;
+        case "transactions":
+            return 5;
     };
 
 }
