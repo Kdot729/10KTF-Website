@@ -36,13 +36,16 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
                                         
+                                        let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
+                                        let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
+
                                         return (
                                             <rect
                                             key={`rect-${Inner_Index}`}
                                             x={X_Axis_Generator(X_Tick_Values)}
-                                            y={Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract}
+                                            y={Y_Position}
                                             width={X_Axis_Generator.bandwidth()}
-                                            height={Starting_Y_Coordinate - Ending_Y_Coordinate || 0}
+                                            height={Height_of_Bar}
                                             />
                                             );
                                         }
