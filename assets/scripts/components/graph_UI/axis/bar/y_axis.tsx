@@ -4,11 +4,10 @@ import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 export function Generate_Y_Axis_Bar(properties: any): ScaleLinear<number, number, never>
 {
 
-    let Range_Number = Determine_Number_to_Minus_from_Range(properties.graph_info.Type);
     let [max] = useFetch_Upper_Bound(properties.graph_info.Y_Axis_Variable);
     let Y_Axis_Generator = scaleLinear()
             .domain([0, max])
-            .range([Range_Number, 0])
+            .range([properties.graph_info.Upper_Bound_of_Range, 0])
             .nice();
 
     return Y_Axis_Generator
@@ -42,17 +41,6 @@ export function Create_Y_Axis_Bar(properties: any)
             { Rendered_Y_Axis }
             </g>
             )
-}
-
-function Determine_Number_to_Minus_from_Range(Type: string): number
-{
-    switch (Type)
-    {
-        case "transactions":
-        return innerHeight - 125;
-        case "volume":
-        return innerHeight - 95;
-    }
 }
 
 function Determine_Number_to_Tranlate(Type: string): number
