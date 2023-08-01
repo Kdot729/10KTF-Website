@@ -30,7 +30,7 @@ function Determine_Data_Info()
                     Type: "volume",
                     X_Axis_Variable: "Month Year",
                     Y_Axis_Variable: "Total Month Sum",
-                    Translate_Y_Group: 0
+                    Translate_X_Group_Y_Parameter: 0
                 }
     }
     else if (Type == "transactions")
@@ -39,7 +39,7 @@ function Determine_Data_Info()
                     Type: "transactions",
                     X_Axis_Variable: "Address",
                     Y_Axis_Variable: "Total Transactions",
-                    Translate_Y_Group: -35
+                    Translate_X_Group_Y_Parameter: -35
                 }
     }
 }
