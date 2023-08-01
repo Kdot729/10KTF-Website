@@ -61,7 +61,7 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
                     Upper_Bound_of_Range: innerHeight - 95
                 };
     }
-    else if (Type == "Address")
+    else if (Type == "transactions")
     {
         return {
             Y_Axis_Variable: "Total Transactions",
