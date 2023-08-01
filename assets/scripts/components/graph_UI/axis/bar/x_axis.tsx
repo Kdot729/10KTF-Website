@@ -1,3 +1,5 @@
+import { Returning_Graph_Type_From_useParams } from "../helper";
+
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
 
@@ -20,7 +22,7 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
         return (
           <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
             <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-            { Translate_and_Rotate_X_Tick_Text(type, X_Tick_Value, Height_of_Grid_Line)}
+            { Translate_and_Rotate_X_Tick_Text(X_Tick_Value, Height_of_Grid_Line)}
 
           </g>
           );
@@ -33,9 +35,11 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
         );
 };
 
-function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
+function Translate_and_Rotate_X_Tick_Text(X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
 {
 
+  let Type = Returning_Graph_Type_From_useParams();
+  
   if (Type == "transactions")
   {
     let Translate_and_Rotate_X_Tick_Text = `translate(0, ${Height_of_Grid_Line}) rotate(-45)`
