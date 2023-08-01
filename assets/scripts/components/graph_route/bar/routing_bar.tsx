@@ -11,12 +11,12 @@ export function Routing_Bar()
 
     let Generated_X_Axis = Generate_Bar_X_Axis(Data_Info.X_Axis_Variable);
     let Generated_Y_Axis = Generate_Y_Axis_Bar(Data_Info.Y_Axis_Variable, Data_Info.Upper_Bound_of_Range);
-    
+
     return (<>
         <Create_Titles_for_Graph />
         <Create_X_Axis_Transactions_Bar graph_info={Data_Info}/>
         <Create_Y_Axis_Bar graph_info={Data_Info}/>
-        <Create_Bar_Coordinates graph_info={Data_Info}/>
+        <Create_Bar_Coordinates x_axis={ Generated_X_Axis } y_axis={ Generated_Y_Axis } translate={ Data_Info.Translate_Y_Group_Number_to_Subtract}/>
       </>)
 
 

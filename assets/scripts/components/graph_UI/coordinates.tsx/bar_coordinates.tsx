@@ -6,18 +6,12 @@ import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "
 import { Hex_Color } from "../../../type_casting/type";
 export function Create_Bar_Coordinates(properties: any)
 {
+    let {x_axis, y_axis, translate} = properties;
 
-    
-    let {Type, X_Axis_Variable, Y_Axis_Variable, Upper_Bound_of_Range, Translate_Y_Group_Number_to_Subtract} = properties.graph_info
-
-    let X_Axis_Generator = Generate_Bar_X_Axis(X_Axis_Variable);
     let [Bar_Data] = useFetch_Data();
 
     let Color_Palette = Determine_Color_Palette(Bar_Data);
     Bar_Data = Bar_Data.slice(0, 4);
-    // Testing(Bar_Data)
-    // console.table(Bar_Data)
-    let Y_Axis_Generator = Generate_Y_Axis_Bar(Y_Axis_Variable, Upper_Bound_of_Range);
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
@@ -26,6 +20,7 @@ export function Create_Bar_Coordinates(properties: any)
                         (Bar_Data);
 
 
+    let X_Axis_Variable = Determine_X_Axis_Variable(Bar_Data);
     let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data) => 
                             {
                             let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
@@ -37,13 +32,14 @@ export function Create_Bar_Coordinates(properties: any)
                                         (Inner_Row_of_Data) => 
                                         {
 
+
                                         let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                                         
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                                        let Starting_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[0]);
-                                        let Ending_Y_Coordinate = Y_Axis_Generator(Inner_Row_of_Data[1]);
+                                        let Starting_Y_Coordinate = y_axis(Inner_Row_of_Data[0]);
+                                        let Ending_Y_Coordinate = y_axis(Inner_Row_of_Data[1]);
                                         
-                                        let Y_Position = Ending_Y_Coordinate - Translate_Y_Group_Number_to_Subtract;
+                                        let Y_Position = Ending_Y_Coordinate - translate;
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
                                         let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
@@ -51,9 +47,9 @@ export function Create_Bar_Coordinates(properties: any)
                                         return (
                                             <rect
                                             key={ Key_for_Rectangle_Element } 
-                                            x={ X_Axis_Generator(X_Tick_Value)}
+                                            x={ x_axis(X_Tick_Value)}
                                             y={ Y_Position }
-                                            width={ X_Axis_Generator.bandwidth() }
+                                            width={ x_axis.bandwidth() }
                                             height={ Height_of_Bar }
                                             />
                                             );
@@ -94,6 +90,23 @@ console.table(data[0])
         .domain(["Sold", "Bought"])
         .range(["#F33434","#16F480"]);
     }
+}
 
+//Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
+function Determine_X_Axis_Variable(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): string
+{
+console.table(data[0])
 
+    if (data[0] === undefined)
+    {
+        return ""
+    }
+    else if ("Month Year" in data[0])
+    {
+        return "Month Year"
+    }
+    else if ("Address" in data[0])
+    {
+        return "Address"
+    }
 }
