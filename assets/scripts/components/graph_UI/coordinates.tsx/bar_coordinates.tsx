@@ -2,10 +2,11 @@ import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
+import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/axis_generator";
 
 export function Create_Bar_Coordinates(properties: any)
 {
-    let {x_axis, y_axis, translate} = properties;
+    let { x_axis, y_axis } = properties;
 
     let [Bar_Data] = useFetch_Data();
 
@@ -38,7 +39,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Starting_Y_Coordinate = y_axis(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = y_axis(Inner_Row_of_Data[1]);
                                         
-                                        let Y_Position = Ending_Y_Coordinate - translate;
+                                        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate();
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
                                         let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
