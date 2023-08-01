@@ -1,3 +1,4 @@
+
 export function Create_Y_Axis_Bar(properties: any)
 {
     let {y_axis, translate} = properties

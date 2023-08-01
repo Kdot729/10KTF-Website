@@ -70,7 +70,7 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
 
 }
 
-function Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(): number
+export function Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(): number
 {
     let Type = Returning_Graph_Type_From_useParams();
     
