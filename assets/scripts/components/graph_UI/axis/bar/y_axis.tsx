@@ -1,14 +1,16 @@
+import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./axis_generator";
 
 export function Create_Y_Axis_Bar(properties: any)
 {
-    let {y_axis, translate} = properties
+    let { y_axis } = properties
 
     let Rendered_Y_Axis = 
         y_axis
         .ticks()
         .map((Y_Tick_Value: any) => 
         {
-            let Translate_Y_Group_Element = `translate(0,${y_axis(Y_Tick_Value) - translate})`;
+            let Y_Parameter_for_Translating = y_axis(Y_Tick_Value) - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate();
+            let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
