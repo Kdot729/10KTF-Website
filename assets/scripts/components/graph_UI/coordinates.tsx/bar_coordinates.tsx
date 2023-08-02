@@ -9,21 +9,21 @@ export function Create_Stacked_Bar()
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
-    let [Bar_Data] = useFetch_Data();
+    let [Stacked_Bar_Data] = useFetch_Data();
 
-    let Color_Palette = Determine_Color_Palette(Bar_Data);
-    Bar_Data = Bar_Data.slice(0, 4);
+    let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
+    Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 4);
 
     //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
     //Important Confused  what the return type is. So, using
     let Stacked_Data = stack()
                         .keys(Color_Palette.domain())
-                        (Bar_Data);
+                        (Stacked_Bar_Data);
 
 
-    let X_Axis_Variable = Determine_X_Axis_Variable(Bar_Data);
+    let X_Axis_Variable = Determine_X_Axis_Variable(Stacked_Bar_Data);
 
-    let Inner_Loop = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color):any => 
+    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
         (Inner_Row_of_Data: any) => 
@@ -39,12 +39,10 @@ export function Create_Stacked_Bar()
             
             let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
 
-            console.log(Key_for_Rectangle_Element)
-            // let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-            //                             width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
+            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
-            return (<rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>);
+            return Rectangle_Element;
         }
     )
 }
@@ -54,11 +52,10 @@ export function Create_Stacked_Bar()
 
                             let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
                             let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
-                            // console.log(Key_for_Group_Element)
-                            // console.log(Outer_Row_of_Data)
+
                             return (
                                 <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
-                                    { Inner_Loop(Outer_Row_of_Data, Assigned_Hex_Color) }
+                                    { Inner_Loop_for_Rectangle_Elements(Outer_Row_of_Data, Assigned_Hex_Color) }
                                 </g>
                                 );
                             })
