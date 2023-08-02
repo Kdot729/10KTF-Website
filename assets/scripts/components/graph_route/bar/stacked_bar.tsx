@@ -18,11 +18,11 @@ export function Stacked_Bar()
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
 
     return(<>
-                <Graph_Info.Provider value={ Graph_Context }>
                 <Create_Titles_for_Graph />
-                <Create_X_Axis_Transactions_Bar />
-                <Create_Y_Axis_Bar />
-                <Create_Bar_Coordinates />
+                <Graph_Info.Provider value={ Graph_Context }>
+                    <Create_X_Axis_Transactions_Bar />
+                    <Create_Y_Axis_Bar />
+                    <Create_Bar_Coordinates />
                 </Graph_Info.Provider>
             </>)
 
