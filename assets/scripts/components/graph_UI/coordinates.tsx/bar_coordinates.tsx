@@ -5,7 +5,7 @@ import { Hex_Color } from "../../../type_casting/type";
 import { Getting_Context } from "../../graph_route/bar/context";
 import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
 
-export function Create_Bar_Coordinates()
+export function Create_Stacked_Bar()
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis }= Getting_Context();
 
