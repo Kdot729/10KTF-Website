@@ -6,7 +6,7 @@ import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "..
 
 export function Create_Bar_Coordinates(properties: any)
 {
-    let { function_of_x_axis, function_of_y_axis } = properties;
+    let { function_of_x_axis, function_of_y_axis, type } = properties;
 
     let [Bar_Data] = useFetch_Data();
 
@@ -39,7 +39,7 @@ export function Create_Bar_Coordinates(properties: any)
                                         let Starting_Y_Coordinate = function_of_y_axis(Inner_Row_of_Data[0]);
                                         let Ending_Y_Coordinate = function_of_y_axis(Inner_Row_of_Data[1]);
                                         
-                                        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate();
+                                        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(type);
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
                                         let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
