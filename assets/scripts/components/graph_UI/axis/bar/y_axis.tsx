@@ -1,15 +1,17 @@
 import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
+import { Getting_Context } from "../../../graph_route/bar/context";
 
-export function Create_Y_Axis_Bar(properties: any)
+export function Create_Y_Axis_Bar(): JSX.Element
 {
-    let { function_of_y_axis, type } = properties
+    let { Type, Function_of_Y_Axis }= Getting_Context();
+    // let { Function_of_Y_Axis, Type } = properties
 
     let Rendered_Y_Axis = 
-        function_of_y_axis
+        Function_of_Y_Axis
         .ticks()
         .map((Y_Tick_Value: any) => 
         {
-            let Y_Parameter_for_Translating = function_of_y_axis(Y_Tick_Value) - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(type);
+            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
