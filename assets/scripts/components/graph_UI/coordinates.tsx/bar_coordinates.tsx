@@ -37,10 +37,10 @@ export function Create_Stacked_Bar()
             let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
             
-            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
+            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Function_of_X_Axis(X_Tick_Value)}-${Y_Position}`
 
-            console.log(Key_for_Rectangle_Element)
-            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value)} y={ Y_Position }
+            // console.log(Key_for_Rectangle_Element)
+            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                         width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
             return (<> { Rectangle_Element } </>);
