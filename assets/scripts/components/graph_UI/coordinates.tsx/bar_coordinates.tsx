@@ -28,28 +28,22 @@ export function Create_Stacked_Bar()
         return Outer_Row_of_Data.map(
         (Inner_Row_of_Data: any) => 
         {
+            let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
+            
+            //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
+            let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
+            let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
+            
+            let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
+            let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
+            
+            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
 
+            console.log(Key_for_Rectangle_Element)
+            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value)} y={ Y_Position }
+                                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
-        let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
-        
-        //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-        let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
-        let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
-        
-        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
-        let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-        
-        let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
-
-        return (
-            <rect
-            key={ Key_for_Rectangle_Element } 
-            x={ Function_of_X_Axis(X_Tick_Value)}
-            y={ Y_Position }
-            width={ Function_of_X_Axis.bandwidth() }
-            height={ Height_of_Bar }
-            />
-            );
+            return (<> { Rectangle_Element } </>);
         }
     )
 }
