@@ -1,13 +1,9 @@
 import { Returning_Graph_Type_From_useParams } from "../helper";
-// import { Graph_Context } from "../../../graph_route/bar/routing_bar";
-import { useContext } from "react";
 
 export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 {
 
-  // let Trial = useContext(Graph_Context);
-  // console.log(Trial)
-  let { function_of_x_axis } = properties;
+  let { function_of_x_axis, type } = properties;
 
   let Height_of_Grid_Line = innerHeight - 85;
 
@@ -19,14 +15,14 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
     let Half_of_the_Width_of_the_Rectangle = (function_of_x_axis.bandwidth() / 2);
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = function_of_x_axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Transalte()})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Transalte(type)})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
         return (
           <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
             <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-            { Translate_and_Rotate_X_Tick_Text(X_Tick_Value, Height_of_Grid_Line)}
+            { Translate_and_Rotate_X_Tick_Text(type, X_Tick_Value, Height_of_Grid_Line)}
 
           </g>
           );
@@ -39,10 +35,8 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
         );
 };
 
-function Translate_and_Rotate_X_Tick_Text(X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
+function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
 {
-
-  let Type = Returning_Graph_Type_From_useParams();
 
   if (Type == "transactions")
   {
@@ -56,9 +50,8 @@ function Translate_and_Rotate_X_Tick_Text(X_Tick_Value: string, Height_of_Grid_L
   }
 }
 
-function Determine_Y_Parameter_to_Transalte(): number
+function Determine_Y_Parameter_to_Transalte(Type: string): number
 {
-  let Type = Returning_Graph_Type_From_useParams();
     
   switch (Type)
   {
