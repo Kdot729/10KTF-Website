@@ -26,7 +26,7 @@ export function Create_Stacked_Bar()
     let Inner_Loop = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color):any => 
     {
         return Outer_Row_of_Data.map(
-        (Inner_Row_of_Data: any, Index_Number: number) => 
+        (Inner_Row_of_Data: any) => 
         {
             let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
             
@@ -37,7 +37,7 @@ export function Create_Stacked_Bar()
             let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
             
-            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Function_of_X_Axis(X_Tick_Value)}-${Y_Position}-${Math.random()}`
+            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
 
             console.log(Key_for_Rectangle_Element)
             // let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
@@ -49,11 +49,11 @@ export function Create_Stacked_Bar()
     )
 }
 
-    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data:any, Index_Number: number): JSX.Element => 
+    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data: any): JSX.Element => 
                             {
 
                             let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
-                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}-${Index_Number}-${Math.random()}`;
+                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
                             // console.log(Key_for_Group_Element)
                             // console.log(Outer_Row_of_Data)
                             return (
