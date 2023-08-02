@@ -1,7 +1,7 @@
 import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Getting_Context } from "../../../graph_route/bar/context";
 
-export function Create_Y_Axis_Bar(): JSX.Element
+export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_Y_Axis }= Getting_Context();
 
