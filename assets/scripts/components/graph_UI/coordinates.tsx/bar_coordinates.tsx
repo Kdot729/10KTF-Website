@@ -2,7 +2,7 @@ import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
-import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/axis_generator";
+import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
 
 export function Create_Bar_Coordinates(properties: any)
 {
