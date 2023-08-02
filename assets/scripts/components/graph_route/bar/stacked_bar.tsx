@@ -16,8 +16,8 @@ export function Stacked_Bar()
     //TODO Name the props better. Get rid of the createContext?
     return(<>
                 <Create_Titles_for_Graph />
-                <Create_X_Axis_Transactions_Bar function_of_x_axis={ Function_of_X_Axis } type={ Type }/>
-                {/* <Create_Y_Axis_Bar function_of_y_axis={ Function_of_Y_Axis } /> */}
+                <Create_X_Axis_Transactions_Bar function_of_x_axis={ Function_of_X_Axis } type={ Type } />
+                <Create_Y_Axis_Bar function_of_y_axis={ Function_of_Y_Axis } type={ Type } />
                 {/* <Create_Bar_Coordinates function_of_x_axis={ Function_of_X_Axis } function_of_y_axis={ Function_of_Y_Axis } /> */}
             </>)
 
