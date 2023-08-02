@@ -7,17 +7,17 @@ export function Create_X_Axis_Transactions_Bar(properties: any): JSX.Element
 
   // let Trial = useContext(Graph_Context);
   // console.log(Trial)
-  let {x_axis} = properties;
+  let { function_of_x_axis } = properties;
 
   let Height_of_Grid_Line = innerHeight - 85;
 
   let Rendered_X_Axis = 
-  x_axis
+  function_of_x_axis
   .domain()
   .map((X_Tick_Value: string): JSX.Element  => 
   {
-    let Half_of_the_Width_of_the_Rectangle = (x_axis.bandwidth() / 2);
-    let Center_the_Tick_in_the_Middle_of_the_Rectangle = x_axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+    let Half_of_the_Width_of_the_Rectangle = (function_of_x_axis.bandwidth() / 2);
+    let Center_the_Tick_in_the_Middle_of_the_Rectangle = function_of_x_axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
     let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Transalte()})`;
 
