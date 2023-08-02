@@ -2,11 +2,14 @@ import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
+import { Getting_Context } from "../../graph_route/bar/context";
 import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
 
-export function Create_Bar_Coordinates(properties: any)
+export function Create_Bar_Coordinates()
 {
-    let { function_of_x_axis, function_of_y_axis, type } = properties;
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis }= Getting_Context();
+
+    // let { Function_of_X_Axis, Function_of_Y_Axis, type } = properties;
 
     let [Bar_Data] = useFetch_Data();
 
@@ -36,10 +39,10 @@ export function Create_Bar_Coordinates(properties: any)
                                         let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                                         
                                         //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                                        let Starting_Y_Coordinate = function_of_y_axis(Inner_Row_of_Data[0]);
-                                        let Ending_Y_Coordinate = function_of_y_axis(Inner_Row_of_Data[1]);
+                                        let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
+                                        let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
                                         
-                                        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(type);
+                                        let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
                                         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                                         
                                         let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`
@@ -47,9 +50,9 @@ export function Create_Bar_Coordinates(properties: any)
                                         return (
                                             <rect
                                             key={ Key_for_Rectangle_Element } 
-                                            x={ function_of_x_axis(X_Tick_Value)}
+                                            x={ Function_of_X_Axis(X_Tick_Value)}
                                             y={ Y_Position }
-                                            width={ function_of_x_axis.bandwidth() }
+                                            width={ Function_of_X_Axis.bandwidth() }
                                             height={ Height_of_Bar }
                                             />
                                             );
