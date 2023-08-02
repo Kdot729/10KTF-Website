@@ -3,7 +3,7 @@ import { Default_Scatter_Component } from "./default_scatter"
 import { Default_Heatmap_Component } from "./default_heatmap"
 import { Routes, Route } from "react-router-dom"
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
-import { Stacked_Bar } from "./bar/routing_bar";
+import { Stacked_Bar } from "./bar/stacked_bar";
 export function SVG_Component(): JSX.Element
 {
 

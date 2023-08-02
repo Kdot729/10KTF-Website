@@ -2,13 +2,13 @@ import { Create_X_Axis_Transactions_Bar } from "../../graph_UI/axis/bar/x_axis";
 import { Create_Y_Axis_Bar } from "../../graph_UI/axis/bar/y_axis";
 import { Create_Bar_Coordinates } from "../../graph_UI/coordinates.tsx/bar_coordinates";
 import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
-import { Generate_Function_to_Create_X_Axis_for_Bar, Generate_Function_to_Create_Y_Axis_for_Bar } from "../../graph_UI/axis/bar/axis_generator";
+import { Generate_Function_of_X_Axis_for_Bar, Generate_Function_of_Y_Axis_for_Bar } from "../../graph_UI/axis/bar/axis_generator";
 
 export function Stacked_Bar()
 {
 
-    let Function_of_X_Axis = Generate_Function_to_Create_X_Axis_for_Bar();
-    let Function_of_Y_Axis = Generate_Function_to_Create_Y_Axis_for_Bar();
+    let Function_of_X_Axis = Generate_Function_of_X_Axis_for_Bar();
+    let Function_of_Y_Axis = Generate_Function_of_Y_Axis_for_Bar();
 
     //TODO Name the props better. Get rid of the createContext?
     return(<>
