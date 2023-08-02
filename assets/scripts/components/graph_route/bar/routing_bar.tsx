@@ -24,8 +24,8 @@ export function Routing_Bar()
             {/* <Graph_Context.Provider value={ Testing }> */}
                 <Create_Titles_for_Graph />
                 <Create_X_Axis_Transactions_Bar function_of_x_axis={ Function_to_Create_X_Axis } />
-                <Create_Y_Axis_Bar y_axis={ Function_to_Create_Y_Axis } />
-                <Create_Bar_Coordinates function_of_x_axis={ Function_to_Create_X_Axis } y_axis={ Function_to_Create_Y_Axis } />
+                <Create_Y_Axis_Bar function_of_y_axis={ Function_to_Create_Y_Axis } />
+                <Create_Bar_Coordinates function_of_x_axis={ Function_to_Create_X_Axis } function_of_y_axis={ Function_to_Create_Y_Axis } />
             {/* </Graph_Context.Provider>   */}
         </>)
 
