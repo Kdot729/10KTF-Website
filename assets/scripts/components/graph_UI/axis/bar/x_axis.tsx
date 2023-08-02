@@ -1,6 +1,6 @@
-import { Returning_Graph_Type_From_useParams } from "../helper";
 import { Getting_Context } from "../../../graph_route/bar/context";
-export function Create_X_Axis_Transactions_Bar(): JSX.Element
+
+export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
 
   let { Type, Function_of_X_Axis }= Getting_Context();
