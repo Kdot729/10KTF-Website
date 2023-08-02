@@ -3,7 +3,7 @@ import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook
 import { scaleBand, ScaleBand } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../helper";
 
-function Determine_X_Axis_Variable(): string
+export function Determine_X_Axis_Variable(): string
 {
     let Type = Returning_Graph_Type_From_useParams();
     

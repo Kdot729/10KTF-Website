@@ -4,6 +4,7 @@ import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../graph_route/bar/context";
 import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
+import { Determine_X_Axis_Variable} from "../axis/bar/generate_x_axis"
 
 export function Create_Stacked_Bar()
 {
@@ -21,33 +22,33 @@ export function Create_Stacked_Bar()
                         (Stacked_Bar_Data);
 
 
-    let X_Axis_Variable = Determine_X_Axis_Variable(Stacked_Bar_Data);
+    let X_Axis_Variable = Determine_X_Axis_Variable();
 
     let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
-        //TODO Need to figure what type "Inner_Row_of_Data" is
-        (Inner_Row_of_Data: any) => 
-        {
-            // console.log(Inner_Row_of_Data)
-            let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
-            
-            //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-            let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
-            let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
-            
-            let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
-            let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-            
-            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
+            //TODO Need to figure what type "Inner_Row_of_Data" is
+            (Inner_Row_of_Data: any) => 
+            {
+                // console.log(Inner_Row_of_Data)
+                let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
+                
+                //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
+                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
+                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
+                
+                let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
+                let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
+                
+                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
-            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
+                let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                                            width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
-            return Rectangle_Element;
-        }
-    )
-}
+                return Rectangle_Element;
+            }
+        )
+    }
 
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
     //TODO Need to figure what type "Outer_Row_of_Data" is
@@ -70,7 +71,7 @@ export function Create_Stacked_Bar()
             { Stacked_Bars }
         </g>
         )
-}
+};
 
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
 //Important Not going to bother checking all of rows. Just checking the first row to make sure to see if it matches one of the interfaces
@@ -94,22 +95,4 @@ function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Fo
         .domain(["Sold", "Bought"])
         .range(["#F33434","#16F480"]);
     }
-}
-
-//Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
-//Important Not going to bother checking all of rows. Just checking the first row to make sure to see if it matches one of the interfaces
-function Determine_X_Axis_Variable(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): string
-{
-    if (data[0] === undefined)
-    {
-        return ""
-    }
-    else if ("Month Year" in data[0])
-    {
-        return "Month Year"
-    }
-    else if ("Address" in data[0])
-    {
-        return "Address"
-    }
-}
+};
