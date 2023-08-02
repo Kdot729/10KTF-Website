@@ -1,9 +1,9 @@
-import { Getting_Context } from "../../../graph_route/bar/context";
+import { Get_Graph_Context } from "../../../graph_route/bar/context";
 
 export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
 
-  let { Type, Function_of_X_Axis }= Getting_Context();
+  let { Type, Function_of_X_Axis }= Get_Graph_Context();
 
   let Height_of_Grid_Line = innerHeight - 85;
 
