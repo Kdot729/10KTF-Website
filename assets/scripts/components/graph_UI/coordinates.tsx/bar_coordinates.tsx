@@ -70,8 +70,6 @@ export function Create_Bar_Coordinates(properties: any)
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
 function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): ScaleOrdinal<string, unknown, never>
 {
-console.table(data[0])
-
     if (data[0] === undefined)
     {
         return scaleOrdinal()
@@ -95,8 +93,6 @@ console.table(data[0])
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
 function Determine_X_Axis_Variable(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): string
 {
-console.table(data[0])
-
     if (data[0] === undefined)
     {
         return ""
