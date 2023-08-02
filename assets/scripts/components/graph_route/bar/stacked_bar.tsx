@@ -20,7 +20,7 @@ export function Stacked_Bar()
     //TODO Name the props better. Get rid of the createContext?
     return(<>
                 <Graph_Info.Provider value={ Passing_Context }>
-                {/* <Create_Titles_for_Graph /> */}
+                <Create_Titles_for_Graph />
                 <Create_X_Axis_Transactions_Bar />
                 <Create_Y_Axis_Bar />
                 <Create_Bar_Coordinates />

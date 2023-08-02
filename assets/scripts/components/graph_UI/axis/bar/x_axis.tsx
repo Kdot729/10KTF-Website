@@ -3,9 +3,7 @@ import { Getting_Context } from "../../../graph_route/bar/context";
 export function Create_X_Axis_Transactions_Bar(): JSX.Element
 {
 
-  let {Type, Function_of_X_Axis, Function_of_Y_Axis}= Getting_Context();
-
-  // let { Function_of_X_Axis, Type } = properties;
+  let { Type, Function_of_X_Axis }= Getting_Context();
 
   let Height_of_Grid_Line = innerHeight - 85;
 

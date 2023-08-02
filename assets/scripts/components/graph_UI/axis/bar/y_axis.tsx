@@ -4,7 +4,6 @@ import { Getting_Context } from "../../../graph_route/bar/context";
 export function Create_Y_Axis_Bar(): JSX.Element
 {
     let { Type, Function_of_Y_Axis }= Getting_Context();
-    // let { Function_of_Y_Axis, Type } = properties
 
     let Rendered_Y_Axis = 
         Function_of_Y_Axis

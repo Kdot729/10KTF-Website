@@ -9,8 +9,6 @@ export function Create_Bar_Coordinates()
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis }= Getting_Context();
 
-    // let { Function_of_X_Axis, Function_of_Y_Axis, type } = properties;
-
     let [Bar_Data] = useFetch_Data();
 
     let Color_Palette = Determine_Color_Palette(Bar_Data);
