@@ -26,8 +26,10 @@ export function Create_Stacked_Bar()
     let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
+        //TODO Need to figure what type "Inner_Row_of_Data" is
         (Inner_Row_of_Data: any) => 
         {
+            // console.log(Inner_Row_of_Data)
             let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
             
             //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
@@ -47,17 +49,19 @@ export function Create_Stacked_Bar()
     )
 }
 
+    //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
+    //TODO Need to figure what type "Outer_Row_of_Data" is
     let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data: any): JSX.Element => 
                             {
+                                // console.log(Outer_Row_of_Data)
+                                let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
+                                let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
-                            let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
-                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
-
-                            return (
-                                <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
-                                    { Inner_Loop_for_Rectangle_Elements(Outer_Row_of_Data, Assigned_Hex_Color) }
-                                </g>
-                                );
+                                return (
+                                    <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
+                                        { Inner_Loop_for_Rectangle_Elements(Outer_Row_of_Data, Assigned_Hex_Color) }
+                                    </g>
+                                    );
                             })
         
     
