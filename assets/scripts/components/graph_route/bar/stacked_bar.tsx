@@ -6,8 +6,10 @@ import { Generate_Function_of_X_Axis_for_Bar } from "../../graph_UI/axis/bar/gen
 import { Generate_Function_of_Y_Axis_for_Bar } from "../../graph_UI/axis/bar/generate_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../graph_UI/axis/helper";
 
+
 export function Stacked_Bar()
 {
+
     let Type = Returning_Graph_Type_From_useParams();
 
     let Function_of_X_Axis = Generate_Function_of_X_Axis_for_Bar();
@@ -15,10 +17,12 @@ export function Stacked_Bar()
 
     //TODO Name the props better. Get rid of the createContext?
     return(<>
-                <Create_Titles_for_Graph />
+                <Graph_Info.Provider value={"Sdfd"}>
+                {/* <Create_Titles_for_Graph /> */}
                 <Create_X_Axis_Transactions_Bar function_of_x_axis={ Function_of_X_Axis } type={ Type } />
                 <Create_Y_Axis_Bar function_of_y_axis={ Function_of_Y_Axis } type={ Type } />
                 <Create_Bar_Coordinates function_of_x_axis={ Function_of_X_Axis } function_of_y_axis={ Function_of_Y_Axis } type={ Type }/>
+                </Graph_Info.Provider>
             </>)
 
 
