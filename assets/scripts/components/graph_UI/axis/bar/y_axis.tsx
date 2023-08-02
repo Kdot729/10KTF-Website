@@ -1,4 +1,4 @@
-import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./axis_generator";
+import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 
 export function Create_Y_Axis_Bar(properties: any)
 {
