@@ -26,7 +26,7 @@ export function Create_Stacked_Bar()
     let Inner_Loop = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color):any => 
     {
         return Outer_Row_of_Data.map(
-        (Inner_Row_of_Data: any) => 
+        (Inner_Row_of_Data: any, Index_Number: number) => 
         {
             let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
             
@@ -37,22 +37,25 @@ export function Create_Stacked_Bar()
             let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
             
-            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Function_of_X_Axis(X_Tick_Value)}-${Y_Position}`
+            let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Function_of_X_Axis(X_Tick_Value)}-${Y_Position}-${Math.random()}`
 
-            // console.log(Key_for_Rectangle_Element)
-            let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
+            console.log(Key_for_Rectangle_Element)
+            // let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+            //                             width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
-            return (<> { Rectangle_Element } </>);
+            return (<rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                        width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>);
         }
     )
 }
 
-    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data) => 
+    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data:any, Index_Number: number): JSX.Element => 
                             {
-                            let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
-                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
+                            let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
+                            let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}-${Index_Number}-${Math.random()}`;
+                            // console.log(Key_for_Group_Element)
+                            // console.log(Outer_Row_of_Data)
                             return (
                                 <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
                                     { Inner_Loop(Outer_Row_of_Data, Assigned_Hex_Color) }
