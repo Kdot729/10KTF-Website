@@ -4,7 +4,7 @@ import { Create_Bar_Coordinates } from "../../graph_UI/coordinates.tsx/bar_coord
 import { Create_Titles_for_Graph } from "../../sidebar/container/titles";
 import { Generate_Function_to_Create_X_Axis_for_Bar, Generate_Function_to_Create_Y_Axis_for_Bar } from "../../graph_UI/axis/bar/axis_generator";
 
-export function Routing_Bar()
+export function Stacked_Bar()
 {
 
     let Function_of_X_Axis = Generate_Function_to_Create_X_Axis_for_Bar();

@@ -3,7 +3,7 @@ import { Default_Scatter_Component } from "./default_scatter"
 import { Default_Heatmap_Component } from "./default_heatmap"
 import { Routes, Route } from "react-router-dom"
 import { Create_Background_for_Graph } from "../graph_UI/graph_background";
-import { Routing_Bar } from "./bar/routing_bar";
+import { Stacked_Bar } from "./bar/routing_bar";
 export function SVG_Component(): JSX.Element
 {
 
@@ -20,7 +20,7 @@ export function SVG_Component(): JSX.Element
               <g className={"transforming-container"} transform={ Translating_Group_Element }>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
-                    <Route path="bar/:Type/:NFT"  element={< Routing_Bar /> }/>
+                    <Route path="bar/:Type/:NFT"  element={< Stacked_Bar /> }/>
                     {/* <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/> */}
 
                   </Routes> 
