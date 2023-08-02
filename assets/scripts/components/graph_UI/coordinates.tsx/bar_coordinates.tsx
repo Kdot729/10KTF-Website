@@ -24,13 +24,20 @@ export function Create_Stacked_Bar()
 
     let X_Axis_Variable = Determine_X_Axis_Variable();
 
+    interface Inner_Row_of_Data
+    {
+        [key: string]: number | Record<string, string | number >;
+        First_Index: number;
+        Second_Index: number;
+        data: Record<string, string | number >;
+    }
+
     let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
-            //TODO Need to figure what type "Inner_Row_of_Data" is
-            (Inner_Row_of_Data: any) => 
+            (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
             {
-                // console.log(Inner_Row_of_Data)
+                console.log(Inner_Row_of_Data)
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
@@ -49,6 +56,18 @@ export function Create_Stacked_Bar()
             }
         )
     }
+
+    //Delete? Testing Interface for "Outer_Row_of_Data"
+    // type Outer_Row_of_Data =
+    // {
+    //     First_Index: number;
+    //     Second_Index: any;
+    //     Third_Index: any;
+    //     Fourth_Index: any;
+    //     index: number;
+    //     key: string;
+
+    // }
 
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
     //TODO Need to figure what type "Outer_Row_of_Data" is
