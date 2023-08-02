@@ -6,7 +6,7 @@ import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "..
 
 export function Create_Bar_Coordinates(properties: any)
 {
-    let { x_axis, y_axis } = properties;
+    let { function_of_x_axis, y_axis } = properties;
 
     let [Bar_Data] = useFetch_Data();
 
@@ -47,9 +47,9 @@ export function Create_Bar_Coordinates(properties: any)
                                         return (
                                             <rect
                                             key={ Key_for_Rectangle_Element } 
-                                            x={ x_axis(X_Tick_Value)}
+                                            x={ function_of_x_axis(X_Tick_Value)}
                                             y={ Y_Position }
-                                            width={ x_axis.bandwidth() }
+                                            width={ function_of_x_axis.bandwidth() }
                                             height={ Height_of_Bar }
                                             />
                                             );
