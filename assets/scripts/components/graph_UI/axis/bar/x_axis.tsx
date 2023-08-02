@@ -15,7 +15,7 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
     let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Transalte(Type)})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Translate(Type)})`;
 
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
@@ -50,7 +50,7 @@ function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, He
   }
 }
 
-function Determine_Y_Parameter_to_Transalte(Type: string): number
+function Determine_Y_Parameter_to_Translate(Type: string): number
 {
   switch (Type)
   {
