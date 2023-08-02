@@ -22,7 +22,7 @@ export function Stacked_Bar()
                 <Graph_Info.Provider value={ Passing_Context }>
                 {/* <Create_Titles_for_Graph /> */}
                 <Create_X_Axis_Transactions_Bar />
-                <Create_Y_Axis_Bar function_of_y_axis={ Function_of_Y_Axis } type={ Type } />
+                <Create_Y_Axis_Bar />
                 <Create_Bar_Coordinates function_of_x_axis={ Function_of_X_Axis } function_of_y_axis={ Function_of_Y_Axis } type={ Type }/>
                 </Graph_Info.Provider>
             </>)
