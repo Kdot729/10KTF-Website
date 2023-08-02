@@ -22,7 +22,7 @@ export function Create_Stacked_Bar()
 
 
     let X_Axis_Variable = Determine_X_Axis_Variable(Bar_Data);
-    let Bar_Coordinates = Stacked_Data.map((Outer_Row_of_Data) => 
+    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data) => 
                             {
                             let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color
                             let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
@@ -62,10 +62,10 @@ export function Create_Stacked_Bar()
         
     
     return(
-        <g className="coordinates">
-            { Bar_Coordinates }
+        <g className="stacked-bars">
+            { Stacked_Bars }
         </g>
-    )
+        )
 }
 
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
