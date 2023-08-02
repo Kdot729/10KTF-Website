@@ -17,6 +17,7 @@ export function Stacked_Bar()
 
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
 
+    //TODO Look at the "context" and see if you need to rename variables. Bascially, clean it up
     return(<>
                 <Create_Titles_for_Graph />
                 <Graph_Info.Provider value={ Graph_Context }>
