@@ -3,7 +3,7 @@ import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../graph_route/bar/context";
-import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
+import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "../axis/bar/generate_y_axis";
 
 export function Create_Stacked_Bar()
 {
@@ -36,7 +36,7 @@ export function Create_Stacked_Bar()
             let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
             let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
             
-            let Y_Position = Ending_Y_Coordinate - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
+            let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
             
             let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;

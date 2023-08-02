@@ -1,4 +1,4 @@
-import { Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
+import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Get_Graph_Context } from "../../../graph_route/bar/context";
 
 export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
@@ -10,7 +10,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         .ticks()
         .map((Y_Tick_Value: any) => 
         {
-            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) - Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type);
+            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;

@@ -38,7 +38,7 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
 
 }
 
-export function Determine_How_Much_to_Subtract_from_Y_Parameter_of_Translate(Type: string): number
+export function Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type: string): number
 {
     switch (Type)
     {
