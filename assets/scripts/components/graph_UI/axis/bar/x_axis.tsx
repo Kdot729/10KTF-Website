@@ -1,5 +1,31 @@
 import { Get_Graph_Context } from "../../../graph_route/bar/context";
 
+function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
+{
+
+  if (Type == "transactions")
+  {
+    let Translate_and_Rotate_X_Tick_Text = `translate(0, ${Height_of_Grid_Line}) rotate(-45)`;
+    let Shorten_Address = X_Tick_Value.substring(0, 5);   
+    return <text dx="2px "dy="15px" style={ { textAnchor: 'end' } } transform={ Translate_and_Rotate_X_Tick_Text } fontSize={ 20 }>{ Shorten_Address }</text>;
+  }
+  else if (Type == "volume")
+  {
+    return <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Height_of_Grid_Line } >{ X_Tick_Value }</text>;
+  };
+};
+
+function Determine_Y_Parameter_to_Translate(Type: string): number
+{
+  switch (Type)
+  {
+      case "volume":
+          return 0;
+      case "transactions":
+          return -35;
+  };
+};
+
 export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
 
@@ -35,29 +61,4 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
         );
 };
 
-function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
-{
-
-  if (Type == "transactions")
-  {
-    let Translate_and_Rotate_X_Tick_Text = `translate(0, ${Height_of_Grid_Line}) rotate(-45)`;
-    let Shorten_Address = X_Tick_Value.substring(0, 5);   
-    return <text dx="2px "dy="15px" style={ { textAnchor: 'end' } } transform={ Translate_and_Rotate_X_Tick_Text } fontSize={ 20 }>{ Shorten_Address }</text>;
-  }
-  else if (Type == "volume")
-  {
-    return <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Height_of_Grid_Line } >{ X_Tick_Value }</text>;
-  }
-}
-
-function Determine_Y_Parameter_to_Translate(Type: string): number
-{
-  switch (Type)
-  {
-      case "volume":
-          return 0;
-      case "transactions":
-          return -35;
-  };
-}
 
