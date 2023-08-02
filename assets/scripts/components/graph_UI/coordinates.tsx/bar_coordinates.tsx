@@ -68,6 +68,7 @@ export function Create_Bar_Coordinates(properties: any)
 }
 
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
+//Important Not going to bother checking all of rows. Just checking the first row to make sure to see if it matches one of the interfaces
 function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): ScaleOrdinal<string, unknown, never>
 {
     if (data[0] === undefined)
@@ -91,6 +92,7 @@ function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Fo
 }
 
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
+//Important Not going to bother checking all of rows. Just checking the first row to make sure to see if it matches one of the interfaces
 function Determine_X_Axis_Variable(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): string
 {
     if (data[0] === undefined)
