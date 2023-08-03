@@ -37,7 +37,7 @@ export function Create_Stacked_Bar()
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
             {
-                console.log(Inner_Row_of_Data)
+                // console.log(Inner_Row_of_Data)
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
