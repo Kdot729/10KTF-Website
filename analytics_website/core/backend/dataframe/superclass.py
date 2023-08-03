@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 import pandas as panda
-import datetime
+import datetime, psycopg2
+
 class Dataframe(ABC):
 
     def __init__(self, Dataframe_for_Graph):
