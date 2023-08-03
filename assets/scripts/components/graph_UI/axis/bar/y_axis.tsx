@@ -15,15 +15,17 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
-            console.log(Y_Tick_Value)
-            
+            // console.log(Y_Tick_Value)
+            // console.log(Key_Attribute_of_Y_Tick)
 
-            return (
-                    <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Translate_Y_Group_Element }>           
-                        { Render_Whole_Numbers_for_Axis(Y_Tick_Value) }
-                    </g>
-                    )  
-        })
+            let Y_Axis_with_Whole_Numbers = <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Translate_Y_Group_Element }>  
+                            <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                            <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>         
+                        </g>
+            return Y_Tick_Value % 1 == 0 ? Y_Axis_with_Whole_Numbers : <></>
+                    
+                    
+        });
 
     return(
             <g className="y-tick-container">
@@ -31,13 +33,3 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             </g>
             )
 };
-
-//TODO Maybe create a function that will only render the axis if it's a whole number
-function Render_Whole_Numbers_for_Axis(Y_Tick_Value: number): JSX.Element
-{
-    if ( Y_Tick_Value % 1 == 0)
-        return (<>
-                    <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                    <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>
-                </>)
-}
