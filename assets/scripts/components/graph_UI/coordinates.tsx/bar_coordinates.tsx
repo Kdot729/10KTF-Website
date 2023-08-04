@@ -11,7 +11,7 @@ export function Create_Stacked_Bar()
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
     let [Stacked_Bar_Data] = useFetch_Data();
-
+    console.table(Stacked_Bar_Data)
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 4);
 
