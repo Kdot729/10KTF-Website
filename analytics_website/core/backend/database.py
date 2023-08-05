@@ -5,6 +5,11 @@ import pandas as panda
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 
+panda.set_option('display.max_rows', None)
+panda.set_option('display.max_columns', None)
+panda.set_option('display.width', None)
+panda.set_option('display.max_colwidth', None)
+
 #Note Load environment variables from .env.
 load_dotenv()
 
@@ -17,19 +22,41 @@ def Query(Stockroom_Item):
     Database_Connection = Alchemy_Engine.connect()
 
     SQL_Command = (f"""SELECT
-                    To_Char(date, 'YY')::integer AS Year, 
-                    To_Char(date, 'Mon') AS Month,
-                    To_Char(date, 'MM')::integer AS Number_Month,
-                    To_Char(date, 'Day') AS Name_Day,
-                    To_Char(date, 'D')::integer AS Day_of_week,
-                    SUM(ETH) as Sum
+                    To_Char(date, 'YY')::integer AS "Year", 
+                    To_Char(date, 'Mon') AS "Month",
+                    To_Char(date, 'MM')::integer AS "Numbered Month",
+                    To_Char(date, 'Day') AS "Name of Day",
+                    To_Char(date, 'D')::integer AS "Day of Week Numbered",
+                    SUM(ETH) as "Day of Week Sum of Month"
                     FROM {Stockroom_Item}
-                    GROUP BY Year, Month, Number_Month, Day_of_week, Name_Day
-                    ORDER BY Year, Number_Month, Day_of_week 
+                    GROUP BY "Year", "Month", "Numbered Month", "Day of Week Numbered", "Name of Day"
+                    ORDER BY "Year", "Numbered Month", "Day of Week Numbered"
                     ;""")
 
-    Testing = panda.read_sql(SQL_Command, Database_Connection)
-    print(Testing)
+    Monthy_Volume_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
 
+    Keep_These_Columns = ["Year", "Month", "Name of Day", f"Day of Week Sum of Month".strip()]
+    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[Keep_These_Columns]
+    Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
+                                                values=["Day of Week Sum of Month"],                          
+                                                index=["Month", "Year"],
+                                                columns=["Name of Day"], 
 
-    #! Testing above
+                                                #Note If a weekday didn't have any volumne use a zero
+                                                fill_value=0)
+    
+
+    
+
+    #Note "droplevel()" removes "Day of Week Sum of Month"
+    Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel()
+    Monthy_Volume_Dataframe.reset_index(inplace=True)
+    print(Monthy_Volume_Dataframe.columns)
+    # Monthy_Volume_Dataframe.reset_index(inplace=True)
+    print(Monthy_Volume_Dataframe[:2])
+    # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
+
+    # Monthy_Volume_Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Month)
+    # Monthy_Volume_Dataframe.reset_index()
+    # # Monthy_Volume_Dataframe["Month Year"] = f"{Monthy_Volume_Dataframe['Month']}-{Monthy_Volume_Dataframe['Year']}"
+    # print(Monthy_Volume_Dataframe[:10])
