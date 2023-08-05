@@ -16,29 +16,16 @@ def Query(Stockroom_Item):
     cursor = Database_Connection.cursor()
 
 
-    #Note Command works
-    SQL_Command = (f"""SELECT date_trunc('month', date) AS Month_Year, SUM(ETH) as Monthly_Sum
-                    FROM {Stockroom_Item} GROUP BY Month_Year ORDER BY Month_Year ASC;""")
-
-    # cursor.execute(SQL_Command)
-
-    # for row in cursor.fetchall():
-    #     print(row)
-
-    # SQL_Command_2 = (f"""SELECT date::timestamp::date, hash, eth, seller, buyer
-    #                 FROM {Stockroom_Item};""")
-
-                    # To_Char(date, 'DD') AS Number_Day
     #Note Uncomment SQL_Command_3
     SQL_Command_3 = (f"""SELECT
-                    To_Char(date, 'YY') AS Year, 
+                    To_Char(date, 'YY')::integer AS Year, 
                     To_Char(date, 'Mon') AS Month,
-                    To_Char(date, 'MM') AS Number_Month,
+                    To_Char(date, 'MM')::integer AS Number_Month,
                     To_Char(date, 'Day') AS Name_Day,
-                    To_Char(date, 'D') AS Day_of_week,
+                    To_Char(date, 'D')::integer AS Day_of_week,
                     SUM(ETH)
                     FROM {Stockroom_Item}
-                    WHERE To_Char(date, 'YY') = '22'
+                    WHERE To_Char(date, 'YY')::integer = 22
                     GROUP BY Year, Month, Number_Month, Day_of_week, Name_Day
                     ORDER BY Year, Number_Month DESC, Day_of_week 
                     LIMIT 10
