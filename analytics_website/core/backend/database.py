@@ -34,10 +34,12 @@ def Query(Stockroom_Item):
 
     dic_result = []
 
+    #TODO Need to group all the days in one dictionary with the "Month-Year"
     for row in cursor.fetchall():
-        print(row)
+        Strip_Spaces_for_Day = row[3].strip()
+        # print(row[3].strip(), len(row[3].strip()))
         data = {"Month-Year": f"{row[1]}-{row[0]}",
-                   f"{row[3]}": row[5]}
+                   f"{Strip_Spaces_for_Day}": row[5]}
         dic_result.append(data)
 
 
