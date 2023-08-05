@@ -20,6 +20,10 @@ def Query(Stockroom_Item):
     SQL_Command = (f"""SELECT date_trunc('month', date) AS Month_Year, SUM(ETH) as Monthly_Sum
                     FROM {Stockroom_Item} GROUP BY Month_Year ORDER BY Month_Year ASC;""")
 
+    cursor.execute(SQL_Command)
+
+    for row in cursor.fetchall():
+        print(row)
 
     # SQL_Command_2 = (f"""SELECT date::timestamp::date, hash, eth, seller, buyer
     #                 FROM {Stockroom_Item};""")
@@ -38,10 +42,10 @@ def Query(Stockroom_Item):
                     LIMIT 20
                     ;""")
 
-    Multiply_Queries = [SQL_Command, SQL_Command_3]
+    # Multiply_Queries = [SQL_Command, SQL_Command_3]
 
-    for query in Multiply_Queries:
-        cursor.execute(query)
+    # for query in Multiply_Queries:
+    cursor.execute(SQL_Command_3)
 
     for row in cursor.fetchall():
         print(row)
