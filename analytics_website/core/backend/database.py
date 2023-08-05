@@ -1,7 +1,7 @@
 import os, psycopg2
 import psycopg2.extras
 from dotenv import load_dotenv
-
+import pandas as panda
 #Note Load environment variables from .env.
 load_dotenv()
 
@@ -32,18 +32,20 @@ def Query(Stockroom_Item):
 
     cursor.execute(SQL_Command_3)
 
-    dic_result = []
+    Testing = panda.read_sql(SQL_Command_3, Database_Connection)
+    print(Testing)
+    # dic_result = []
 
     #TODO Need to group all the days in one dictionary with the "Month-Year"
-    for row in cursor.fetchall():
-        Strip_Spaces_for_Day = row[3].strip()
-        # print(row[3].strip(), len(row[3].strip()))
-        data = {"Month-Year": f"{row[1]}-{row[0]}",
-                   f"{Strip_Spaces_for_Day}": row[5]}
-        dic_result.append(data)
+    # for row in cursor.fetchall():
+    #     Strip_Spaces_for_Day = row[3].strip()
+    #     # print(row[3].strip(), len(row[3].strip()))
+    #     data = {"Month-Year": f"{row[1]}-{row[0]}",
+    #                f"{Strip_Spaces_for_Day}": row[5]}
+    #     dic_result.append(data)
 
 
-    print(dic_result)
+    # print(dic_result)
     Database_Connection.commit()
     cursor.close()
     Database_Connection.close()
