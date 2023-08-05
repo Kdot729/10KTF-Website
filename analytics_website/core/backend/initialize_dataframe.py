@@ -28,15 +28,18 @@ def Call_Functions_for_Dataframe(Graph_Specificity, Stockroom_Item):
                     # To_Char(date, 'DD') AS Number_Day
     SQL_Command_3 = (f"""SELECT
                     To_Char(date, 'YY') AS Year, 
-                    To_Char(date, 'Mon') AS Month, 
+                    To_Char(date, 'Mon') AS Month,
+                    To_Char(date, 'MM') AS Number_Month,
                     To_Char(date, 'Day') AS Name_Day,
+                    To_Char(date, 'D') AS Day_of_week,
                     SUM(ETH)
                     FROM {Stockroom_Item}
-                    GROUP BY Year, Month, Name_Day
-                    ORDER BY Year, Month, Name_Day
+                    GROUP BY Year, Month, Number_Month, Day_of_week, Name_Day
+                    ORDER BY Year, Number_Month, Day_of_week DESC
+                    LIMIT 20
                     ;""")
     
-    Multiply_Queries = [SQL_Command_3]
+    Multiply_Queries = [SQL_Command, SQL_Command_3]
 
     for query in Multiply_Queries:
         cursor.execute(query)
