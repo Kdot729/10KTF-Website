@@ -15,15 +15,28 @@ def Call_Functions_for_Dataframe(Graph_Specificity, Stockroom_Item):
                                        port=os.getenv("port"))
 
     cursor = Database_Connection.cursor()
-#        SELECT date_trunc('month', txn_date) AS txn_month, sum(amount) as monthly_sum
-#      FROM yourtable
-#  GROUP BY txn_month
 
-    SQL_Command = (f"""SELECT date_trunc('month', date) AS Month_Year, sum(ETH) as Monthly_Sum
+
+    #Note Command works
+    SQL_Command = (f"""SELECT date_trunc('month', date) AS Month_Year, SUM(ETH) as Monthly_Sum
                     FROM {Stockroom_Item} GROUP BY Month_Year ORDER BY Month_Year ASC;""")
 
 
-    Multiply_Queries = [SQL_Command]
+    # SQL_Command_2 = (f"""SELECT date::timestamp::date, hash, eth, seller, buyer
+    #                 FROM {Stockroom_Item};""")
+
+                    # To_Char(date, 'DD') AS Number_Day
+    SQL_Command_3 = (f"""SELECT
+                    To_Char(date, 'YY') AS Year, 
+                    To_Char(date, 'Mon') AS Month, 
+                    To_Char(date, 'Day') AS Name_Day,
+                    SUM(ETH)
+                    FROM {Stockroom_Item}
+                    GROUP BY Year, Month, Name_Day
+                    ORDER BY Year, Month, Name_Day
+                    ;""")
+    
+    Multiply_Queries = [SQL_Command_3]
 
     for query in Multiply_Queries:
         cursor.execute(query)
