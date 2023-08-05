@@ -1,4 +1,5 @@
 import os, psycopg2
+import psycopg2.extras
 from dotenv import load_dotenv
 
 #Note Load environment variables from .env.
@@ -23,19 +24,24 @@ def Query(Stockroom_Item):
                     To_Char(date, 'MM')::integer AS Number_Month,
                     To_Char(date, 'Day') AS Name_Day,
                     To_Char(date, 'D')::integer AS Day_of_week,
-                    SUM(ETH)
+                    SUM(ETH) as Sum
                     FROM {Stockroom_Item}
-                    WHERE To_Char(date, 'YY')::integer = 22
                     GROUP BY Year, Month, Number_Month, Day_of_week, Name_Day
-                    ORDER BY Year, Number_Month DESC, Day_of_week 
-                    LIMIT 10
+                    ORDER BY Year, Number_Month, Day_of_week 
                     ;""")
 
     cursor.execute(SQL_Command_3)
 
+    dic_result = []
+
     for row in cursor.fetchall():
         print(row)
+        data = {"Month-Year": f"{row[1]}-{row[0]}",
+                   f"{row[3]}": row[5]}
+        dic_result.append(data)
 
+
+    print(dic_result)
     Database_Connection.commit()
     cursor.close()
     Database_Connection.close()
