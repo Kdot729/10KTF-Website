@@ -56,17 +56,10 @@ def Query(Stockroom_Item):
     #Note Removes "column name", "Name of Day" and sets it to none
     Monthy_Volume_Dataframe.columns.name = None
 
-    Monthy_Volume_Dataframe["Monthly Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis=1)
-    # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
-    # print(Total_Sum_of_Month)
-    # Monthy_Volume_Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Month)
-    # Monthy_Volume_Dataframe.reset_index()
+    #Note Skip the first two columns which are "Month" and "Year". Then sum the "Week Days" for the new column 
+    Monthy_Volume_Dataframe["Monthly Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis="columns")
+
     
     print(Monthy_Volume_Dataframe)
 
-    # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
-
-    # Monthy_Volume_Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Month)
-    # Monthy_Volume_Dataframe.reset_index()
-
-    # # Monthy_Volume_Dataframe["Month Year"] = f"{Monthy_Volume_Dataframe['Month']}-{Monthy_Volume_Dataframe['Year']}"
+    return Monthy_Volume_Dataframe
