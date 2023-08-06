@@ -46,7 +46,7 @@ class Monthly_Volume(Dataframe):
                 self.Dataframe = self.Dataframe.reset_index()
 
                 self.Sort_Dataframe_by_Acscending_Month_Year()
-                print(self.Dataframe[:2])
+                # print(self.Dataframe[:2])
                 return self.Dataframe
         
         
