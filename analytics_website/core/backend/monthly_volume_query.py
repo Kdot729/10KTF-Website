@@ -53,9 +53,7 @@ def Monthly_Volume_Query(Stockroom_Item):
     #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-    Monthy_Volume_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
-    print(Monthy_Volume_Dataframe)
-    return Monthy_Volume_Dataframe
+    return Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
         try:
