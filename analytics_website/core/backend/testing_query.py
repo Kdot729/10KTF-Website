@@ -21,33 +21,30 @@ def Transactions_Query(Stockroom_Item):
 
     Database_Connection = Alchemy_Engine.connect()
 
-                    # COUNT(Seller),
-                    # COUNT(Buyer)
+    #Note Get all unique address from "Seller" and "Buyer"
     # SQL_Command = (f"""SELECT
-    #                 COUNT(Seller) as "Total Sells",
-    #                 COUNT(Seller) as "Total Buys"
-    #                 FROM (SELECT Seller from {Stockroom_Item}
+    #                 Seller from {Stockroom_Item}
     #                 UNION
     #                 SELECT Buyer from {Stockroom_Item}
-    #                 GROUP by Seller, Buyer)
     #                 ;""")
+    
+    #Note Combine these statements with a union?
+    SQL_Command_Sells = (f"""SELECT Seller,
+                 COUNT(Seller) as "Sells"
+                 from {Stockroom_Item}
+                 GROUP by Seller
+                 ;""")
+    
+    SQL_Command_Buys = (f"""SELECT Buyer,
+                COUNT(Buyer) as "Buys"
+                from {Stockroom_Item}
+                GROUP by Buyer
+                ORDER by COUNT(Buyer) DESC
+                LIMIT 10
+                ;""")
+    #Note Combine these statements with a union?
+    
 
-    #Note Get all unique address from "Seller" and "Buyer"
-    SQL_Command = (f"""SELECT
-                    Seller from {Stockroom_Item}
-                    UNION
-                    SELECT Buyer from {Stockroom_Item}
-                    ;""")
-
-    Transactions_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
+    Transactions_Dataframe = panda.read_sql(SQL_Command_Buys, Database_Connection)
     print(Transactions_Dataframe)
 
-#     select TO_CHAR(date_trunc('month', "month"), 'YYYY-MM')
-#        , count(usera) AS monthly_users
-# from (select matcher as usera, date_trunc('month', "date_c") AS month 
-#       from match 
-#       union
-#       select partner as usera, date_trunc('month', "date_c") AS month
-#       from match
-#       group by usera, month) as derived
-# GROUP BY  month;
