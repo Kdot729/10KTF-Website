@@ -24,7 +24,7 @@ def Query(Stockroom_Item):
     SQL_Command = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "Month Year",
                     To_Char(date, 'Day') AS "Name of Day",
-                    SUM(ETH) as "Day of Week Sum of Month"
+                    ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
                     FROM {Stockroom_Item}
                     GROUP BY "Month Year", "Name of Day"
                     ;""")
@@ -39,7 +39,6 @@ def Query(Stockroom_Item):
                                                 #Note If a weekday didn't have any volumne use a zero
                                                 fill_value=0)
     
-
     #Note "droplevel()" removes "Day of Week Sum of Month"
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
 
@@ -50,9 +49,6 @@ def Query(Stockroom_Item):
 
     #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
     Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
-    
-    #Note Round columns to 2 decimals
-    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.round(2)
 
     #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
