@@ -34,6 +34,7 @@ class Monthly_Volume(Dataframe):
                                                         #Note If a weekday didn't have any volumne use a zero
                                                         fill_value=0)
                 
+                # print(self.Dataframe)
                 #Note Sum the ETH for every month
                 Total_Sum_of_Months = self.Dataframe.sum(axis="columns")
 
@@ -46,7 +47,7 @@ class Monthly_Volume(Dataframe):
                 self.Dataframe = self.Dataframe.reset_index()
 
                 self.Sort_Dataframe_by_Acscending_Month_Year()
-                print(self.Dataframe[:2])
+                # print(self.Dataframe[:2])
                 return self.Dataframe
         
         
