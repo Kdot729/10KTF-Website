@@ -50,23 +50,28 @@ def Query(Stockroom_Item):
 
     #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
     Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
+    
+    #Note Round columns to 2 decimals
+    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.round(2)
 
     #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-    Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
-
+    Monthy_Volume_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
+    print(Monthy_Volume_Dataframe)
     return Monthy_Volume_Dataframe
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
         try:
-                #Note Convert "Month Year" column to "datetime"
-                Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
+            #Note Convert "Month Year" column to "datetime"
+            Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
 
-                #Note Sort the "Month Year" column by ascending year
-                Dataframe = Dataframe.sort_values(by='Month Year')
+            #Note Sort the "Month Year" column by ascending year
+            Dataframe = Dataframe.sort_values(by='Month Year')
 
-                #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-                Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+            #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+            return Dataframe
+
         except:
-                print("Column 'Month Year' doesn't exist in Dataframe")
+            print("Column 'Month Year' doesn't exist in Dataframe")
