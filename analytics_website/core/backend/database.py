@@ -52,8 +52,11 @@ def Query(Stockroom_Item):
     #Note "droplevel()" removes "Day of Week Sum of Month"
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
 
-    #TODO Find out what "reset_index().rename_axis(None, axis=1)" does. This is importatnt
-    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[:2].reset_index().rename_axis(None, axis=1)
+    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[:2].reset_index()
+
+    #Note Removes "column name", "Name of Day" and sets it to none
+    Monthy_Volume_Dataframe.columns.name = None
+    
     print(Monthy_Volume_Dataframe)
 
     # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
@@ -62,4 +65,3 @@ def Query(Stockroom_Item):
     # Monthy_Volume_Dataframe.reset_index()
 
     # # Monthy_Volume_Dataframe["Month Year"] = f"{Monthy_Volume_Dataframe['Month']}-{Monthy_Volume_Dataframe['Year']}"
-    # print(Monthy_Volume_Dataframe[:10])
