@@ -26,7 +26,7 @@ def Transactions_Query(Stockroom_Item):
                 SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
                 COALESCE(Sells."Sold", 0) as "Sold", 
                 COALESCE(Buys."Bought", 0) as "Bought",
-                Sells."Sold" + Buys."Bought" as "Total Transactions"
+                COALESCE(Sells."Sold", 0) +  COALESCE(Buys."Bought", 0) as "Total Transactions"
                 FROM
                     (SELECT Seller, COUNT(Seller)::smallint as "Sold" 
                     FROM {Stockroom_Item} GROUP by Seller) Sells 
