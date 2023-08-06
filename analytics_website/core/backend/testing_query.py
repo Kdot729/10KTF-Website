@@ -24,10 +24,9 @@ def Transactions_Query(Stockroom_Item):
                     # COUNT(Seller),
                     # COUNT(Buyer)
     SQL_Command = (f"""SELECT
-                    DISTINCT Seller as 'Unique Seller',
-                    DISTINCT Buyer as 'Unique Buer',
+                    DISTINCT Seller AS "Unique Seller", Buyer AS "Unique Buyer"
                     FROM {Stockroom_Item}
                     ;""")
 
-    Count_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
-    print(Count_Dataframe)
+    Transactions_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
+    print(Transactions_Dataframe)
