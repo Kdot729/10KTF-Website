@@ -48,14 +48,14 @@ def Query(Stockroom_Item):
     #Note Removes "column name", "Name of Day" and sets it to none
     Monthy_Volume_Dataframe.columns.name = None
 
-    #Note Skip the first columns which is "MonthYear". Then sum the "Week Days" for the new column 
+    #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
     Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
 
     #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
     Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
-    
+
     return Monthy_Volume_Dataframe
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
