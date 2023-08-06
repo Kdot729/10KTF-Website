@@ -42,6 +42,7 @@ def Query(Stockroom_Item):
     Keep_These_Columns = ["Year", "Month", "Name of Day", f"Day of Week Sum of Month"]
     Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[Keep_These_Columns]
 
+    # print(Monthy_Volume_Dataframe)
     Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
                                                 values=["Day of Week Sum of Month"],                          
                                                 index=["Month", "Year"],
@@ -65,7 +66,11 @@ def Query(Stockroom_Item):
     #Note Skip the first two columns which are "Month" and "Year". Then sum the "Week Days" for the new column 
     Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis="columns")
 
-    
-    print(Monthy_Volume_Dataframe[:2])
+    # Monthy_Volume_Dataframe.sort_values(by=["NumberedMonth", "Year"], ascending=True)
+    print(Monthy_Volume_Dataframe)
 
     return Monthy_Volume_Dataframe
+
+#Important Probably need this statement below
+#Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+    # Dataframe["Month Year"].dt.strftime('%b-%Y')
