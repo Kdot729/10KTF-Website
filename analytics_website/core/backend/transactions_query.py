@@ -2,8 +2,9 @@ import os, psycopg2
 import psycopg2.extras
 from dotenv import load_dotenv
 import pandas as panda
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+from sqlalchemy.orm import sessionmaker
 
 panda.set_option('display.max_rows', None)
 panda.set_option('display.max_columns', None)
@@ -21,8 +22,7 @@ def Transactions_Query(Stockroom_Item):
 
     Database_Connection = Alchemy_Engine.connect()
 
-    #TODO Look up what COALESCE does
-    Testing = (f"""
+    Hold_Query = (f"""
                 SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
                 COALESCE(Sells."Sold", 0) as "Sold", 
                 COALESCE(Buys."Bought", 0) as "Bought",
@@ -33,9 +33,12 @@ def Transactions_Query(Stockroom_Item):
                     FULL OUTER JOIN
                     (SELECT Buyer, COUNT(Buyer)::smallint as "Bought" FROM {Stockroom_Item} GROUP by Buyer) Buys 
                 ON Sells.Seller = Buys.Buyer
-                LIMIT 5
                 ;""")
+    
+    with Alchemy_Engine.begin() as Connecting_to_Database:
+        SQL_Query = text(Hold_Query)
+        Query_Result = Connecting_to_Database.execute(SQL_Query)
+        Query_as_Dictionary_in_Array = Query_Result.mappings().all()
 
-    Transactions_Dataframe = panda.read_sql(Testing, Database_Connection)
-    print(Transactions_Dataframe)
+        return Query_as_Dictionary_in_Array
 
