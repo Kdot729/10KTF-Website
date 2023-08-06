@@ -51,7 +51,6 @@ def Query(Stockroom_Item):
                                                 fill_value=0)
     
 
-
     #Note "droplevel()" removes "Day of Week Sum of Month"
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
 
@@ -64,9 +63,9 @@ def Query(Stockroom_Item):
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.replace(' ', '')
 
     #Note Skip the first two columns which are "Month" and "Year". Then sum the "Week Days" for the new column 
-    Monthy_Volume_Dataframe["Monthly Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis="columns")
+    Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis="columns")
 
     
-    print(Monthy_Volume_Dataframe)
+    print(Monthy_Volume_Dataframe[:2])
 
     return Monthy_Volume_Dataframe
