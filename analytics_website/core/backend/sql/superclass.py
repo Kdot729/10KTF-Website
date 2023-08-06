@@ -36,3 +36,11 @@ class Query(ABC):
     #             return Heatmap(Dataframe_for_Graph)
     #         case "sunburst":
     #             pass
+
+    def Send_Query_Result_to_Frontend(self):
+        with self.Alchemy_Engine.begin() as Connecting_to_Database:
+            SQL_Query = text(self.Hold_Query)
+            Query_Result = Connecting_to_Database.execute(SQL_Query)
+            Query_as_Dictionary_in_Array = Query_Result.mappings().all()
+
+            return Query_as_Dictionary_in_Array
