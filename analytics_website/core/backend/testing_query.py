@@ -44,7 +44,18 @@ def Transactions_Query(Stockroom_Item):
                 ;""")
     #Note Combine these statements with a union?
     
+    #Note Use this to check. This address has 10 buys
+#     SQL_Commands = (f"""SELECT *
+#             FROM {Stockroom_Item}
+#             WHERE Buyer = '0xd8d366c986df2d95fa1e8dddd3ad12a234471750'
+#             ;""") 
 
-    Transactions_Dataframe = panda.read_sql(SQL_Command_Buys, Database_Connection)
+    Testing = (f"""SELECT * from 
+(SELECT Seller, COUNT(Seller)::integer as "Sells" from {Stockroom_Item} GROUP by Seller) Sells FULL OUTER JOIN
+(SELECT Buyer, COUNT(Buyer)::integer as "Buys" from {Stockroom_Item} GROUP by Buyer) Buys ON Sells.Seller = Buys.Buyer LIMIT 10
+;""")
+
+
+    Transactions_Dataframe = panda.read_sql(Testing, Database_Connection)
     print(Transactions_Dataframe)
 
