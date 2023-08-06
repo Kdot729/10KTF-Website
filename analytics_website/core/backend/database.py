@@ -35,7 +35,11 @@ def Query(Stockroom_Item):
 
     Monthy_Volume_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
 
-    Keep_These_Columns = ["Year", "Month", "Name of Day", f"Day of Week Sum of Month".strip()]
+    # print(list(Monthy_Volume_Dataframe))
+    # #Note Remove the spaces in the
+    # Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.replace(' ', '')
+
+    Keep_These_Columns = ["Year", "Month", "Name of Day", f"Day of Week Sum of Month"]
     Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[Keep_These_Columns]
 
     Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
@@ -55,6 +59,9 @@ def Query(Stockroom_Item):
 
     #Note Removes "column name", "Name of Day" and sets it to none
     Monthy_Volume_Dataframe.columns.name = None
+
+    #Note Remove the spaces in the column names. Make sure this happens before the "Monthly Sum" columns because there's a space in that column name
+    Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.replace(' ', '')
 
     #Note Skip the first two columns which are "Month" and "Year". Then sum the "Week Days" for the new column 
     Monthy_Volume_Dataframe["Monthly Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis="columns")
