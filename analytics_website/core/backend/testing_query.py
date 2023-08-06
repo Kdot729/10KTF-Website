@@ -21,12 +21,13 @@ def Transactions_Query(Stockroom_Item):
 
     Database_Connection = Alchemy_Engine.connect()
 
+                    # COUNT(Seller),
+                    # COUNT(Buyer)
     SQL_Command = (f"""SELECT
-                    To_Char(date, 'Mon-YY') as "Month Year",
-                    To_Char(date, 'Day') AS "Name of Day",
-                    ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
+                    DISTINCT Seller as 'Unique Seller',
+                    DISTINCT Buyer as 'Unique Buer',
                     FROM {Stockroom_Item}
-                    GROUP BY "Month Year", "Name of Day"
                     ;""")
 
-    Monthy_Volume_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
+    Count_Dataframe = panda.read_sql(SQL_Command, Database_Connection)
+    print(Count_Dataframe)
