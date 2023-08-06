@@ -49,6 +49,7 @@ export function Create_Stacked_Bar()
                 
                 let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
+                //TODO There's a key error for the transactions graph. I assume its the key for the rectangle. Could be the key for the stacked bar, too
                 let Rectangle_Element = <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                             width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }/>
 
