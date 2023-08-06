@@ -50,10 +50,14 @@ def Transactions_Query(Stockroom_Item):
 #             WHERE Buyer = '0xd8d366c986df2d95fa1e8dddd3ad12a234471750'
 #             ;""") 
 
-    Testing = (f"""SELECT * from 
-(SELECT Seller, COUNT(Seller)::integer as "Sells" from {Stockroom_Item} GROUP by Seller) Sells FULL OUTER JOIN
-(SELECT Buyer, COUNT(Buyer)::integer as "Buys" from {Stockroom_Item} GROUP by Buyer) Buys ON Sells.Seller = Buys.Buyer LIMIT 10
-;""")
+    Testing = (f"""SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", Sells."Sold", Buys."Bought" from
+                (SELECT Seller, COUNT(Seller)::smallint as "Sold" from {Stockroom_Item} GROUP by Seller) Sells 
+                FULL OUTER JOIN
+                (SELECT Buyer, COUNT(Buyer)::smallint as "Bought" from {Stockroom_Item} GROUP by Buyer) Buys 
+                ON Sells.Seller = Buys.Buyer
+                WHERE COALESCE(Sells.Seller, Buys.Buyer) IS NOT NULL
+                LIMIT 10
+                ;""")
 
 
     Transactions_Dataframe = panda.read_sql(Testing, Database_Connection)
