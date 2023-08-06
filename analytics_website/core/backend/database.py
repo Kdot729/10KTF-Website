@@ -47,15 +47,20 @@ def Query(Stockroom_Item):
                                                 fill_value=0)
     
 
-    
 
     #Note "droplevel()" removes "Day of Week Sum of Month"
     Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
 
-    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[:2].reset_index()
+    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
 
     #Note Removes "column name", "Name of Day" and sets it to none
     Monthy_Volume_Dataframe.columns.name = None
+
+    Monthy_Volume_Dataframe["Monthly Sum"] = Monthy_Volume_Dataframe.iloc[:, 2:].sum(axis=1)
+    # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
+    # print(Total_Sum_of_Month)
+    # Monthy_Volume_Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Month)
+    # Monthy_Volume_Dataframe.reset_index()
     
     print(Monthy_Volume_Dataframe)
 
