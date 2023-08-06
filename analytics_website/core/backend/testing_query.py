@@ -32,6 +32,7 @@ def Transactions_Query(Stockroom_Item):
     #                 GROUP by Seller, Buyer)
     #                 ;""")
 
+    #Note Get all unique address from "Seller" and "Buyer"
     SQL_Command = (f"""SELECT
                     Seller from {Stockroom_Item}
                     UNION
