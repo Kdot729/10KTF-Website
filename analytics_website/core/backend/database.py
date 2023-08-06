@@ -13,7 +13,7 @@ panda.set_option('display.max_colwidth', None)
 #Note Load environment variables from .env.
 load_dotenv()
 
-def Query(Stockroom_Item):
+def Monthly_Volume_Query(Stockroom_Item):
 
     Database_URL = URL.create("postgresql+psycopg2", username=os.getenv("user"), password=os.getenv("password"), host=os.getenv("host"), port=os.getenv("port"), database=os.getenv("Database_Name"))
 

@@ -7,7 +7,7 @@ load_dotenv()
 
 def Call_Functions_for_Dataframe(Graph_Specificity, Stockroom_Item):
 
-    database.Query(Stockroom_Item)
+    database.Monthly_Volume_Query(Stockroom_Item)
 
     Stockroom_Dataframe = Dataframe.Create_Dataframe(Stockroom_Item)
     Dataframe_for_Graph = Dataframe.Determine_Dataframe_for_Graph(Graph_Specificity, Stockroom_Dataframe)
