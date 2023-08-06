@@ -37,6 +37,7 @@ def Query(Stockroom_Item):
 
     Keep_These_Columns = ["Year", "Month", "Name of Day", f"Day of Week Sum of Month".strip()]
     Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[Keep_These_Columns]
+
     Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
                                                 values=["Day of Week Sum of Month"],                          
                                                 index=["Month", "Year"],
@@ -49,14 +50,16 @@ def Query(Stockroom_Item):
     
 
     #Note "droplevel()" removes "Day of Week Sum of Month"
-    Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel()
-    Monthy_Volume_Dataframe.reset_index(inplace=True)
-    print(Monthy_Volume_Dataframe.columns)
-    # Monthy_Volume_Dataframe.reset_index(inplace=True)
-    print(Monthy_Volume_Dataframe[:2])
+    Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
+
+    #TODO Find out what "reset_index().rename_axis(None, axis=1)" does. This is importatnt
+    Monthy_Volume_Dataframe = Monthy_Volume_Dataframe[:2].reset_index().rename_axis(None, axis=1)
+    print(Monthy_Volume_Dataframe)
+
     # Total_Sum_of_Month = Monthy_Volume_Dataframe.sum(axis="columns")
 
     # Monthy_Volume_Dataframe.insert(7, "Total Month Sum", Total_Sum_of_Month)
     # Monthy_Volume_Dataframe.reset_index()
+
     # # Monthy_Volume_Dataframe["Month Year"] = f"{Monthy_Volume_Dataframe['Month']}-{Monthy_Volume_Dataframe['Year']}"
     # print(Monthy_Volume_Dataframe[:10])
