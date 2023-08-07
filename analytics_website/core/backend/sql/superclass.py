@@ -10,7 +10,7 @@ from sqlalchemy.engine import URL
 load_dotenv()
 class Query(ABC):
 
-    def __init__(self):
+    def __init__(self, NFT):
         Database_URL = URL.create("postgresql+psycopg2", 
                                   username=os.getenv("user"), 
                                   password=os.getenv("password"), 
@@ -18,18 +18,20 @@ class Query(ABC):
                                   database=os.getenv("Database_Name"))
 
         self.Alchemy_Engine = create_engine(Database_URL)
+        self.NFT = NFT
 
-    # #Note This will chose which graph object to instantiate 
-    # @staticmethod
-    # def Determine_Dataframe_for_Graph(Graph_Specificity, Dataframe_for_Graph):
+    #Note This will chose which graph object to instantiate 
+    @staticmethod
+    def Determine_Dataframe_for_Graph(Graph_Specificity, NFT):
 
-    #     #Note import statement needs to be inside this function to avoid circular imports
+        #Note import statement needs to be inside this function to avoid circular imports
 
-    #     match Graph_Specificity:
-    #         case "basic":
-    #             return Basic_Scatter(Dataframe_for_Graph)
-    #         case "transactions":
-    #             return Transactions_Bar(Dataframe_for_Graph)
+        match Graph_Specificity:
+            # case "basic":
+
+            #     # return Basic_Scatter(Dataframe_for_Graph)
+            case "transactions":
+                return Transactions_Query(NFT)
     #         case "volume":
     #             return Monthly_Volume(Dataframe_for_Graph)
     #         case "heatmap":
@@ -44,3 +46,25 @@ class Query(ABC):
             Query_as_Dictionary_in_Array = Query_Result.mappings().all()
 
             return Query_as_Dictionary_in_Array
+        
+
+class Transactions_Query(Query):
+    
+    def __init__(self, NFT): 
+        super().__init__(NFT)
+
+    def Specific_Query(self):
+
+        self.Hold_Query = (f"""
+                    SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
+                    COALESCE(Sells."Sold", 0) as "Sold", 
+                    COALESCE(Buys."Bought", 0) as "Bought",
+                    COALESCE(Sells."Sold", 0) +  COALESCE(Buys."Bought", 0) as "Total Transactions"
+                    FROM
+                        (SELECT Seller, COUNT(Seller)::smallint as "Sold" 
+                        FROM {self.NFT} GROUP by Seller) Sells 
+                        FULL OUTER JOIN
+                        (SELECT Buyer, COUNT(Buyer)::smallint as "Bought" FROM {self.NFT} GROUP by Buyer) Buys 
+                    ON Sells.Seller = Buys.Buyer
+                    ;""")
+        
