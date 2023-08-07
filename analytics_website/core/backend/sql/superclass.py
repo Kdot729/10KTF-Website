@@ -27,9 +27,8 @@ class Query(ABC):
         #Note import statement needs to be inside this function to avoid circular imports
 
         match Graph_Specificity:
-            # case "basic":
-
-            #     # return Basic_Scatter(Dataframe_for_Graph)
+            case "basic":
+                return Default_Scatter(NFT)
             case "transactions":
                 return Transactions_Query(NFT)
             case "volume":
@@ -130,3 +129,17 @@ class Monthly_Volume(Query):
 
     def Send_Query_Result_to_Frontend(self):
         return self.Monthly_Volume_Query()
+    
+class Default_Scatter(Query):
+
+    def __init__(self, NFT): 
+        super().__init__(NFT)
+
+    def Specific_Query(self):
+        self.Hold_Query = (f"""SELECT
+            To_Char(date, 'Mon-YY') as "Month Year",
+            To_Char(date, 'Day') AS "Name of Day",
+            ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
+            FROM {self.NFT}
+            GROUP BY "Month Year", "Name of Day"
+            ;""")
