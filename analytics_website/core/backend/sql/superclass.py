@@ -32,8 +32,8 @@ class Query(ABC):
             #     # return Basic_Scatter(Dataframe_for_Graph)
             case "transactions":
                 return Transactions_Query(NFT)
-    #         case "volume":
-    #             return Monthly_Volume(Dataframe_for_Graph)
+            case "volume":
+                return Monthly_Volume(NFT)
     #         case "heatmap":
     #             return Heatmap(Dataframe_for_Graph)
     #         case "sunburst":
@@ -111,19 +111,22 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        return Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
+        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
 
-def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
-        try:
-            #Note Convert "Month Year" column to "datetime"
-            Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
+    def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe):
+            try:
+                #Note Convert "Month Year" column to "datetime"
+                Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
 
-            #Note Sort the "Month Year" column by ascending year
-            Dataframe = Dataframe.sort_values(by='Month Year')
+                #Note Sort the "Month Year" column by ascending year
+                Dataframe = Dataframe.sort_values(by='Month Year')
 
-            #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
-            return Dataframe
+                #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+                Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+                return Dataframe.to_dict(orient='records')
 
-        except:
-            print("Column 'Month Year' doesn't exist in Dataframe")
+            except:
+                print("Column 'Month Year' doesn't exist in Dataframe")
+
+    def Send_Query_Result_to_Frontend(self):
+        return self.Monthly_Volume_Query()
