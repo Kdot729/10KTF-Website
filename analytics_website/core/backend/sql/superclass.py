@@ -39,6 +39,10 @@ class Query(ABC):
     #         case "sunburst":
     #             pass
 
+    @abstractmethod
+    def Specific_Query(self):
+        pass
+
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
             SQL_Query = text(self.Hold_Query)
