@@ -48,15 +48,20 @@ export function Create_Stacked_Bar()
                 
                 let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
-                //TODO Figure how get text inside the bar
-                let Transforming_and_Translating = `translate(${Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)}, ${Y_Position + 10})`;
+                //Note If value is "falsy" then use 0
+                let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
 
+                let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
+
+                //TODO Figure how get text inside the bar
                 //TODO There's a key error for the transactions graph. I assume its the key for the rectangle. Could be the key for the stacked bar, too
                 // console.table(Inner_Row_of_Data)
-                let Rectangle_Element = <><rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                            width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
-                                        </rect>
-                                        <text transform={Transforming_and_Translating} color={"black"}>{Text_for_Bar}</text> </>
+                let Rectangle_Element = <>
+                                            <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
+                                            </rect>
+                                            <text transform={Transforming_and_Translating} color={"black"}>{Text_for_Bar}</text> 
+                                        </>
 
                 return Rectangle_Element;
             }
