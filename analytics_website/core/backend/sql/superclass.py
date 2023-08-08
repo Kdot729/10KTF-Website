@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-import pandas as panda
-import os
+import pandas as panda, os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
@@ -24,7 +23,8 @@ class Query(ABC):
     def Determine_Dataframe_for_Graph(Graph_Specificity, NFT):
 
         #Note import statement needs to be inside this function to avoid circular imports
-
+        from ..sql.subclasses.scatter import Default_Scatter
+        
         match Graph_Specificity:
             case "basic":
                 return Default_Scatter(NFT)
@@ -128,16 +128,3 @@ class Monthly_Volume(Query):
     def Send_Query_Result_to_Frontend(self):
         return self.Monthly_Volume_Query()
     
-class Default_Scatter(Query):
-
-    def __init__(self, NFT): 
-        super().__init__(NFT)
-
-    def Specific_Query(self):
-        self.Hold_Query = (f"""SELECT 
-                            date as "Date",
-                            hash as "Hash",
-                            eth as "ETH",
-                            seller as "Seller",
-                            buyer as "Buyer"
-                            FROM {self.NFT};""")
