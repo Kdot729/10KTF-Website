@@ -1,8 +1,7 @@
 from abc import ABC, abstractmethod
 import pandas as panda
-import datetime, psycopg2, os
+import os
 from dotenv import load_dotenv
-import pandas as panda
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
