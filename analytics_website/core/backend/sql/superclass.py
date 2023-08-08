@@ -136,10 +136,5 @@ class Default_Scatter(Query):
         super().__init__(NFT)
 
     def Specific_Query(self):
-        self.Hold_Query = (f"""SELECT
-            To_Char(date, 'Mon-YY') as "Month Year",
-            To_Char(date, 'Day') AS "Name of Day",
-            ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
-            FROM {self.NFT}
-            GROUP BY "Month Year", "Name of Day"
+        self.Hold_Query = (f"""SELECT * FROM {self.NFT}
             ;""")
