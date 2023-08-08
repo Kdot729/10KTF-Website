@@ -42,7 +42,7 @@ class Query(ABC):
             SQL_Query = text(self.Hold_Query)
             Query_Result = Connecting_to_Database.execute(SQL_Query)
             Query_as_Dictionary_in_Array = Query_Result.mappings().all()
-
+            print(Query_as_Dictionary_in_Array)
             return Query_as_Dictionary_in_Array
         
 
