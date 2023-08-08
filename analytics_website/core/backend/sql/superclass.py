@@ -20,7 +20,7 @@ class Query(ABC):
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
-    def Determine_Dataframe_for_Graph(Graph_Specificity, NFT):
+    def Decide_Which_Query_to_Use(Graph_Specificity, NFT):
 
         #Note import statement needs to be inside this function to avoid circular imports
         from ..sql.subclasses.scatter import Default_Scatter
