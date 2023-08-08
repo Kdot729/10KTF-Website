@@ -79,7 +79,7 @@ export function Create_Stacked_Bar()
     //TODO Need to figure what type "Outer_Row_of_Data" is
     let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data: any): JSX.Element => 
                             {
-                                console.log(Outer_Row_of_Data)
+                                // console.log(Outer_Row_of_Data)
                                 let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color;
                                 let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
