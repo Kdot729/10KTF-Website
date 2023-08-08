@@ -36,7 +36,7 @@ export function useFetch_Upper_Bound(String_to_Index: string)
     async () => 
     {
       let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
-      Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph, String_to_Index));
+      Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph.slice(0,4), String_to_Index));
     };
     Async_Function_to_Retrieve_Upper_Bound();
   }, []);
