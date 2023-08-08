@@ -1,5 +1,5 @@
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
-import { scaleOrdinal, stack, ScaleOrdinal } from "d3";
+import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../graph_route/bar/context";
@@ -115,9 +115,11 @@ function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Fo
     }
     else if ("Month Year" in data[0])
     {
+        let Color_Scale = [interpolatePuBu(0.1), interpolatePuBu(0.2), interpolatePuBu(0.3), interpolatePuBu(0.4), interpolatePuBu(0.5), interpolatePuBu(0.6), interpolatePuBu(0.7)];
+        
         return scaleOrdinal()
         .domain(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
-        .range(['#F70DD4','#6D05DA','#050FBA', '#03DF22', '#F5F41D', '#EB0707', '#8E053D']);
+        .range(Color_Scale);
     }
     else if ("Address" in data[0])
     {
