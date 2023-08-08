@@ -135,5 +135,4 @@ class Default_Scatter(Query):
         super().__init__(NFT)
 
     def Specific_Query(self):
-        self.Hold_Query = (f"""SELECT * FROM {self.NFT}
-            ;""")
+        self.Hold_Query = (f"""SELECT * FROM {self.NFT};""")
