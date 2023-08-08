@@ -43,11 +43,10 @@ class Query(ABC):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
             SQL_Query = text(self.Hold_Query)
             Query_Result = Connecting_to_Database.execute(SQL_Query)
-            Query_as_Dictionary_in_Array = Query_Result.mappings().all()
-            return Query_as_Dictionary_in_Array       
+            self.Query_Result_as_Array_of_Dictionaries = Query_Result.mappings().all()  
         
 
     @property
     def Get_Query_Result_as_Array_of_Dictionaries(self):
-        pass
+        return self.Query_Result_as_Array_of_Dictionaries  
     
