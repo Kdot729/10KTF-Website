@@ -61,5 +61,5 @@ class Monthly_Volume(Query):
             except:
                 print("Column 'Month Year' doesn't exist in Dataframe")
 
-    def Send_Query_Result_to_Frontend(self):
+    def Convert_Query_Result_as_Array_of_Dictionaries(self):
         return self.Monthly_Volume_Query()

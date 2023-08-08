@@ -39,7 +39,7 @@ class Query(ABC):
     #         case "sunburst":
     #             pass
 
-    def Send_Query_Result_to_Frontend(self):
+    def Convert_Query_Result_as_Array_of_Dictionaries(self):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
             SQL_Query = text(self.Hold_Query)
             Query_Result = Connecting_to_Database.execute(SQL_Query)
@@ -47,4 +47,7 @@ class Query(ABC):
             return Query_as_Dictionary_in_Array       
         
 
+    @property
+    def Get_Query_Result_as_Array_of_Dictionaries(self):
+        pass
     
