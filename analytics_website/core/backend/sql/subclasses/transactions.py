@@ -1,6 +1,6 @@
 from ..superclass import Query
 
-class Transactions_Query(Query):
+class Transactions(Query):
     
     def __init__(self, NFT): 
         super().__init__(NFT)
