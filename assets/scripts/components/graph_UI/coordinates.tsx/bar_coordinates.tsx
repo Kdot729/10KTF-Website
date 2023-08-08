@@ -31,7 +31,7 @@ export function Create_Stacked_Bar()
         data: Record<string, string | number >;
     }
 
-    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color, Text_for_Bar: string): JSX.Element => 
+    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color,  Day_of_Week: string): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
@@ -48,20 +48,17 @@ export function Create_Stacked_Bar()
                 
                 let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
-                console.log(Key_for_Rectangle_Element)
                 //Note If value is "falsy" then use 0
                 let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
 
                 let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
 
                 //TODO Figure how get text inside the bar
-                //TODO There's a key error for the transactions graph. I assume its the key for the rectangle. Could be the key for the stacked bar, too
-                // console.table(Inner_Row_of_Data)
                 let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
                                             <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                                 width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
                                             </rect>
-                                            <text transform={Transforming_and_Translating} color={"black"}>{Text_for_Bar}</text> 
+                                            <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text> 
                                         </g>
                                         
 
