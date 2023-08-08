@@ -58,7 +58,8 @@ export function Create_Stacked_Bar()
                                             <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                                 width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
                                             </rect>
-                                            <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text> 
+                                            {/*TODO Add text later */}
+                                            {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                                         </g>
                                         
 
