@@ -1,5 +1,5 @@
 from django.shortcuts import render
-import core.backend.initialize_dataframe as Initialize_Dataframe
+import core.backend.quering as Querying
 from rest_framework.views import APIView
 from rest_framework.response import Response
 # Create your views here.
@@ -14,4 +14,4 @@ def route_graph(request, graph_name, graph_specificity, stockroom_item):
 class MyOwnView(APIView):
 
     def get(self, request, graph_specificity, stockroom_item):
-        return Response(Initialize_Dataframe.Querying(graph_specificity, stockroom_item))
+        return Response(Querying.Querying(graph_specificity, stockroom_item))
