@@ -46,8 +46,9 @@ export function Create_Stacked_Bar()
                 let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
                 let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                 
-                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
+                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Math.random()}`;
 
+                console.log(Key_for_Rectangle_Element)
                 //Note If value is "falsy" then use 0
                 let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
 
@@ -56,12 +57,13 @@ export function Create_Stacked_Bar()
                 //TODO Figure how get text inside the bar
                 //TODO There's a key error for the transactions graph. I assume its the key for the rectangle. Could be the key for the stacked bar, too
                 // console.table(Inner_Row_of_Data)
-                let Rectangle_Element = <>
-                                            <rect key={ Key_for_Rectangle_Element } x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
+                                            <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                                 width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
                                             </rect>
                                             <text transform={Transforming_and_Translating} color={"black"}>{Text_for_Bar}</text> 
-                                        </>
+                                        </g>
+                                        
 
                 return Rectangle_Element;
             }
@@ -86,7 +88,7 @@ export function Create_Stacked_Bar()
                             {
                                 // console.log(Outer_Row_of_Data)
                                 let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color;
-                                let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
+                                let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}-${Math.random()}`;
 
                                 return (
                                     <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
