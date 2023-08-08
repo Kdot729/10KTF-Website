@@ -8,7 +8,7 @@ export function Create_Scatter_Coordinates()
 
     let X_Axis_Generator = Generate_X_Axis();
     let [Scatter_Data] = useFetch_Data();
-    console.table(Scatter_Data)
+    
     let Y_Axis_Generator = Generate_Y_Axis();
 
 
