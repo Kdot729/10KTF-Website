@@ -46,7 +46,7 @@ export function Create_Stacked_Bar()
                 let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
                 let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                 
-                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}-${Math.random()}`;
+                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
                 console.log(Key_for_Rectangle_Element)
                 //Note If value is "falsy" then use 0
@@ -88,7 +88,7 @@ export function Create_Stacked_Bar()
                             {
                                 // console.log(Outer_Row_of_Data)
                                 let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color;
-                                let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}-${Math.random()}`;
+                                let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
                                 return (
                                     <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
