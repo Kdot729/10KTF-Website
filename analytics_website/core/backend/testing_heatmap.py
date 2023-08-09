@@ -43,8 +43,9 @@ def Query_Test(Stockroom_Item):
     #! Dont' delete "Combined_Query"
     #TODO Heatmap is month by grouped day of week 
     Combined_Query = (f"""SELECT
-               To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
-               To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
+               To_Char("Monthly Day of Week Sum"."Date", 'YY') as "Year",
+            To_Char("Monthly Day of Week Sum"."Date", 'MM') as "Month",
+               To_Char("Monthly Day of Week Sum"."Date", 'D') AS "Day",
                COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
                 FROM
                     (
@@ -62,8 +63,8 @@ def Query_Test(Stockroom_Item):
                         0::int as "Placeholder ETH") as "All Dates"
                     ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
                     ) as "Monthly Day of Week Sum"
-            GROUP BY "Month Year", "Name of Day"
-            ORDER BY "Month Year" DESC
+            GROUP BY "Year", "Month", "Day"
+            ORDER BY "Year", "Month", "Day"
             ;""")
 
     with Alchemy_Engine.begin() as Connecting_to_Database:
