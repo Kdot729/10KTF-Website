@@ -32,7 +32,10 @@ def Query_Test(Stockroom_Item):
              ;""")
     
 
-    Combined_Query = (f""" SELECT * FROM
+    Combined_Query = (f""" SELECT 
+            COALESCE("All Dates"."Calendar Day", "Daily Sum"."Date") as "Date",
+            "All Dates"."Placeholder ETH" + "Daily Sum"."ETH" as "Daily Total Sum"
+            FROM
                (SELECT 
                 date::DATE as "Date",
                 SUM(eth) as "ETH"
