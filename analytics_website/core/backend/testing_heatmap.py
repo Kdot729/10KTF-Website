@@ -25,39 +25,49 @@ def Query_Test(Stockroom_Item):
                 LIMIT 100
                 ;""")
 
-    Table = (f"""SELECT 
-             To_Char("All Dates"."Calendar Day", 'Mon-YY') as "Month Year",
-             To_Char("All Dates"."Calendar Day", 'Day') AS "Name of Day",
-             SUM("Placeholder ETH") as "Placeholder ETH"
-             FROM
-             (
-             SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
-             0::int as "Placeholder ETH"
-             ) as "All Dates"
-             GROUP BY "Month Year", "Name of Day"
-             ORDER BY "Month Year" DESC
-             ;""")
+    # Table = (f"""SELECT 
+    #          To_Char("All Dates"."Calendar Day", 'Mon-YY') as "Month Year",
+    #          To_Char("All Dates"."Calendar Day", 'Day') AS "Name of Day",
+    #          SUM("Placeholder ETH") as "Placeholder ETH"
+    #          FROM
+    #          (
+    #          SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
+    #          0::int as "Placeholder ETH"
+    #          ) as "All Dates"
+    #          GROUP BY "Month Year", "Name of Day"
+    #          ORDER BY "Month Year" DESC
+    #          LIMIT 10
+    #          ;""")
     
 
     #! Dont' delete "Combined_Query"
     #TODO Heatmap is month by grouped day of week 
-    # Combined_Query = (f"""SELECT 
-    #         COALESCE("All Dates"."Calendar Day", "Daily Sum"."Date") as "Date",
-    #         "All Dates"."Placeholder ETH" + "Daily Sum"."ETH" as "Daily Total Sum"
-    #         FROM
-    #            (SELECT 
-    #             date::DATE as "Date",
-    #             SUM(eth) as "ETH"
-    #             FROM {Stockroom_Item}
-    #             GROUP BY "Date") as "Daily Sum"
-    #         FULL OUTER JOIN
-    #             (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
-    #              0::int as "Placeholder ETH") as "All Dates"
-    #         ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
-    #         LIMIT 10;""")
+    Combined_Query = (f"""SELECT
+               To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
+               To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
+               COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
+                FROM
+                    (
+                    SELECT 
+                    COALESCE("All Dates"."Calendar Day", "Daily Sum"."Date") as "Date",
+                    "All Dates"."Placeholder ETH" + "Daily Sum"."ETH" as "Daily Total Sum"
+                    FROM
+                    (SELECT 
+                        date::DATE as "Date",
+                        SUM(eth) as "ETH"
+                        FROM {Stockroom_Item}
+                        GROUP BY "Date") as "Daily Sum"
+                    FULL OUTER JOIN
+                        (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
+                        0::int as "Placeholder ETH") as "All Dates"
+                    ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
+                    ) as "Monthly Day of Week Sum"
+            GROUP BY "Month Year", "Name of Day"
+            ORDER BY "Month Year" DESC
+            ;""")
 
     with Alchemy_Engine.begin() as Connecting_to_Database:
-        SQL_Query = text(Table)
+        SQL_Query = text(Combined_Query)
         Query_Result = Connecting_to_Database.execute(SQL_Query)
         for x in Query_Result:
             print(x)
