@@ -1,5 +1,5 @@
 from core.backend.sql.superclass import Query
-from core.backend.database_testing import Query_Test
+from core.backend.testing_heatmap import Query_Test
 
 def Querying(Graph_Specificity, NFT):
     Query_Test(NFT)
