@@ -50,7 +50,7 @@ def Query_Test(Stockroom_Item):
                     (
                     SELECT 
                     COALESCE("All Dates"."Calendar Day", "Daily Sum"."Date") as "Date",
-                    "All Dates"."Placeholder ETH" + "Daily Sum"."ETH" as "Daily Total Sum"
+                    ROUND("All Dates"."Placeholder ETH" + "Daily Sum"."ETH"::numeric, 2) as "Daily Total Sum"
                     FROM
                     (SELECT 
                         date::DATE as "Date",
