@@ -155,4 +155,3 @@ cython_debug/
 bundle.js
 bundle.js.LICENSE.txt
 .vscode
-database_testing.py
