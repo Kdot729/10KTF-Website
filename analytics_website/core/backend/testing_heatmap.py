@@ -16,15 +16,6 @@ def Query_Test(Stockroom_Item):
 
     Alchemy_Engine = create_engine(Database_URL)
 
-    # Database_Connection = psycopg2.connect(host=os.getenv("host"),
-    #                                     dbname=os.getenv("Database_Name"),
-    #                                     user=os.getenv("user"),
-    #                                     password=os.getenv("password"),
-    #                                     port=os.getenv("port"))
-
-    # cursor = Database_Connection.cursor()
-
-
     Testing = (f"""SELECT 
                 date::DATE as "Date",
                 SUM(eth) as "ETH"
@@ -40,22 +31,8 @@ def Query_Test(Stockroom_Item):
              LIMIT 10
              ;""")
 
-
-
     with Alchemy_Engine.begin() as Connecting_to_Database:
-        SQL_Query = text(Testing)
+        SQL_Query = text(Table)
         Query_Result = Connecting_to_Database.execute(SQL_Query)
         for x in Query_Result:
             print(x)
-        # Query_Result_as_Array_of_Dictionaries = Query_Result.mappings().all()  
-    # Testing2 = (f"""SELECT "Calendar Day", 0 as "Default ETH"
-    #             FROM generate_series('2021-10-08', CURRENT_DATE, '1 day') AS "Calendar Day"
-    #             LIMIT 10;""")
-    # cursor.execute(Table)
-
-    # for row in cursor.fetchall():
-    #     print(row)
-
-    # Database_Connection.commit()
-    # cursor.close()
-    # Database_Connection.close()
