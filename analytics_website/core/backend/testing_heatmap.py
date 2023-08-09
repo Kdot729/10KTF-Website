@@ -30,9 +30,22 @@ def Query_Test(Stockroom_Item):
              ORDER BY "Calendar Day" DESC
              LIMIT 10
              ;""")
+    
+
+    Combined_Query = (f""" SELECT * FROM
+               (SELECT 
+                date::DATE as "Date",
+                SUM(eth) as "ETH"
+                FROM {Stockroom_Item}
+                GROUP BY "Date") as "Daily Sum"
+            FULL OUTER JOIN
+                (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
+                 0::int as "Placeholder ETH") as "All Dates"
+            ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
+            LIMIT 10;""")
 
     with Alchemy_Engine.begin() as Connecting_to_Database:
-        SQL_Query = text(Table)
+        SQL_Query = text(Combined_Query)
         Query_Result = Connecting_to_Database.execute(SQL_Query)
         for x in Query_Result:
             print(x)
