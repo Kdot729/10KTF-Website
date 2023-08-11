@@ -11,7 +11,7 @@ class Heatmap(Query):
 
         self.Hold_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
-                To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
+                To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Name of Day",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
                 COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
                     FROM
