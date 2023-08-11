@@ -1,28 +1,37 @@
-import { scaleTime, timeFormat, ScaleTime } from "d3";
+import { ScaleBand, timeFormat, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../helper";
+import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
 
-export function Generate_X_Axis(): ScaleTime<number, number, never>
+export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 {
-  let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
 
-  return scaleTime()          
-          .domain([new Date("2021-10-08T00:00"), new Date()])          
-          .range([0, Upper_Bound_of_Range])
-          .nice();
-}
+    let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
+    let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
+
+    //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
+    Array_of_Values = Array_of_Values.slice(0, 4);
+
+    return scaleBand()
+            .domain(Array_of_Values)
+            .range([0, Upper_Bound_Accounting_for_Sidebar_Width])
+            .paddingInner(0.03)
+            .align(0.5);
+
+};
+
 
 export function Create_X_Axis(): JSX.Element
 {
-  let X_Axis_Generator = Generate_X_Axis();
+  let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
 
   let Height_of_Grid_Line = innerHeight - 85;
 
   let Rendered_X_Axis = 
   X_Axis_Generator
-  .ticks()
-  .map((X_Tick_Value: Date): JSX.Element => 
+  .domain()
+  .map((X_Tick_Value: string): JSX.Element => 
   {
-    let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
+
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
@@ -30,7 +39,7 @@ export function Create_X_Axis(): JSX.Element
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
               <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-              <text style={ { textAnchor: 'middle' } } dy=".71em" y={ Height_of_Grid_Line }>{ Month_and_Year_Date }</text>
+              <text style={ { textAnchor: 'middle' } } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
             </g>
             )
   })
