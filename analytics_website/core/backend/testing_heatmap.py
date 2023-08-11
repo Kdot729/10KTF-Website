@@ -49,6 +49,7 @@ def Query_Test(Stockroom_Item):
 
     Heatmap_Dataframe = panda.read_sql(Combined_Query, Database_Connection)
 
+    #Note Remove the spaces in the column because the SQL gives us spaces for some reason
     Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
     Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
     Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
