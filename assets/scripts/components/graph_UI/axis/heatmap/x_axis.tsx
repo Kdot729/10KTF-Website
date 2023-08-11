@@ -4,17 +4,15 @@ import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook
 
 export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 {
+  let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
+  let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
 
-    let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
-    let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
+  //TODO Limit the amount of heatmap mess for testing. Delete later
+  Array_of_Values = Array_of_Values.slice(0, 20);
 
-    //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
-    Array_of_Values = Array_of_Values.slice(0, 20);
-
-    return scaleBand()
-            .domain(Array_of_Values)
-            .range([0, Upper_Bound_Accounting_for_Sidebar_Width])
-            .align(0.5);
+  return scaleBand()
+          .domain(Array_of_Values)
+          .range([0, Upper_Bound_Accounting_for_Sidebar_Width]);
 
 };
 
