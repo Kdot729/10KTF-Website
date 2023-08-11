@@ -1,12 +1,12 @@
 import { scaleBand, ScaleBand } from "d3";
-import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
 
 export function Generate_Y_Axis_for_Heatmap(): ScaleBand<string>
 {
 
-    let [max] = useFetch_Upper_Bound("Name of Day");
+    let [Array_of_Values] = useFetch_Array_of_Values("Name of Day");
     let Y_Axis_Generator = scaleBand()
-            .domain([0, max])
+            .domain(Array_of_Values)
             .range([innerHeight - 95, 0]);
 
     return Y_Axis_Generator
