@@ -53,6 +53,7 @@ def Query_Test(Stockroom_Item):
     Combined_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
                 To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
+                To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
                 COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
                     FROM
                         (
@@ -70,33 +71,38 @@ def Query_Test(Stockroom_Item):
                             0::int as "Placeholder ETH") as "All Dates"
                         ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
                         ) as "Monthly Day of Week Sum"
-                GROUP BY "Month Year", "Name of Day"
+                GROUP BY "Month Year", "Name of Day", "Numbered Day"
                 ORDER BY "Month Year" DESC
                 ;""")
 
     Heatmap_Dataframe = panda.read_sql(Combined_Query, Database_Connection)
 
-    return Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
+    Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
 
-    # with Alchemy_Engine.begin() as Connecting_to_Database:
-    #     SQL_Query = text(Combined_Query)
-    #     Query_Result = Connecting_to_Database.execute(SQL_Query)
-    #     for x in Query_Result:
-    #         print(x)
+
+    Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
+
+    # Heatmap_Dataframe["Name of Day"] = panda.to_datetime(Heatmap_Dataframe["Name of Day"], format="%A")
+    # print(Heatmap_Dataframe["Name of Day"])
+    # Heatmap_Dataframe = Heatmap_Dataframe.sort_values(by='Name of Day')
+    print(Heatmap_Dataframe)
 
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
     try:
         #Note Convert "Month Year" column to "datetime"
         Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
-
+        
         #Note Sort the "Month Year" column by ascending year
-        Dataframe = Dataframe.sort_values(by='Month Year')
+        Dataframe = Dataframe.sort_values(by=['Month Year', "Numbered Day"])
 
         #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
         Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
-        print(Dataframe)
-        return Dataframe.to_dict(orient='records')
+
+
+
+        return Dataframe
+        # return Dataframe.to_dict(orient='records')
 
     except:
         print("Column 'Month Year' doesn't exist in Dataframe")
