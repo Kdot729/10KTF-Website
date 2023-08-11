@@ -9,7 +9,7 @@ export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
     let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
 
     //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
-    Array_of_Values = Array_of_Values.slice(0, 4);
+    Array_of_Values = Array_of_Values.slice(0, 20);
 
     return scaleBand()
             .domain(Array_of_Values)
