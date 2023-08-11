@@ -81,7 +81,7 @@ def Query_Test(Stockroom_Item):
     Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
     Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
 
-    return Heatmap_Dataframe
+    return Heatmap_Dataframe.to_dict(orient='records')
 
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
