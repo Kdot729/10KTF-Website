@@ -4,46 +4,46 @@ import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook
 
 export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 {
-  let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
-  let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
+    let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
+    let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
 
-  //TODO Limit the amount of heatmap mess for testing. Delete later
-  Array_of_Values = Array_of_Values.slice(0, 20);
+    //TODO Limit the amount of heatmap mess for testing. Delete later
+    Array_of_Values = Array_of_Values.slice(0, 20);
 
-  return scaleBand()
-          .domain(Array_of_Values)
-          .range([0, Upper_Bound_Accounting_for_Sidebar_Width]);
+    return scaleBand()
+            .domain(Array_of_Values)
+            .range([0, Upper_Bound_Accounting_for_Sidebar_Width]);
 
 };
 
 
 export function Create_X_Axis(): JSX.Element
 {
-  let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
+    let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
 
-  let Height_of_Grid_Line = innerHeight - 85;
+    let Height_of_Grid_Line = innerHeight - 85;
 
-  let Rendered_X_Axis = 
-  X_Axis_Generator
-  .domain()
-  .map((X_Tick_Value: string): JSX.Element => 
-  {
+    let Rendered_X_Axis = 
+    X_Axis_Generator
+    .domain()
+    .map((X_Tick_Value: string): JSX.Element => 
+    {
 
-    
+
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
-              <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-              <text style={ { textAnchor: 'middle' } } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
+                <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                <text style={ { textAnchor: 'middle' } } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
             </g>
             )
-  })
+    })
 
-  return (
-          <g className="x-tick-container">
+    return (
+            <g className="x-tick-container">
             { Rendered_X_Axis } 
-          </g>
-          )
+            </g>
+            )
 }
