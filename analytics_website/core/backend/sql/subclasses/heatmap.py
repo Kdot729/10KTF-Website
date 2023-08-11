@@ -45,24 +45,6 @@ class Heatmap(Query):
         print("heatmap")
         return Heatmap_Dataframe.to_dict(orient='records')
 
-
-    def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
-        try:
-            #Note Convert "Month Year" column to "datetime"
-            Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
-            
-            #Note Sort the "Month Year" column by ascending year
-            Dataframe = Dataframe.sort_values(by=['Month Year', "Numbered Day"])
-
-            #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
-
-            return Dataframe
-            # return Dataframe.to_dict(orient='records')
-
-        except:
-            print("Column 'Month Year' doesn't exist in Dataframe")
-
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         print("in query")
         self.Query_Result_as_Array_of_Dictionaries = self.Heatmap_Query()
