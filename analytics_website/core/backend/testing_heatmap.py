@@ -21,35 +21,7 @@ def Query_Test(Stockroom_Item):
     Alchemy_Engine = create_engine(Database_URL)
 
     Database_Connection = Alchemy_Engine.connect()
-    Testing = (f"""SELECT 
-                date::DATE as "Date",
-                SUM(eth) as "ETH"
-                FROM {Stockroom_Item}
-                GROUP BY "Date"
-                ORDER BY "Date" DESC
-                LIMIT 100
-                ;""")
 
-    # Table = (f"""SELECT 
-    #          To_Char("All Dates"."Calendar Day", 'Mon-YY') as "Month Year",
-    #          To_Char("All Dates"."Calendar Day", 'Day') AS "Name of Day",
-    #          SUM("Placeholder ETH") as "Placeholder ETH"
-    #          FROM
-    #          (
-    #          SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
-    #          0::int as "Placeholder ETH"
-    #          ) as "All Dates"
-    #          GROUP BY "Month Year", "Name of Day"
-    #          ORDER BY "Month Year" DESC
-    #          LIMIT 10
-    #          ;""")
-    
-
-
-    #! Dont' delete "Combined_Query"
-    #TODO Use the function Sort_Dataframe_by_Acscending_Month_Year. 
-    #TODO Just like monthly volume to sort it. 
-    #TODO You need to pivot it anways so sort it in pandas
     Combined_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
                 To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
@@ -94,8 +66,6 @@ def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
 
         #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
         Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
-
-
 
         return Dataframe
         # return Dataframe.to_dict(orient='records')
