@@ -33,7 +33,7 @@ export function Create_X_Axis(): JSX.Element
   {
 
     
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value) + 15}, 0)`;
+    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     return (

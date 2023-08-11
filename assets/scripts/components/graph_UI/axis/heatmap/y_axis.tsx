@@ -22,7 +22,7 @@ export function Create_Y_Axis_for_Heatmap(): JSX.Element
         .domain()
         .map((Y_Tick_Value: string) => 
         {
-            let Transforming_and_Translating = `translate(15, ${Y_Axis_Generator(Y_Tick_Value)})`
+            let Transforming_and_Translating = `translate(0, ${Y_Axis_Generator(Y_Tick_Value)})`
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
 
             return (
