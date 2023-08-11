@@ -44,7 +44,7 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe)
+        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe).to_dict(orient='records')
 
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe):
             try:
@@ -56,7 +56,7 @@ class Monthly_Volume(Query):
 
                 #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
                 Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
-                return Dataframe.to_dict(orient='records')
+                return Dataframe
 
             except:
                 print("Column 'Month Year' doesn't exist in Dataframe")
