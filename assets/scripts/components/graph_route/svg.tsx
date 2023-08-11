@@ -21,7 +21,7 @@ export function SVG_Component(): JSX.Element
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
                     <Route path="bar/:Type/:NFT"  element={< Stacked_Bar /> }/>
-                    {/* <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/> */}
+                    <Route path="heatmap/:Type/:NFT" element={ <Default_Heatmap_Component /> }/>
 
                   </Routes> 
               </g>
