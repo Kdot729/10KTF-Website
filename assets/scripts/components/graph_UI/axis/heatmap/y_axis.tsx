@@ -1,7 +1,7 @@
 import { scaleBand, ScaleBand } from "d3";
 import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
 
-export function Generate_Y_Axis(): ScaleBand<string>
+export function Generate_Y_Axis_for_Heatmap(): ScaleBand<string>
 {
 
     let [max] = useFetch_Upper_Bound("Name of Day");
@@ -13,9 +13,9 @@ export function Generate_Y_Axis(): ScaleBand<string>
 
 }
 
-export function Create_Y_Axis(): JSX.Element
+export function Create_Y_Axis_for_Heatmap(): JSX.Element
 {
-    let Y_Axis_Generator = Generate_Y_Axis();
+    let Y_Axis_Generator = Generate_Y_Axis_for_Heatmap();
 
     let Rendered_Y_Axis = 
         Y_Axis_Generator
