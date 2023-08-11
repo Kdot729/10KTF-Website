@@ -4,10 +4,12 @@ import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "../a
 import { scaleSequential, interpolatePuBu, min, max } from "d3";
 import { Extract_Upper_Bound_from_Data, Extract_Lower_Bound_of_Data } from "../../data/manipulation";
 import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
+import { Generate_Function_of_X_Axis_for_Heatmap } from "../axis/heatmap/x_axis";
+import { Generate_Y_Axis_for_Heatmap } from "../axis/heatmap/y_axis";
 export function Create_Heatmap()
 {
     let [Heatmap_Data] = useFetch_Data();
-    Heatmap_Data = Heatmap_Data.slice(0, 4);
+    Heatmap_Data = Heatmap_Data.slice(0, 20);
 
     let [ETH_Values] = useFetch_Array_of_Values("Day of Week Total ETH");
     let Minimum = min(ETH_Values)
@@ -19,19 +21,17 @@ export function Create_Heatmap()
                         .interpolator(interpolatePuBu)
                         .domain([Minimum, Maximum]);
 
+    let X_Axis_Generating = Generate_Function_of_X_Axis_for_Heatmap();
+    let Y_Axis_Genereating = Generate_Y_Axis_for_Heatmap();
 
-
-    let Heatmap_Grid = Heatmap_Data.map((Outer_Row_of_Data: any): JSX.Element => 
+    let Heatmap_Grid = Heatmap_Data.map((Outer_Row_of_Data: any, index): JSX.Element => 
                             {
-                                // console.log(Outer_Row_of_Data)
+                                let Testing = <rect key={index} x={X_Axis_Generating(Outer_Row_of_Data["Month Year"])} y={Y_Axis_Genereating(Outer_Row_of_Data["Name of Day"])}
+                                width={X_Axis_Generating.bandwidth()}
+                                height={Y_Axis_Genereating.bandwidth()}
+                                fill={Heatmap_Color(Outer_Row_of_Data["Day of Week Total ETH"])} />
 
-                                // let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
-
-                                return (
-                                    <g key={ Key_for_Group_Element } fill={ Assigned_Hex_Color }>
-                                        { Inner_Loop_for_Rectangle_Elements(Outer_Row_of_Data, Assigned_Hex_Color, Outer_Row_of_Data.key) }
-                                    </g>
-                                    );
+                                return Testing                                 
                             });
         
     
