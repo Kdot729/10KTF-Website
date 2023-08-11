@@ -1,28 +1,15 @@
-import os, pandas as panda
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
-from dotenv import load_dotenv
-#Note Load environment variables from .env.
-load_dotenv()
+from ..superclass import Query
+import pandas as panda
 
-panda.set_option('display.max_rows', None)
-panda.set_option('display.max_columns', None)
-panda.set_option('display.width', None)
-panda.set_option('display.max_colwidth', None)
 
-def Query_Test(Stockroom_Item):
+class Heatmap(Query):
 
-    Database_URL = URL.create("postgresql+psycopg2", 
-                                username=os.getenv("user"), 
-                                password=os.getenv("password"), 
-                                host=os.getenv("host"), port=os.getenv("port"), 
-                                database=os.getenv("Database_Name"))
+    def __init__(self, NFT): 
+        super().__init__(NFT)
 
-    Alchemy_Engine = create_engine(Database_URL)
+    def Specific_Query(self):
 
-    Database_Connection = Alchemy_Engine.connect()
-
-    Combined_Query = (f"""SELECT
+        self.Hold_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
                 To_Char("Monthly Day of Week Sum"."Date", 'Day') AS "Name of Day",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
@@ -36,7 +23,7 @@ def Query_Test(Stockroom_Item):
                         (SELECT 
                             date::DATE as "Date",
                             SUM(eth) as "ETH"
-                            FROM {Stockroom_Item}
+                            FROM {self.NFT}
                             GROUP BY "Date") as "Daily Sum"
                         FULL OUTER JOIN
                             (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "Calendar Day", 
@@ -47,29 +34,34 @@ def Query_Test(Stockroom_Item):
                 ORDER BY "Month Year" DESC
                 ;""")
 
-    Heatmap_Dataframe = panda.read_sql(Combined_Query, Database_Connection)
+    def Heatmap_Query(self):
+        Database_Connection = self.Alchemy_Engine.connect()
+        Heatmap_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
-    #Note Remove the spaces in the column because the SQL gives us spaces for some reason
-    Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
-    Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
-    Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
+        #Note Remove the spaces in the column because the SQL gives us spaces for some reason
+        Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
+        Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
+        Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
 
-    return Heatmap_Dataframe.to_dict(orient='records')
+        return Heatmap_Dataframe.to_dict(orient='records')
 
 
-def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
-    try:
-        #Note Convert "Month Year" column to "datetime"
-        Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
-        
-        #Note Sort the "Month Year" column by ascending year
-        Dataframe = Dataframe.sort_values(by=['Month Year', "Numbered Day"])
+    def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
+        try:
+            #Note Convert "Month Year" column to "datetime"
+            Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
+            
+            #Note Sort the "Month Year" column by ascending year
+            Dataframe = Dataframe.sort_values(by=['Month Year', "Numbered Day"])
 
-        #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-        Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+            #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
 
-        return Dataframe
-        # return Dataframe.to_dict(orient='records')
+            return Dataframe
+            # return Dataframe.to_dict(orient='records')
 
-    except:
-        print("Column 'Month Year' doesn't exist in Dataframe")
+        except:
+            print("Column 'Month Year' doesn't exist in Dataframe")
+
+    def Convert_Query_Result_as_Array_of_Dictionaries(self):
+        self.Query_Result_as_Array_of_Dictionaries  = self.Heatmap_Query()
