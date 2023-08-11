@@ -41,7 +41,11 @@ class Heatmap(Query):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
         Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
+
+        Heatmap_Dataframe = Heatmap_Dataframe.sort_values(by="Numbered Day")
+
         Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
+
         return Heatmap_Dataframe.to_dict(orient='records')
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
