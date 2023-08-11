@@ -1,6 +1,6 @@
 import datetime
 import pandas as panda
-from ...dataframe.superclass import Dataframe as Dataframe1
+from .superclass import Dataframe as Dataframe1
 import numpy as numpy
 
 

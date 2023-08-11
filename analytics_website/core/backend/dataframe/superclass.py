@@ -18,7 +18,7 @@ class Dataframe(ABC):
     def Determine_Dataframe_for_Graph(Graph_Specificity, Dataframe_for_Graph):
 
         #Note import statement needs to be inside this function to avoid circular imports
-        from ..sql.subclasses.heatmap import Heatmap
+        from .heatmap import Heatmap
         from .sublclasses.transactions_bar import Transactions_Bar
         from .sublclasses.monthly_volume import Monthly_Volume
         from .sublclasses.basic_scatter import Basic_Scatter

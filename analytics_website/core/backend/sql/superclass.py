@@ -26,7 +26,7 @@ class Query(ABC):
         from ..sql.subclasses.scatter import Default_Scatter
         from ..sql.subclasses.monthly_volume import Monthly_Volume
         from ..sql.subclasses.transactions import Transactions
-        from ..sql.subclasses.testing_heatmap import Heatmap
+        from ..sql.subclasses.heatmap import Heatmap
 
         print(Graph_Specificity)
         match Graph_Specificity:
