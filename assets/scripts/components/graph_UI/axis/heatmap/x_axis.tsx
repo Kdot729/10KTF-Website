@@ -1,4 +1,4 @@
-import { ScaleBand, timeFormat, scaleBand } from "d3";
+import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
 
