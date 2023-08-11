@@ -62,4 +62,4 @@ class Monthly_Volume(Query):
                 print("Column 'Month Year' doesn't exist in Dataframe")
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
-        self.Query_Result_as_Array_of_Dictionaries  = self.Monthly_Volume_Query()
+        self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
