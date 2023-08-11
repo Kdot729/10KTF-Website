@@ -36,7 +36,7 @@ export function Create_Heatmap()
         
     
     return(
-        <g className="stacked-bars">
+        <g className="heatmap-boxes">
             { Heatmap_Grid }
         </g>
         )
