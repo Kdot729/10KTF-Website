@@ -22,7 +22,7 @@ export function Create_X_Axis(): JSX.Element
     let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
 
     let Height_of_Grid_Line = innerHeight - 85;
-
+    console.log(innerHeight)
     let Rendered_X_Axis = 
     X_Axis_Generator
     .domain()
@@ -36,7 +36,7 @@ export function Create_X_Axis(): JSX.Element
     let Text_Transforming_and_Translating = `translate(${X_Axis_Generator.bandwidth() / 2}, 0)`; 
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
-                <line y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                <line y2={ Height_of_Grid_Line - 10} stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
                 <text style={ { textAnchor: 'middle' } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
             </g>
             )
