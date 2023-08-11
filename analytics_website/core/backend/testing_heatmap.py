@@ -77,15 +77,11 @@ def Query_Test(Stockroom_Item):
 
     Heatmap_Dataframe = panda.read_sql(Combined_Query, Database_Connection)
 
-    Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
-
-
     Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
+    Heatmap_Dataframe = Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
+    Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
 
-    # Heatmap_Dataframe["Name of Day"] = panda.to_datetime(Heatmap_Dataframe["Name of Day"], format="%A")
-    # print(Heatmap_Dataframe["Name of Day"])
-    # Heatmap_Dataframe = Heatmap_Dataframe.sort_values(by='Name of Day')
-    print(Heatmap_Dataframe)
+    return Heatmap_Dataframe
 
 
 def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
