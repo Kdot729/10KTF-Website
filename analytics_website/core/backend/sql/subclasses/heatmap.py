@@ -42,9 +42,7 @@ class Heatmap(Query):
         Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
         Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
         Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
-        print("heatmap")
         return Heatmap_Dataframe.to_dict(orient='records')
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
-        print("in query")
         self.Query_Result_as_Array_of_Dictionaries = self.Heatmap_Query()
