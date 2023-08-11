@@ -27,7 +27,10 @@ class Query(ABC):
         from ..sql.subclasses.monthly_volume import Monthly_Volume
         from ..sql.subclasses.transactions import Transactions
         from ..sql.subclasses.testing_heatmap import Heatmap
+
+        print(Graph_Specificity)
         match Graph_Specificity:
+            
             case "basic":
                 return Default_Scatter(NFT)
             case "transactions":
@@ -35,6 +38,7 @@ class Query(ABC):
             case "volume":
                 return Monthly_Volume(NFT)
             case "heatmap":
+                print('in heatmap')
                 return Heatmap(NFT)
     #         case "sunburst":
     #             pass

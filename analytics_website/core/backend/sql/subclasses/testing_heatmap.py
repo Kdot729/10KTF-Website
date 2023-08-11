@@ -64,4 +64,5 @@ class Heatmap(Query):
             print("Column 'Month Year' doesn't exist in Dataframe")
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
+        print("in query")
         self.Query_Result_as_Array_of_Dictionaries = self.Heatmap_Query()

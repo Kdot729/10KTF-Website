@@ -1,8 +1,12 @@
 import { Create_Titles_for_Graph } from "../sidebar/container/titles";
-
-export function Default_Heatmap_Component(props: any) 
+import { Create_X_Axis } from "../graph_UI/axis/scatter/x_axis";
+import { Create_Y_Axis } from "../graph_UI/axis/scatter/y_axis"; 
+export function Default_Heatmap_Component() 
 {
 
-  return (<><Create_Titles_for_Graph /></>)
+  return (<>
+  <Create_Titles_for_Graph />
+  {/* <Create_X_Axis /> */}
+  </>)
 
 }
