@@ -21,48 +21,6 @@ export function Create_Heatmap()
 
 
 
-
-
-    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color,  Day_of_Week: string): JSX.Element => 
-    {
-        return Outer_Row_of_Data.map(
-            (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
-            {
-                // console.log(Inner_Row_of_Data)
-                let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
-                
-                //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
-                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
-                
-                let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
-                let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-                
-                let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
-
-                //Note If value is "falsy" then use 0
-                let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
-
-                let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
-
-                //TODO Figure how get text inside the bar
-                let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
-                                            <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
-                                            </rect>
-                                            {/*TODO Add text later */}
-                                            {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
-                                        </g>
-                                        
-
-                return Rectangle_Element;
-            }
-        )
-    }
-
-
-    //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
-    //TODO Need to figure what type "Outer_Row_of_Data" is
     let Heatmap_Grid = Heatmap_Data.map((Outer_Row_of_Data: any): JSX.Element => 
                             {
                                 // console.log(Outer_Row_of_Data)
