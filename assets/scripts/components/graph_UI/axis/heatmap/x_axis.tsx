@@ -14,7 +14,6 @@ export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
     return scaleBand()
             .domain(Array_of_Values)
             .range([0, Upper_Bound_Accounting_for_Sidebar_Width])
-            .paddingInner(0.03)
             .align(0.5);
 
 };
