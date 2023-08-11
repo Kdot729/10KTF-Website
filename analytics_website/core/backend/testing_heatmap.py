@@ -1,10 +1,14 @@
-import os, psycopg2
-import psycopg2.extras
+import os, pandas as panda
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 from dotenv import load_dotenv
 #Note Load environment variables from .env.
 load_dotenv()
+
+panda.set_option('display.max_rows', None)
+panda.set_option('display.max_columns', None)
+panda.set_option('display.width', None)
+panda.set_option('display.max_colwidth', None)
 
 def Query_Test(Stockroom_Item):
 
@@ -16,6 +20,7 @@ def Query_Test(Stockroom_Item):
 
     Alchemy_Engine = create_engine(Database_URL)
 
+    Database_Connection = Alchemy_Engine.connect()
     Testing = (f"""SELECT 
                 date::DATE as "Date",
                 SUM(eth) as "ETH"
@@ -69,8 +74,29 @@ def Query_Test(Stockroom_Item):
                 ORDER BY "Month Year" DESC
                 ;""")
 
-    with Alchemy_Engine.begin() as Connecting_to_Database:
-        SQL_Query = text(Combined_Query)
-        Query_Result = Connecting_to_Database.execute(SQL_Query)
-        for x in Query_Result:
-            print(x)
+    Heatmap_Dataframe = panda.read_sql(Combined_Query, Database_Connection)
+
+    return Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe)
+
+    # with Alchemy_Engine.begin() as Connecting_to_Database:
+    #     SQL_Query = text(Combined_Query)
+    #     Query_Result = Connecting_to_Database.execute(SQL_Query)
+    #     for x in Query_Result:
+    #         print(x)
+
+
+def Sort_Dataframe_by_Acscending_Month_Year(Dataframe):
+    try:
+        #Note Convert "Month Year" column to "datetime"
+        Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
+
+        #Note Sort the "Month Year" column by ascending year
+        Dataframe = Dataframe.sort_values(by='Month Year')
+
+        #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
+        Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+        print(Dataframe)
+        return Dataframe.to_dict(orient='records')
+
+    except:
+        print("Column 'Month Year' doesn't exist in Dataframe")
