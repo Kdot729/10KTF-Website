@@ -27,8 +27,10 @@ export function Create_Heatmap()
     let Heatmap_Grid = Heatmap_Data.map((Outer_Row_of_Data: any, index): JSX.Element => 
                             {
 
-                                let X_Parameter_for_Translating = X_Axis_Generating(Outer_Row_of_Data["Month Year"]);
-                                let Y_Parameter_for_Translating = Y_Axis_Genereating(Outer_Row_of_Data["Name of Day"]);
+                                // console.table(Outer_Row_of_Data)
+                                //Note Translate parameter will be 0 while we're still fetching the data
+                                let X_Parameter_for_Translating = X_Axis_Generating(Outer_Row_of_Data["Month Year"]) || 0;
+                                let Y_Parameter_for_Translating = Y_Axis_Genereating(Outer_Row_of_Data["Name of Day"]) || 0;
 
                                 let Rectangle_Width = X_Axis_Generating.bandwidth();
                                 let Rectangle_Height = Y_Axis_Genereating.bandwidth();
