@@ -44,7 +44,7 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe).to_dict(orient='records')
+        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
 
 
 
