@@ -62,10 +62,10 @@ class Query(ABC):
             Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
 
             #Note Sort the "Month Year" column by ascending year
-            Dataframe = Dataframe.sort_values(by='Month Year')
+            Dataframe = Dataframe.sort_values(by="Month Year")
 
             #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime('%b-%Y')
+            Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime("%b-%Y")
             return Dataframe
 
         except:
