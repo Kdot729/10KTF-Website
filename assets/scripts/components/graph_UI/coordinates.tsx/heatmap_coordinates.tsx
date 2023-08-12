@@ -9,7 +9,7 @@ import { Generate_Y_Axis_for_Heatmap } from "../axis/heatmap/y_axis";
 export function Create_Heatmap()
 {
     let [Heatmap_Data] = useFetch_Data();
-    Heatmap_Data = Heatmap_Data.slice(0, 20);
+    // Heatmap_Data = Heatmap_Data.slice(0, 20);
 
     let [ETH_Values] = useFetch_Array_of_Values("Day of Week Total ETH");
     let Minimum = min(ETH_Values)
