@@ -20,7 +20,7 @@ export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 export function Create_X_Axis(): JSX.Element
 {
     let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
-
+    console.log(X_Axis_Generator.range())
     let Height_of_Grid_Line = innerHeight - 85;
 
     let Rendered_X_Axis = 
