@@ -1,11 +1,8 @@
 import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
 import { scaleSequential, interpolatePuBu, extent } from "d3";
-import { Extract_Upper_Bound_from_Data, Extract_Lower_Bound_of_Data } from "../../data/manipulation";
 import { useFetch_Array_of_Values } from "../../data/custom_hooks/custom_hook";
 import { Generate_Function_of_X_Axis_for_Heatmap } from "../axis/heatmap/x_axis";
 import { Generate_Y_Axis_for_Heatmap } from "../axis/heatmap/y_axis";
-
-
 interface Heatmap_Data
 {
     [key: string]: number | string;
