@@ -33,7 +33,7 @@ export function Create_Heatmap()
     let X_Axis_Generating = Generate_Function_of_X_Axis_for_Heatmap();
     let Y_Axis_Genereating = Generate_Y_Axis_for_Heatmap();
 
-    let Heatmap_Grid = Heatmap_Data.map((row: Heatmap_Data, index: number): JSX.Element => 
+    let Heatmap = Heatmap_Data.map((row: Heatmap_Data, index: number): JSX.Element => 
                             {
 
                                 //Note Translate parameter will be 0 while we're still fetching the data
@@ -56,9 +56,7 @@ export function Create_Heatmap()
                             });
         
     
-    return(
-        <g className="heatmap-boxes">
-            { Heatmap_Grid }
-        </g>
-        )
+    return (<g className="heatmap">
+                { Heatmap }
+            </g>)
 };
