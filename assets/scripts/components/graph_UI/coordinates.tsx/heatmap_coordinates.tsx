@@ -26,12 +26,23 @@ export function Create_Heatmap()
 
     let Heatmap_Grid = Heatmap_Data.map((Outer_Row_of_Data: any, index): JSX.Element => 
                             {
-                                let Testing = <rect key={index} x={X_Axis_Generating(Outer_Row_of_Data["Month Year"])} y={Y_Axis_Genereating(Outer_Row_of_Data["Name of Day"])}
-                                width={X_Axis_Generating.bandwidth()}
-                                height={Y_Axis_Genereating.bandwidth()}
-                                fill={Heatmap_Color(Outer_Row_of_Data["Day of Week Total ETH"])} />
 
-                                return Testing                                 
+                                let X_Parameter_for_Translating = X_Axis_Generating(Outer_Row_of_Data["Month Year"]);
+                                let Y_Parameter_for_Translating = Y_Axis_Genereating(Outer_Row_of_Data["Name of Day"]);
+
+                                let Rectangle_Width = X_Axis_Generating.bandwidth();
+                                let Rectangle_Height = Y_Axis_Genereating.bandwidth();
+
+                                let Box_Color = Heatmap_Color(Outer_Row_of_Data["Day of Week Total ETH"]);
+
+                                let Translating_Rectangle = `translate(${ X_Parameter_for_Translating }, ${ Y_Parameter_for_Translating })`;
+
+                                let Rectangle_Element = <rect key={ index } transform={ Translating_Rectangle }
+                                                            width={ Rectangle_Width }
+                                                            height={ Rectangle_Height }
+                                                            fill={ Box_Color } />
+
+                                return Rectangle_Element                                 
                             });
         
     
