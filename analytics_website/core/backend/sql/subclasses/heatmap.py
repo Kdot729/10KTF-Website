@@ -40,28 +40,14 @@ class Heatmap(Query):
 
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
-        Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, ["Month Year", "Numbered Day"])
 
-        # Heatmap_Dataframe = Heatmap_Dataframe.sort_values(by="Numbered Day")
-        print(Heatmap_Dataframe)
-        # Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
-
+        Columns_to_Sort = ["Month Year", "Numbered Day"]
+        Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, Columns_to_Sort)
+       
+        Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
+        
         return Heatmap_Dataframe.to_dict(orient='records')
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Heatmap_Query()
 
-    # def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe):
-    #     try:
-    #         #Note Convert "Month Year" column to "datetime"
-    #         Dataframe["Month Year"] = panda.to_datetime(Dataframe["Month Year"], format="%b-%y")
-
-    #         #Note Sort the "Month Year" column by ascending year
-    #         Dataframe = Dataframe.sort_values(by=["Month Year", "Numbered Day"])
-
-    #         #Note Convert the "Month Year" column back to a string. Get rid of the day. "dt.strftime" is the function
-    #         Dataframe["Month Year"] = Dataframe["Month Year"].dt.strftime("%b-%Y")
-    #         return Dataframe
-
-    #     except:
-    #         print("Column 'Month Year' doesn't exist in Dataframe")
