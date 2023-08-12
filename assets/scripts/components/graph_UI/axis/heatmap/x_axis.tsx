@@ -22,7 +22,7 @@ export function Create_X_Axis(): JSX.Element
     let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
 
     let Height_of_Grid_Line = innerHeight - 85;
-    console.log(innerHeight)
+
     let Rendered_X_Axis = 
     X_Axis_Generator
     .domain()

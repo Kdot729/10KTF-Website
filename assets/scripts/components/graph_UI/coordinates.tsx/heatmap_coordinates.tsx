@@ -25,7 +25,6 @@ export function Create_Heatmap()
 
     //Note Minimum is first index. Maximum is second index
     let Minimum_and_Maximum = extent(ETH_Values)
-    console.log(Minimum_and_Maximum)
 
     let Heatmap_Color = scaleSequential()
                         .interpolator(interpolatePuBu)
