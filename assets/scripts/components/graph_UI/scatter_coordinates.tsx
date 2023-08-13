@@ -1,7 +1,17 @@
 import { Generate_X_Axis } from "./axis/scatter/x_axis";
 import { Generate_Y_Axis } from "./axis/scatter/y_axis";
 import { useFetch_Data } from "../data/custom_hooks/custom_hook";
-import { Data_Format_of_Basic_Scatter } from "../../type_casting/interface";
+
+interface Data_Format_of_Basic_Scatter
+{   
+    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
+    "Date": string;
+    "Hash": string;
+    "ETH": number;
+    "Seller": string;
+    "Buyer": string;
+}
 
 export function Create_Scatter_Coordinates()
 {
