@@ -2,9 +2,9 @@ import Vertical_Sidebar from "../vertical_sidebar";
 import Stockroom_Header from "../stockroom_header";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
 
-
 export default function Category_Container(properties: any): JSX.Element
 {
+
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
  
@@ -14,7 +14,7 @@ export default function Category_Container(properties: any): JSX.Element
     let Image_for_Vertical_Sidebar = Get_NFT_to_Be_Used_In_Vertical_Sidebar(properties.NFTs_in_category);
 
     let Stockroom_Section = <>
-                                <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} />
+                                <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
                                 <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />
                             </>;
    
