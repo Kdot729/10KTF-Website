@@ -8,7 +8,7 @@ interface Format_of_Heatmap_Data
     [key: string]: number | string;
     "Month Year": string;
     "Weekday Name": string;
-    "Day of Week Total ETH": number;
+    "Weekday Total ETH": number;
 
 }
 
@@ -18,7 +18,7 @@ export function Create_Heatmap()
     let [Heatmap_Data] = useFetch_Data();
     // Heatmap_Data = Heatmap_Data.slice(0, 20);
 
-    let [ETH_Values] = useFetch_Array_of_Values("Day of Week Total ETH");
+    let [ETH_Values] = useFetch_Array_of_Values("Weekday Total ETH");
 
     //Note Minimum is first index. Maximum is second index
     let Minimum_and_Maximum = extent(ETH_Values)
@@ -40,7 +40,7 @@ export function Create_Heatmap()
                                 let Rectangle_Width = X_Axis_Generating.bandwidth();
                                 let Rectangle_Height = Y_Axis_Genereating.bandwidth();
 
-                                let Box_Color = Heatmap_Color(row["Day of Week Total ETH"]);
+                                let Box_Color = Heatmap_Color(row["Weekday Total ETH"]);
 
                                 let Translating_Rectangle = `translate(${ X_Parameter_for_Translating }, ${ Y_Parameter_for_Translating })`;
 

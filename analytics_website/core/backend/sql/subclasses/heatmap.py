@@ -13,7 +13,7 @@ class Heatmap(Query):
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
                 To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Weekday Name",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
-                COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
+                COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Weekday Total ETH"
                     FROM
                         (
                         SELECT 
