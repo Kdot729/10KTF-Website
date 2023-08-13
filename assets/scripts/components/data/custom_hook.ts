@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext, createContext } from "react";
 import { useParams } from "react-router-dom"
 import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "./data_functions";
 import { Loop_Through_Data } from "./data_functions";
@@ -61,5 +61,18 @@ export function useFetch_Array_of_Values(String_to_Index: string)
   }, []);
 
   return [Array_of_Values]
+}
+
+export let Graph_Info = createContext(undefined);
+
+export function Get_Graph_Context() 
+{
+  let Info = useContext(Graph_Info);
+
+  if (Info === undefined) {
+    throw new Error('Error');
+  }
+
+  return Info;
 }
 
