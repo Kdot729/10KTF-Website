@@ -6,15 +6,18 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Images_URL = Images_Generator();
 
     //TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
-    const [index, setIndex] = useState(0);
+    let [index, setIndex] = useState(0);
 
     useEffect(() => 
     {
       let timer = setInterval(() => 
       {
-        console.log(setIndex(prevIndex => (index == properties.NFTs_in_category.length - 1 ? 0 : prevIndex + 1)))
-        setIndex(prevIndex => (index == properties.NFTs_in_category.length - 1 ? 0 : prevIndex + 1));
-      }, 5000);
+
+        let Length_of_Array = properties.NFTs_in_category.length - 1
+
+        setIndex(prevIndex => (prevIndex == Length_of_Array ? 0 : prevIndex + 1));
+
+      }, 10000);
       return () => 
       {
         /* cleanup */
