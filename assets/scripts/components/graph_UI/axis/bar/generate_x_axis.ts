@@ -1,5 +1,5 @@
 import { Determine_Width_Accounting_for_Sidebar } from "../helper";
-import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../data/custom_hook";
 import { scaleBand, ScaleBand } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../helper";
 

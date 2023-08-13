@@ -1,4 +1,4 @@
-import { useFetch_Data } from "../../data/custom_hooks/custom_hook";
+import { useFetch_Data } from "../../data/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";

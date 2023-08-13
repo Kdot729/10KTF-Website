@@ -1,4 +1,4 @@
-import { useFetch_Upper_Bound } from "../../../data/custom_hooks/custom_hook";
+import { useFetch_Upper_Bound } from "../../../data/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../helper";
 
