@@ -3,7 +3,7 @@ import { scaleSequential, interpolatePuBu, extent } from "d3";
 import { useFetch_Array_of_Values } from "../../data/custom_hook";
 import { Generate_Function_of_X_Axis_for_Heatmap } from "../axis/heatmap/x_axis";
 import { Generate_Y_Axis_for_Heatmap } from "../axis/heatmap/y_axis";
-interface Heatmap_Data
+interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
     "Month Year": string;
@@ -30,7 +30,7 @@ export function Create_Heatmap()
     let X_Axis_Generating = Generate_Function_of_X_Axis_for_Heatmap();
     let Y_Axis_Genereating = Generate_Y_Axis_for_Heatmap();
 
-    let Heatmap = Heatmap_Data.map((row: Heatmap_Data, index: number): JSX.Element => 
+    let Heatmap = Heatmap_Data.map((row: Format_of_Heatmap_Data, index: number): JSX.Element => 
                             {
 
                                 //Note Translate parameter will be 0 while we're still fetching the data
