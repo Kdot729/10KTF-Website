@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import Category_Container from '../container/category';
 
 import { useDispatch } from 'react-redux';
-import { Expand, Collapse } from '../../redux/sidebar_slices';
+import { Expand, Collapse } from '../../redux/slices/sidebar_slices';
 
 export default function Arrow_Grid(): JSX.Element
 {

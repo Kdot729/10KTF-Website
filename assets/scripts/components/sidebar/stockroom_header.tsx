@@ -1,7 +1,7 @@
 import Images_Generator from "./images_generator"
 import { useRef } from "react";
 import { useDispatch } from 'react-redux';
-import { Change_Links } from "../redux/NFT_slices";
+import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
