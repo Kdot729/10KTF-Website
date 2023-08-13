@@ -30,7 +30,7 @@ export function Create_X_Axis(): JSX.Element
     let Rendered_X_Axis = 
     X_Axis_Generator
     .domain()
-    .map((X_Tick_Value: string): JSX.Element => 
+    .map((X_Tick_Value: string, index: number): JSX.Element => 
     {
 
 
@@ -38,10 +38,14 @@ export function Create_X_Axis(): JSX.Element
     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
     let Text_Transforming_and_Translating = `translate(${X_Axis_Generator.bandwidth() / 2}, 0)`; 
+
+    
+
+    let Text = <text style={ { textAnchor: 'middle' } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                 <line y2={ Height_of_Grid_Line - 10} stroke={ "#000000" } strokeWidth={ "1" }/>
-                <text style={ { textAnchor: 'middle' } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
+                {index % 2 == 0 ? Text : <></>}
             </g>
             )
     })
