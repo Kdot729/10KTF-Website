@@ -1,4 +1,4 @@
-import {Data_Format_of_Basic_Scatter, Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar, Data_Format_of_Heatmap} from "./interface";
+
 import * as d3 from 'd3';
 
 export type ETH = {"ETH": number };
