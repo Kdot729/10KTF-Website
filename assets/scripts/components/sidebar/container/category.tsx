@@ -1,10 +1,19 @@
 import Vertical_Sidebar from "../vertical_sidebar";
 import Stockroom_Header from "../stockroom_header";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
+import { useEffect, useState } from "react";
 
 export default function Category_Container(properties: any): JSX.Element
 {
 
+    const [hover, setHover] = useState(false);
+    const onHover = () => {
+      setHover(true);
+    };
+  
+    const onLeave = () => {
+      setHover(false);
+    };
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
  
@@ -19,12 +28,15 @@ export default function Category_Container(properties: any): JSX.Element
                             </>;
    
 
+    
+    let Hovered_Text = <div>FDS</div>
     //Note If "category_of_grid is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
     let Conditional_Rendering = properties.category_of_grid == "arrow" ? properties.children : Stockroom_Section;
 
     return (
-            <div id={properties.category_of_grid} className={ClassName_of_Grid}>
+            <div id={properties.category_of_grid} className={ClassName_of_Grid} onMouseEnter={onHover} onMouseLeave={onLeave}>
                 {Conditional_Rendering} 
+                {hover ? Hovered_Text : Hovered_Text}
             </div>
         );
 }
