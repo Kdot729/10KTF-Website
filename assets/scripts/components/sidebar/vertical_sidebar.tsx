@@ -6,16 +6,16 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Images_URL = Images_Generator();
 
     //TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
-    let [index, setIndex] = useState(0);
+    let [Current_Index, Set_Current_Index] = useState(0);
 
     useEffect(() => 
     {
       let timer = setInterval(() => 
       {
+        let Length_of_Array = properties.NFTs_in_category.length - 1;
 
-        let Length_of_Array = properties.NFTs_in_category.length - 1
-
-        setIndex(prevIndex => (prevIndex == Length_of_Array ? 0 : prevIndex + 1));
+        let Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
+        Set_Current_Index(Conditional_Statement);
 
       }, 10000);
       return () => 
@@ -31,9 +31,10 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     //Note Remeber when indexing "Images_URL" there's a "_"
     let Value_of_Alternate = properties.img_to_be_used.replaceAll('_', '-');
 
+    let Rendered_Image = Images_URL[properties.NFTs_in_category[Current_Index]];
     return(
             <div className="collapsed-stockroom">    
-                <img src={Images_URL[properties.NFTs_in_category[index]]} className="stockroom-images" alt={Value_of_Alternate}></img>
+                <img src={ Rendered_Image } className="stockroom-images" alt={ Value_of_Alternate } />
                 <span className="stockroom-text">{properties.word_for_span}</span>
             </div>
         );
