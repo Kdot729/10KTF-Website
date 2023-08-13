@@ -4,15 +4,19 @@ import { useFetch_Array_of_Values } from "../../../data/custom_hooks/custom_hook
 
 export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 {
-    let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
+    //TODO Get rid of the collapse and expand sidebar. It's uselss. Instead have a hover effect that tells you what collection it is.
+    // let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
     let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
+
+
 
     //TODO Limit the amount of heatmap mess for testing. Delete later
     // Array_of_Values = Array_of_Values.slice(0, 20);
 
+    //Note Minues 100 becaise the sidebar is 50. And the transforming container is 50
     return scaleBand()
             .domain(Array_of_Values)
-            .range([0, Upper_Bound_Accounting_for_Sidebar_Width]);
+            .range([0, (innerWidth - 100)]);
 
 };
 
@@ -20,7 +24,7 @@ export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 export function Create_X_Axis(): JSX.Element
 {
     let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
-    console.log(X_Axis_Generator.range())
+    // console.log(X_Axis_Generator.range())
     let Height_of_Grid_Line = innerHeight - 85;
 
     let Rendered_X_Axis = 
