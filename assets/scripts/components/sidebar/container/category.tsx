@@ -29,14 +29,14 @@ export default function Category_Container(properties: any): JSX.Element
    
 
     
-    let Hovered_Text = <div>FDS</div>
+    let Hovered_Text = <div className={"testing"}>{properties.category_of_grid}</div>
     //Note If "category_of_grid is "arrow". Render properties.children which is whatever is in arrow.tsx. Else, render Stockroom_Section componenet
     let Conditional_Rendering = properties.category_of_grid == "arrow" ? properties.children : Stockroom_Section;
 
     return (
             <div id={properties.category_of_grid} className={ClassName_of_Grid} onMouseEnter={onHover} onMouseLeave={onLeave}>
                 {Conditional_Rendering} 
-                {hover ? Hovered_Text : Hovered_Text}
+                {hover ? Hovered_Text : null}
             </div>
         );
 }

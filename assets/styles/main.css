@@ -17,3 +17,18 @@
   position: absolute;
   top: 0px;
 }
+
+.testing
+{
+  display: grid;
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 1;
+  z-index: 10;
+  color: aqua;
+  font-weight: bold;
+  font-size: 30px;
+  background-color: transparent;
+  align-content: center;
+  justify-content: space-between;
+  justify-items: center;
+}
