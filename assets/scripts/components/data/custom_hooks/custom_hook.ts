@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
-import { Retrieve_Data_from_Django_Rest_API } from "../data";
-import { Extract_Upper_Bound_from_Data } from "../manipulation";
+import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "../manipulation";
 import { Loop_Through_Data } from "../manipulation";
 
 export function useFetch_Data()
