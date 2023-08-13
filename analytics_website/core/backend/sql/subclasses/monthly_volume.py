@@ -10,10 +10,10 @@ class Monthly_Volume(Query):
 
         self.Hold_Query = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "Month Year",
-                    To_Char(date, 'Day') AS "Name of Day",
+                    To_Char(date, 'Day') AS "Weekday Name",
                     ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
                     FROM {self.NFT}
-                    GROUP BY "Month Year", "Name of Day"
+                    GROUP BY "Month Year", "Weekday Name"
                     ;""")
         
 
@@ -25,7 +25,7 @@ class Monthly_Volume(Query):
         Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
                                                     index=["Month Year"],
-                                                    columns=["Name of Day"], 
+                                                    columns=["Weekday Name"], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
@@ -35,7 +35,7 @@ class Monthly_Volume(Query):
 
         Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
 
-        #Note Removes "column name", "Name of Day" and sets it to none
+        #Note Removes "column name", "Weekday Name" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
         #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 

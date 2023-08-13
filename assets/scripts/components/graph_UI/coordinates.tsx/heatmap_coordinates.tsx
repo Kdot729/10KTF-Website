@@ -7,7 +7,7 @@ interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
     "Month Year": string;
-    "Name of Day": string;
+    "Weekday Name": string;
     "Day of Week Total ETH": number;
 
 }
@@ -35,7 +35,7 @@ export function Create_Heatmap()
 
                                 //Note Translate parameter will be 0 while we're still fetching the data
                                 let X_Parameter_for_Translating = X_Axis_Generating(row["Month Year"]) || 0;
-                                let Y_Parameter_for_Translating = Y_Axis_Genereating(row["Name of Day"]) || 0;
+                                let Y_Parameter_for_Translating = Y_Axis_Genereating(row["Weekday Name"]) || 0;
 
                                 let Rectangle_Width = X_Axis_Generating.bandwidth();
                                 let Rectangle_Height = Y_Axis_Genereating.bandwidth();

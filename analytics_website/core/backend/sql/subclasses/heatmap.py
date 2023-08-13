@@ -11,7 +11,7 @@ class Heatmap(Query):
 
         self.Hold_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
-                To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Name of Day",
+                To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Weekday Name",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
                 COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Day of Week Total ETH"
                     FROM
@@ -30,7 +30,7 @@ class Heatmap(Query):
                             0::int as "Placeholder ETH") as "All Dates"
                         ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
                         ) as "Monthly Day of Week Sum"
-                GROUP BY "Month Year", "Name of Day", "Numbered Day"
+                GROUP BY "Month Year", "Weekday Name", "Numbered Day"
                 ORDER BY "Month Year" DESC
                 ;""")
 
@@ -39,7 +39,7 @@ class Heatmap(Query):
         Heatmap_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
-        Heatmap_Dataframe["Name of Day"] = Heatmap_Dataframe["Name of Day"].str.strip()
+        Heatmap_Dataframe["Weekday Name"] = Heatmap_Dataframe["Weekday Name"].str.strip()
 
         Columns_to_Sort = ["Month Year", "Numbered Day"]
         Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, Columns_to_Sort)
