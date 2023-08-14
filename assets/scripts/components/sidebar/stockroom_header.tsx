@@ -42,13 +42,13 @@ export default function Stockroom_Header(properties: any): JSX.Element
             let [hover, setHover] = useState(false)
 
             let sectionStyle = {
-                backgroundColor: hover ? "blue" : "black",
+                backgroundColor: hover ? "blue" : "#c9c7c5",
             };
 
                                 
             return (
                     <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs} onMouseLeave={() => setHover(false)}>
-                        <img style={sectionStyle} src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
+                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={sectionStyle} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
             );
