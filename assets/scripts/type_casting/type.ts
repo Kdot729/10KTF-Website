@@ -1,14 +1,6 @@
 
-import * as d3 from 'd3';
 
 export type ETH = {"ETH": number };
-
-export type Total_Month_Sum = {"Total Month Sum": number} 
-
-export interface Y_Axis_is_String_or_Number {
-    [key: string]: string | number;
-
-  }
 
 export type Hex_Color = `#${string}`;
 
