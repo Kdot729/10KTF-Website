@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
-
+import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 export default function Vertical_Sidebar(properties: any): JSX.Element
 {
 
@@ -29,14 +29,13 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     }, []);
     
 
-    //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
-    //Note Remeber when indexing "Images_URL" there's a "_"
-    // let Value_of_Alternate = properties.img_to_be_used.replaceAll('_', '-');
+    let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
+    let ClassName_of_Grid = `${Width_of_Grid}-stockroom`;
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div className="collapsed-stockroom">    
+            <div className={ ClassName_of_Grid }>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
                 <span className="stockroom-text">{ properties.word_for_span }</span>
             </div>
