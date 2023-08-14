@@ -22,11 +22,11 @@ div[class="anchor-container"]:hover
 }
 
 /*Note When hovering over a "span tag" that is a child of a "div tag" ending with "NFT", change the background color */
-div[class$="NFT"] span:hover,
+/* div[class$="NFT"] span:hover, */
 
 /*Note When hovering over a "img tag" ending with "images", change the background color */
-img[class$="images"]:hover + span
+/* img[class$="images"]:hover + span
 {
     background-color: green;
-}
+} */
 

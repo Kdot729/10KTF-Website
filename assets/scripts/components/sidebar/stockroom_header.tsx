@@ -1,5 +1,5 @@
 import Images_Generator from "./images_generator"
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
@@ -35,11 +35,19 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
             let Modiyf_Hrefs = () => {
 
+                setHover(true);
                                     dispatch(Change_Links(NFT)); 
                                 }
+            
+            let [hover, setHover] = useState(false)
 
+            let sectionStyle = {
+                backgroundColor: hover ? "blue" : "black",
+            };
+
+                                
             return (
-                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs}>
+                    <div ref={Reference_of_Div} key={NFT} style={{...NFT_Grid_Position, ... sectionStyle}} onMouseEnter={Modiyf_Hrefs} onMouseLeave={() => setHover(false)}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
