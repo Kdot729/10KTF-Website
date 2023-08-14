@@ -5,7 +5,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
 
     //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
-    let Container_for_Hover_Elements = Change_Href(Current_Hovered_NFT);
+    let Container_for_Hover_Elements = Create_Href_for_Current_NFT(Current_Hovered_NFT);
 
     return(
             <div className="graph-url-container">
@@ -39,10 +39,10 @@ let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, 
                                     };
                         };
 
-let Create_Anchor_Elements = (Graph_Type: [string, string[]], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element =>
+let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element =>
 {
                                             
-    let Anchor_Elements = Graph_Type[1].map(
+    let Navlinks_Elements = List_of_Graphs.map(
         (Graph_Specificity: string): JSX.Element =>
         {
             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
@@ -53,10 +53,10 @@ let Create_Anchor_Elements = (Graph_Type: [string, string[]], Lowercase_Graph_Ty
                     );
         }
         )
-    return <>{Anchor_Elements}</>;
+    return <>{Navlinks_Elements}</>;
 
 };
-function Change_Href(Current_Hovered_NFT: string)
+function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
@@ -79,7 +79,7 @@ function Change_Href(Current_Hovered_NFT: string)
                 <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     <span>{Graph_Type[0]}</span>
                     <div className="anchor-container">
-                        {Create_Anchor_Elements(Graph_Type, Lowercase_Graph_Type, Current_Hovered_NFT)}
+                        {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
                     </div>
                 </div>
             );
