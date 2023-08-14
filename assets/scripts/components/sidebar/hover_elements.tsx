@@ -73,6 +73,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
 }
 
+//Note This function is related to the css div span:hover + div[class="anchor-container"], div > span
 function Create_Grid_for_Graph_Layer(index: number)
 {
     return {
