@@ -21,10 +21,9 @@ export default function Category_Container(properties: any): JSX.Element
     let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
     let ClassName_of_Grid = `${Width_of_Grid}-${properties.category_of_grid}-grid`;
 
-    let Image_for_Vertical_Sidebar = Get_NFT_to_Be_Used_In_Vertical_Sidebar(properties.NFTs_in_category);
 
     let Stockroom_Section = <>
-                                <Vertical_Sidebar img_to_be_used={Image_for_Vertical_Sidebar} word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
+                                <Vertical_Sidebar word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
                                 <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />
                             </>;
    
