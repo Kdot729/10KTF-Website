@@ -1,10 +1,35 @@
 import { useFetch_Data } from "../../data/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
-import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/interface";
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../data/custom_hook";
 import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Determine_X_Axis_Variable} from "./generate_x_axis"
+
+interface Data_Format_of_Monthly_Volume
+{
+    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
+    "Month Year": string;
+    "Monday": number;
+    "Tuesday": number;
+    "Wednesday": number;
+    "Thrusday": number;
+    "Friday": number;
+    "Saturday": number;
+    "Sunday": number;
+    "Total Month Sum": number;
+}
+
+interface Data_Format_of_Transactions_Bar
+{
+    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
+    [key: string]: number | string;
+    "Address": string;
+    "Sold": number;
+    "Bought": number;
+    "Total Transactions": number;
+
+}
 
 export function Create_Stacked_Bar()
 {
