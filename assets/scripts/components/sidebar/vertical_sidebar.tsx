@@ -12,7 +12,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
     useEffect(() => 
     {
-      let timer = setInterval(() => 
+      let Timer_Until_Image_Changes = setInterval(() => 
       {
         let Length_of_Array = NFTs_in_category.length - 1;
 
@@ -22,10 +22,10 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
       }, 10000);
       return () => 
       {
-        /* cleanup */
-        clearInterval(timer);
+        //Note Cleans up the timer
+        clearInterval(Timer_Until_Image_Changes);
       };
-    /* on component render*/
+
     }, []);
     
 
