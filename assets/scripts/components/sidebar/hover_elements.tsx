@@ -29,6 +29,16 @@ function Create_Grid_for_Graph_Layer(index: number): Record<string, string | num
             }
 }
 
+//Note Deconstruct "isActive". "isActive" will be a boolean. This is how you type cast a dictionary while also descontructing
+let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
+                        {
+
+                            return {
+                                        backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
+                                        color: isActive ? "#000000 " : "#068A86"
+                                    };
+                        };
+
 function Change_Href(Current_Hovered_NFT: string)
 {
     //Note Key is the text for "span" elements. Values are text for the "a" elements
@@ -47,17 +57,6 @@ function Change_Href(Current_Hovered_NFT: string)
             let Layer_ClassName = Create_Grid_for_Graph_Layer(++index)
             let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
     
-    
-    
-            //Note Deconstruct "isActive". "isActive" will be a boolean. This is how you type cast a dictionary while also descontructing
-            let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
-                                    {
-    
-                                        return {
-                                                    backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
-                                                    color: isActive ? "#000000 " : "#068A86"
-                                                };
-                                    };
     
             let Create_Anchor_Elements = (): JSX.Element =>
             {
