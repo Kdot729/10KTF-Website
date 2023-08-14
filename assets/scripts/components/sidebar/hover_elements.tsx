@@ -11,14 +11,16 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
                         };
 
+    //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
     let Container_for_Hover_Elements = Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
-    .map((Graph_Type: [string, string[]]): JSX.Element => 
+    .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
     {
 
+        let Layer_ClassName = Create_Grid_for_Graph_Layer(++index)
         let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
-        let Layer_ClassName = `${Lowercase_Graph_Type}-layer`;
+
 
         //Note Deconstruct "isActive". "isActive" will be a boolean. This is how you type cast a dictionary while also descontructing
         let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
@@ -52,7 +54,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
         };
 
         return(
-            <div key={Lowercase_Graph_Type} className={Layer_ClassName}>
+            <div key={Lowercase_Graph_Type} style={Layer_ClassName}>
                 <span>{Graph_Type[0]}</span>
                 <div className="anchor-container">
                     {Create_Anchor_Elements()}
@@ -69,7 +71,20 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
             </div>
         );
 
-}  
+}
+
+function Create_Grid_for_Graph_Layer(index: number)
+{
+    return {
+                display: "grid",
+                gridColumn: "1 / span 7",
+                gridRow: `${index} / span 1`,
+                gridTemplateColumns: "repeat(7, 150px)",
+            
+                /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+                zIndex: 3
+            }
+}
 
 
 

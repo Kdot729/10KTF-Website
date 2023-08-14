@@ -15,7 +15,7 @@
 
 
 /*Note Selects every "span tag" whose parent is a "div tag" with a class ending with "layer" */
-div[class$="layer"] > span
+div > span
 {
   background-color: #c9c7c5;
 

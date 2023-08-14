@@ -10,8 +10,9 @@ div[class$="stockroom"]:hover + .hover-sidebar,
 /*Note Keep "graph-url-container" visible when hovering over it */
 .graph-url-container:hover,
 
+/* This Might be the problem */
 /*Note Hovering over the "span tag" that's a child of a "div tag" will display "graph-url-container" */
-div[class$="layer"] span:hover + div[class="anchor-container"],
+div span:hover + div[class="anchor-container"],
 
 /*Note Keep the class with "anchor-container" visible when hovering over it */
 div[class="anchor-container"]:hover
