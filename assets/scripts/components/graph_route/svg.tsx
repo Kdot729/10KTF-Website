@@ -2,7 +2,6 @@ import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Default_Scatter_Component } from "./default_scatter"
 import { Default_Heatmap_Component } from "./default_heatmap"
 import { Routes, Route } from "react-router-dom"
-import { Create_Background_for_Graph } from "../graph_UI/graph_background";
 import { Stacked_Bar } from "./stacked_bar";
 export function SVG_Component(): JSX.Element
 {
@@ -16,7 +15,7 @@ export function SVG_Component(): JSX.Element
   return(
         <>
             <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
-              {/* <Create_Background_for_Graph /> */}
+              <Create_Background_for_Graph />
               <g className={"transforming-container"} transform={ Translating_Group_Element }>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
@@ -44,4 +43,9 @@ function Position_SVG_to_the_Left(): number
   {
     return 150;
   }
+}
+
+function Create_Background_for_Graph(): JSX.Element
+{
+    return(<rect width={innerWidth} height={innerHeight} fill={"#E4ECE8"}/>)
 }
