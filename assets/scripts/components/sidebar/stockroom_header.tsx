@@ -16,38 +16,35 @@ export default function Stockroom_Header(properties: any): JSX.Element
    
 
     let Hovering_Over_NFT = properties.NFTs_in_category.map(
-                                        (NFT: string, index: number) =>
-                                        {
-                                            //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
-                                            //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
-                                            let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
-                                            
-                                            let Value_of_ID = `${Value_of_Alternate_Text}-text`;
+        (NFT: string, index: number) =>
+        {
+            //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
+            //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
+            let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
+            
+            let Value_of_ID = `${Value_of_Alternate_Text}-text`;
 
-                                            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
+            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-                                            //Note Need to increment index because columns start at 1 not 0
-                                            let NFT_Grid_Position = Create_Grid_for_NFT(++index);
+            //Note Need to increment index because columns start at 1 not 0
+            let NFT_Grid_Position = Create_Grid_for_NFT(++index);
 
+            //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
+            //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
+            let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
 
-                                            
-                                            //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
-                                            //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
-                                            let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
+            let Modiyf_Hrefs = () => {
 
+                                    dispatch(Change_Links(NFT)); 
+                                }
 
-                                            let Modiyf_Hrefs = () => {
-
-                                                                    dispatch(Change_Links(NFT)); 
-                                                                }
-
-                                            return (
-                                                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs}>
-                                                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
-                                                        <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
-                                                    </div>
-                                            );
-                                        });
+            return (
+                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs}>
+                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
+                        <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
+                    </div>
+            );
+        });
 
     let Hovered_NFT = Selector_for_Current_Hovered_NFT();
     let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
@@ -96,18 +93,11 @@ function Change_NFT_for_Href(Hovered_NFT: any): string
 
 function Create_Grid_for_NFT(index: number)
 {
-    console.log("index",index)
-     //Note So far there's only 7 prefix because 1 collection has 7 NFTs
-     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
-    //  let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-NFT`;
+    return {
+                display: "grid",
+                gridColumn: `${index} / span 1`,
+                gridRow: "1 / span 1",
+                gridTemplateColumns: "repeat(3, 50px)"
+            }
 
-    let style =
-{
-    display: "grid",
-    gridColumn: `${index} / span 1`,
-    gridRow: "1 / span 1",
-    gridTemplateColumns: "repeat(3, 50px)"
-}
-
-return style
 }
