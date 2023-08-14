@@ -13,8 +13,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
 
-    //Note So far there's only 7 prefix because 1 collection has 7 NFTs
-    let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
+   
 
     let Hovering_Over_NFT = properties.NFTs_in_category.map(
                                         (NFT: string, index: number) =>
@@ -27,7 +26,9 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
                                             let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-                                            let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-NFT`;
+                                            //Note Need to increment index because columns start at 1 not 0
+                                            let NFT_Grid_Position = Create_Grid_for_NFT(++index);
+
 
                                             
                                             //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
@@ -41,7 +42,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                                                                 }
 
                                             return (
-                                                    <div ref={Reference_of_Div} key={NFT} className={ClassName_of_Div} onMouseEnter={Modiyf_Hrefs}>
+                                                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs}>
                                                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                                                         <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                                                     </div>
@@ -91,4 +92,22 @@ function Change_NFT_for_Href(Hovered_NFT: any): string
     {
         return Hovered_NFT
     }
+}
+
+function Create_Grid_for_NFT(index: number)
+{
+    console.log("index",index)
+     //Note So far there's only 7 prefix because 1 collection has 7 NFTs
+     let Prefix_of_ClassName = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"];
+    //  let ClassName_of_Div = `${Prefix_of_ClassName[index]}-stockroom-NFT`;
+
+    let style =
+{
+    display: "grid",
+    gridColumn: `${index} / span 1`,
+    gridRow: "1 / span 1",
+    gridTemplateColumns: "repeat(3, 50px)"
+}
+
+return style
 }
