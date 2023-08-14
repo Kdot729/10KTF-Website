@@ -1,4 +1,4 @@
-import { Returning_NFT_From_useParams } from "../helper";
+import { Returning_NFT_From_useParams } from "../../data/custom_hook";
 
 export function Graph_Title(): JSX.Element
 {

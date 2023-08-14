@@ -16,15 +16,3 @@ export function Determine_Width_Accounting_for_Sidebar(): number
   }
   
 }
-
-export function Returning_NFT_From_useParams(): string
-{
-  let { Type, NFT } = useParams();
-  return NFT;
-}
-
-export function Returning_Graph_Type_From_useParams(): string
-{
-  let { Type, NFT } = useParams();
-  return Type;
-}
