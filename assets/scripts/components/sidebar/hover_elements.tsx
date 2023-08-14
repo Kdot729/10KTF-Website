@@ -39,25 +39,22 @@ let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, 
                                     };
                         };
 
-let Create_Anchor_Elements = (Graph_Type: any, Lowercase_Graph_Type: any, Current_Hovered_NFT: any): JSX.Element =>
+let Create_Anchor_Elements = (Graph_Type: [string, string[]], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element =>
 {
                                             
     let Anchor_Elements = Graph_Type[1].map(
-                                    (Graph_Specificity: string): JSX.Element =>
-                                    {
-                                        let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
-                                        let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
+        (Graph_Specificity: string): JSX.Element =>
+        {
+            let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
+            let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
-                                        return(
-                                                <NavLink style={Change_Background_Color} key={Lowercase_Graph_Specificity} to={href} target="_blank">{Graph_Specificity} </NavLink>
-                                                );
-                                    }
-                                    )
-    return(
-            <>
-                {Anchor_Elements}
-            </>
-        );
+            return(
+                    <NavLink style={Change_Background_Color} key={Lowercase_Graph_Specificity} to={href} target="_blank">{ Graph_Specificity }</NavLink>
+                    );
+        }
+        )
+    return <>{Anchor_Elements}</>;
+
 };
 function Change_Href(Current_Hovered_NFT: string)
 {
@@ -74,12 +71,12 @@ function Change_Href(Current_Hovered_NFT: string)
         .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
         {
     
-            let Layer_ClassName = Create_Grid_for_Graph_Layer(++index)
+            let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index)
             let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
     
     
             return(
-                <div key={Lowercase_Graph_Type} style={Layer_ClassName}>
+                <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     <span>{Graph_Type[0]}</span>
                     <div className="anchor-container">
                         {Create_Anchor_Elements(Graph_Type, Lowercase_Graph_Type, Current_Hovered_NFT)}
