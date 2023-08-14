@@ -28,7 +28,7 @@ export function Create_Stacked_Bar()
         [key: string]: number | Record<string, string | number >;
         First_Index: number;
         Second_Index: number;
-        data: Record<string, string | number >;
+        data: Data_Format_of_Monthly_Volume| Data_Format_of_Transactions_Bar;
     }
 
     let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color,  Day_of_Week: string): JSX.Element => 
