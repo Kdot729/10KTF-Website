@@ -47,9 +47,9 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
                                 
             return (
-                    <div ref={Reference_of_Div} key={NFT} style={{...NFT_Grid_Position, ... sectionStyle}} onMouseEnter={Modiyf_Hrefs} onMouseLeave={() => setHover(false)}>
-                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
-                        <span className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
+                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modiyf_Hrefs} onMouseLeave={() => setHover(false)}>
+                        <img style={sectionStyle} src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
+                        <span style={sectionStyle} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
             );
         });
