@@ -1,7 +1,7 @@
-import { Determine_Width_Accounting_for_Sidebar } from "../helper";
-import { useFetch_Array_of_Values } from "../../../data/custom_hook";
+import { Determine_Width_Accounting_for_Sidebar } from "../axis/helper";
+import { useFetch_Array_of_Values } from "../../data/custom_hook";
 import { scaleBand, ScaleBand } from "d3";
-import { Returning_Graph_Type_From_useParams } from "../helper";
+import { Returning_Graph_Type_From_useParams } from "../axis/helper";
 
 export function Determine_X_Axis_Variable(): string
 {
