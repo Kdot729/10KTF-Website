@@ -1,5 +1,5 @@
 import { scaleTime, timeFormat, ScaleTime } from "d3";
-import { Determine_Width_Accounting_for_Sidebar } from "../helper";
+import { Determine_Width_Accounting_for_Sidebar } from "../axis/helper";
 
 export function Generate_X_Axis(): ScaleTime<number, number, never>
 {

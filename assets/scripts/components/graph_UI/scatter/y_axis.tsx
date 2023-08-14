@@ -1,5 +1,5 @@
 import { scaleLinear } from "d3";
-import { useFetch_Upper_Bound } from "../../../data/custom_hook";
+import { useFetch_Upper_Bound } from "../../data/custom_hook";
 
 export function Generate_Y_Axis()
 {
