@@ -17,6 +17,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
 
+    //! If changing "hover-sidebar", serach @sidebar-hover-effects for the hover effects that change
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
