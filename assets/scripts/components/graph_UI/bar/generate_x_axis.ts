@@ -1,4 +1,4 @@
-import { Determine_Width_Accounting_for_Sidebar } from "../helper";
+import { Determine_Width_Accounting_for_Sidebar } from "../sizing_graph";
 import { useFetch_Array_of_Values } from "../../data/custom_hook";
 import { scaleBand, ScaleBand } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../../data/custom_hook";
