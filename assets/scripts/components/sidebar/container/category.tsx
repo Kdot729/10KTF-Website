@@ -63,15 +63,3 @@ function Modify_Word_for_Span_Element(word: string): string
         return Word_with_Capitalized_First_Letter;
     }
 }
-
-function Get_NFT_to_Be_Used_In_Vertical_Sidebar(NFTs_in_category: string[] | string): string
-{
-    if (Array.isArray(NFTs_in_category))
-        {
-            return NFTs_in_category.slice(-1)[0];
-        }
-    else if (!Array.isArray(NFTs_in_category))
-        {
-            return NFTs_in_category;
-        }
-}
