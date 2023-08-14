@@ -21,6 +21,7 @@ div[class="anchor-container"]:hover
     display: grid;
 }
 
+/*Delete? This might be usless because we're creating the over effects in React */
 /*Note When hovering over a "span tag" that is a child of a "div tag" ending with "NFT", change the background color */
 /* div[class$="NFT"] span:hover, */
 
