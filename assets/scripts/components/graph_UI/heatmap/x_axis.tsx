@@ -1,5 +1,5 @@
 import { ScaleBand, scaleBand } from "d3";
-import { Determine_Width_Accounting_for_Sidebar } from "../axis/helper";
+import { Determine_Width_Accounting_for_Sidebar } from "../helper";
 import { useFetch_Array_of_Values } from "../../data/custom_hook";
 
 export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>

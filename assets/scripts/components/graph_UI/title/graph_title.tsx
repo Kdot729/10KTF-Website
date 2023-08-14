@@ -1,4 +1,4 @@
-import { Returning_NFT_From_useParams } from "../axis/helper";
+import { Returning_NFT_From_useParams } from "../helper";
 
 export function Graph_Title(): JSX.Element
 {

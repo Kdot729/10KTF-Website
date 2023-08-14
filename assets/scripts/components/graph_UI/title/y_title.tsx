@@ -1,4 +1,4 @@
-import { Returning_Graph_Type_From_useParams } from "../axis/helper";
+import { Returning_Graph_Type_From_useParams } from "../helper";
 
 export function Y_Title(): JSX.Element
 {
