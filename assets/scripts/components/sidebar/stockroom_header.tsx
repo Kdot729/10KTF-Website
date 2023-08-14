@@ -92,22 +92,24 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
             //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
             let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
 
-            let Modify_Href_and_Background_Color = () => {
-
-                        setHover(true);
-                                    dispatch(Change_Links(NFT)); 
-                                }
+            let Modify_Href_and_Background_Color = () => 
+                {
+                    Set_Hover_Text_Background_Color(true);
+                    dispatch(Change_Links(NFT)); 
+                }
             
-            let [hover, setHover] = useState(false)
+            let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false)
 
-            let sectionStyle = {
-                backgroundColor: hover ? "blue" : "#c9c7c5",
-            };
+            let Background_Color_for_Span = 
+                {
+                    backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
+                };
                      
             return (
-                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={() => setHover(false)}>
+                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
+                        onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={() => Set_Hover_Text_Background_Color(false)}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
-                        <span style={sectionStyle} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
+                        <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
             );
         });
