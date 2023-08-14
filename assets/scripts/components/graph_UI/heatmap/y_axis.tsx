@@ -1,5 +1,5 @@
 import { scaleBand, ScaleBand } from "d3";
-import { useFetch_Array_of_Values } from "../../../data/custom_hook";
+import { useFetch_Array_of_Values } from "../../data/custom_hook";
 
 export function Generate_Y_Axis_for_Heatmap(): ScaleBand<string>
 {
