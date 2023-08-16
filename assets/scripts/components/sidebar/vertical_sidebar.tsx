@@ -41,10 +41,9 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 
 
-    let Image_Style =  {
+    let Div_with_Image_and_Text =  {
       display: "grid",
       gridColumn: `1 / span 1`,
-      // gridRows: "50px",
       gridTemplateRows: "repeat(2, 50px)",
       gridTemplateColumns: "50px 150px",
       overflow: "visible"
@@ -52,7 +51,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div style={Image_Style}>    
+            <div style={Div_with_Image_and_Text}>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
                 <div className="text-on-image-hover">{ properties.word_for_span }</div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
