@@ -55,9 +55,13 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     {
       gridColumn: "1 / span 1",
       gridTemplateColumns: "100px",
-      zIndex: "20"
+      zIndex: "20",
+      backgroundColor: "white"
+      
       // display: "grid"
     }
+
+    let Combined_Dictionary_for_Div = {... Text_Under_Image_Style, ... show}
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
@@ -69,7 +73,9 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
                  onMouseLeave={() => {
                      setShow({display: 'none'})
                  }}/>
-                <div style={{... Text_Under_Image_Style, ... show}}>{ properties.word_for_span }</div>
+                <div style={ Combined_Dictionary_for_Div }>
+                  <span>{ properties.word_for_span }</span>
+                  </div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
             </div>
         );
