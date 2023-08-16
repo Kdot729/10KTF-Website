@@ -5,13 +5,14 @@ import Stockroom_Header from "./stockroom_header";
 export default function Vertical_Sidebar(properties: any): JSX.Element
 {
 
+
 	let { NFTs_in_category, word_for_span } = properties
 	let Images_URL = Images_Generator();
 
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
 	let [Current_Index, Set_Current_Index] = useState(0);
 
-	let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState({display: 'none'});
+	let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
 
 	useEffect(() => 
 	{
@@ -31,21 +32,24 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	}, []);
 
-	let Display_Grid = () => { Set_Display_for_Category_Text({display: 'grid'}) };
+	let Display_Grid = () => { Set_Display_for_Category_Text(true) };
 
-	let Hide_Grid = () => { Set_Display_for_Category_Text({display: 'none'}) };
+	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
 
-	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
+	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
+	let Text_for_Category = <div className="div-holding-span-for-text">
+								{/* CSS Look up @Category-Span to see the CSS affecting this span */}
+								<span>{ word_for_span }</span>
+							</div>
+
+	let Conditional_Rendering = Display_for_Category_Text ? Text_for_Category : null
 	return (<div className="div-for-changing-images">  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={ Display_Grid }
 					onMouseLeave={ Hide_Grid }/>
 					{/* The div above has has a z index of 1 */}
-				<div className="div-holding-span-for-text"  style={ Display_for_Category_Text }>
-					{/*CSS Look up @Category-Span to see the CSS affecting this span */}
-					<span>{ word_for_span }</span>
-				</div>
+					{ Conditional_Rendering }
 				<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
 			</div>);
 }
