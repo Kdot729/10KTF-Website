@@ -23,7 +23,7 @@ export default function Grid(): JSX.Element[]
 
     return Name_of_Category.map((Category: string, index: number) =>
         {
-            return <Category_Container category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
+            return <Category_Container key={ Category } category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
         }
     )
 
