@@ -27,9 +27,9 @@
 .text-on-image-hover
 {
   grid-column: 1 / span 1;
-  grid-template-columns: 100px;
+  grid-template-columns: 100px; 
   display: grid;
-  z-index: 20;
+  /* z-index: 20; */
   /* overflow: visible; */
   align-items: center; 
   /* justify-content: center; */

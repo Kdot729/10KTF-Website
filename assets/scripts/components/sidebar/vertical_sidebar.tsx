@@ -45,9 +45,17 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
       display: "grid",
       gridColumn: `1 / span 1`,
       gridTemplateRows: "repeat(2, 50px)",
-      gridTemplateColumns: "50px 150px",
+      gridTemplateColumns: "50px",
       overflow: "visible"
   }
+
+    // let Text_Under_Image_Style = 
+    // {
+    //   gridColumn: 1 / span 1;
+    //   grid-template-columns: 100px;
+    //   display: grid;
+    //   z-index: 20;
+
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
