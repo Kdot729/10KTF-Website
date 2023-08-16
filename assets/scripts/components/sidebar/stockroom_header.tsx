@@ -23,9 +23,8 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //TODO Use useConext to pass in a dynamic number for the row
     let Horiztonal_Bar_Grid =   {display: "grid",
                         gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
-                        gridRow: "1 / span 5",
-                        gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
-                        gridTemplateRows: "repeat(5, 50px),"
+                        gridRow: "1 / span 1",
+                        gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`
                     }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
