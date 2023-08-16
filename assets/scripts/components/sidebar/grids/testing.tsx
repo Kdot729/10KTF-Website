@@ -13,31 +13,31 @@ export default function Grid(): JSX.Element[]
     let Name_of_Category: string[]= [];
     let NFTs_in_Category: string[][]  = [];
 
+    // for (const [key, value] of Object.entries(Categories)) 
+    // {
+    //     Name_of_Category.push(key);
+    //     NFTs_in_Category.push(value);
+    //                          // console.log(key, value);
+    // }
+    // console.log(Name_of_Category.length, NFTs_in_Category.length)
+
+    // return Name_of_Category.map((Category: string, index: number) =>
+    //     {
+    //         return <Category_Container key={ Category } category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
+    //     }
+    // )
+
+
+    let Placeholder = [];
     for (const [key, value] of Object.entries(Categories)) 
     {
-        Name_of_Category.push(key);
-        NFTs_in_Category.push(value);
-                             // console.log(key, value);
+            Placeholder.push(<Category_Container key={ key } category_of_grid={ key } NFTs_in_category={value} />)
     }
-    console.log(Name_of_Category.length, NFTs_in_Category.length)
-
-    return Name_of_Category.map((Category: string, index: number) =>
-        {
-            return <Category_Container key={ Category } category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
-        }
-    )
-
-
-    // for (const [key, value] of Object.entries(NFTs_in_category)) 
-    // {
-
-    //         Placeholder.append(<Category_Container category_of_grid={ key } NFTs_in_category={value}>
-    //         </Category_Container>)
         
     //                             // console.log(key, value);
     // }
 
-    // return Placeholder.map((Component: JSX.Element) =>{ return Component})
+    return Placeholder.map((Component: JSX.Element) =>{ return Component})
     // return(
     //         <Category_Container category_of_grid="tool" NFTs_in_category={NFTs_in_category}>
     //         </Category_Container>
