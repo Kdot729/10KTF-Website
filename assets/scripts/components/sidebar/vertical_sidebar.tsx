@@ -5,7 +5,7 @@ import Stockroom_Header from "./stockroom_header";
 export default function Vertical_Sidebar(properties: any): JSX.Element
 {
 
-    let { NFTs_in_category } = properties
+    let { NFTs_in_category, word_for_span } = properties
     let Images_URL = Images_Generator();
 
     //TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
@@ -31,14 +31,6 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
     }, []);
     
-    let Div_with_Image_and_Text =  {
-      display: "grid",
-      gridColumn: `1 / span 1`,
-      gridTemplateRows: "repeat(2, 50px)",
-      gridTemplateColumns: "50px",
-      overflow: "visible"
-  }
-
   	let Display_Grid = () => { Set_Display_for_Category_Text({display: 'grid'}) };
 
 	let Hide_Grid = () => { Set_Display_for_Category_Text({display: 'none'}) };
@@ -46,15 +38,15 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div style={Div_with_Image_and_Text}>  
+            <div className="div-for-changing-images">  
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={ Display_Grid }
 					onMouseLeave={ Hide_Grid }/>
                  {/* The div above has has a z index of 1 */}
                 <div className="div-holding-span-for-text"  style={ Display_for_Category_Text }>
                   {/*CSS Look up @Category-Span to see the CSS affecting this span */}
-                  <span>{ properties.word_for_span }</span>
+                  <span>{ word_for_span }</span>
                   </div>
-                {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
+                {/* <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> */}
             </div>
         );
 }
