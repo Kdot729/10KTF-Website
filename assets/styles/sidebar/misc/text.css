@@ -16,6 +16,7 @@
 
 /*Note Selects every "span tag" whose parent is a "div tag" with a class ending with "layer" */
 /*Note This is related to the function Create_Grid_for_Graph_Layer */
+
 div > span
 {
   background-color: #c9c7c5;

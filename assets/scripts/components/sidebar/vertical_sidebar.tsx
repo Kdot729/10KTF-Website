@@ -73,6 +73,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
                  }}/>
                  {/* The div above has has a z index of 1 */}
                 <div style={ Combined_Dictionary_for_Div }>
+                  {/* Span is affect by div > span */}
                   <span>{ properties.word_for_span }</span>
                   </div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
