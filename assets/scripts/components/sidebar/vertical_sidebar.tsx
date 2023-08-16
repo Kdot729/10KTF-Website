@@ -44,10 +44,17 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
       postion: "absolute",
       zIndex: "20"
   }
+
+    let Image_Style =  {
+      display: "grid",
+      gridColumn: `1 / span 1`,
+      gridAutoRows: "50px",
+      gridTemplateColumns: "50px"
+  }
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div>    
+            <div style={Image_Style}>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
                 <div className="try-text">{ properties.word_for_span }</div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
