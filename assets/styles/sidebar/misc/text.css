@@ -42,4 +42,5 @@ div[class="anchor-container"] > a
   grid-column: 1 / span 1;
   grid-template-columns: 100px;
   z-index: 2;
+  display: grid;
 }
