@@ -64,13 +64,14 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div style={Div_with_Image_and_Text}>    
+            <div style={Div_with_Image_and_Text}>  
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={() => {
                      Set_Display_for_Category_Text({display: 'grid'});
                  }}
                  onMouseLeave={() => {
                      Set_Display_for_Category_Text({display: 'none'})
                  }}/>
+                 {/* The div above has has a z index of 1 */}
                 <div style={ Combined_Dictionary_for_Div }>
                   <span>{ properties.word_for_span }</span>
                   </div>
