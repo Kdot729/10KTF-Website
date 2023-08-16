@@ -21,7 +21,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
     let Horiztonal_Bar_Grid =   {display: "grid",
-                        gridColumn: "2 / span 7",
+                        gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
                         gridRow: "1 / span 5",
                         gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
                         gridTemplateRows: "repeat(5, 50px),"
