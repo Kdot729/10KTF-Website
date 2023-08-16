@@ -39,29 +39,19 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
       overflow: "visible"
   }
 
-    let Text_Under_Image_Style = 
-    {
-      gridColumn: "1 / span 1",
-      gridTemplateColumns: "100px",
-      zIndex: "2"
-    }
+  	let Display_Grid = () => { Set_Display_for_Category_Text({display: 'grid'}) };
 
-    //Note Deconstructing both dictionaries into one
-    let Combined_Dictionary_for_Div = {... Text_Under_Image_Style, ... Display_for_Category_Text}
+	let Hide_Grid = () => { Set_Display_for_Category_Text({display: 'none'}) };
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
             <div style={Div_with_Image_and_Text}>  
-                <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={() => {
-                     Set_Display_for_Category_Text({display: 'grid'});
-                 }}
-                 onMouseLeave={() => {
-                     Set_Display_for_Category_Text({display: 'none'})
-                 }}/>
+                <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={ Display_Grid }
+					onMouseLeave={ Hide_Grid }/>
                  {/* The div above has has a z index of 1 */}
-                <div style={ Combined_Dictionary_for_Div }>
-                  {/*CSS Look up @Category-Span to see which CSS class is affecting this span */}
+                <div className="div-holding-span-for-text"  style={ Display_for_Category_Text }>
+                  {/*CSS Look up @Category-Span to see the CSS affecting this span */}
                   <span>{ properties.word_for_span }</span>
                   </div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
