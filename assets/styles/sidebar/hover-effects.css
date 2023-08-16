@@ -1,8 +1,8 @@
-/* ! Look at @sidebar-hover-effects
+/*CSS @sidebar-hover-effects
 /*Note Hovering any "div tags" with a class ending with "stockroom" will display the class beginning with "hover-sidebar" */
 /* div[class$="stockroom"]:hover + .hover-sidebar, */
 
-/*! Look at @sidebar-hover-effects */
+/*CSS @sidebar-hover-effects */
 /* Note Keep "hover-sidebar" visible when hovering over it
 .hover-sidebar:hover,
 

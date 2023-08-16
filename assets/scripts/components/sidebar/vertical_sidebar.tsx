@@ -37,7 +37,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
-	
+
 	return (<div className="div-for-changing-images">  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={ Display_Grid }
 					onMouseLeave={ Hide_Grid }/>
@@ -46,6 +46,6 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 					{/*CSS Look up @Category-Span to see the CSS affecting this span */}
 					<span>{ word_for_span }</span>
 					</div>
-				{/* <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> */}
+				<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
 			</div>);
 }

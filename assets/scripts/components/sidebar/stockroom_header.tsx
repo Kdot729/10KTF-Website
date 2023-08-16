@@ -17,15 +17,15 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
 
-    let Amount_of_NFTs_in_Collection = NFTs_in_category.length
+    // let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
-    let Horiztonal_Bar_Grid =   {display: "none",
-                        gridColumn: "2 / span 7",
-                        gridRow: "1 / span 5",
-                        gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
-                        gridTemplateRows: "repeat(5, 50px),"
-                    }
-    //! If changing "hover-sidebar", serach @sidebar-hover-effects for the hover effects that change
+    // let Horiztonal_Bar_Grid =   {display: "none",
+    //                     gridColumn: "2 / span 7",
+    //                     gridRow: "1 / span 5",
+    //                     gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
+    //                     gridTemplateRows: "repeat(5, 50px),"
+    //                 }
+    //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
             <div className="hover-sidebar">
                 <div className="stockroom-header">
