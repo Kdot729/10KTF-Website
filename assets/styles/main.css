@@ -9,7 +9,7 @@
   box-sizing: border-box;
 
   /*Note Hide the scroll wheel */
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .svg-position
@@ -22,4 +22,15 @@
 {
   display: grid;
   grid-column: 1 / span 1;
+}
+
+.try-text
+{
+  grid-column: 1 / span 1;
+  grid-template-columns: 150px;
+  display: grid;
+  z-index: 20;
+  overflow: visible;
+  width: 150px;
+  height: 50px;
 }

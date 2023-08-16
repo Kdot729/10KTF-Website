@@ -14,17 +14,18 @@ export default function Sidebar_Container(): JSX.Element
         display: "grid",
         gridColumn: `1 / span 1`,
         gridAutoRows: "50px",
-        gridTemplateColumns: "50px"
+        gridTemplateColumns: "50px",
+        zIndex: "-1"
     }
 
     return(
             <div id="sidebar-container" style={style}>
                 {/* <Arrow_Grid /> */}
                  <Tool_Grid />
-                <Collection1_Grid />
+                {/* <Collection1_Grid />
                 <Collection2_Grid />
                 <Collection3_Grid />
-                <Misc_Grid />
+                <Misc_Grid /> */}
                 <Outlet />
             </div>
     )
