@@ -20,6 +20,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
     let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
+    //TODO Use useConext to pass in a dynamic number for the row
     let Horiztonal_Bar_Grid =   {display: "grid",
                         gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
                         gridRow: "1 / span 5",
