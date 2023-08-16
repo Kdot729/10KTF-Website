@@ -49,19 +49,19 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
       overflow: "visible"
   }
 
-    // let Text_Under_Image_Style = 
-    // {
-    //   gridColumn: 1 / span 1;
-    //   grid-template-columns: 100px;
-    //   display: grid;
-    //   z-index: 20;
+    let Text_Under_Image_Style = 
+    {
+      gridColumn: "1 / span 1",
+      gridTemplateColumns: "100px",
+      display: "grid"
+    }
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
             <div style={Div_with_Image_and_Text}>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
-                <div className="text-on-image-hover">{ properties.word_for_span }</div>
+                <div style={Text_Under_Image_Style}>{ properties.word_for_span }</div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
             </div>
         );
