@@ -44,8 +44,9 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     let Image_Style =  {
       display: "grid",
       gridColumn: `1 / span 1`,
-      gridAutoRows: "50px",
-      gridTemplateColumns: "50px",
+      // gridRows: "50px",
+      gridTemplateRows: "repeat(2, 50px)",
+      gridTemplateColumns: "50px 150px",
       overflow: "visible"
   }
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
