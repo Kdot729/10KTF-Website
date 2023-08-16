@@ -55,6 +55,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     {
       gridColumn: "1 / span 1",
       gridTemplateColumns: "100px",
+      zIndex: "20"
       // display: "grid"
     }
 
