@@ -14,14 +14,14 @@ export default function Sidebar_Container(): JSX.Element
     let ClassName = `${Width_of_Grid}-sidebar`;
 
     return(
-            <div id="sidebar-container" className={ClassName}>
-                <Arrow_Grid />
-                <Tool_Grid />
-                <Collection1_Grid />
+            <div id="sidebar-container">
+                {/* <Arrow_Grid /> */}
+                 <Tool_Grid />
+                {/* <Collection1_Grid />
                 <Collection2_Grid />
                 <Collection3_Grid />
                 <Misc_Grid />
-                <Outlet />
+                <Outlet /> */}
             </div>
     )
 
