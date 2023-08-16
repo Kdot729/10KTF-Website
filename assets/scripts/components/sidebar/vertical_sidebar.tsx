@@ -29,19 +29,19 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
     }, []);
     
-    // .collapsed-stockroom
-    // {
-    //     display: grid;
-    //     grid-column: 1 / span 1;
-    //     grid-row: 1 / span 1;
-    //     grid-template-columns: repeat(1, 50px);
-    // }
 
+    let style = {
+      postion: "relative",
+      display: "grid",
+      gridColumn: `1 / span 3`,
+      gridAutoRows: "50px",
+      gridTemplateColumns: "50px repeat(3, 150px)"
+  }
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div>    
+            <div style={style}>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
                 {/* <span className="stockroom-text">{ properties.word_for_span }</span> */}
                 <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />

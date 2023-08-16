@@ -22,10 +22,10 @@ export default function Sidebar_Container(): JSX.Element
                 {/* <Arrow_Grid /> */}
                  <Tool_Grid />
                 <Collection1_Grid />
-                {/* <Collection2_Grid />
+                <Collection2_Grid />
                 <Collection3_Grid />
                 <Misc_Grid />
-                <Outlet /> */}
+                <Outlet />
             </div>
     )
 
