@@ -31,7 +31,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                 <div className="stockroom-header">
                     {Hovering_Over_NFT}
                 </div>
-                {Hover_Elements}
+                {/* {Hover_Elements} */}
             </div>
     )
 }
