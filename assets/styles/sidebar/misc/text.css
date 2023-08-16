@@ -36,3 +36,10 @@ div[class="anchor-container"] > a
   justify-content: center;
   display: flex;
 }
+
+.div-holding-span-for-text
+{
+  grid-column: 1 / span 1;
+  grid-template-columns: 100px;
+  z-index: 2;
+}
