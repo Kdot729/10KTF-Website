@@ -1,6 +1,6 @@
 import Category_Container from '../container/category';
 
-export default function Grid(): JSX.Element[]
+export function Category(): JSX.Element[]
 {
     let Categories = {"Tool": ["thimble", "scissor", "tape"],
                             "Collection 1": ["daypack", "high_tops"],
