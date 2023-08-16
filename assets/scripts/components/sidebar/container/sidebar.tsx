@@ -10,15 +10,20 @@ import { Outlet } from "react-router-dom"
 export default function Sidebar_Container(): JSX.Element
 {
 
-    let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
-    let ClassName = `${Width_of_Grid}-sidebar`;
+    let style = {
+        display: "grid",
+        gridColumn: `1 / span 1`,
+        gridRow: "1 / span 5",
+        gridTemplateRows: "repeat(5, 50px)",
+        gridTemplateColumns: "50px"
+    }
 
     return(
-            <div id="sidebar-container">
+            <div id="sidebar-container" style={style}>
                 {/* <Arrow_Grid /> */}
                  <Tool_Grid />
-                {/* <Collection1_Grid />
-                <Collection2_Grid />
+                <Collection1_Grid />
+                {/* <Collection2_Grid />
                 <Collection3_Grid />
                 <Misc_Grid />
                 <Outlet /> */}
