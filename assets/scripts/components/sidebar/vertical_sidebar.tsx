@@ -45,7 +45,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 				<div className="div-holding-span-for-text"  style={ Display_for_Category_Text }>
 					{/*CSS Look up @Category-Span to see the CSS affecting this span */}
 					<span>{ word_for_span }</span>
-					</div>
+				</div>
 				<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
 			</div>);
 }

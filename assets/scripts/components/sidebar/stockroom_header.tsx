@@ -8,6 +8,7 @@ import { Create_Hover_Elements } from "./hover_elements";
 export default function Stockroom_Header(properties: any): JSX.Element
 {
     
+
     let { NFTs_in_category } = properties;
 
     let Hovering_Over_NFT = Return_Current_Hovered_NFT(NFTs_in_category);
@@ -17,17 +18,17 @@ export default function Stockroom_Header(properties: any): JSX.Element
     let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
 
-    // let Amount_of_NFTs_in_Collection = NFTs_in_category.length
+    let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
-    // let Horiztonal_Bar_Grid =   {display: "none",
-    //                     gridColumn: "2 / span 7",
-    //                     gridRow: "1 / span 5",
-    //                     gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
-    //                     gridTemplateRows: "repeat(5, 50px),"
-    //                 }
+    let Horiztonal_Bar_Grid =   {display: "grid",
+                        gridColumn: "2 / span 7",
+                        gridRow: "1 / span 5",
+                        gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
+                        gridTemplateRows: "repeat(5, 50px),"
+                    }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
-            <div className="category-horizontal-bar">
+            <div className="category-horizontal-bar" style={Horiztonal_Bar_Grid}>
                 {/* <div className="stockroom-header"> */}
                     {/* {Hovering_Over_NFT} */}
                 {/* </div> */}
