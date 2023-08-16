@@ -31,18 +31,6 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
     }, []);
     
-
-    let style = {
-      postion: "relative",
-      display: "grid",
-      gridColumn: `1 / span 3`,
-      gridAutoRows: "50px",
-      gridTemplateColumns: "50px repeat(3, 150px)"
-  }
-
-
-
-
     let Div_with_Image_and_Text =  {
       display: "grid",
       gridColumn: `1 / span 1`,
