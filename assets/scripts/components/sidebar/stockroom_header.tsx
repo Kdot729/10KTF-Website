@@ -27,10 +27,10 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //                 }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
-            <div className="hover-sidebar">
-                <div className="stockroom-header">
-                    {Hovering_Over_NFT}
-                </div>
+            <div className="category-horizontal-bar">
+                {/* <div className="stockroom-header"> */}
+                    {/* {Hovering_Over_NFT} */}
+                {/* </div> */}
                 {/* {Hover_Elements} */}
             </div>
     )
