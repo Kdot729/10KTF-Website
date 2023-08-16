@@ -1,6 +1,6 @@
 import Category_Container from '../container/category';
 
-export default function Grid(): JSX.Element
+export default function Grid(): JSX.Element[]
 {
     let Categories = {"Tool": ["thimble", "scissor", "tape"],
                             "Collection 1": ["daypack", "high_tops"],
@@ -10,20 +10,20 @@ export default function Grid(): JSX.Element
                             };
     
 
-    let Name_of_Category: any = [];
-    let NFTs_in_Category: any  = [];
+    let Name_of_Category: string[]= [];
+    let NFTs_in_Category: string[][]  = [];
 
     for (const [key, value] of Object.entries(Categories)) 
     {
-
-        Name_of_Category.append(key);
-        NFTs_in_Category.append(value);
+        Name_of_Category.push(key);
+        NFTs_in_Category.push(value);
                              // console.log(key, value);
     }
+    console.log(Name_of_Category.length, NFTs_in_Category.length)
 
     return Name_of_Category.map((Category: string, index: number) =>
         {
-            <Category_Container category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
+            return <Category_Container category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category[index] } />
         }
     )
 
