@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 export default function Category_Container(properties: any): JSX.Element
 {
 
-    let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
+    // let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
  
     return (
-                <Vertical_Sidebar word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
+                <Vertical_Sidebar word_for_span={properties.category_of_grid} NFTs_in_category={properties.NFTs_in_category}/>
         );
 }
 
