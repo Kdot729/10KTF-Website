@@ -13,8 +13,7 @@ export default function Sidebar_Container(): JSX.Element
     let style = {
         display: "grid",
         gridColumn: `1 / span 1`,
-        gridRow: "1 / span 5",
-        gridTemplateRows: "repeat(5, 50px)",
+        gridAutoRows: "50px",
         gridTemplateColumns: "50px"
     }
 
