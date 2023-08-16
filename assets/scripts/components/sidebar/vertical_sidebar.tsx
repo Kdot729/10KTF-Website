@@ -11,6 +11,8 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     //TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
     let [Current_Index, Set_Current_Index] = useState(0);
 
+    let [show, setShow] = useState({display: 'none'});
+
     useEffect(() => 
     {
       let Timer_Until_Image_Changes = setInterval(() => 
@@ -53,15 +55,20 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
     {
       gridColumn: "1 / span 1",
       gridTemplateColumns: "100px",
-      display: "grid"
+      // display: "grid"
     }
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
             <div style={Div_with_Image_and_Text}>    
-                <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
-                <div style={Text_Under_Image_Style}>{ properties.word_for_span }</div>
+                <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={() => {
+                     setShow({display: 'grid'});
+                 }}
+                 onMouseLeave={() => {
+                     setShow({display: 'none'})
+                 }}/>
+                <div style={{... Text_Under_Image_Style, ... show}}>{ properties.word_for_span }</div>
                 {/* <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} /> */}
             </div>
         );
