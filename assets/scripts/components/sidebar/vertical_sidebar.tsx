@@ -1,6 +1,7 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
+import Stockroom_Header from "./stockroom_header";
 export default function Vertical_Sidebar(properties: any): JSX.Element
 {
 
@@ -28,16 +29,22 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
     }, []);
     
+    // .collapsed-stockroom
+    // {
+    //     display: grid;
+    //     grid-column: 1 / span 1;
+    //     grid-row: 1 / span 1;
+    //     grid-template-columns: repeat(1, 50px);
+    // }
 
-    let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
-    let ClassName_of_Grid = `${Width_of_Grid}-stockroom`;
 
     let Current_NFT_in_Rotation = NFTs_in_category[Current_Index]
     let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
     return(
-            <div className={ ClassName_of_Grid }>    
+            <div>    
                 <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
-                <span className="stockroom-text">{ properties.word_for_span }</span>
+                {/* <span className="stockroom-text">{ properties.word_for_span }</span> */}
+                <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />
             </div>
         );
 }

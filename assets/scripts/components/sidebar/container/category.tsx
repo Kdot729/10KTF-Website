@@ -8,23 +8,8 @@ export default function Category_Container(properties: any): JSX.Element
 
     let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
  
-    let Width_of_Grid = Selector_for_ClassName_for_Width_of_Sidebar();
-    let ClassName_of_Grid = `${Width_of_Grid}-${properties.category_of_grid}-grid`;
-
-
-    let Stockroom_Section = <>
-                                <Vertical_Sidebar word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
-                                <Stockroom_Header NFTs_in_category={properties.NFTs_in_category} />
-                            </>;
-   
-
-    
-
     return (
-
-            <div id={properties.category_of_grid}>
-                {Stockroom_Section} 
-            </div>
+                <Vertical_Sidebar word_for_span={Word_for_Span} NFTs_in_category={properties.NFTs_in_category}/>
         );
 }
 
