@@ -18,14 +18,14 @@ export default function Stockroom_Header(properties: any): JSX.Element[]
     //TODO Revert back to grid
     //TODO Use useConext to pass in a dynamic number for the row
     //Note Need a z index of 1 to overlap background for graph. Background for graph has a z index of 0
-    let Horiztonal_Bar_Grid =   {display: "grid",
-                        gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
-                        gridRow: "1 / span 4",
-                        gridTemplateRows: `repeat(3, 50px)`,
-                        gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
-                        backgroundColor: "blue",
-                        zIndex: "1"
-                    }
+    // let Horiztonal_Bar_Grid =   {display: "grid",
+    //                     gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
+    //                     gridRow: "1 / span 4",
+    //                     gridTemplateRows: `repeat(3, 50px)`,
+    //                     gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
+    //                     backgroundColor: "blue",
+    //                     zIndex: "1"
+    //                 }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
                     Hovering_Over_NFT
