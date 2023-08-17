@@ -14,6 +14,8 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
 
+	let [Display_for_Horizontal_Bar, Set_Display_for_Horizontal_Bar] = useState(false);
+
 	useEffect(() => 
 	{
 		let Timer_Until_Image_Changes = setInterval(() => 
@@ -32,9 +34,14 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	}, []);
 
-	let Display_Grid = () => { Set_Display_for_Category_Text(true) };
+	let Display_Grid = () => { 
+								Set_Display_for_Category_Text(true)
+								Set_Display_for_Horizontal_Bar(true) 
+							};
 
-	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
+	let Hide_Grid = () => { Set_Display_for_Category_Text(false) 
+								Set_Display_for_Horizontal_Bar(false)
+							};
 
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
@@ -48,7 +55,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	let Conditional_Rendering = Display_for_Category_Text ? Text_for_Category : null
 
-	let Testing_Stockroom_Header = Display_for_Category_Text ? <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> : null
+	let Testing_Stockroom_Header = Display_for_Horizontal_Bar ? <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> : null
 	return (
 			<div className="div-for-changing-images" onMouseEnter={ Display_Grid }
 				onMouseLeave={ Hide_Grid }>  
