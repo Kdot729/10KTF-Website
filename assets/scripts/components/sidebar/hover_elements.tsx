@@ -84,6 +84,14 @@ let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: 
 };
 function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
 {
+    let [Display_Graph_for_NFT, Set_Display_Graph_for_NFT] = useState(false);
+
+    let Display_Grid = () => { 
+        Set_Display_Graph_for_NFT(true)
+    };
+
+let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
+
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
         "Scatter": ["Basic"],
@@ -103,7 +111,8 @@ function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
     
             return(
                 <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
-                    <span>{Graph_Type[0]}</span>
+                    <span onMouseEnter={ Display_Grid }
+				onMouseLeave={ Hide_Grid }>{Graph_Type[0]}</span>
                     <div className="anchor-container">
                         {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
                     </div>
