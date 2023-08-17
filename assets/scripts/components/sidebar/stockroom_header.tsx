@@ -117,7 +117,8 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
             
             let On_Mouse_Leave = () => {
                                         Set_Hover_Text_Background_Color(false)
-                                        Hide_Grid;}
+                                        Hide_Grid();
+                                        }
             let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false)
 
             let Background_Color_for_Span = 
