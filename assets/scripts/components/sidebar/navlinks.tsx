@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom";
 import { Hex_Color } from "../../type_casting/type";
-//Note Deconstruct "isActive". "isActive" will be a boolean. This is how you type cast a dictionary while also descontructing
+
+//Note Deconstructing "isActive" in parameter. "isActive" is a boolean
 let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
                         {
-
                             return {
                                         backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
                                         color: isActive ? "#000000 " : "#068A86"
@@ -12,9 +12,7 @@ let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, 
 
 export let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element[] =>
 {
-                             
-
-
+                
     let Navlinks_Elements = List_of_Graphs.map(
         (Graph_Specificity: string, index: number): JSX.Element =>
         {
