@@ -35,7 +35,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                 {/* <span>sdfsd</span>
                 <span>sdfsd</span>
                 <span>sdfsd</span> */}
-                {Display_for_Category_Text ? Container_for_Hover_Elements : null} 
+                {Container_for_Hover_Elements} 
                 </div>
                 );
 
