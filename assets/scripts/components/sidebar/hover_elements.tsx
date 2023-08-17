@@ -22,19 +22,10 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                             /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
                             zIndex: 3}
 
-    // let Links_Style = {
-    // gridColumn: "1 / span 1",
-    // gridRow: `2 / span 4`,
-    // gridTemplateColumns: "150px",
-
-    /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-    // zIndex: 3}
 
     return(<div className="ok" style={Div_Holding_Links} onMouseEnter={ Display_Grid }
     onMouseLeave={ Hide_Grid }> 
-                {/* <span>sdfsd</span>
-                <span>sdfsd</span>
-                <span>sdfsd</span> */}
+
                 {Container_for_Hover_Elements} 
                 </div>
                 );
@@ -110,12 +101,12 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
     
     
             return(
-                <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
-                    <span onMouseEnter={ Display_Grid }
-				onMouseLeave={ Hide_Grid }>{Graph_Type[0]}</span>
-                    <div className="anchor-container">
+                <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer} onMouseEnter={ Display_Grid }
+                onMouseLeave={ Hide_Grid }>
+                    <span>{Graph_Type[0]}</span>
+                    {/* <div className="anchor-container">
                         {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
-                    </div>
+                    </div> */}
                 </div>
             );
     
