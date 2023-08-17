@@ -44,3 +44,15 @@ div[class="anchor-container"] > a
   z-index: 2;
   display: grid;
 }
+
+.graph-placeholder
+{
+  grid-row: 1 / span 1;
+  grid-column: 1 / span 1;
+  background-color: #c9c7c5;
+
+  /*Note Align text in the center. Need all 3 statements underneath */
+  align-items: center; 
+  justify-content: center;
+  display: flex;
+}
