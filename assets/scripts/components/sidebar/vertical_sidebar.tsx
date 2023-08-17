@@ -55,29 +55,32 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 							</div>
 							</>
 
-	let Conditional_Rendering = Display_for_Category_Text ? Text_for_Category : null
+	let Text_Under_Image = Display_for_Category_Text ? Text_for_Category : null
+
+	let Horiztonal_Bar_Grid = {
+									display: "grid",
+									gridColumn: `2 / span ${3}`,
+									gridRow: "1 / span 4",
+									gridTemplateRows: `repeat(3, 50px)`,
+									gridTemplateColumns: `repeat(${3}, 150px)`,
+									backgroundColor: "blue",
+									zIndex: "1"
+								}
+
+	//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
+	let NFTs_in_Category =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Disable_Text }> 
+								<Stockroom_Header NFTs_in_category={ NFTs_in_category} /> 
+							</div>
 
 
-	let Horiztonal_Bar_Grid =   {display: "grid",
-	gridColumn: `2 / span ${3}`,
-	gridRow: "1 / span 4",
-	gridTemplateRows: `repeat(3, 50px)`,
-	gridTemplateColumns: `repeat(${3}, 150px)`,
-	backgroundColor: "blue",
-	zIndex: "1"
-}
-//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
+	let NFT_Bar = Display_for_Horizontal_Bar ? NFTs_in_Category : null
 
-let Testing =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Disable_Text }> <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> </div>
-
-
-	let Testing_Stockroom_Header = Display_for_Horizontal_Bar ? Testing : null
 	return (
 			<div className="div-for-changing-images" onMouseEnter={ Display_Grid }
 				onMouseLeave={ Hide_Grid }>  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
-				{/* The div above has has a z index of 1 */}
-				{ Testing_Stockroom_Header }	
-				{ Conditional_Rendering }				
+				{/* The div above "div-for-changing-images" has has a z index of 1 */}
+				{ NFT_Bar }	
+				{ Text_Under_Image }				
 			</div>);
 }
