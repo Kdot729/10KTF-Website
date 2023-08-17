@@ -35,6 +35,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 
 	}, []);
 
+	//TODO Create custom for the grid, so it's reusable
 	let Display_Grid = () => { 
 								Set_Display_for_Category_Text(true)
 								Set_Display_for_Horizontal_Bar(true) 
