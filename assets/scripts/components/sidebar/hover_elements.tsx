@@ -7,10 +7,14 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
     //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
     let Container_for_Hover_Elements = Create_Href_for_Current_NFT(Current_Hovered_NFT);
 
-    return(
-            <div className="graph-url-container">
-                {Container_for_Hover_Elements}
-            </div>
+    // let style = {
+    // display: "grid",
+    // gridColumn: `${index} / span 1`,
+    // gridRow: "1 / span 1",
+    // gridTemplateColumns: "repeat(3, 50px)"}
+
+    return(<> {Container_for_Hover_Elements} </>
+                
         );
 
 }

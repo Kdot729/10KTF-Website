@@ -13,11 +13,6 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
     let Hovering_Over_NFT = Return_Current_Hovered_NFT(NFTs_in_category);
 
-    let Hovered_NFT = Selector_for_Current_Hovered_NFT();
-    let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
-    let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
-
-
     let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
     //TODO Use useConext to pass in a dynamic number for the row
@@ -32,10 +27,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
             <div className="category-horizontal-bar" style={Horiztonal_Bar_Grid}>
-                {/* <div className="stockroom-header"> */}
                     {Hovering_Over_NFT}
-                {/* </div> */}
-                {/* {Hover_Elements} */}
             </div>
     )
 }
@@ -87,7 +79,11 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
 
-    return NFTs_in_category.map(
+    let Hovered_NFT = Selector_for_Current_Hovered_NFT();
+    let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
+    let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
+
+    let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
         {
             //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
@@ -118,12 +114,20 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                     backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
                 };
                      
+            //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
             return (
                     <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={() => Set_Hover_Text_Background_Color(false)}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
+                        { Hover_Elements }
                     </div>
+
+                    //TODO Add div with link here. Div will be after this div
             );
         });
+
+
+
+        return Current_NFT;
 }
