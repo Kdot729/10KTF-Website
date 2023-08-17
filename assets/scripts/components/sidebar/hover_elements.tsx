@@ -57,15 +57,26 @@ let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, 
 
 let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element =>
 {
-                                            
+                             
+
+
     let Navlinks_Elements = List_of_Graphs.map(
-        (Graph_Specificity: string): JSX.Element =>
+        (Graph_Specificity: string, index: number): JSX.Element =>
         {
+            let Div_Holding_Graphs_Specificty = {
+            display: "grid",
+            gridColumn: `${index} / span 1`,
+            gridRow: `1 / span 1`,
+            gridTemplateColumns: "150px",
+            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+            zIndex: 3}
+
             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
             let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
+            let Combined_Dictionary = {... Div_Holding_Graphs_Specificty, ... Change_Background_Color}
             return(
-                    <NavLink style={Change_Background_Color} key={Lowercase_Graph_Specificity} to={href} target="_blank">{ Graph_Specificity }</NavLink>
+                    <NavLink style={ Combined_Dictionary } key={Lowercase_Graph_Specificity} to={href} target="_blank">{ Graph_Specificity }</NavLink>
                     );
         }
         )
@@ -114,10 +125,12 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     {/* This span is affected by @Category-Span */}
                     <text className="graph-placeholder">{Graph_Type[0]}</text>
-                    <div className="Div_Holding_Graphs" style={Div_Holding_Graphs}></div>
-                    {/* <div className="anchor-container">
+                    <div className="Div_Holding_Graphs" style={Div_Holding_Graphs}>
                         {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
-                    </div> */}
+                    </div>
+                    {/* <div className="anchor-container"> */}
+
+                    {/* </div> */}
                 </div>
             );
     
