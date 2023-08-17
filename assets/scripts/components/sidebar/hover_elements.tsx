@@ -89,7 +89,7 @@ let Hide_Grid = () => { Set_Display_Navlinks(false) };
             return(
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     {/* This span is affected by @Category-Span */}
-                    <text className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</text>
+                    <span className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</span>
                     <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }>
                         { Condition_for_Displaying_Navlinks }
                     </div>
