@@ -80,7 +80,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 				onMouseLeave={ Hide_Grid }>  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
-				{ NFT_Bar }	
+				{ NFTs_in_Category }	
 				{ Text_Under_Image }				
 			</div>);
 }
