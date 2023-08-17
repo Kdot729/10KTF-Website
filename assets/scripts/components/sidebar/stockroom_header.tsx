@@ -19,7 +19,8 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //Note Need a z index of 1 to overlap background for graph. Background for graph has a z index of 0
     let Horiztonal_Bar_Grid =   {display: "grid",
                         gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
-                        gridRow: "1 / span 1",
+                        gridRow: "1 / span 4",
+                        gridTemplateRows: `repeat(3, 50px)`,
                         gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
                         backgroundColor: "blue",
                         zIndex: "1"

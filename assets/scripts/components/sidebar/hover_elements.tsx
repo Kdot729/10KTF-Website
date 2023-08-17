@@ -10,9 +10,9 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 
     let Div_Holding_Links = {display: "grid",
                             gridColumn: "1 / span 1",
-                            gridRow: `1 / span 4`,
+                            gridRow: `2 / span 3`,
                             gridTemplateColumns: "150px",
-
+                            gridTemplateRows: "repeat(3, 50px)",
                             /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
                             zIndex: 3}
 
