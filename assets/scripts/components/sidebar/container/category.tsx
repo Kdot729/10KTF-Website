@@ -1,4 +1,4 @@
-import Vertical_Sidebar from "../vertical_sidebar";
+import Rotating_Images from "../vertical_sidebar";
 
 export default function Category_Container(properties: any): JSX.Element
 {
@@ -6,7 +6,7 @@ export default function Category_Container(properties: any): JSX.Element
     // let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
  
     return (
-                <Vertical_Sidebar word_for_span={properties.category_of_grid} NFTs_in_category={properties.NFTs_in_category}/>
+                <Rotating_Images word_for_span={properties.category_of_grid} NFTs_in_category={properties.NFTs_in_category}/>
         );
 }
 
