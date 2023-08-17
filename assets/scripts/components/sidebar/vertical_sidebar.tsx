@@ -42,16 +42,17 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 	let Text_for_Category = <div className="div-holding-span-for-text">
 								{/* CSS Look up @Category-Span to see the CSS affecting this span */}
 								<span>{ word_for_span }</span>
+								<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
 							</div>
 
 	let Conditional_Rendering = Display_for_Category_Text ? Text_for_Category : null
-	return (<>
+	return (
 	<div className="div-for-changing-images">  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } onMouseEnter={ Display_Grid }
 					onMouseLeave={ Hide_Grid }/>
 					{/* The div above has has a z index of 1 */}
 					{ Conditional_Rendering }
 			</div>
-							<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
-							</>);
+
+							);
 }

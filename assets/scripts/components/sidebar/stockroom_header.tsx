@@ -15,9 +15,10 @@ export default function Stockroom_Header(properties: any): JSX.Element
 
     let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
+    //TODO Revert back to grid
     //TODO Use useConext to pass in a dynamic number for the row
     //Note Need a z index of 1 to overlap background for graph. Background for graph has a z index of 0
-    let Horiztonal_Bar_Grid =   {display: "grid",
+    let Horiztonal_Bar_Grid =   {display: "none",
                         gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
                         gridRow: "1 / span 4",
                         gridTemplateRows: `repeat(3, 50px)`,
@@ -66,7 +67,8 @@ function Change_NFT_for_Href(Hovered_NFT: any): string
 function Create_Grid_for_NFT(index: number)
 {
     return {
-                display: "grid",
+        //TODO Revert back to grid
+                display: "none",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
                 gridTemplateColumns: "repeat(3, 50px)"
