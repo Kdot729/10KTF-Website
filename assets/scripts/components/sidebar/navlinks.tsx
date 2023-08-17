@@ -16,12 +16,12 @@ export let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph
     let Navlinks_Elements = List_of_Graphs.map(
         (Graph_Specificity: string, index: number): JSX.Element =>
         {
-            let Style_for_Div_Holding_Graph_Specificity = {
-                                                    display: "grid",
-                                                    gridColumn: `${index} / span 1`,
-                                                    gridRow: `1 / span 1`,
-                                                    gridTemplateColumns: "150px"
-                                                }
+            let Style_for_Div_Holding_Graph_Specificity =   {
+                                                                display: "grid",
+                                                                gridColumn: `${index} / span 1`,
+                                                                gridRow: `1 / span 1`,
+                                                                gridTemplateColumns: "150px"
+                                                            }
 
             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
             let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
@@ -29,7 +29,7 @@ export let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph
             return  (
                         <div style={ Style_for_Div_Holding_Graph_Specificity }>
                             <NavLink className="center-nav-link" style={ Change_Background_Color } 
-                                key={ Lowercase_Graph_Specificity } to={href} target="_blank">{ Graph_Specificity }</NavLink>
+                                key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_Specificity }</NavLink>
                         </div>
                     );
         })
