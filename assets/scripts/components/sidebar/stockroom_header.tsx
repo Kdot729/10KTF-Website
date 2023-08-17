@@ -5,7 +5,7 @@ import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
-export default function Stockroom_Header(properties: any): JSX.Element[]
+export default function Stockroom_Header(properties: any): JSX.Element
 {
     
 
@@ -74,7 +74,7 @@ function Create_Grid_for_NFT(index: number)
 
 }
 
-function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.Element[]
+function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.Element
 {
     let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
 
@@ -126,19 +126,17 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
                     backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
                 };
 
-            return (<>
-                    <div className="wtf" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
+            return (<div className="wtf" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
-                    {Display_for_Category_Text ? Hover_Elements : null}
-                    { Hover_Elements } 
-                    </>
             );
         });
 
 
 
-        return Current_NFT;
+        return (<> {Current_NFT}
+                    {Display_for_Category_Text ? Hover_Elements : null}
+                    { Hover_Elements } </>);
 }
