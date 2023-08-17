@@ -56,3 +56,11 @@ div[class="anchor-container"] > a
   justify-content: center;
   display: flex;
 }
+
+.center-nav-link
+{
+    /*Note Align text in the center. Need all 3 statements underneath */
+    align-items: center; 
+    justify-content: center;
+    display: flex;
+}
