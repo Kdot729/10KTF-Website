@@ -9,7 +9,7 @@
 
 .anchor-container
 {
-  display: none;
+  display: grid;
   grid-column: 2 / span 7;
   grid-template-columns: repeat(6, 150px);
 }
