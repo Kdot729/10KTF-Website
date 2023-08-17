@@ -25,9 +25,10 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
     // zIndex: 3}
 
     return(<div className="ok" style={Div_Holding_Links}> 
+                {/* <span>sdfsd</span>
                 <span>sdfsd</span>
-                <span>sdfsd</span>
-                {/* {Container_for_Hover_Elements}  */}
+                <span>sdfsd</span> */}
+                {Container_for_Hover_Elements} 
                 </div>
                 );
 
