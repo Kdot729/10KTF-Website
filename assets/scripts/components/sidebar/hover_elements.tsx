@@ -47,13 +47,13 @@ function Create_Grid_for_Graph_Layer(index: number): Record<string, string | num
 
 function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
 {
-    let [Display_Graph_for_NFT, Set_Display_Graph_for_NFT] = useState(false);
+    let [Display_Navlinks, Set_Display_Navlinks] = useState(false);
 
     let Display_Grid = () => { 
-        Set_Display_Graph_for_NFT(true)
+        Set_Display_Navlinks(true)
     };
 
-let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
+let Hide_Grid = () => { Set_Display_Navlinks(false) };
 
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
@@ -70,25 +70,28 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
         .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
         {
     
-            let Div_Holding_Graphs = {display: "grid",
-            gridColumn: `2 / span ${Graph_Type[1].length}`,
-            gridRow: `1 / span 1`,
-            gridTemplateColumns: `repeat(${Graph_Type[1].length}, 150px)`,
-            gridTemplateRows: "repeat(1, 50px)",
-            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-            zIndex: 3}
+            let Div_Holding_Graphs =    {
+                                            display: "grid",
+                                            gridColumn: `2 / span ${Graph_Type[1].length}`,
+                                            gridRow: `1 / span 1`,
+                                            gridTemplateColumns: `repeat(${Graph_Type[1].length}, 150px)`,
+                                            gridTemplateRows: "repeat(1, 50px)"
+                                        };
 
-
-            let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index)
+            let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index);
             let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
     
     
+            let Navlinks_Elements = Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT);
+
+            let Condition_for_Displaying_Navlinks = Display_Navlinks ? Navlinks_Elements : null
+
             return(
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     {/* This span is affected by @Category-Span */}
-                    <text className="graph-placeholder">{Graph_Type[0]}</text>
-                    <div className="Div_Holding_Graphs" style={Div_Holding_Graphs}>
-                        {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
+                    <text className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</text>
+                    <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }>
+                        { Condition_for_Displaying_Navlinks }
                     </div>
                     {/* <div className="anchor-container"> */}
 
