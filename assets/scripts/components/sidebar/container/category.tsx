@@ -1,4 +1,4 @@
-import Rotating_Images from "../vertical_sidebar";
+import Rotating_Images from "../rotating_images";
 
 export default function Category_Container(properties: any): JSX.Element
 {
