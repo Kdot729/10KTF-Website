@@ -1,8 +1,14 @@
 import { NavLink } from "react-router-dom";
 import { Hex_Color } from "../../type_casting/type";
-
+import { useState } from "react";
 export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
+
+    let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
+
+    let Display_Grid = () => { Set_Display_for_Category_Text(true) };
+
+	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
 
     //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
     let Container_for_Hover_Elements = Create_Href_for_Current_NFT(Current_Hovered_NFT);
@@ -24,11 +30,12 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
     /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
     // zIndex: 3}
 
-    return(<div className="ok" style={Div_Holding_Links}> 
+    return(<div className="ok" style={Div_Holding_Links} onMouseEnter={ Display_Grid }
+    onMouseLeave={ Hide_Grid }> 
                 {/* <span>sdfsd</span>
                 <span>sdfsd</span>
                 <span>sdfsd</span> */}
-                {Container_for_Hover_Elements} 
+                {Display_for_Category_Text ? Container_for_Hover_Elements : null} 
                 </div>
                 );
 

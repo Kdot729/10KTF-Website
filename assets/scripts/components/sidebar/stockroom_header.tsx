@@ -129,7 +129,7 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
-                    { Hover_Elements } 
+                    {Hover_Elements} 
                     </>
                     //TODO Add div with link here. Div will be after this div
             );
