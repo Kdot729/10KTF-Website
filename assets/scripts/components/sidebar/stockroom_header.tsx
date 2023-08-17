@@ -11,7 +11,7 @@ export default function Stockroom_Header(properties: any): JSX.Element[]
 
     let { NFTs_in_category } = properties;
 
-    let Hovering_Over_NFT = Return_Current_Hovered_NFT(NFTs_in_category);
+    let Hovering_Over_NFT = NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category);
 
     let Amount_of_NFTs_in_Collection = NFTs_in_category.length
     
@@ -74,7 +74,7 @@ function Create_Grid_for_NFT(index: number)
 
 }
 
-function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
+function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.Element[]
 {
     let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
 
@@ -128,7 +128,7 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                      
             //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
             return (<>
-                    <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
+                    <div className="wtf" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
