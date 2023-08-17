@@ -43,6 +43,8 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 								Set_Display_for_Horizontal_Bar(false)
 							};
 
+	let Disable_Text = () => { Set_Display_for_Category_Text(false) };
+	
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
@@ -61,7 +63,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 				onMouseLeave={ Hide_Grid }>  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
 				{/* The div above has has a z index of 1 */}
-				{ Conditional_Rendering }
-				{ Testing_Stockroom_Header }						
+				{ Testing_Stockroom_Header }	
+				{ Conditional_Rendering }					
 			</div>);
 }
