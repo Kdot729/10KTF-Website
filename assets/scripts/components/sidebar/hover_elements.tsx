@@ -7,17 +7,29 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
     //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
     let Container_for_Hover_Elements = Create_Href_for_Current_NFT(Current_Hovered_NFT);
 
-    // let style = {
-    // display: "grid",
-    // gridColumn: `${index} / span 1`,
-    // gridRow: "1 / span 1",
-    // gridTemplateColumns: "repeat(3, 50px)"}
 
-    return(<> 
-    {/* {Container_for_Hover_Elements}  */}
-    </>
-                
-        );
+    let Div_Holding_Links = {display: "grid",
+                            gridColumn: "1 / span 1",
+                            gridRow: `1 / span 4`,
+                            gridTemplateColumns: "150px",
+
+                            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+                            zIndex: 3}
+
+    // let Links_Style = {
+    // gridColumn: "1 / span 1",
+    // gridRow: `2 / span 4`,
+    // gridTemplateColumns: "150px",
+
+    /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+    // zIndex: 3}
+
+    return(<div className="ok" style={Div_Holding_Links}> 
+                <span>sdfsd</span>
+                <span>sdfsd</span>
+                {/* {Container_for_Hover_Elements}  */}
+                </div>
+                );
 
 }
 

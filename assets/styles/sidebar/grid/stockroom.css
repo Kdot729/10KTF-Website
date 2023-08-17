@@ -144,7 +144,7 @@
 {
     display: grid;
     grid-column: 1 / span 1;
-    grid-template-rows: repeat(2, 50px);
+    grid-template-rows: repeat(4, 50px);
     grid-template-columns: 50px;
     overflow: visible;
 }
