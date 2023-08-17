@@ -13,7 +13,9 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
     // gridRow: "1 / span 1",
     // gridTemplateColumns: "repeat(3, 50px)"}
 
-    return(<> {Container_for_Hover_Elements} </>
+    return(<> 
+    {/* {Container_for_Hover_Elements}  */}
+    </>
                 
         );
 

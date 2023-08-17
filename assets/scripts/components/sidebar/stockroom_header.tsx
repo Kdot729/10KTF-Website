@@ -115,14 +115,14 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                 };
                      
             //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
-            return (
+            return (<>
                     <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={() => Set_Hover_Text_Background_Color(false)}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
-                        { Hover_Elements }
                     </div>
-
+                    { Hover_Elements } 
+                    </>
                     //TODO Add div with link here. Div will be after this div
             );
         });
