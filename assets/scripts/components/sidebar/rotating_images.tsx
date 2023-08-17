@@ -78,6 +78,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 	let NFT_Bar = Display_for_Horizontal_Bar ? NFTs_in_Category : null
 
 	return (
+			//TODO Maybe move the onMouse stuff to the img?
 			<div className="div-for-changing-images" onMouseEnter={ Display_Grid }
 				onMouseLeave={ Hide_Grid }>  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
