@@ -55,7 +55,7 @@ let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, 
                                     };
                         };
 
-let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element =>
+let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: string, Current_Hovered_NFT: string): JSX.Element[] =>
 {
                              
 
@@ -64,23 +64,21 @@ let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph_Type: 
         (Graph_Specificity: string, index: number): JSX.Element =>
         {
             let Div_Holding_Graphs_Specificty = {
-            display: "grid",
-            gridColumn: `${index} / span 1`,
-            gridRow: `1 / span 1`,
-            gridTemplateColumns: "150px",
-            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-            zIndex: 3}
+                                                    display: "grid",
+                                                    gridColumn: `${index} / span 1`,
+                                                    gridRow: `1 / span 1`,
+                                                    gridTemplateColumns: "150px"
+                                                }
 
             let Lowercase_Graph_Specificity = Graph_Specificity.toLowerCase();
             let href = `graph/${Lowercase_Graph_Type}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
 
-            let Combined_Dictionary = {... Div_Holding_Graphs_Specificty, ... Change_Background_Color}
-            return(
-                    <NavLink style={ Combined_Dictionary } key={Lowercase_Graph_Specificity} to={href} target="_blank">{ Graph_Specificity }</NavLink>
-                    );
-        }
-        )
-    return <>{Navlinks_Elements}</>;
+            return(<div style={Div_Holding_Graphs_Specificty}>
+                    <NavLink style={ Change_Background_Color } key={Lowercase_Graph_Specificity} to={href} target="_blank">{ Graph_Specificity }</NavLink>
+                    </div>);
+        })
+
+    return Navlinks_Elements;
 
 };
 function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
