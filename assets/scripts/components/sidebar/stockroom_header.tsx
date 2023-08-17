@@ -126,17 +126,15 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
                     backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
                 };
 
-                     
-            //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
             return (<>
                     <div className="wtf" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
-                    {Hover_Elements} 
+                    {Display_for_Category_Text ? Hover_Elements : null}
+                    { Hover_Elements } 
                     </>
-                    //TODO Add div with link here. Div will be after this div
             );
         });
 
