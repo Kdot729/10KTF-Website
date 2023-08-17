@@ -28,7 +28,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                     }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
-            <div className="category-horizontal-bar" style={Horiztonal_Bar_Grid}>
+            <div className="nfts-in-category" style={Horiztonal_Bar_Grid}>
                     {Hovering_Over_NFT}
             </div>
     )

@@ -20,7 +20,7 @@
 /*Note Keep the class with "anchor-container" visible when hovering over it */
 /* div[class="anchor-container"]:hover */ 
 
-.div-for-changing-images + .category-horizontal-bar
+.div-for-changing-images + .nfts-in-category
 { 
      display: grid; 
 }  
