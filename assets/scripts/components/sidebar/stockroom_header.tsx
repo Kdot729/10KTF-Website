@@ -5,7 +5,7 @@ import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
-export default function Stockroom_Header(properties: any): JSX.Element
+export default function Stockroom_Header(properties: any): JSX.Element[]
 {
     
 
@@ -28,9 +28,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
                     }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
-            <div className="nfts-in-category" style={Horiztonal_Bar_Grid}>
-                    {Hovering_Over_NFT}
-            </div>
+                    Hovering_Over_NFT
     )
 }
 

@@ -68,7 +68,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 }
 //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
 
-let Testing =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Disable_Text }> </div>
+let Testing =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Disable_Text }> <Stockroom_Header NFTs_in_category={ NFTs_in_category} /> </div>
 
 
 	let Testing_Stockroom_Header = Display_for_Horizontal_Bar ? Testing : null
