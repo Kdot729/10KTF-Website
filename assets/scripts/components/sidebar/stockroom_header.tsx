@@ -134,7 +134,7 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
-                    {Display_for_Category_Text ? Hover_Elements : null} 
+                    {Hover_Elements} 
                     </>
                     //TODO Add div with link here. Div will be after this div
             );

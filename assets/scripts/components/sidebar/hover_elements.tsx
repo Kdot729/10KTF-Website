@@ -23,8 +23,7 @@ export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
                             zIndex: 3}
 
 
-    return(<div className="ok" style={Div_Holding_Links} onMouseEnter={ Display_Grid }
-    onMouseLeave={ Hide_Grid }> 
+    return(<div className="ok" style={Div_Holding_Links}> 
 
                 {Container_for_Hover_Elements} 
                 </div>
@@ -101,12 +100,11 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
     
     
             return(
-                <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer} onMouseEnter={ Display_Grid }
-                onMouseLeave={ Hide_Grid }>
+                <div key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     <span>{Graph_Type[0]}</span>
-                    {/* <div className="anchor-container">
+                    <div className="anchor-container">
                         {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
-                    </div> */}
+                    </div>
                 </div>
             );
     
