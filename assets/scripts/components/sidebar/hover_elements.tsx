@@ -90,19 +90,22 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
 
         };
 
-        let Div_Holding_Graphs = {display: "grid",
-                            gridColumn: "1 / span 3",
-                            gridRow: `1 / span 1`,
-                            gridTemplateColumns: "150px",
-                            gridTemplateRows: "repeat(1, 50px)",
-                            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-                            zIndex: 3}
+
 
     return Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
         {
     
+            let Div_Holding_Graphs = {display: "grid",
+            gridColumn: `2 / span ${Graph_Type[1].length}`,
+            gridRow: `1 / span 1`,
+            gridTemplateColumns: `repeat(${Graph_Type[1].length}, 150px)`,
+            gridTemplateRows: "repeat(1, 50px)",
+            /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+            zIndex: 3}
+
+
             let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index)
             let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
     
@@ -111,7 +114,7 @@ let Hide_Grid = () => { Set_Display_Graph_for_NFT(false) };
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     {/* This span is affected by @Category-Span */}
                     <text className="graph-placeholder">{Graph_Type[0]}</text>
-                    <div style={Div_Holding_Graphs}></div>
+                    <div className="Div_Holding_Graphs" style={Div_Holding_Graphs}></div>
                     {/* <div className="anchor-container">
                         {Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT)}
                     </div> */}
