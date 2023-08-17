@@ -5,7 +5,7 @@ import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
-export default function Stockroom_Header(properties: any): JSX.Element
+export default function NFTs(properties: any): JSX.Element
 {
     
 

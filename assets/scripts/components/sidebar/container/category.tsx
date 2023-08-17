@@ -1,7 +1,7 @@
 import Vertical_Sidebar from "../vertical_sidebar";
-import Stockroom_Header from "../stockroom_header";
-import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
-import { useEffect, useState } from "react";
+// import Stockroom_Header from "../stockroom_header";
+// import { Selector_for_ClassName_for_Width_of_Sidebar } from '../../redux/selector';
+// import { useEffect, useState } from "react";
 
 export default function Category_Container(properties: any): JSX.Element
 {

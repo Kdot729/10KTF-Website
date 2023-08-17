@@ -1,7 +1,7 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
-import Stockroom_Header from "./stockroom_header";
+import NFTs from "./stockroom_header";
 export default function Vertical_Sidebar(properties: any): JSX.Element
 {
 
@@ -69,7 +69,7 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 
 	//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
 	let NFTs_in_Category =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Disable_Text }> 
-								<Stockroom_Header NFTs_in_category={ NFTs_in_category} /> 
+								<NFTs NFTs_in_category={ NFTs_in_category} /> 
 							</div>
 
 
