@@ -18,7 +18,7 @@ export default function Stockroom_Header(properties: any): JSX.Element
     //TODO Revert back to grid
     //TODO Use useConext to pass in a dynamic number for the row
     //Note Need a z index of 1 to overlap background for graph. Background for graph has a z index of 0
-    let Horiztonal_Bar_Grid =   {display: "none",
+    let Horiztonal_Bar_Grid =   {display: "grid",
                         gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
                         gridRow: "1 / span 4",
                         gridTemplateRows: `repeat(3, 50px)`,
@@ -68,7 +68,7 @@ function Create_Grid_for_NFT(index: number)
 {
     return {
         //TODO Revert back to grid
-                display: "none",
+                display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
                 gridTemplateColumns: "repeat(3, 50px)"
@@ -78,6 +78,12 @@ function Create_Grid_for_NFT(index: number)
 
 function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
 {
+    let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
+
+    let Display_Grid = () => { Set_Display_for_Category_Text(true) };
+
+	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
+
     let dispatch = useDispatch();
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
@@ -116,6 +122,7 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                 {
                     backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
                 };
+
                      
             //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
             return (<>

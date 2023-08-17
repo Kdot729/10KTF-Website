@@ -39,11 +39,13 @@ export default function Vertical_Sidebar(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Text_for_Category = <div className="div-holding-span-for-text">
+	let Text_for_Category = <>
+							<div className="div-holding-span-for-text">
 								{/* CSS Look up @Category-Span to see the CSS affecting this span */}
 								<span>{ word_for_span }</span>
-								<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
 							</div>
+							<Stockroom_Header NFTs_in_category={ NFTs_in_category} />
+							</>
 
 	let Conditional_Rendering = Display_for_Category_Text ? Text_for_Category : null
 	return (
