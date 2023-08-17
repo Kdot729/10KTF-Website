@@ -112,8 +112,12 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
                 {
                     Set_Hover_Text_Background_Color(true);
                     dispatch(Change_Links(NFT)); 
+                    Display_Grid();
                 }
             
+            let On_Mouse_Leave = () => {
+                                        Set_Hover_Text_Background_Color(false)
+                                        Hide_Grid;}
             let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false)
 
             let Background_Color_for_Span = 
@@ -125,11 +129,11 @@ function Return_Current_Hovered_NFT(NFTs_in_category: string[]): JSX.Element[]
             //TODO Make it so when you hover over this div. You get the div that holds the links. The div with the links will be a sibling of the div
             return (<>
                     <div ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
-                        onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={() => Set_Hover_Text_Background_Color(false)}>
+                        onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                     </div>
-                    {Hover_Elements} 
+                    {Display_for_Category_Text ? Hover_Elements : null} 
                     </>
                     //TODO Add div with link here. Div will be after this div
             );
