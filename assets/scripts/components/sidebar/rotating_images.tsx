@@ -43,32 +43,20 @@ export function Rotating_Images(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Text_for_Category = <div className="div-holding-span-for-text" onMouseEnter={ Hide_Grid }>
-	{/* CSS Look up @Category-Span to see the CSS affecting this span */}
-	<span>{ category_name }</span>
-</div>
-
-	let Condition_for_Text_Under_Image = isToggle ? Text_for_Category : null
-
 	let Condition_for_NFTs_in_Category1 = isToggle ? <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 : null
 
 	console.log(isToggle)
-	// let NFT_Bar = isToggle ? NFTs_in_Category : null
-
-
 
 	return (
 			//TODO onMouse stuff might be moved to the div?
+			//TODO Text under image will be dealt with later
 			<div className="div-for-changing-images"
-			onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+			onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
 				{/* onMouseLeave={ Hide_Grid } */}
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 
-				{/* {Condition_for_NFTs_in_Category1} */}
-				{/* <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 */}
+				{Condition_for_NFTs_in_Category1}
 
-				{ Condition_for_Text_Under_Image }				
-				{/* <Text_Under_Image category_name={ category_name }/> */}
 			</div>);
 }
