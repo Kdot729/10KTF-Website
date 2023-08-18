@@ -69,7 +69,7 @@ export default function NFTs(properties: any): JSX.Element
                         {/* {isToggle ? Hover_Elements : null} */}
     
                         {/* Comment below when testing */}
-                        {/* { Hover_Elements }  */}
+                        { Hover_Elements } 
                         </div>
                 );
             });
@@ -122,79 +122,4 @@ function Create_Grid_for_NFT(index: number)
                 gridTemplateColumns: "repeat(3, 50px)"
             }
 
-}
-
-function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.Element
-{
-
-
-    let [isToggle, {
-		setToggle,
-		Display_Grid,
-		Hide_Grid
-	  }] = useGrid(false);
-
-
-    let dispatch = useDispatch();
-    let Images_URL = Images_Generator();
-    let Image_and_Text_for_NFT_Reference = useRef({}) as any
-
-    let Hovered_NFT = Selector_for_Current_Hovered_NFT();
-    let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
-    let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
-
-    let Current_NFT = NFTs_in_category.map(
-        (NFT: string, index: number) =>
-        {
-            //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
-            //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
-            let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
-            
-            let Value_of_ID = `${Value_of_Alternate_Text}-text`;
-
-            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
-
-            //Note Need to increment index because columns start at 1 not 0
-            let NFT_Grid_Position = Create_Grid_for_NFT(++index);
-
-            //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
-            //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
-            let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
-
-            let Modify_Href_and_Background_Color = () => 
-                {
-                    Set_Hover_Text_Background_Color(true);
-                    dispatch(Change_Links(NFT)); 
-                    Display_Grid();
-                }
-            
-            let On_Mouse_Leave = () => {
-                                        Set_Hover_Text_Background_Color(false)
-                                        // Hide_Grid();
-                                        }
-            let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false)
-
-            let Background_Color_for_Span = 
-                {
-                    backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
-                };
-
-            return (<div className="wtf" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
-                        onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
-                        <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
-                        <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
-
-                    {/* {isToggle ? Hover_Elements : null} */}
-
-                    {/* Comment below when testing */}
-                    {/* { Hover_Elements }  */}
-                    </div>
-            );
-        });
-
-
-
-        return (<> {Current_NFT}
-
-                    </>);
 }
