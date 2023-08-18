@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons'
 import { useState, useRef } from "react";
-import Category_Container from '../container/category';
+import Category_Container from '../container/nft_category';
 
 import { useDispatch } from 'react-redux';
 import { Expand, Collapse } from '../../redux/slices/sidebar_slices';
