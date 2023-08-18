@@ -2,8 +2,6 @@ import { useGrid } from "../../data/custom_hook";
 import { NFTs_in_Category1 } from "../nfts_in_category";
 import { Testing } from "../rotating_images";
 
-import { Rotating_Images } from "../rotating_images";
-
 export function Category(): JSX.Element[]
 {
     let [isToggle, {

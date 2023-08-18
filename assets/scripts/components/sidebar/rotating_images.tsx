@@ -6,36 +6,6 @@ import { useGrid } from "../data/custom_hook";
 import { NFTs_in_Category1 } from "./nfts_in_category";
 
 
-export function Rotating_Images(properties: any): JSX.Element
-{
-
-	let { NFTs_in_category, category_name } = properties
-
-	let [isToggle, {
-		Display_Grid,
-		Hide_Grid,
-		setToggle
-	  }] = useGrid(false);
-
-
-
-	let Condition_for_NFTs_in_Category1 = isToggle ? <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 : null
-
-	return (
-			//TODO onMouse stuff might be moved to the div?
-			//TODO Text under image will be dealt with later
-			<div className="div-for-changing-images"
-			onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
-				{/* onMouseLeave={ Hide_Grid } */}
-				<Testing NFTs_in_category={ NFTs_in_category } />
-				{/* The div above "div-for-changing-images" has has a z index of 1 */}
-
-				{/* {Condition_for_NFTs_in_Category1} */}
-				<NFTs_in_Category1 placeholder={NFTs_in_category}/>
-
-			</div>);
-}
-
 export function Testing(properties: any)
 {
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
