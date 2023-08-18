@@ -43,7 +43,7 @@ export function Rotating_Images(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Testing = isToggle ? <Text_Under_Image /> : null
+	let Testing = isToggle ? <Text_Under_Image word_for_span={ word_for_span }/> : null
 
 
 
