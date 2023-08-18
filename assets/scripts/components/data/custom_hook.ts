@@ -89,7 +89,7 @@ export function Returning_Graph_Type_From_useParams(): string
 }
 
 
-export let useGrid = (initialState = false): any => {
+export let useGrid = (initialState=false): any => {
   let [state, setState] = useState(initialState);
 
   let handleTrue = () => setState(true);

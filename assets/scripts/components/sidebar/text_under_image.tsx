@@ -5,14 +5,19 @@ export function Text_Under_Image(properties: any): JSX.Element
 {
     let { category_name } = properties;
 
-    let [isToggle, {
-		Hide_Grid
-	  }] = useGrid(false);
+    // let [isToggle, {
+    //   setToggle,
+	// 	Hide_Grid
+	//   }] = useGrid(false);
 
-    let Text_for_Category = <div className="div-holding-span-for-text" onMouseEnter={ Hide_Grid }>
+    // onMouseEnter={ Hide_Grid }
+
+    let Text_for_Category = <div className="div-holding-span-for-text">
                                 {/* CSS Look up @Category-Span to see the CSS affecting this span */}
                                 <span>{ category_name }</span>
                             </div>
 
+    // let Testing = isToggle ? Text_for_Category : null;
+    // let Testing = setToggle ? Text_for_Category : null
     return Text_for_Category
 }
