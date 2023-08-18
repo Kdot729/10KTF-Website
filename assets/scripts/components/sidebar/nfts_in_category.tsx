@@ -22,7 +22,7 @@ export function NFTs_in_Category1(properties: any)
     }
 
 //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
-    return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Hide_Grid }> 
+    return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid}> 
                 <NFTs NFTs_in_category={ placeholder } /> 
             </div>
             )
