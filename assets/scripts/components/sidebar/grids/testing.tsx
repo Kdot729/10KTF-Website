@@ -13,9 +13,9 @@ export function Category(): JSX.Element[]
     let List_of_Components = [];
 
     //Note Category is key. NFTs_in_Category is value
-    for (let [Category, NFTs_in_Category] of Object.entries(Categories)) 
+    for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
-        List_of_Components.push(<Rotating_Images key={ Category } word_for_span={ Category } NFTs_in_category={ NFTs_in_Category }/>)
+        List_of_Components.push(<Rotating_Images key={ Category_Name } word_for_span={ Category_Name } NFTs_in_category={ NFTs_in_Category }/>)
     }
 
     return List_of_Components.map((Component: JSX.Element) =>
