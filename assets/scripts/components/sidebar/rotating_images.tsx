@@ -6,7 +6,7 @@ import { useGrid } from "../data/custom_hook";
 import { NFTs_in_Category1 } from "./nfts_in_category";
 
 
-export default function Rotating_Images(properties: any): JSX.Element
+export function Rotating_Images(properties: any): JSX.Element
 {
 
 
