@@ -1,7 +1,7 @@
 import { useGrid } from "../../data/custom_hook";
 import { Horizontal_Bar_of_NFTs } from "../nfts_in_category";
 import { Rotating_Image } from "../rotating_image";
-import { NFTs_in_Category } from "../../data/custom_hook";
+import { List_of_NFTs } from "../../data/custom_hook";
 export function NFT_Category(): JSX.Element[]
 {
     let [isToggle, {
@@ -30,12 +30,12 @@ export function NFT_Category(): JSX.Element[]
                                             //TODO Text under image will be dealt with later
                                             onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
-                                            <NFTs_in_Category.Provider value={ NFTs_in_Category }>
+                                            <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image NFTs_in_category={ NFTs_in_Category } />
 
                                                 {/* {Condition_for_Horizontal_Bar_of_NFTs} */}
                                                 <Horizontal_Bar_of_NFTs NFTs_in_category={NFTs_in_Category}/>
-                                            </NFTs_in_Category.Provider>
+                                            </List_of_NFTs.Provider>
                                         </div>
 
         NFT_Category_Components.push(Div_for_Each_NFT_Category)

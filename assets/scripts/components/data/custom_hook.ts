@@ -76,11 +76,11 @@ export function Get_Graph_Context()
   return Info;
 }
 
-export let NFTs_in_Category = createContext([]);
+export let List_of_NFTs = createContext([]);
 
 export function Get_NFTs_in_Category(): string[] 
 {
-  let Info_for_NFTs_in_Category = useContext(NFTs_in_Category);
+  let Info_for_NFTs_in_Category = useContext(List_of_NFTs);
 
   // if (Info_for_NFTs_in_Category === []) {
   //   throw new Error('Error');
