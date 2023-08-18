@@ -88,3 +88,11 @@ export function Returning_Graph_Type_From_useParams(): string
   return Type;
 }
 
+export function Display_Grid () {
+  const [Grid_Display, Set_Grid_Display] = useState(false);
+  useEffect(() => 
+  {
+        Set_Grid_Display(true);
+  });
+  return Grid_Display;
+}
