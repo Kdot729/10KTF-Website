@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
-
+import { useGrid } from "../data/custom_hook";
 export default function NFTs(properties: any): JSX.Element
 {
     
@@ -13,19 +13,6 @@ export default function NFTs(properties: any): JSX.Element
 
     let Hovering_Over_NFT = NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category);
 
-    let Amount_of_NFTs_in_Collection = NFTs_in_category.length
-    
-    //TODO Revert back to grid
-    //TODO Use useConext to pass in a dynamic number for the row
-    //Note Need a z index of 1 to overlap background for graph. Background for graph has a z index of 0
-    // let Horiztonal_Bar_Grid =   {display: "grid",
-    //                     gridColumn: `2 / span ${Amount_of_NFTs_in_Collection}`,
-    //                     gridRow: "1 / span 4",
-    //                     gridTemplateRows: `repeat(3, 50px)`,
-    //                     gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Collection}, 150px)`,
-    //                     backgroundColor: "blue",
-    //                     zIndex: "1"
-    //                 }
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return(
                     Hovering_Over_NFT
@@ -76,11 +63,14 @@ function Create_Grid_for_NFT(index: number)
 
 function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.Element
 {
-    let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
 
-    let Display_Grid = () => { Set_Display_for_Category_Text(true) };
 
-	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
+    let [isToggle, {
+		setToggle,
+		Display_Grid,
+		Hide_Grid
+	  }] = useGrid(false);
+
 
     let dispatch = useDispatch();
     let Images_URL = Images_Generator();
@@ -137,7 +127,7 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
 
 
         return (<> {Current_NFT}
-                    {/* {Display_for_Category_Text ? Hover_Elements : null}
-                    { Hover_Elements }  */}
+                    {/* {Display_for_Category_Text ? Hover_Elements : null} */}
+                    { Hover_Elements } 
                     </>);
 }
