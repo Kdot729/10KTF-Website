@@ -30,6 +30,7 @@ export function NFT_Category(): JSX.Element[]
                                             //TODO Text under image will be dealt with later
                                             onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
+                                            //TODO Pass the context isntead of using props
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image NFTs_in_category={ NFTs_in_Category } />
 
