@@ -42,14 +42,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Text_for_Category = <>
-							<div className="div-holding-span-for-text" onMouseEnter={ Hide_Grid }>
-								{/* CSS Look up @Category-Span to see the CSS affecting this span */}
-								<span>{ word_for_span }</span>
-							</div>
-							</>
-
-	let Text_Under_Image = isToggle ? Text_for_Category : null
+	let Testing = isToggle ? <Text_Under_Image /> : null
 
 	let Horiztonal_Bar_Grid = {
 									display: "grid",
@@ -70,12 +63,12 @@ export default function Rotating_Images(properties: any): JSX.Element
 	let NFT_Bar = isToggle ? NFTs_in_Category : null
 
 	return (
-			//TODO Maybe move the onMouse stuff to the img?
-			<div className="div-for-changing-images" onMouseEnter={ Display_Grid }
-				onMouseLeave={ Hide_Grid }>  
-				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
+			//TODO onMouse stuff might be moved to the div?
+			<div className="div-for-changing-images">  
+				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }
+				onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 				{ NFTs_in_Category }	
-				{ Text_Under_Image }				
+				{ Testing }				
 			</div>);
 }
