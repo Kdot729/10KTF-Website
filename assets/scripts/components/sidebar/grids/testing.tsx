@@ -1,4 +1,4 @@
-import Category_Container from '../container/category';
+import { Rotating_Images } from "../rotating_images";
 
 export function Category(): JSX.Element[]
 {
@@ -15,7 +15,7 @@ export function Category(): JSX.Element[]
     //Note Category is key. NFTs_in_Category is value
     for (let [Category, NFTs_in_Category] of Object.entries(Categories)) 
     {
-            List_of_Components.push(<Category_Container key={ Category } category_of_grid={ Category } NFTs_in_category={ NFTs_in_Category } />)
+        List_of_Components.push(<Rotating_Images key={ Category } word_for_span={ Category } NFTs_in_category={ NFTs_in_Category }/>)
     }
 
     return List_of_Components.map((Component: JSX.Element) =>
