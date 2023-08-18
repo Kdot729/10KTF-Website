@@ -36,7 +36,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 	const [isToggle, {
 		setToggle,
 		Display_Grid,
-		Hide_Grid,
+		Hide_Grid
 	  }] = useGrid(false);
 
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
