@@ -127,9 +127,9 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
 
 
         return (<> {Current_NFT}
-                    {isToggle ? Hover_Elements : null}
+                    {/* {isToggle ? Hover_Elements : null} */}
 
                     {/* Comment below when testing */}
-                    {/* { Hover_Elements }  */}
+                    { Hover_Elements } 
                     </>);
 }

@@ -56,7 +56,8 @@ export function Rotating_Images(properties: any): JSX.Element
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 
-				{Condition_for_NFTs_in_Category1}
+				{/* {Condition_for_NFTs_in_Category1} */}
+				<NFTs_in_Category1 placeholder={NFTs_in_category}/>
 
 			</div>);
 }
