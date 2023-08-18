@@ -1,10 +1,5 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
-import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
-import { Text_Under_Image } from "./text_under_image";
-import { useGrid } from "../data/custom_hook";
-import { NFTs_in_Category1 } from "./nfts_in_category";
-
 
 export function Rotating_Image(properties: any)
 {
@@ -17,17 +12,18 @@ export function Rotating_Image(properties: any)
 	{
 		let Timer_Until_Image_Changes = setInterval(() => 
 		{
-		let Length_of_Array = NFTs_in_category.length - 1;
+			let Length_of_Array = NFTs_in_category.length - 1;
 
-		let Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
-		Set_Current_Index(Conditional_Statement);
+			let Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
 
-	}, 10000);
-	return () => 
-	{
-		//Note Cleans up the timer
-		clearInterval(Timer_Until_Image_Changes);
-	};
+			Set_Current_Index(Conditional_Statement);
+		}, 10000);
+		
+		return () => 
+		{
+			//Note Cleans up the timer
+			clearInterval(Timer_Until_Image_Changes);
+		};
 
 	}, []);
 
