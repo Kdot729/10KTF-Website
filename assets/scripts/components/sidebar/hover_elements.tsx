@@ -78,15 +78,15 @@ function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
     
             let Navlinks_Elements = Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT);
 
-            let Condition_for_Displaying_Navlinks = isToggle ? Navlinks_Elements : null
+            let Condition_for_Displaying_Navlinks = isToggle ? <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }> { Navlinks_Elements} </div> : null
 
             return(
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
                     {/* This span is affected by @Category-Span */}
                     <span className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</span>
-                    <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }>
+                    {/* <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }> */}
                         { Condition_for_Displaying_Navlinks }
-                    </div>
+                    {/* </div> */}
                     {/* <div className="anchor-container"> */}
 
                     {/* </div> */}
