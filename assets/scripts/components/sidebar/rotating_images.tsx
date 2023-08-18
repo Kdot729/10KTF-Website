@@ -64,9 +64,9 @@ export default function Rotating_Images(properties: any): JSX.Element
 
 	return (
 			//TODO onMouse stuff might be moved to the div?
-			<div className="div-for-changing-images">  
-				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }
-				onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } />
+			<div className="div-for-changing-images"
+				onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >  
+				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 				{ NFTs_in_Category }	
 				{ Testing }				
