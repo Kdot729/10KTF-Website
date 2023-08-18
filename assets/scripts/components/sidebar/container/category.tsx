@@ -42,9 +42,9 @@ export function Category(): JSX.Element[]
         NFT_Category_Components.push(Div_for_Each_NFT_Category)
     }
 
-    return NFT_Category_Components.map((Component: JSX.Element) =>
+    return NFT_Category_Components.map((NFT_Category_Component: JSX.Element) =>
                                     { 
-                                        return Component 
+                                        return NFT_Category_Component 
                                     })
 
 }
