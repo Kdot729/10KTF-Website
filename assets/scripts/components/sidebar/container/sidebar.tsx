@@ -1,7 +1,7 @@
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector"
 import Arrow_Grid from "../grids/arrow"
 import { Outlet } from "react-router-dom"
-import { Category } from "../grids/testing"
+import { Category } from "./category"
 export default function Sidebar_Container(): JSX.Element
 {
 
