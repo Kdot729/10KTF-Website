@@ -1,14 +1,9 @@
 import { Create_Navlinks_Elements } from "./navlinks";
 import { useState } from "react";
-
+import { useGrid } from "../data/custom_hook";
 export function Create_Hover_Elements(Current_Hovered_NFT: string): JSX.Element
 {
 
-    let [Display_for_Category_Text, Set_Display_for_Category_Text] = useState(false);
-
-    let Display_Grid = () => { Set_Display_for_Category_Text(true) };
-
-	let Hide_Grid = () => { Set_Display_for_Category_Text(false) };
 
     //TODO Something is wrong with hover effects in "hover-effects.css". Also take a look at "div[class$="layer"] > span" in "text.css"
     let Container_for_Hover_Elements = Create_Href_for_Current_NFT(Current_Hovered_NFT);
@@ -47,13 +42,12 @@ function Create_Grid_for_Graph_Layer(index: number): Record<string, string | num
 
 function Create_Href_for_Current_NFT(Current_Hovered_NFT: string)
 {
-    let [Display_Navlinks, Set_Display_Navlinks] = useState(false);
 
-    let Display_Grid = () => { 
-        Set_Display_Navlinks(true)
-    };
-
-let Hide_Grid = () => { Set_Display_Navlinks(false) };
+    let [isToggle, {
+		setToggle,
+		Display_Grid,
+		Hide_Grid
+	  }] = useGrid(false);
 
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
@@ -84,7 +78,7 @@ let Hide_Grid = () => { Set_Display_Navlinks(false) };
     
             let Navlinks_Elements = Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Current_Hovered_NFT);
 
-            let Condition_for_Displaying_Navlinks = Display_Navlinks ? Navlinks_Elements : null
+            let Condition_for_Displaying_Navlinks = isToggle ? Navlinks_Elements : null
 
             return(
                 <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
