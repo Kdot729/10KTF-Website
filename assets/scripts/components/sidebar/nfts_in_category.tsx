@@ -1,7 +1,7 @@
 import NFTs from "./stockroom_header";
 import { useGrid } from "../data/custom_hook";
 
-function NFTs_in_Category(properties: any)
+export function NFTs_in_Category(properties: any)
 {
     let { NFTs } = properties;
 
