@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Text_Under_Image } from "./text_under_image";
 import { useGrid } from "../data/custom_hook";
-import NFTs from "./stockroom_header";
+import { NFTs_in_Category1 } from "./nfts_in_category";
+
 
 export default function Rotating_Images(properties: any): JSX.Element
 {
