@@ -6,6 +6,12 @@ import { Rotating_Images } from "../rotating_images";
 
 export function Category(): JSX.Element[]
 {
+    let [isToggle, {
+		Display_Grid,
+		Hide_Grid,
+		setToggle
+	  }] = useGrid(false);
+
     let Categories = {
         "Tool": ["thimble", "scissor", "tape"],
                             // "Collection 1": ["daypack", "high_tops"],
@@ -14,50 +20,64 @@ export function Category(): JSX.Element[]
                             // "Misc": ["g_tag"]  
                             };
 
-    let List_of_Components = [];
+
+    let NFT_Category_Components = [];
 
     //Note Category is key. NFTs_in_Category is value
     for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
-        List_of_Components.push(<Rotating_Images key={ Category_Name } category_name={ Category_Name } NFTs_in_category={ NFTs_in_Category }/>)
+        NFT_Category_Components.push(
+        
+        //TODO onMouse stuff might be moved to the div?
+        //TODO Text under image will be dealt with later
+        <div className="div-for-changing-images"
+        onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
+            {/* onMouseLeave={ Hide_Grid } */}
+            <Testing NFTs_in_category={ NFTs_in_Category } />
+            {/* The div above "div-for-changing-images" has has a z index of 1 */}
+
+            {/* {Condition_for_NFTs_in_Category1} */}
+            <NFTs_in_Category1 placeholder={NFTs_in_Category}/>
+
+        </div>)
     }
 
-    return List_of_Components.map((Component: JSX.Element) =>
+    return NFT_Category_Components.map((Component: JSX.Element) =>
                                     { 
                                         return Component 
                                     })
 
 }
 
-export function NFT_Cateogry(properties: any): JSX.Element
-{
+// export function NFT_Cateogry(properties: any): JSX.Element
+// {
 
-	let { NFTs_in_category, category_name } = properties
+// 	let { NFTs_in_category, category_name } = properties
 
-	let [isToggle, {
-		Display_Grid,
-		Hide_Grid,
-		setToggle
-	  }] = useGrid(false);
+// 	let [isToggle, {
+// 		Display_Grid,
+// 		Hide_Grid,
+// 		setToggle
+// 	  }] = useGrid(false);
 
 
 
-	let Condition_for_NFTs_in_Category1 = isToggle ? <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 : null
+// 	let Condition_for_NFTs_in_Category1 = isToggle ? <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 : null
 
-	return (
-			//TODO onMouse stuff might be moved to the div?
-			//TODO Text under image will be dealt with later
-			<div className="div-for-changing-images"
-			onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
-				{/* onMouseLeave={ Hide_Grid } */}
-				<Testing NFTs_in_category={ NFTs_in_category } />
-				{/* The div above "div-for-changing-images" has has a z index of 1 */}
+// 	return (
+// 			//TODO onMouse stuff might be moved to the div?
+// 			//TODO Text under image will be dealt with later
+// 			<div className="div-for-changing-images"
+// 			onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
+// 				{/* onMouseLeave={ Hide_Grid } */}
+// 				<Testing NFTs_in_category={ NFTs_in_category } />
+// 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 
-				{/* {Condition_for_NFTs_in_Category1} */}
-				<NFTs_in_Category1 placeholder={NFTs_in_category}/>
+// 				{/* {Condition_for_NFTs_in_Category1} */}
+// 				<NFTs_in_Category1 placeholder={NFTs_in_category}/>
 
-			</div>);
-}
+// 			</div>);
+// }
 
 
 function Modify_Word_for_Span_Element(word: string): string
