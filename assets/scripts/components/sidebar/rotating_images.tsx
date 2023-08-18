@@ -45,23 +45,9 @@ export default function Rotating_Images(properties: any): JSX.Element
 
 	let Testing = isToggle ? <Text_Under_Image /> : null
 
-	let Horiztonal_Bar_Grid = {
-									display: "grid",
-									gridColumn: `2 / span ${3}`,
-									gridRow: "1 / span 4",
-									gridTemplateRows: `repeat(3, 50px)`,
-									gridTemplateColumns: `repeat(${3}, 150px)`,
-									backgroundColor: "blue",
-									zIndex: "1"
-								}
-
-	//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
-	let NFTs_in_Category =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Hide_Grid }> 
-								<NFTs NFTs_in_category={ NFTs_in_category} /> 
-							</div>
 
 
-	let NFT_Bar = isToggle ? NFTs_in_Category : null
+	// let NFT_Bar = isToggle ? NFTs_in_Category : null
 
 	return (
 			//TODO onMouse stuff might be moved to the div?
@@ -69,7 +55,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 				onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
-				{ NFTs_in_Category }	
+				<NFTs_in_Category1 placeholder={NFTs_in_category}/>	
 				{ Testing }				
 			</div>);
 }
