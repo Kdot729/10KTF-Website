@@ -89,12 +89,12 @@ export function Returning_Graph_Type_From_useParams(): string
 }
 
 
-export const useGrid = (initialState = false): any => {
-  const [state, setState] = useState(initialState);
+export let useGrid = (initialState = false): any => {
+  let [state, setState] = useState(initialState);
 
-  const handleTrue = () => setState(true);
-  const handleFalse = () => setState(false);
-  const handleToggle = () => setState(!state);
+  let handleTrue = () => setState(true);
+  let handleFalse = () => setState(false);
+  let handleToggle = () => setState(!state);
 
   return [
     state,

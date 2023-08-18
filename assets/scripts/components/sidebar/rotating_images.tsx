@@ -34,7 +34,7 @@ export function Rotating_Images(properties: any): JSX.Element
 
 	}, []);
 
-	const [isToggle, {
+	let [isToggle, {
 		setToggle,
 		Display_Grid,
 		Hide_Grid

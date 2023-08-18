@@ -5,7 +5,7 @@ export function Text_Under_Image(properties: any): JSX.Element
 {
     let { category_name } = properties;
 
-    const [isToggle, {
+    let [isToggle, {
 		Hide_Grid
 	  }] = useGrid(false);
 
