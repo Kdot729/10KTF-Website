@@ -45,8 +45,6 @@ export function Rotating_Images(properties: any): JSX.Element
 
 	let Condition_for_NFTs_in_Category1 = isToggle ? <NFTs_in_Category1 placeholder={NFTs_in_category}/>	 : null
 
-	console.log(isToggle)
-
 	return (
 			//TODO onMouse stuff might be moved to the div?
 			//TODO Text under image will be dealt with later

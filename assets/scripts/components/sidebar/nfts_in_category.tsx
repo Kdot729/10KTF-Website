@@ -16,7 +16,6 @@ export function NFTs_in_Category1(properties: any)
         display: "grid",
         gridColumn: `2 / span ${Amount_of_NFTs}`,
         gridRow: "1 / span 1",
-        // gridTemplateRows: `repeat(3, 50px)`,
         gridTemplateColumns: `repeat(${Amount_of_NFTs}, 150px)`,
         backgroundColor: "blue",
         zIndex: "1"
