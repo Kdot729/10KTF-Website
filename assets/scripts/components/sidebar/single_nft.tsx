@@ -62,10 +62,11 @@ export default function NFTs(properties: any): JSX.Element
                 };
 
             let NFT_Div = (<div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
-                        onMouseEnter={Modify_Href_and_Background_Color} onMouseLeave={ On_Mouse_Leave }>
+                        onMouseEnter={Modify_Href_and_Background_Color}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
                         { Hover_Elements } 
+                        {/* {isToggle ? Hover_Elements : null} */}
                     </div>);
         
             return ( <>{NFT_Div}
