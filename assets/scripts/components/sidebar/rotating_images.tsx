@@ -10,7 +10,7 @@ export function Rotating_Images(properties: any): JSX.Element
 {
 
 
-	let { NFTs_in_category, word_for_span } = properties
+	let { NFTs_in_category, category_name } = properties
 	let Images_URL = Images_Generator();
 
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
@@ -43,7 +43,7 @@ export function Rotating_Images(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Testing = isToggle ? <Text_Under_Image word_for_span={ word_for_span }/> : null
+	let Testing = isToggle ? <Text_Under_Image category_name={ category_name }/> : null
 
 
 
