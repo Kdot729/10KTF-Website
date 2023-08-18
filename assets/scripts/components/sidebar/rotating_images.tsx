@@ -43,7 +43,7 @@ export function Rotating_Images(properties: any): JSX.Element
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
-	let Testing = isToggle ? <Text_Under_Image category_name={ category_name }/> : null
+	let Condition_for_Text_Under_Image = isToggle ? <Text_Under_Image category_name={ category_name }/> : null
 
 
 
@@ -56,6 +56,6 @@ export function Rotating_Images(properties: any): JSX.Element
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 				<NFTs_in_Category1 placeholder={NFTs_in_category}/>	
-				{ Testing }				
+				{ Condition_for_Text_Under_Image }				
 			</div>);
 }
