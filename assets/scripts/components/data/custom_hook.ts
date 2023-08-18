@@ -76,6 +76,19 @@ export function Get_Graph_Context()
   return Info;
 }
 
+export let NFTs_in_Category = createContext(undefined);
+
+export function Get_NFTs_in_Category() 
+{
+  let Info_for_NFTs_in_Category = useContext(NFTs_in_Category);
+
+  if (Info_for_NFTs_in_Category === undefined) {
+    throw new Error('Error');
+  }
+
+  return Info_for_NFTs_in_Category;
+}
+
 export function Returning_NFT_From_useParams(): string
 {
   let { Type, NFT } = useParams();
