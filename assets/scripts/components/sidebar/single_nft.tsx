@@ -102,7 +102,7 @@ function NFT_Image_and_Text_in_Horizontal_Bar(NFTs_in_category: string[]): JSX.E
                 {
                     Set_Hover_Text_Background_Color(true);
                     dispatch(Change_Links(NFT)); 
-                    // Display_Grid();
+                    Display_Grid();
                 }
             
             let On_Mouse_Leave = () => {
