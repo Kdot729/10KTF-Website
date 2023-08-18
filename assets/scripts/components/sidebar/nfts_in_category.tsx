@@ -5,6 +5,7 @@ export function NFTs_in_Category1(properties: any)
 {
     let { placeholder } = properties;
 
+    let Amount_of_NFTs = placeholder.length
     let [isToggle, {
 		setToggle,
 		Display_Grid,
@@ -13,10 +14,10 @@ export function NFTs_in_Category1(properties: any)
 
     let Horiztonal_Bar_Grid = {
         display: "grid",
-        gridColumn: `2 / span ${3}`,
-        gridRow: "1 / span 4",
-        gridTemplateRows: `repeat(3, 50px)`,
-        gridTemplateColumns: `repeat(${3}, 150px)`,
+        gridColumn: `2 / span ${Amount_of_NFTs}`,
+        gridRow: "1 / span 1",
+        // gridTemplateRows: `repeat(3, 50px)`,
+        gridTemplateColumns: `repeat(${Amount_of_NFTs}, 150px)`,
         backgroundColor: "blue",
         zIndex: "1"
     }
