@@ -33,7 +33,7 @@ export function NFT_Category(): JSX.Element[]
                                             <Rotating_Image NFTs_in_category={ NFTs_in_Category } />
 
                                             {/* {Condition_for_Horizontal_Bar_of_NFTs} */}
-                                            <Horizontal_Bar_of_NFTs placeholder={NFTs_in_Category}/>
+                                            <Horizontal_Bar_of_NFTs NFTs_in_category={NFTs_in_Category}/>
                                         </div>
 
         NFT_Category_Components.push(Div_for_Each_NFT_Category)
