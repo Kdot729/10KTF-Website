@@ -1,6 +1,6 @@
 import { useGrid } from "../../data/custom_hook";
 import { NFTs_in_Category1 } from "../nfts_in_category";
-import { Rotating_Image } from "../rotating_images";
+import { Rotating_Image } from "../rotating_image";
 
 export function Category(): JSX.Element[]
 {
