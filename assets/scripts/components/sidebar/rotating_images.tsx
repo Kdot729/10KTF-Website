@@ -36,7 +36,7 @@ export function Rotating_Images(properties: any): JSX.Element
 			</div>);
 }
 
-function Testing(properties: any)
+export function Testing(properties: any)
 {
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
 	let [Current_Index, Set_Current_Index] = useState(0);
