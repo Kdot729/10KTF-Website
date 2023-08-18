@@ -9,8 +9,7 @@ export default function Sidebar_Container(): JSX.Element
         display: "grid",
         gridColumn: `1 / span 1`,
         gridAutoRows: "50px",
-        gridTemplateColumns: "50px",
-        zIndex: "-1"
+        gridTemplateColumns: "50px"
     }
 
     return(
