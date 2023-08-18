@@ -2,6 +2,7 @@ import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../redux/selector";
 import { Text_Under_Image } from "./text_under_image";
+
 import NFTs from "./stockroom_header";
 export default function Rotating_Images(properties: any): JSX.Element
 {
