@@ -1,6 +1,6 @@
 import { useGrid } from "../../data/custom_hook";
 import { NFTs_in_Category1 } from "../nfts_in_category";
-import { Testing } from "../rotating_images";
+import { Rotating_Image } from "../rotating_images";
 
 export function Category(): JSX.Element[]
 {
@@ -30,7 +30,7 @@ export function Category(): JSX.Element[]
                                             //TODO Text under image will be dealt with later
                                             onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
-                                            <Testing NFTs_in_category={ NFTs_in_Category } />
+                                            <Rotating_Image NFTs_in_category={ NFTs_in_Category } />
 
                                             {/* {Condition_for_NFTs_in_Category1} */}
                                             <NFTs_in_Category1 placeholder={NFTs_in_Category}/>

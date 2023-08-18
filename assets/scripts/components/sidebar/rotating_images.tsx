@@ -6,7 +6,7 @@ import { useGrid } from "../data/custom_hook";
 import { NFTs_in_Category1 } from "./nfts_in_category";
 
 
-export function Testing(properties: any)
+export function Rotating_Image(properties: any)
 {
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
 	let [Current_Index, Set_Current_Index] = useState(0);
