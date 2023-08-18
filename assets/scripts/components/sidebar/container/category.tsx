@@ -27,13 +27,12 @@ export function Category(): JSX.Element[]
     for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
 
-        let Div_for_Each_NFT_Category = <div className="div-for-changing-images"
+        let Div_for_Each_NFT_Category = <div className="nft-category"
                                             //TODO onMouse stuff might be moved to the div?
                                             //TODO Text under image will be dealt with later
                                             onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
                                             <Testing NFTs_in_category={ NFTs_in_Category } />
-                                            {/* The div above "div-for-changing-images" has has a z index of 1 */}
 
                                             {/* {Condition_for_NFTs_in_Category1} */}
                                             <NFTs_in_Category1 placeholder={NFTs_in_Category}/>
