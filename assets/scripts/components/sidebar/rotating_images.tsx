@@ -35,15 +35,15 @@ export default function Rotating_Images(properties: any): JSX.Element
 
 	const [isToggle, {
 		setToggle,
-		setTrue,
-		setFalse,
+		Display_Grid,
+		Hide_Grid,
 	  }] = useGrid(false);
 
 	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
 	let Text_for_Category = <>
-							<div className="div-holding-span-for-text" onMouseEnter={ setFalse }>
+							<div className="div-holding-span-for-text" onMouseEnter={ Hide_Grid }>
 								{/* CSS Look up @Category-Span to see the CSS affecting this span */}
 								<span>{ word_for_span }</span>
 							</div>
@@ -62,7 +62,7 @@ export default function Rotating_Images(properties: any): JSX.Element
 								}
 
 	//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
-	let NFTs_in_Category =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ setFalse }> 
+	let NFTs_in_Category =  <div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={ Hide_Grid }> 
 								<NFTs NFTs_in_category={ NFTs_in_category} /> 
 							</div>
 
@@ -71,8 +71,8 @@ export default function Rotating_Images(properties: any): JSX.Element
 
 	return (
 			//TODO Maybe move the onMouse stuff to the img?
-			<div className="div-for-changing-images" onMouseEnter={ setTrue }
-				onMouseLeave={ setFalse }>  
+			<div className="div-for-changing-images" onMouseEnter={ Display_Grid }
+				onMouseLeave={ Hide_Grid }>  
 				<img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation }/>
 				{/* The div above "div-for-changing-images" has has a z index of 1 */}
 				{ NFTs_in_Category }	

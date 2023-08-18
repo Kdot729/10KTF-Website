@@ -99,8 +99,8 @@ export const useGrid = (initialState = false): any => {
   return [
     state,
     {
-      setTrue: handleTrue,
-      setFalse: handleFalse,
+      Display_Grid: handleTrue,
+      Hide_Grid: handleFalse,
       setToggle: handleToggle,
     },
   ];
