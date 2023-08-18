@@ -1,4 +1,4 @@
-import NFTs from "./stockroom_header";
+import NFTs from "./single_nft";
 import { useGrid } from "../data/custom_hook";
 
 export function NFTs_in_Category1(properties: any)
