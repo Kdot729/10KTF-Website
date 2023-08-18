@@ -1,14 +1,3 @@
-import Rotating_Images from "../rotating_images";
-
-export default function Category_Container(properties: any): JSX.Element
-{
-
-    // let Word_for_Span = Modify_Word_for_Span_Element(properties.category_of_grid);
- 
-    return (
-                <Rotating_Images word_for_span={properties.category_of_grid} NFTs_in_category={properties.NFTs_in_category}/>
-        );
-}
 
 function Modify_Word_for_Span_Element(word: string): string
 {
