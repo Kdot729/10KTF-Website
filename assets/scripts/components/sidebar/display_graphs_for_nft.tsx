@@ -21,9 +21,10 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
         };
 
+    let Row_Number = 1;
     let Graph_Text =  Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
-        .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
+        .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
     
             // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
@@ -32,14 +33,14 @@ export function Display_Graphs_for_NFT(): JSX.Element
             let Graph_Text_Span = {
                 display: "flex",
                 gridColumn: "1 / span 1",
-                gridRow: `${++index} / span 1`,
+                gridRow: `${++Outer_index} / span 1`,
                 gridTemplateRows: "50px",
         
             }
 
             let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
             {
-                return <Graph_Specific_Text graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
+                return <Graph_Specific_Text row_number={ Outer_index } graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
             })
             return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
