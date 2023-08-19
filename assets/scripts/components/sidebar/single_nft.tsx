@@ -5,6 +5,7 @@ import { Change_Links } from "../redux/slices/NFT_slices";
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 import { useGrid } from "../data/custom_hook";
+import { Current_Hovered_NFT_Indicator } from "./current_nft";
 export default function NFTs(properties: any): JSX.Element
 {
     
@@ -20,10 +21,6 @@ export default function NFTs(properties: any): JSX.Element
     let dispatch = useDispatch();
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
-
-    // let Hovered_NFT = Selector_for_Current_Hovered_NFT();
-    // let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
-    // let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
     let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
@@ -65,15 +62,15 @@ export default function NFTs(properties: any): JSX.Element
                         onMouseEnter={Modify_Href_and_Background_Color}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
-                        {/* { Hover_Elements }  */}
-                        {/* {isToggle ? Hover_Elements : null} */}
+                        <Current_Hovered_NFT_Indicator /> 
+                        {/* {isToggle ? <Current_Hovered_NFT_Indicator /> : null} */}
                     </div>);
         
             return ( <>{NFT_Div}
-                     {/* {isToggle ? Hover_Elements : null} */}
+                     {/* {isToggle ? <Current_Hovered_NFT_Indicator /> : null} */}
 
                     {/* Comment below when testing */}
-                    {/* { Hover_Elements }  */}
+                    {/* <Current_Hovered_NFT_Indicator />  */}
                     </>)
             
         });
@@ -101,20 +98,6 @@ function Capitalize_First_Letter_and_Space_Word(word: string): string
 
 }
 
-function Change_NFT_for_Href(Hovered_NFT: any): string
-{
-    if (typeof Hovered_NFT !== "string")
-    {    
-        let Stringify_Redux_State = JSON.stringify(Hovered_NFT)
-        let JSONify_Redux_State = JSON.parse(Stringify_Redux_State)
-
-        return JSONify_Redux_State["payload"]
-    }
-    else
-    {
-        return Hovered_NFT
-    }
-}
 
 function Create_Grid_for_NFT(index: number)
 {
