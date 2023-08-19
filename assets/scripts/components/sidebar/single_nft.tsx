@@ -51,7 +51,7 @@ export default function NFTs(properties: any): JSX.Element
 
         return  (
                     <> { Current_NFT }
-                    {/* <Display_Graphs_for_NFT />  */}
+                    <Display_Graphs_for_NFT /> 
                     </>
                 );
 }
