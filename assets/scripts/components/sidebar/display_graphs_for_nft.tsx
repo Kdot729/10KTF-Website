@@ -36,9 +36,10 @@ export function Display_Graphs_for_NFT(): JSX.Element
                 gridTemplateRows: "50px",
         
             }
+
             let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
             {
-                <Graph_Specific_Text word={ Graph_Specific } index={ index }/>
+                return <Graph_Specific_Text word={ Graph_Specific } index={ index }/>
             })
             return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>

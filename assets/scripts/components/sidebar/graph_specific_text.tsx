@@ -1,6 +1,8 @@
 
-export function Graph_Specific_Text(): any
+export function Graph_Specific_Text(properties: any): any
 {
+    let { word, index } = properties;
+
     let Container_for_Graph_Specific = {
         display: "grid",
         gridColumn: "1 / span 2",
