@@ -1,7 +1,7 @@
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 
-export function Current_Hovered_NFT_Indicator(): JSX.Element
+export function Display_Graphs_for_NFT(): JSX.Element
 {
     let Hovered_NFT = Selector_for_Current_Hovered_NFT();
     let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
