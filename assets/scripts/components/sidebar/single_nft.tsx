@@ -2,7 +2,7 @@ import { useRef} from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
 import { useGrid } from "../data/custom_hook";
-import { Display_Graphs_for_NFT } from "./current_nft";
+import { Display_Graphs_for_NFT } from "./display_graphs_for_nft";
 import { Image_and_Span_of_NFT } from "./image_and_span";
 
 export default function NFTs(properties: any): JSX.Element
