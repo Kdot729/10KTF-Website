@@ -72,13 +72,6 @@ export function Display_Graphs_for_NFT(): JSX.Element
         gridTemplateColumns: "150px",
     }
 
-    let Graph_Text_Span = {
-        display: "flex",
-        gridColumn: "1 / span 1",
-        gridRow: "1 / span 1",
-        gridTemplateRows: "50px",
-
-    }
 
         return  (<>
                 <div className="graph-div" style={Graph_Div_Style}>
