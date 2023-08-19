@@ -9,15 +9,24 @@ export function Image_and_Span_of_NFT(properties: any): JSX.Element
         {
             backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
         };
+    
         
     let { NFT } = properties;
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
 
+    let Change_Background_Color_of_Span_Element = () => 
+    {
+        Set_Hover_Text_Background_Color(true);
+    }
+
     let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(NFT);
     return  (<>
                 <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
-                <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
+                <span style={Background_Color_for_Span} className="stockroom-text" 
+                        id={Value_of_ID} onMouseEnter={Change_Background_Color_of_Span_Element}>
+                    {Capitalized_and_Spaced_Word}
+                    </span>
             </>
             )
 }
