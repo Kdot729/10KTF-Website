@@ -36,15 +36,19 @@ export function Display_Graphs_for_NFT(): JSX.Element
                 gridTemplateRows: "50px",
         
             }
-
-            return  (
+            let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
+            {
+                <Graph_Specific_Text word={ Graph_Specific } index={ index }/>
+            })
+            return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
-
+                    { Text_for_Graph_Specific }
+                    </>
                         // <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
                         // onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
                         // <span>{ Graph_Type[0] }</span>
                         // </div>);
-                    )
+                        )
             });
 
     let Length_of_Keys = Object.keys(Graphs_Type).length;
