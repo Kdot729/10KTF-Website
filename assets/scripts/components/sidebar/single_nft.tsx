@@ -43,14 +43,17 @@ export default function NFTs(properties: any): JSX.Element
                             < Image_and_Span_of_NFT NFT={ NFT }/>
 
                             {/* Need to rework this component */}
-                            {/* <Display_Graphs_for_NFT />  */}
                         </div>
                     );
         
             
         });
 
-        return Current_NFT;
+        return  (
+                    <> { Current_NFT }
+                    <Display_Graphs_for_NFT /> 
+                    </>
+                );
 }
 
 function Create_Grid_for_NFT(index: number)
