@@ -1,15 +1,113 @@
 import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
+import { Create_Navlinks_Elements } from "./navlinks";
+import { useGrid } from "../data/custom_hook";
 
-export function Display_Graphs_for_NFT(): JSX.Element
+export function Display_Graphs_for_NFT(): JSX.Element[]
 {
+
+    let [isToggle, {
+		setToggle,
+		Display_Grid,
+		Hide_Grid
+	  }] = useGrid(false);
+
+    //Note Key is the text for "span" elements. Values are text for the "a" elements
+    let Graphs_Type = {
+        "Scatter": ["Basic"],
+        "Bar": ["Volume", "Transactions"],
+        "Heatmap": ["Heatmap"]
+
+        };
+
+    return Object.entries(Graphs_Type)
+        //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
+        .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
+        {
+    
+            let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index);
+            let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
+
+            return(
+                <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
+                    <span className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</span>
+
+                </div>
+            );
+    
+        });
+}
+
+export function Display_Graphs_for_NFT1(): JSX.Element[]
+{
+
+    let [isToggle, {
+		setToggle,
+		Display_Grid,
+		Hide_Grid
+	  }] = useGrid(false);
+
     let Hovered_NFT = Selector_for_Current_Hovered_NFT();
     // let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
     // console.log(Hovered_NFT)
     let Hover_Elements = Create_Hover_Elements(Hovered_NFT);
 
-    return Hover_Elements
+    // return Hover_Elements
+
+    //Note Key is the text for "span" elements. Values are text for the "a" elements
+    let Graphs_Type = {
+        "Scatter": ["Basic"],
+        "Bar": ["Volume", "Transactions"],
+        "Heatmap": ["Heatmap"]
+
+        };
+
+
+    return Object.entries(Graphs_Type)
+        //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
+        .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
+        {
+    
+            let Div_Holding_Graphs =    {
+                                            display: "grid",
+                                            gridColumn: `2 / span ${Graph_Type[1].length}`,
+                                            gridRow: `1 / span 1`,
+                                            gridTemplateColumns: `repeat(${Graph_Type[1].length}, 150px)`,
+                                            gridTemplateRows: "repeat(1, 50px)"
+                                        };
+
+            let Grid_for_Graph_Layer = Create_Grid_for_Graph_Layer(++index);
+            let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
+    
+    
+            let Navlinks_Elements = Create_Navlinks_Elements(Graph_Type[1], Lowercase_Graph_Type, Hovered_NFT);
+
+            let Condition_for_Displaying_Navlinks = isToggle ? <div className="Div_Holding_Graphs" style={ Div_Holding_Graphs }> { Navlinks_Elements} </div> : null
+
+            return(
+                <div className="swdfsdg" key={Lowercase_Graph_Type} style={Grid_for_Graph_Layer}>
+                    <span className="graph-placeholder" onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</span>
+                        { Condition_for_Displaying_Navlinks }
+                </div>
+            );
+    
+        });
 }
+
+//Note This function is related to the css div span:hover + div[class="anchor-container"], div > span
+function Create_Grid_for_Graph_Layer(index: number): Record<string, string | number>
+{
+    return {
+                display: "grid",
+                gridColumn: "1 / span 7",
+                gridRow: `${index} / span 1`,
+                gridTemplateColumns: "repeat(7, 150px)",
+            
+                /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
+                zIndex: 3
+            }
+}
+
 
 //Delete? What's the point of this function
 // function Change_NFT_for_Href(Hovered_NFT: any): string
