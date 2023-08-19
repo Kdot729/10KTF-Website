@@ -30,13 +30,14 @@ export default function NFTs(properties: any): JSX.Element
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_NFT(++index);
 
+            //Delete? Do I even need the Reference_of_Div. What am I using this for?
             //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
             //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
             let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }
 
             let Modify_Href_and_Background_Color = () => 
                 {
-                    Set_Hover_Text_Background_Color(true);
+                    // Set_Hover_Text_Background_Color(true);
                     dispatch(Change_Links(NFT)); 
                     Display_Grid();
                 }
