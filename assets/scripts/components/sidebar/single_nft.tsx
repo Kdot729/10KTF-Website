@@ -26,7 +26,7 @@ export default function NFTs(properties: any): JSX.Element
         (NFT: string, index: number) =>
         {
             let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(NFT);
-            
+
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_NFT(++index);
 
@@ -52,7 +52,7 @@ export default function NFTs(properties: any): JSX.Element
                     backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
                 };
 
-            let NFT_Div = (<div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
+            return (<div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                         onMouseEnter={Modify_Href_and_Background_Color}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
@@ -60,12 +60,12 @@ export default function NFTs(properties: any): JSX.Element
                         {/* {isToggle ? <Current_Hovered_NFT_Indicator /> : null} */}
                     </div>);
         
-            return ( <>{NFT_Div}
-                     {/* {isToggle ? <Current_Hovered_NFT_Indicator /> : null} */}
+            // return ( <>{NFT_Div}
+            //          {/* {isToggle ? <Current_Hovered_NFT_Indicator /> : null} */}
 
-                    {/* Comment below when testing */}
-                    {/* <Current_Hovered_NFT_Indicator />  */}
-                    </>)
+            //         {/* Comment below when testing */}
+            //         {/* <Current_Hovered_NFT_Indicator />  */}
+            //         </>)
             
         });
 
