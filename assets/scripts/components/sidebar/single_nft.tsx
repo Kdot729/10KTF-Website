@@ -21,9 +21,9 @@ export default function NFTs(properties: any): JSX.Element
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any
 
-    let Hovered_NFT = Selector_for_Current_Hovered_NFT();
-    let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
-    let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
+    // let Hovered_NFT = Selector_for_Current_Hovered_NFT();
+    // let Current_Hovered_NFT = Change_NFT_for_Href(Hovered_NFT);
+    // let Hover_Elements = Create_Hover_Elements(Current_Hovered_NFT);
 
     let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
@@ -65,7 +65,7 @@ export default function NFTs(properties: any): JSX.Element
                         onMouseEnter={Modify_Href_and_Background_Color}>
                         <img src={Images_URL[NFT]} className="stockroom-images" alt={Value_of_Alternate_Text}></img>
                         <span style={Background_Color_for_Span} className="stockroom-text" id={Value_of_ID}>{Capitalized_and_Spaced_Word}</span>
-                        { Hover_Elements } 
+                        {/* { Hover_Elements }  */}
                         {/* {isToggle ? Hover_Elements : null} */}
                     </div>);
         
