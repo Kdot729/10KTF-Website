@@ -25,14 +25,8 @@ export default function NFTs(properties: any): JSX.Element
     let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
         {
-            //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
-            //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
-            let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
+            let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(NFT);
             
-            let Value_of_ID = `${Value_of_Alternate_Text}-text`;
-
-            let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
-
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_NFT(++index);
 
@@ -82,7 +76,18 @@ export default function NFTs(properties: any): JSX.Element
                     </>);
     
 }
+function Modifying_NFT_Text(NFT: string): Record<string, string>
+{
+    //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
+    //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
+    let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
+    
+    let Value_of_ID = `${Value_of_Alternate_Text}-text`;
 
+    let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
+
+    return { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word}
+}
 function Capitalize_First_Letter_and_Space_Word(word: string): string
 {
     let Word_is_Spaced = word.replaceAll('_', ' ');
