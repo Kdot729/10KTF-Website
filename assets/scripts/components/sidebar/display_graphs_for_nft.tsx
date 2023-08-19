@@ -39,7 +39,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
             let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
             {
-                return <Graph_Specific_Text word={ Graph_Specific } index={ index }/>
+                return <Graph_Specific_Text graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
             })
             return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
@@ -53,6 +53,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
             });
 
     let Length_of_Keys = Object.keys(Graphs_Type).length;
+
 
     let Graph_Div_Style = {
         display: "grid",
