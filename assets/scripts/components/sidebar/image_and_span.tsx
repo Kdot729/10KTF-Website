@@ -3,27 +3,27 @@ import { useRef, useState } from "react";
 
 export function Image_and_Span_of_NFT(properties: any): JSX.Element
 {
-    let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false)
+    let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false);
 
     let Background_Color_for_Span = 
-        {
-            backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
-        };
+    {
+        backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
+    };
     
         
     let { NFT } = properties;
     let Images_URL = Images_Generator();
-    let Image_and_Text_for_NFT_Reference = useRef({}) as any
+    let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
     let Change_Background_Color_of_Span_Element = () => 
     {
         Set_Hover_Text_Background_Color(true);
-    }
+    };
 
     let Reset_Background_Color_of_Span_Element = () => 
     {
         Set_Hover_Text_Background_Color(false)
-    }
+    };
 
     let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(NFT);
     return  (<>
@@ -33,7 +33,7 @@ export function Image_and_Span_of_NFT(properties: any): JSX.Element
                     {Capitalized_and_Spaced_Word}
                 </span>
             </>
-            )
+            );
 }
 
 function Modifying_NFT_Text(NFT: string): Record<string, string>
@@ -46,7 +46,7 @@ function Modifying_NFT_Text(NFT: string): Record<string, string>
 
     let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-    return { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word}
+    return { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word};
 }
 function Capitalize_First_Letter_and_Space_Word(word: string): string
 {
@@ -59,6 +59,6 @@ function Capitalize_First_Letter_and_Space_Word(word: string): string
                                                         })
                                                         .join(" ");
 
-    return Capitalized_and_Spaced_Word
+    return Capitalized_and_Spaced_Word;
 
 }
