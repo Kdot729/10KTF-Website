@@ -41,7 +41,7 @@ export default function NFTs(properties: any): JSX.Element
                         <div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                             onMouseEnter={Modify_Href_and_Display_Grid}>
                             < Image_and_Span_of_NFT NFT={ NFT }/>
-
+                            <Display_Graphs_for_NFT /> 
                             {/* Need to rework this component */}
                         </div>
                     );
@@ -51,7 +51,6 @@ export default function NFTs(properties: any): JSX.Element
 
         return  (
                     <> { Current_NFT }
-                    <Display_Graphs_for_NFT /> 
                     </>
                 );
 }
