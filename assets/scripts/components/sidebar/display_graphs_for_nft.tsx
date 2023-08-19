@@ -25,16 +25,26 @@ export function Display_Graphs_for_NFT(): JSX.Element
         .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
         {
     
-            let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
-            let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
+            // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
+            // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
+            let Graph_Text_Span = {
+                display: "flex",
+                gridColumn: "1 / span 1",
+                gridRow: `${++index} / span 1`,
+                gridTemplateRows: "50px",
+        
+            }
 
             return  (
-                        <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
-                        onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
-                        <span>{ Graph_Type[0] }</span>
-                        </div>);
-                    });
+                <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
+
+                        // <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
+                        // onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
+                        // <span>{ Graph_Type[0] }</span>
+                        // </div>);
+                    )
+            });
 
     let Length_of_Keys = Object.keys(Graphs_Type).length;
 
@@ -72,10 +82,11 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
         return  (<>
                 <div className="graph-div" style={Graph_Div_Style}>
-                    <span style={ Graph_Text_Span }>Graph</span>
+                    { Graph_Text }
+                    {/* <span style={ Graph_Text_Span }>Graph</span>
                     <div style={ Container_for_Graph_Specific }>
                         <span style={ Graph_Specific_Text }>Testing</span>
-                    </div>
+                    </div> */}
                 </div>
                                     {/* { Graph_Text } */}
                                     </>
