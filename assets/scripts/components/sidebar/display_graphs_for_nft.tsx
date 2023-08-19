@@ -2,6 +2,7 @@ import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 import { Create_Navlinks_Elements } from "./navlinks";
 import { useGrid } from "../data/custom_hook";
+import { Graph_Specific_Text } from "./graph_specific_text";
 
 export function Display_Graphs_for_NFT(): JSX.Element
 {
@@ -57,33 +58,11 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
     }
 
-    let Container_for_Graph_Specific = {
-        display: "grid",
-        gridColumn: "1 / span 2",
-        gridRow: `1 / span 1`,
-        gridTemplateColumns: "repeat(2, 150px)",
-        gridTemplateRows: `repeat(1, 50px)`,
-    }
-
-    let Graph_Specific_Text = {
-        display: "flex",
-        gridColumn: "2 / span 1",
-        gridRow: "1 / span 1",
-        gridTemplateColumns: "150px",
-    }
-
-
-        return  (<>
-                <div className="graph-div" style={Graph_Div_Style}>
-                    { Graph_Text }
-                    {/* <span style={ Graph_Text_Span }>Graph</span>
-                    <div style={ Container_for_Graph_Specific }>
-                        <span style={ Graph_Specific_Text }>Testing</span>
-                    </div> */}
-                </div>
-                                    {/* { Graph_Text } */}
-                                    </>
-            )
+        return  (
+                    <div className="graph-div" style={Graph_Div_Style}>
+                        { Graph_Text }
+                    </div>
+                )
 }
 
 
