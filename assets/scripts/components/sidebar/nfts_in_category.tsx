@@ -1,11 +1,13 @@
 import NFTs from "./single_nft";
 import { useGrid } from "../data/custom_hook";
+import { Get_NFTs_in_Category } from "../data/custom_hook";
 
 export function Horizontal_Bar_of_NFTs(properties: any)
 {
-    let { NFTs_in_category } = properties;
+    let NFTs_in_Category = Get_NFTs_in_Category();
 
-    let Amount_of_NFTs = NFTs_in_category.length
+
+    let Amount_of_NFTs = NFTs_in_Category.length
     let [isToggle, {
 		setToggle,
 		Display_Grid,
@@ -23,7 +25,7 @@ export function Horizontal_Bar_of_NFTs(properties: any)
 
 //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseLeave={ Hide_Grid }> 
-                <NFTs NFTs_in_category={ NFTs_in_category } /> 
+                <NFTs NFTs_in_category={ NFTs_in_Category } /> 
             </div>
             )
 }

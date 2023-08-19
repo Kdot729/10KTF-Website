@@ -1,18 +1,19 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
+import { Get_NFTs_in_Category } from "../data/custom_hook";
 
-export function Rotating_Image(properties: any)
+export function Rotating_Image()
 {
+	let NFTs_in_Category  = Get_NFTs_in_Category();
 	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
 	let [Current_Index, Set_Current_Index] = useState(0);
 
-	let { NFTs_in_category } = properties;
 	let Images_URL = Images_Generator();
 	useEffect(() => 
 	{
 		let Timer_Until_Image_Changes = setInterval(() => 
 		{
-			let Length_of_Array = NFTs_in_category.length - 1;
+			let Length_of_Array = NFTs_in_Category.length - 1;
 
 			let Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
 
@@ -28,7 +29,7 @@ export function Rotating_Image(properties: any)
 	}, []);
 
 
-	let Current_NFT_in_Rotation = NFTs_in_category[Current_Index];
+	let Current_NFT_in_Rotation = NFTs_in_Category[Current_Index];
 	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
 
 	return <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />

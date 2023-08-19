@@ -26,16 +26,16 @@ export function NFT_Category(): JSX.Element[]
     {
 
         let Div_for_Each_NFT_Category = <div className="nft-category"
-                                            //TODO onMouse stuff might be moved to the div?
-                                            //TODO Text under image will be dealt with later
+                                            // TODO onMouse stuff might be moved to the div?
+                                            // TODO Text under image will be dealt with later
                                             onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
-                                            //TODO Pass the context isntead of using props
+
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
-                                                <Rotating_Image NFTs_in_category={ NFTs_in_Category } />
+                                                <Rotating_Image />
 
                                                 {/* {Condition_for_Horizontal_Bar_of_NFTs} */}
-                                                <Horizontal_Bar_of_NFTs NFTs_in_category={NFTs_in_Category}/>
+                                                <Horizontal_Bar_of_NFTs />
                                             </List_of_NFTs.Provider>
                                         </div>
 
