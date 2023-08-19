@@ -23,7 +23,10 @@ export function Horizontal_Bar_of_NFTs(properties: any)
         zIndex: "1"
     }
 
-//CSS Look up @sidebar-hover-effects to see the CSS affecting this span
+    //Note Might need a key for the div
+    let Key_for_Category = NFTs_in_Category.toString().replaceAll(",", "-");
+
+    //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseLeave={ Hide_Grid }> 
                 <NFTs NFTs_in_category={ NFTs_in_Category } /> 
             </div>
