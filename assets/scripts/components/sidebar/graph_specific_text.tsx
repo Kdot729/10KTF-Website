@@ -8,19 +8,20 @@ export function Graph_Specific_Text(properties: any): any
         gridColumn: `2 / span ${graph_length}`,
         gridRow: `${row_number} / span 1`,
         gridTemplateColumns: `repeat(${graph_length}, 150px)`,
-        // gridTemplateRows: `repeat(1, 50px)`,
+        gridTemplateRows: `repeat(1, 50px)`,
     }
 
-    // let Graph_Specific_Text = {
-    //     display: "flex",
-    //     gridColumn: `${++index} / span 1`,
-    //     gridRow: "1 / span 1",
-    //     gridTemplateColumns: "150px",
-    // }
+    let Graph_Specific_Text = {
+        display: "flex",
+        gridColumn: `${++index} / span 1`,
+        gridRow: `${row_number} / span 1`,
+        gridTemplateColumns: "150px",
+        // gridTemplateRows: `50px`
+    }
 
     return  (
             <div className="graph-lnks"style={ Container_for_Graph_Specific }>
-                <div>{ word }</div>
+                <span style={ Graph_Specific_Text }>{ word }</span>
                 {/* <span style={ Graph_Specific_Text }>{ word }</span> */}
             </div>
             )
