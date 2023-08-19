@@ -25,13 +25,15 @@ export function Display_Graphs_for_NFT(): JSX.Element
         .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
         {
     
-            let Style_for_Graph_Text = Position_Graph_Text(++index);
+            let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
             let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
 
             return  (
-                        <span key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
-                        onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{Graph_Type[0]}</span>);
+                        <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
+                        onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
+                        <span>{ Graph_Type[0] }</span>
+                        </div>);
                     });
 
     let style = {
@@ -44,20 +46,22 @@ export function Display_Graphs_for_NFT(): JSX.Element
         zIndex: 3
     }
 
-        return  (
+        return  (<>
                 <div className="graph-div" style={style}>
-                    { Graph_Text }
                 </div>
+                                    {/* { Graph_Text } */}
+                                    </>
             )
 }
 
 
 //Note This function is related to the css div span:hover + div[class="anchor-container"], div > span
-function Position_Graph_Text(index: number): Record<string, string | number>
+function Position_Graph_Text(index: number, Length_of_Specific_Graphs: string[]): Record<string, string | number>
 {
+    let Amount_of_Columns = Length_of_Specific_Graphs.length;
     return {
                 display: "grid",
-                gridColumn: "1 / span 1",
+                gridColumn: `1 / span ${Amount_of_Columns}`,
                 gridRow: `${index} / span 1`,
                 // gridTemplateColumns: "150px",
                 // gridTemplateRows: "repeat(3, 50px)",
