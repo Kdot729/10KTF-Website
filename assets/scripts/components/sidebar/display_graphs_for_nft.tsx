@@ -36,18 +36,46 @@ export function Display_Graphs_for_NFT(): JSX.Element
                         </div>);
                     });
 
-    let style = {
+    let Length_of_Keys = Object.keys(Graphs_Type).length;
+
+    let Graph_Div_Style = {
         display: "grid",
         gridColumn: "1 / span 1",
-        gridRow: `2 / span 3`,
+        gridRow: `2 / span ${Length_of_Keys}`,
         gridTemplateColumns: "150px",
-        gridTemplateRows: "repeat(3, 50px)",
-        /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-        zIndex: 3
+        gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
+
+    }
+
+    let Container_for_Graph_Specific = {
+        display: "grid",
+        gridColumn: "1 / span 2",
+        gridRow: `1 / span 1`,
+        gridTemplateColumns: "repeat(2, 150px)",
+        gridTemplateRows: `repeat(1, 50px)`,
+    }
+
+    let Graph_Specific_Text = {
+        display: "flex",
+        gridColumn: "2 / span 1",
+        gridRow: "1 / span 1",
+        gridTemplateColumns: "150px",
+    }
+
+    let Graph_Text_Span = {
+        display: "flex",
+        gridColumn: "1 / span 1",
+        gridRow: "1 / span 1",
+        gridTemplateRows: "50px",
+
     }
 
         return  (<>
-                <div className="graph-div" style={style}>
+                <div className="graph-div" style={Graph_Div_Style}>
+                    <span style={ Graph_Text_Span }>Graph</span>
+                    <div style={ Container_for_Graph_Specific }>
+                        <span style={ Graph_Specific_Text }>Testing</span>
+                    </div>
                 </div>
                                     {/* { Graph_Text } */}
                                     </>
