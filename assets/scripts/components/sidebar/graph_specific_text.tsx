@@ -1,11 +1,12 @@
 import { Hex_Color } from "../../type_casting/type";
 import { NavLink } from "react-router-dom";
+import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 
 export function Text_for_Graph_Specific(properties: any): any
 {
     let { Graph_Type, row_number, graph_list } = properties;
 
-    console.log(graph_list)
+    console.log(Selector_for_Current_Hovered_NFT())
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
     let Container_for_Graph_Specific = {
         display: "grid",
@@ -19,7 +20,8 @@ export function Text_for_Graph_Specific(properties: any): any
     let Graph_Specific = graph_list.map((Graph_List: string, index: number) =>
     {
         let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
-        let href = `graph/${Graph_Type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
+        // let href = `graph/${Graph_Type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
+        let href = `graph/${Lowercase_Graph_Specificity}/`;
 
         let Graph_Specific_Text = 
         {
@@ -28,8 +30,8 @@ export function Text_for_Graph_Specific(properties: any): any
             gridRow: `1 / span 1`
         }
 
-        return <NavLink className="center-nav-link" style={ Graph_Specific_Text } 
-        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
+        return (<NavLink className="center-nav-link" style={ Graph_Specific_Text } 
+        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>)
         // <span style={ Graph_Specific_Text }>{ Graph_List }</span>
     }
     )
