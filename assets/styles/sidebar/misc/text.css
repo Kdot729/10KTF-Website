@@ -13,31 +13,6 @@
   display: flex;
 }
 
-
-
-/*Note Selects every "span tag" whose parent is a "div tag" with a class ending with "layer" */
-/*Note This is related to the function Create_Grid_for_Graph_Layer */
-/*@Category-Span */
-div > span
-{
-  background-color: #c9c7c5;
-
-  /*Note Align text in the center. Need all 3 statements underneath */
-  align-items: center; 
-  justify-content: center;
-  display: flex;
-}
-
-/*Note Selects every "a tag" whose parent is a "div tag" with a class that has class "anchor-container" */
-div[class="anchor-container"] > a
-{
-
-  /*Note Align text in the center. Need all 3 statements underneath */
-  align-items: center; 
-  justify-content: center;
-  display: flex;
-}
-
 .div-holding-span-for-text
 {
   grid-column: 1 / span 1;
@@ -46,16 +21,6 @@ div[class="anchor-container"] > a
   display: grid;
 }
 
-/* .graph-placeholder
-{
-  grid-row: 1 / span 1;
-  grid-column: 1 / span 1;
-  background-color: #c9c7c5;
-
-  align-items: center; 
-  justify-content: center;
-  display: flex;
-} */
 
 .center-nav-link
 {
