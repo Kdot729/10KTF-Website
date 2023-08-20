@@ -2,7 +2,6 @@ import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 import { Create_Hover_Elements } from "./hover_elements";
 import { Create_Navlinks_Elements } from "./navlinks";
 import { useGrid } from "../data/custom_hook";
-import { Graph_Specific_Text } from "./graph_specific_text";
 import { Testing_Text_for_Graph_Specific } from "./graph_specific_text";
 
 export function Display_Graphs_for_NFT(): JSX.Element
