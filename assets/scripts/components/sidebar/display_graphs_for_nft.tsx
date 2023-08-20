@@ -38,8 +38,12 @@ export function Display_Graphs_for_NFT(): JSX.Element
             }
 
             let Graph_Text_Span = {
+                display: "flex",
+                // display: "grid",
                 gridColumn: "1 / span 1",
-                gridRow: `1 / span 1`
+                gridRow: "1 / span 1",
+                // gridTemplateRows: "50px",
+                // gridTemplateColumns: "150px",
             }
 
             let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
