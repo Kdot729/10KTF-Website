@@ -42,7 +42,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
             //     return <Graph_Specific_Text row_number={ Outer_index } graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
             // })
 
-            let Testing =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]}/>
+            let Testing =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph={ Graph_Type }/>
             return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
                     {/* { Text_for_Graph_Specific } */}
