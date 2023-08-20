@@ -1,7 +1,9 @@
+import { Hex_Color } from "../../type_casting/type";
+import { NavLink } from "react-router-dom";
 
 export function Text_for_Graph_Specific(properties: any): any
 {
-    let { row_number, graph_list } = properties;
+    let { Graph_Type, row_number, graph_list } = properties;
 
     console.log(graph_list)
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
@@ -13,8 +15,12 @@ export function Text_for_Graph_Specific(properties: any): any
         gridTemplateRows: `repeat(1, 50px)`,
     }
 
+
     let Graph_Specific = graph_list.map((Graph_List: string, index: number) =>
     {
+        let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
+        let href = `graph/${Graph_Type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
+
         let Graph_Specific_Text = 
         {
             display: "flex",
@@ -22,14 +28,24 @@ export function Text_for_Graph_Specific(properties: any): any
             gridRow: `1 / span 1`
         }
 
-        return <span style={ Graph_Specific_Text }>{ Graph_List }</span>
+        return <NavLink className="center-nav-link" style={ Graph_Specific_Text } 
+        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
+        // <span style={ Graph_Specific_Text }>{ Graph_List }</span>
     }
     )
     return  (
-        <div className="graph-lnks"style={ Container_for_Graph_Specific }>
+        <div className="graph-lnks" style={ Container_for_Graph_Specific }>
             { Graph_Specific }
             {/* <span style={ Graph_Specific_Text }>{ word }</span> */}
         </div>
         )
 
 }
+
+let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
+{
+    return  {
+                backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
+                color: isActive ? "#000000 " : "#068A86"
+            };
+};
