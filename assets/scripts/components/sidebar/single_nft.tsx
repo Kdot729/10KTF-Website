@@ -20,6 +20,7 @@ export function Single_NFT(properties: any): JSX.Element
     let dispatch = useDispatch();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
+    let Condtion_to_Display_Graphs_for_NFT = isToggle ? <Display_Graphs_for_NFT /> : null;
     let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
         {
@@ -41,8 +42,7 @@ export function Single_NFT(properties: any): JSX.Element
                         <div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
                             onMouseEnter={Modify_Href_and_Display_Grid}>
                             < Image_and_Span_of_NFT NFT={ NFT }/>
-                            <Display_Graphs_for_NFT /> 
-                            {/* Need to rework this component */}
+                            { Condtion_to_Display_Graphs_for_NFT } 
                         </div>
                     );
         
