@@ -43,7 +43,7 @@ export function Single_NFT(properties: any): JSX.Element
                             onMouseEnter={Modify_Href_and_Display_Grid}>
                             < Image_and_Span_of_NFT NFT={ NFT }/>
                             {/* <Display_Graphs_for_NFT /> */}
-                            { Condtion_to_Display_Graphs_for_NFT } 
+                            {/* { Condtion_to_Display_Graphs_for_NFT }  */}
                         </div>
                     );
         
