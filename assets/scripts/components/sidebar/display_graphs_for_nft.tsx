@@ -29,8 +29,8 @@ export function Display_Graphs_for_NFT(): JSX.Element
             // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
             // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
-            let Graph_Text_Span = {
-                display: "flex",
+            let Graph_Text_Div = {
+                display: "grid",
                 gridColumn: "1 / span 1",
                 gridRow: `${++Outer_index} / span 1`,
                 gridTemplateRows: "50px",
@@ -41,11 +41,11 @@ export function Display_Graphs_for_NFT(): JSX.Element
             let Condition_for_Testing = isToggle ? Text : null;
             
             return  (
-                    <>
-                        <span style={ Graph_Text_Span } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>{ Graph_Type[0] }</span>
-                        {/* { Text_for_Graph_Specific } */}
-                        { Condition_for_Testing }
-                    </>
+                    <div style={ Graph_Text_Div  }>
+                        <span onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>{ Graph_Type[0] }</span>
+
+                        {/* Condition_for_Testing  */}
+                    </div>
                     )
             });
 
