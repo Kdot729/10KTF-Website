@@ -1,5 +1,5 @@
 
-export function Testing_Text_for_Graph_Specific(properties: any): any
+export function Text_for_Graph_Specific(properties: any): any
 {
     let { row_number, graph_list } = properties;
 
