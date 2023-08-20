@@ -6,7 +6,7 @@ export function Text_for_Graph_Specific(properties: any): any
 {
     let { Graph_Type, row_number, graph_list } = properties;
 
-    console.log(Selector_for_Current_Hovered_NFT())
+    // console.log(Selector_for_Current_Hovered_NFT())
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
     let Container_for_Graph_Specific = {
         display: "grid",
@@ -30,15 +30,16 @@ export function Text_for_Graph_Specific(properties: any): any
             gridRow: `1 / span 1`
         }
 
-        return (<NavLink className="center-nav-link" style={ Graph_Specific_Text } 
-        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>)
-        // <span style={ Graph_Specific_Text }>{ Graph_List }</span>
+        return  (
+                    <NavLink className="center-nav-link" style={ Graph_Specific_Text } 
+                        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
+                )
     }
+
     )
     return  (
         <div className="graph-lnks" style={ Container_for_Graph_Specific }>
             { Graph_Specific }
-            {/* <span style={ Graph_Specific_Text }>{ word }</span> */}
         </div>
         )
 
