@@ -34,6 +34,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
                 gridColumn: "1 / span 1",
                 gridRow: `${++Outer_index} / span 1`,
                 gridTemplateRows: "50px",
+                gridTemplateColumns: "150px",
         
             }
 
@@ -53,7 +54,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
                     <div style={ Graph_Text_Div  }>
                         <span style={Graph_Text_Span} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>{ Graph_Type[0] }</span>
 
-                        {/* { Text } */}
+                        { Text }
                     </div>
                     )
             });
