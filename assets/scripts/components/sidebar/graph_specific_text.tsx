@@ -12,7 +12,7 @@ export function Text_for_Graph_Specific(properties: any): any
     let Container_for_Graph_Specific = {
         display: "grid",
         gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
-        gridRow: `${row_number} / span 1`,
+        gridRow: `1 / span 1`,
         gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
         gridTemplateRows: `repeat(1, 50px)`,
     }
