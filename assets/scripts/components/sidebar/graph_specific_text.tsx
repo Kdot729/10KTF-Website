@@ -4,9 +4,10 @@ import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
 
 export function Text_for_Graph_Specific(properties: any): any
 {
-    let { Graph_Type, row_number, graph_list } = properties;
+    let { graph_type, row_number, graph_list } = properties;
 
-    // console.log(Selector_for_Current_Hovered_NFT())
+    console.log(graph_type)
+    let Current_Hovered_NFT = Selector_for_Current_Hovered_NFT();
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
     let Container_for_Graph_Specific = {
         display: "grid",
@@ -20,8 +21,8 @@ export function Text_for_Graph_Specific(properties: any): any
     let Graph_Specific = graph_list.map((Graph_List: string, index: number) =>
     {
         let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
-        // let href = `graph/${Graph_Type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
-        let href = `graph/${Lowercase_Graph_Specificity}/`;
+        let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
+        // let href = `graph/${Lowercase_Graph_Specificity}/`;
 
         let Graph_Specific_Text = 
         {
