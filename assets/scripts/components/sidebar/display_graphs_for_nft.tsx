@@ -51,10 +51,11 @@ export function Display_Graphs_for_NFT(): JSX.Element
             let Condition_for_Testing = isToggle ? Text : null;
             
             return  (
-                    <div style={ Graph_Text_Div  }>
-                        <span style={Graph_Text_Span} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>{ Graph_Type[0] }</span>
+                    <div style={ Graph_Text_Div  } >
+                        <span style={Graph_Text_Span} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{ Graph_Type[0] }</span>
 
-                        { Text }
+                        { Condition_for_Testing }
+                        {/* { Text } */}
                     </div>
                     )
             });
