@@ -7,8 +7,8 @@ export function NFT_Category(): JSX.Element[]
 
 
     let Categories = {
-        "Tool": ["thimble"],
-        //  "Tool": ["thimble", "scissor", "tape"],
+        // "Tool": ["thimble"],
+         "Tool": ["thimble", "scissor", "tape"],
                             // "Collection 1": ["daypack", "high_tops"],
                             // "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
                             // "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
@@ -33,7 +33,7 @@ export function NFT_Category(): JSX.Element[]
         let Div_for_Each_NFT_Category = <div className="nft-category" key={ Category_Name }
                                             // TODO onMouse stuff might be moved to the div?
                                             // TODO Text under image will be dealt with later
-                                            onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+                                            onMouseEnter={ Display_Grid } >
                                             {/* onMouseLeave={ Hide_Grid } */}
 
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
