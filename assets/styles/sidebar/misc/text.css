@@ -5,7 +5,8 @@
   grid-column: 2 / span 2;
   grid-row: 1 / span 1;
   color: black;
-
+  /* grid-template-columns: 100px;
+  grid-template-rows: 50px; */
   
   /*Note Align text in the center. Need all 3 statements underneath */
   align-items: center; 

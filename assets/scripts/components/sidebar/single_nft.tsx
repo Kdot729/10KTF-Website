@@ -66,7 +66,8 @@ function Create_Grid_for_NFT(index: number)
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
-                gridTemplateColumns: "repeat(3, 50px)"
+                gridTemplateColumns: "repeat(3, 50px)",
+                gridTemplateRows: "50px"
             }
 
 }
