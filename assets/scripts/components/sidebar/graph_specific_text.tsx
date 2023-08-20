@@ -14,7 +14,7 @@ export function Graph_Specific_Text(properties: any): any
     let Graph_Specific_Text = {
         display: "flex",
         gridColumn: `${++index} / span 1`,
-        gridRow: `${row_number} / span 1`,
+        gridRow: `1 / span 1`,
         gridTemplateColumns: "150px"
         // gridTemplateRows: `50px`
     }
