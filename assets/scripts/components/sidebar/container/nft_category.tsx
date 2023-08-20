@@ -30,7 +30,7 @@ export function NFT_Category(): JSX.Element[]
         let Div_for_Each_NFT_Category = <div className="nft-category" key={ Category_Name }
                                             // TODO onMouse stuff might be moved to the div?
                                             // TODO Text under image will be dealt with later
-                                            onMouseEnter={ setToggle } onMouseLeave={ Hide_Grid }>
+                                            onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
 
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
