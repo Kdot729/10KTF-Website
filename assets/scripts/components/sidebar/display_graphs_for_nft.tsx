@@ -68,28 +68,14 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
     }
 
-        return  (
-                    <div className="graph-div" style={Graph_Div_Style}>
-                        { Graph_Text }
-                    </div>
-                )
+    return  (
+                <div className="graph-div" style={Graph_Div_Style}>
+                    { Graph_Text }
+                </div>
+            )
 }
 
 
-//Note This function is related to the css div span:hover + div[class="anchor-container"], div > span
-function Position_Graph_Text(index: number, Length_of_Specific_Graphs: string[]): Record<string, string | number>
-{
-    let Amount_of_Columns = Length_of_Specific_Graphs.length;
-    return {
-                display: "grid",
-                gridColumn: `1 / span ${Amount_of_Columns}`,
-                gridRow: `${index} / span 1`,
-                // gridTemplateColumns: "150px",
-                // gridTemplateRows: "repeat(3, 50px)",
-                /*Note "Horizontal bar" "z-index" is 2. So "scatter layer" just need to be higher */
-                zIndex: 3
-            }
-}
 
 // export function Display_Graphs_for_NFT1(): JSX.Element[]
 // {
