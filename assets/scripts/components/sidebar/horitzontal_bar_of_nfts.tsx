@@ -1,4 +1,4 @@
-import NFTs from "./single_nft";
+import { Single_NFT } from "./single_nft";
 import { useGrid } from "../data/custom_hook";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 
@@ -28,7 +28,7 @@ export function Horizontal_Bar_of_NFTs()
 
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseLeave={ Hide_Grid }> 
-                <NFTs NFTs_in_category={ NFTs_in_Category } /> 
+                <Single_NFT NFTs_in_category={ NFTs_in_Category } /> 
             </div>
             )
 }

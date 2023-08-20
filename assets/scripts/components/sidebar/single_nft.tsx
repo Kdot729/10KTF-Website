@@ -5,7 +5,7 @@ import { useGrid } from "../data/custom_hook";
 import { Display_Graphs_for_NFT } from "./display_graphs_for_nft";
 import { Image_and_Span_of_NFT } from "./image_and_span";
 
-export default function NFTs(properties: any): JSX.Element
+export function Single_NFT(properties: any): JSX.Element
 {
     
     let { NFTs_in_category } = properties;
