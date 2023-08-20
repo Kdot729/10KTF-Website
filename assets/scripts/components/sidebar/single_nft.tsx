@@ -10,20 +10,23 @@ export function Single_NFT(properties: any): JSX.Element
     
     let { NFTs_in_category } = properties;
 
-        let [isToggle, {
-            setToggle,
-            Display_Grid,
-            Hide_Grid
-          }] = useGrid(false);
     
     
     let dispatch = useDispatch();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
-    let Condtion_to_Display_Graphs_for_NFT = isToggle ? <Display_Graphs_for_NFT /> : null;
+
     let Current_NFT = NFTs_in_category.map(
         (NFT: string, index: number) =>
         {
+            
+        let [isToggle, {
+            setToggle,
+            Display_Grid,
+            Hide_Grid
+          }] = useGrid(false);
+
+          let Condtion_to_Display_Graphs_for_NFT = isToggle ? <Display_Graphs_for_NFT /> : null;
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_NFT(++index);
 
@@ -40,10 +43,10 @@ export function Single_NFT(properties: any): JSX.Element
             
             return  (
                         <div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
-                            onMouseEnter={Modify_Href_and_Display_Grid}>
+                            onMouseEnter={Modify_Href_and_Display_Grid} onMouseLeave={ Hide_Grid }>
                             < Image_and_Span_of_NFT NFT={ NFT }/>
                             {/* <Display_Graphs_for_NFT /> */}
-                            {/* { Condtion_to_Display_Graphs_for_NFT }  */}
+                            { Condtion_to_Display_Graphs_for_NFT } 
                         </div>
                     );
         
