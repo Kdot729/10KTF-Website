@@ -26,3 +26,8 @@ export function Graph_Specific_Text(properties: any): any
             </div>
             )
 }
+
+export function Testing_Text_for_Graph_Specific(properties: any)
+{
+
+}
