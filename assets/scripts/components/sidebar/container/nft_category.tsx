@@ -4,11 +4,7 @@ import { Rotating_Image } from "../rotating_image";
 import { List_of_NFTs } from "../../data/custom_hook";
 export function NFT_Category(): JSX.Element[]
 {
-    let [isToggle, {
-		Display_Grid,
-		Hide_Grid,
-		setToggle
-	  }] = useGrid(false);
+
 
     let Categories = {
         // "Tool": ["thimble"],
@@ -20,13 +16,20 @@ export function NFT_Category(): JSX.Element[]
                             };
 
 
-    let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null
+
     let NFT_Category_Components = [];
 
     //Note Category is key. NFTs_in_Category is value
     for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
 
+        let [isToggle, {
+            Display_Grid,
+            Hide_Grid,
+            setToggle
+          }] = useGrid(false);
+
+        let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null
         let Div_for_Each_NFT_Category = <div className="nft-category" key={ Category_Name }
                                             // TODO onMouse stuff might be moved to the div?
                                             // TODO Text under image will be dealt with later
