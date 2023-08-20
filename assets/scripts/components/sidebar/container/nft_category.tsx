@@ -7,8 +7,8 @@ export function NFT_Category(): JSX.Element[]
 
 
     let Categories = {
-        // "Tool": ["thimble"],
-         "Tool": ["thimble", "scissor", "tape"],
+        "Tool": ["thimble"],
+        //  "Tool": ["thimble", "scissor", "tape"],
                             // "Collection 1": ["daypack", "high_tops"],
                             // "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
                             // "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
