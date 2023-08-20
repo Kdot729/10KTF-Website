@@ -42,11 +42,12 @@ export function Display_Graphs_for_NFT(): JSX.Element
             //     return <Graph_Specific_Text row_number={ Outer_index } graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
             // })
 
-            let Testing =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
+            let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
+            let Condition_for_Testing = isToggle ? Text : null;
             return  (<>
-                <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
+                <span style={ Graph_Text_Span } onMouseEnter={ Display_Grid } >{ Graph_Type[0] }</span>
                     {/* { Text_for_Graph_Specific } */}
-                    { Testing }
+                    { Condition_for_Testing }
                     </>
                         // <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
                         // onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
