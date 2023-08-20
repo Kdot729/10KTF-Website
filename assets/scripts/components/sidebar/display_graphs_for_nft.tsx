@@ -45,7 +45,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
             let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
             let Condition_for_Testing = isToggle ? Text : null;
             return  (<>
-                <span style={ Graph_Text_Span } onMouseEnter={ Display_Grid } >{ Graph_Type[0] }</span>
+                <span style={ Graph_Text_Span } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>{ Graph_Type[0] }</span>
                     {/* { Text_for_Graph_Specific } */}
                     { Condition_for_Testing }
                     </>

@@ -36,8 +36,8 @@ export function NFT_Category(): JSX.Element[]
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image />
 
-                                                {/* {Condition_for_Horizontal_Bar_of_NFTs} */}
-                                                { Condition_for_Horizontal_Bar_of_NFTs }
+                                                <Horizontal_Bar_of_NFTs />
+                                                {/* { Condition_for_Horizontal_Bar_of_NFTs } */}
                                             </List_of_NFTs.Provider>
                                         </div>
 
