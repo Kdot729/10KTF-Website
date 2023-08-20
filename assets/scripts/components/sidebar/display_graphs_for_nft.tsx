@@ -38,15 +38,16 @@ export function Display_Graphs_for_NFT(): JSX.Element
         
             }
 
-            let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
-            {
-                return <Graph_Specific_Text row_number={ Outer_index } graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
-            })
+            // let Text_for_Graph_Specific = Graph_Type[1].map((Graph_Specific: string, index: number) => 
+            // {
+            //     return <Graph_Specific_Text row_number={ Outer_index } graph_length={Graph_Type[1].length} word={ Graph_Specific } index={ index }/>
+            // })
 
-            let Testing_Text_for_Graph_Specific =  <Graph_Specific_Text row_number={ Outer_index } graph_list={Graph_Type[1]}/>
+            let Testing =  <Testing_Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]}/>
             return  (<>
                 <span style={ Graph_Text_Span }>{ Graph_Type[0] }</span>
-                    { Text_for_Graph_Specific }
+                    {/* { Text_for_Graph_Specific } */}
+                    { Testing }
                     </>
                         // <div key={Graph_Type[0]} style={ Style_for_Graph_Text } className="text-for-graph" 
                         // onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >
