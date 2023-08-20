@@ -7,11 +7,7 @@ import { Text_for_Graph_Specific } from "./graph_specific_text";
 export function Display_Graphs_for_NFT(): JSX.Element
 {
 
-    let [isToggle, {
-		setToggle,
-		Display_Grid,
-		Hide_Grid
-	  }] = useGrid(false);
+
 
     //Note Key is the text for "span" elements. Values are text for the "a" elements
     let Graphs_Type = {
@@ -26,6 +22,11 @@ export function Display_Graphs_for_NFT(): JSX.Element
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
     
+            let [isToggle, {
+                setToggle,
+                Display_Grid,
+                Hide_Grid
+              }] = useGrid(false);
             // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
             // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
@@ -54,7 +55,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
                     <div style={ Graph_Text_Div  } >
                         <span style={Graph_Text_Span} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid } >{ Graph_Type[0] }</span>
 
-                        {/* { Condition_for_Testing } */}
+                        { Condition_for_Testing }
                         {/* { Text } */}
                     </div>
                     )
