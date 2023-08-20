@@ -2,7 +2,7 @@
 export function Graph_Specific_Text(properties: any): any
 {
     let { row_number, graph_length, word, index } = properties;
-    console.log("graph length: ",graph_length, "index: ", index)
+    console.log("graph length: ",graph_length, "index: ", index, "row number",row_number)
     let Container_for_Graph_Specific = {
         display: "grid",
         gridColumn: `2 / span ${graph_length}`,
@@ -15,7 +15,7 @@ export function Graph_Specific_Text(properties: any): any
         display: "flex",
         gridColumn: `${++index} / span 1`,
         gridRow: `${row_number} / span 1`,
-        gridTemplateColumns: "150px",
+        gridTemplateColumns: "150px"
         // gridTemplateRows: `50px`
     }
 

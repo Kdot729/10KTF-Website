@@ -21,7 +21,6 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
         };
 
-    let Row_Number = 1;
     let Graph_Text =  Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
