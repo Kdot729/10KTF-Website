@@ -27,7 +27,8 @@ export function Text_for_Graph_Specific(properties: any): any
         {
             display: "flex",
             gridColumn: `${++index} / span 1`,
-            gridRow: `1 / span 1`
+            gridRow: `1 / span 1`,
+            backgroundColor: "#c9c7c5"
         }
 
         return  (
