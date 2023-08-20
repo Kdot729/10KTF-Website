@@ -20,6 +20,7 @@ export function NFT_Category(): JSX.Element[]
                             };
 
 
+    let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null
     let NFT_Category_Components = [];
 
     //Note Category is key. NFTs_in_Category is value
@@ -36,7 +37,7 @@ export function NFT_Category(): JSX.Element[]
                                                 <Rotating_Image />
 
                                                 {/* {Condition_for_Horizontal_Bar_of_NFTs} */}
-                                                <Horizontal_Bar_of_NFTs />
+                                                { Condition_for_Horizontal_Bar_of_NFTs }
                                             </List_of_NFTs.Provider>
                                         </div>
 
