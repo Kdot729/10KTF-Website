@@ -1,8 +1,10 @@
 import Images_Generator from "./images_generator"
 import { useRef, useState } from "react";
+import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 
 export function Image_and_Span_of_NFT(properties: any): JSX.Element
 {
+    let Isolated_NFT = Get_Isolated_NFT_in_Category();
     let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false);
 
     let Background_Color_for_Span = 
@@ -25,9 +27,9 @@ export function Image_and_Span_of_NFT(properties: any): JSX.Element
         Set_Hover_Text_Background_Color(false)
     };
 
-    let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(NFT);
+    let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(Isolated_NFT);
     return  (<>
-                <img src={ Images_URL[NFT] } className="stockroom-images" alt={ Value_of_Alternate_Text }></img>
+                <img src={ Images_URL[Isolated_NFT] } className="stockroom-images" alt={ Value_of_Alternate_Text }></img>
                 <span style={ Background_Color_for_Span } className="stockroom-text" id={ Value_of_ID } 
                     onMouseEnter={ Change_Background_Color_of_Span_Element } onMouseLeave={ Reset_Background_Color_of_Span_Element }>
                     {Capitalized_and_Spaced_Word}
