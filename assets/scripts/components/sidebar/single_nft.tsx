@@ -4,19 +4,17 @@ import { Change_Links } from "../redux/slices/NFT_slices";
 import { useGrid } from "../data/custom_hook";
 import { Display_Graphs_for_NFT } from "./display_graphs_for_nft";
 import { Image_and_Span_of_NFT } from "./image_and_span";
+import { Get_NFTs_in_Category } from "../data/custom_hook";
 
 export function Single_NFT(properties: any): JSX.Element
 {
-    
-    let { NFTs_in_category } = properties;
-
-    
+    let NFTs_in_Category = Get_NFTs_in_Category();
     
     let dispatch = useDispatch();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
 
-    let Current_NFT = NFTs_in_category.map(
+    let Current_NFT = NFTs_in_Category.map(
         (NFT: string, index: number) =>
         {
             
@@ -60,10 +58,9 @@ export function Single_NFT(properties: any): JSX.Element
                 );
 }
 
-function Create_Grid_for_NFT(index: number)
+function Create_Grid_for_NFT(index: number): Record<string, string>
 {
-    return {
-        //TODO Revert back to grid
+    return  {
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
