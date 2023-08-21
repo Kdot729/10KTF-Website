@@ -38,6 +38,7 @@ export function Isolated_NFT(): JSX.Element[]
             let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
             
             return  (
+                	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position } 
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
@@ -52,14 +53,15 @@ export function Isolated_NFT(): JSX.Element[]
         });
 }
 
-function Create_Grid_for_Isolated_NFT(index: number): Record<string, string>
+function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
 {
     return  {
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
-                gridTemplateColumns: "repeat(3, 50px)",
-                gridTemplateRows: "50px"
+                gridAutoColumns: "50px",
+                gridTemplateRows: "50px",
+                // zIndex: 2
             }
 
 }
