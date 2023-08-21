@@ -2,7 +2,7 @@ import { useGrid } from "../../data/custom_hook";
 import { Horizontal_Bar_of_NFTs } from "../horitzontal_bar_of_nfts";
 import { Rotating_Image } from "../rotating_image";
 import { List_of_NFTs } from "../../data/custom_hook";
-export function NFT_Category(): JSX.Element[]
+export function NFT_Categories(): JSX.Element[]
 {
 
 

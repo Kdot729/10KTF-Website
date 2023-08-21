@@ -1,7 +1,7 @@
 import { Selector_for_ClassName_for_Width_of_Sidebar } from "../../redux/selector"
 // import Arrow_Grid from "../grids/arrow"
 import { Outlet } from "react-router-dom"
-import { NFT_Category } from "./nft_category"
+import { NFT_Categories } from "./nft_categories"
 export default function Sidebar_Container(): JSX.Element
 {
 
@@ -15,7 +15,7 @@ export default function Sidebar_Container(): JSX.Element
     return(
             <div id="sidebar-container" style={style}>
                 {/* <Arrow_Grid /> */}
-                <NFT_Category />
+                <NFT_Categories />
                 <Outlet />
             </div>
     )
