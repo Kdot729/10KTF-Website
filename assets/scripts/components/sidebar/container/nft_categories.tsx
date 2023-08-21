@@ -33,6 +33,7 @@ export function NFT_Categories(): JSX.Element[]
 
         let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null
 
+        //CSS Search up div[id$="category"] to see CSS affecting the div
         let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
                                             onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                                             {/* onMouseLeave={ Hide_Grid } */}
