@@ -1,6 +1,6 @@
 
 
-.nft-category
+div[id$="category"]
 {
     display: grid;
     grid-column: 1 / span 1;
