@@ -7,86 +7,68 @@ import { Text_for_Graph_Specific } from "./graph_specific_text";
 export function Display_Graphs_for_NFT(): JSX.Element
 {
 
+    //Note Key is the text for "span" elements. Values are text for the "navlink" elements
+    let Graphs_Type =   {
+                            "Scatter": ["Basic"],
+                            "Bar": ["Volume", "Transactions"],
+                            "Heatmap": ["Heatmap"]
+                        };
 
-
-    //Note Key is the text for "span" elements. Values are text for the "a" elements
-    let Graphs_Type = {
-        "Scatter": ["Basic"],
-        "Bar": ["Volume", "Transactions"],
-        "Heatmap": ["Heatmap"]
-
-        };
-
-            
-        let Length_of_Keys = Object.keys(Graphs_Type).length;
-
-
-        let Graph_Div_Style = {
-            display: "grid",
-            gridColumn: "1 / span 1",
-            gridRow: `2 / span ${Length_of_Keys}`,
-            gridTemplateColumns: "150px",
-            gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
-    
-        }
     let Graph_Specifc =  Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
 
-            
-            let [isToggle, {
-                setToggle,
-                Display_Grid,
-                Hide_Grid
-              }] = useGrid(false);
+            let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
             // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
             // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
-            let Graph_Text_Div = {
-                display: "grid",
-                gridColumn: "1 / span 1",
-                gridRow: `${++Outer_index} / span 1`,
-                gridTemplateRows: "50px",
-                gridTemplateColumns: "150px",
-        
-            }
+            let Graph_Text_Div =    {
+                                    display: "grid",
+                                    gridColumn: "1 / span 1",
+                                    gridRow: `${++Outer_index} / span 1`,
+                                    gridTemplateRows: "50px",
+                                    gridTemplateColumns: "150px",
+                            
+                                    }
 
-            let Graph_Text_Span = {
-                display: "flex",
-                // display: "grid",
-                gridColumn: "1 / span 1",
-                gridRow: "1 / span 1",
-                gridTemplateRows: "50px",
-                gridTemplateColumns: "150px",
-            }
+            let Graph_Text_Span =   {
+                                        display: "flex",
+                                        // display: "grid",
+                                        gridColumn: "1 / span 1",
+                                        gridRow: "1 / span 1",
+                                        gridTemplateRows: "50px",
+                                        gridTemplateColumns: "150px",
+                                    }
 
             let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
             let Condition_for_Testing = isToggle ? Text : null;
             
-            let Inner_Grid = {
-                display: "grid",
-                gridColumn: "1 / span 2",
-                gridRow: "1 / span 1",
-                gridTemplateRows: "50px",
-                gridAutoColumns: "150px",
-            }
+
             return  (
                     <div style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                         <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
-
                         {/* { Condition_for_Testing } */}
                         { Text }
                     </div>
-
                     )
-            });
+        });
 
-    return (
-        <div className="graph-div" style={Graph_Div_Style}>
-            { Graph_Specifc }
-        </div>
-    )
+    let Length_of_Keys = Object.keys(Graphs_Type).length;
+
+    let Graph_Div_Style =   {
+                                display: "grid",
+                                gridColumn: "1 / span 1",
+                                gridRow: `2 / span ${Length_of_Keys}`,
+                                gridTemplateColumns: "150px",
+                                gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
+                            }
+    return  (
+            //Note Adding a z index could help solve the hover effects
+            <div className="graph-div" style={Graph_Div_Style}>
+                { Graph_Specifc }
+            </div>
+            )
 }
 
 
