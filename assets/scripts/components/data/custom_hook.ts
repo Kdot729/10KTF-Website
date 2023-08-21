@@ -87,7 +87,7 @@ export function Get_NFTs_in_Category(): string[]
 
 export let Isolated_NFT_in_Category = createContext(undefined);
 
-export function Get_Isolated_NFT_in_Category(): string[] 
+export function Get_Isolated_NFT_in_Category(): string
 {
   let Isolated_NFT = useContext(Isolated_NFT_in_Category);
 
