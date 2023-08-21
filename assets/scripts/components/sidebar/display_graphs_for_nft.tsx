@@ -55,8 +55,8 @@ export function Display_Graphs_for_NFT(): JSX.Element
                     <div style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                         <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
 
-                        { Condition_for_Testing }
-                        {/* { Text } */}
+                        {/* { Condition_for_Testing } */}
+                        { Text }
                     </div>
                     )
             });
