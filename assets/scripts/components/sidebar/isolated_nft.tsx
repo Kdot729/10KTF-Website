@@ -20,7 +20,7 @@ export function Isolated_NFT(): JSX.Element[]
             let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
             //Note Need to increment index because columns start at 1 not 0
-            let NFT_Grid_Position = Create_Grid_for_NFT(++index);
+            let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(++index);
 
             //Delete? Do I even need the Reference_of_Div. What am I using this for?
             //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
@@ -50,7 +50,7 @@ export function Isolated_NFT(): JSX.Element[]
         });
 }
 
-function Create_Grid_for_NFT(index: number): Record<string, string>
+function Create_Grid_for_Isolated_NFT(index: number): Record<string, string>
 {
     return  {
                 display: "grid",
