@@ -6,11 +6,7 @@ export function Text_for_Graph_Specific(properties: any): any
 {
     let { graph_type, row_number, graph_list } = properties;
 
-    let [isToggle, {
-        setToggle,
-        Display_Grid,
-        Hide_Grid
-      }] = useGrid(false);
+
       
     console.log(graph_type)
     let Current_Hovered_NFT = Selector_for_Current_Hovered_NFT();
@@ -24,8 +20,14 @@ export function Text_for_Graph_Specific(properties: any): any
     }
 
 
-    let Graph_Specific = graph_list.map((Graph_List: string, index: number) =>
+    return graph_list.map((Graph_List: string, index: number) =>
     {
+        let [isToggle, {
+            setToggle,
+            Display_Grid,
+            Hide_Grid
+          }] = useGrid(false);
+
         let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
         // let href = `graph/${Lowercase_Graph_Specificity}/`;
@@ -39,19 +41,16 @@ export function Text_for_Graph_Specific(properties: any): any
         }
 
         return  (        
-
+            <div className="graph-lnks" style={ Container_for_Graph_Specific } onMouseEnter={ Display_Grid }>
                     <NavLink className="center-nav-link" style={ Graph_Specific_Text } 
                         key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
+                                </div>
 
                 )
     }
 
     )
-    return  (
-        <div className="graph-lnks" style={ Container_for_Graph_Specific }>
-            { Graph_Specific }
-        </div>
-        )
+
 
 }
 
