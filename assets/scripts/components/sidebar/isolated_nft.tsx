@@ -33,12 +33,12 @@ export function Isolated_NFT(): JSX.Element[]
                 Display_Grid();
             }
             
-            let Classname_of_NFT_Div = `${Isolated_NFT}-nft`
+            let ID_of_NFT_Div = `${Isolated_NFT}-nft`
 
             let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
             
             return  (
-                        <div className={ Classname_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position } 
+                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position } 
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span_of_NFT />
