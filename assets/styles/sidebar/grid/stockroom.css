@@ -4,7 +4,7 @@
 {
     display: grid;
     grid-column: 1 / span 1;
-    grid-template-rows: repeat(2, 50px);
+    grid-auto-rows: 50px;
     grid-template-columns: 50px;
     overflow: visible;
 }
