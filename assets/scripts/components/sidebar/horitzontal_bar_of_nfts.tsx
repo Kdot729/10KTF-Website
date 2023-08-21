@@ -24,7 +24,7 @@ export function Horizontal_Bar_of_NFTs()
 	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
     return  (
 				<div id={ ID_for_Category } style={Horiztonal_Bar_Grid} onMouseEnter={Display_Grid} onMouseLeave={ Hide_Grid }> 
-					<Single_NFT NFTs_in_category={ NFTs_in_Category } /> 
+					<Single_NFT /> 
 				</div>
             )
 }

@@ -6,7 +6,7 @@ import { Display_Graphs_for_NFT } from "./display_graphs_for_nft";
 import { Image_and_Span_of_NFT } from "./image_and_span";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 
-export function Single_NFT(properties: any): JSX.Element
+export function Single_NFT(): JSX.Element
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
     
