@@ -43,7 +43,7 @@ export function Single_NFT(properties: any): JSX.Element
             
             return  (
                         <div className="nft-and-image-div" ref={Reference_of_Div} key={NFT} style={NFT_Grid_Position} 
-                            onMouseEnter={Modify_Href_and_Display_Grid} onMouseLeave={ isToggle }>
+                            onMouseEnter={Modify_Href_and_Display_Grid} onMouseLeave={ Hide_Grid }>
                             < Image_and_Span_of_NFT NFT={ NFT }/>
                             {/* <Display_Graphs_for_NFT /> */}
                             { Condtion_to_Display_Graphs_for_NFT } 

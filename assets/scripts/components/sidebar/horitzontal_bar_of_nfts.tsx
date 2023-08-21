@@ -28,7 +28,7 @@ export function Horizontal_Bar_of_NFTs()
 
     //CSS Look up @sidebar-hover-effects to see the CSS affecting this span
     return  (<div className="nfts-in-category" style={Horiztonal_Bar_Grid} onMouseEnter={Display_Grid} onMouseLeave={ Hide_Grid }> 
-                {/* <Single_NFT NFTs_in_category={ NFTs_in_Category } />  */}
+                <Single_NFT NFTs_in_category={ NFTs_in_Category } /> 
             </div>
             )
 }
