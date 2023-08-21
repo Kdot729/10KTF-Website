@@ -41,7 +41,7 @@ export function Isolated_Graph(): JSX.Element[]
                         }
 
     //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
-    let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
+    let Text =  <Text_for_Graph_Specific graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
     let Condition_for_Testing = isToggle ? Text : null;
 
 

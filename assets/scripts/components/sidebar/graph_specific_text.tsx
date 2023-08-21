@@ -6,10 +6,10 @@ import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 
 export function Text_for_Graph_Specific(properties: any): any
 {
-    let { graph_type, row_number, graph_list } = properties;
+    let { graph_type, graph_list } = properties;
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-    
+
     //! Aren't Isolated_NFT and Current_Hovered_NFT doing the same thing
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
       
