@@ -44,19 +44,28 @@ export function Display_Graphs_for_NFT(): JSX.Element
                 // display: "grid",
                 gridColumn: "1 / span 1",
                 gridRow: "1 / span 1",
-                // gridTemplateRows: "50px",
-                // gridTemplateColumns: "150px",
+                gridTemplateRows: "50px",
+                gridTemplateColumns: "150px",
             }
 
             let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
             let Condition_for_Testing = isToggle ? Text : null;
             
+            let Inner_Grid = {
+                display: "grid",
+                gridColumn: "1 / span 2",
+                gridRow: "1 / span 1",
+                gridTemplateRows: "50px",
+                gridAutoColumns: "150px",
+            }
             return  (
                     <div style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+                        <div className={ "Testing" } style={Inner_Grid}>
                         <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
 
-                        {/* { Condition_for_Testing } */}
-                        { Text }
+                        { Condition_for_Testing }
+                        {/* { Text } */}
+                        </div>
                     </div>
                     )
             });
