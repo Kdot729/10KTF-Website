@@ -82,11 +82,16 @@ export function Get_NFTs_in_Category(): string[]
 {
   let Info_for_NFTs_in_Category = useContext(List_of_NFTs);
 
-  // if (Info_for_NFTs_in_Category === []) {
-  //   throw new Error('Error');
-  // }
-
   return Info_for_NFTs_in_Category;
+}
+
+export let Isolated_NFT_in_Category = createContext(undefined);
+
+export function Get_Isolated_NFT_in_Category(): string[] 
+{
+  let Isolated_NFT = useContext(Isolated_NFT_in_Category);
+
+  return Isolated_NFT;
 }
 
 export function Returning_NFT_From_useParams(): string
