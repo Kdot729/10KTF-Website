@@ -4,7 +4,7 @@ import { Create_Navlinks_Elements } from "./navlinks";
 import { useGrid } from "../data/custom_hook";
 import { Text_for_Graph_Specific } from "./graph_specific_text";
 
-export function Display_Graphs_for_NFT(): JSX.Element
+export function Display_Graphs_for_NFT(): JSX.Element[]
 {
 
 
@@ -17,11 +17,23 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
         };
 
-    let Graph_Text =  Object.entries(Graphs_Type)
+    return Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
     
+            let Length_of_Keys = Object.keys(Graphs_Type).length;
+
+
+            let Graph_Div_Style = {
+                display: "grid",
+                gridColumn: "1 / span 1",
+                gridRow: `2 / span ${Length_of_Keys}`,
+                gridTemplateColumns: "150px",
+                gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
+        
+            }
+            
             let [isToggle, {
                 setToggle,
                 Display_Grid,
@@ -59,34 +71,19 @@ export function Display_Graphs_for_NFT(): JSX.Element
                 gridAutoColumns: "150px",
             }
             return  (
+                <div className="graph-div" style={Graph_Div_Style}>
                     <div style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                         <div className={ "Testing" } style={Inner_Grid}>
                         <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
 
-                        { Condition_for_Testing }
-                        {/* { Text } */}
+                        {/* { Condition_for_Testing } */}
+                        { Text }
                         </div>
+                    </div>
                     </div>
                     )
             });
 
-    let Length_of_Keys = Object.keys(Graphs_Type).length;
-
-
-    let Graph_Div_Style = {
-        display: "grid",
-        gridColumn: "1 / span 1",
-        gridRow: `2 / span ${Length_of_Keys}`,
-        gridTemplateColumns: "150px",
-        gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
-
-    }
-
-    return  (
-                <div className="graph-div" style={Graph_Div_Style}>
-                    { Graph_Text }
-                </div>
-            )
 }
 
 
