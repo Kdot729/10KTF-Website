@@ -24,7 +24,7 @@ export function Text_for_Graph_Specific(properties: any): any
     }
 
 
-    return graph_list.map((Graph_List: string, index: number) =>
+    let Graph_Specific = graph_list.map((Graph_List: string, index: number) =>
     {
         let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
@@ -38,19 +38,20 @@ export function Text_for_Graph_Specific(properties: any): any
             backgroundColor: "#c9c7c5"
         }
 
-        return  (        <div className="graph-lnks" style={ Container_for_Graph_Specific }>
+        return  (        
+
                     <NavLink className="center-nav-link" style={ Graph_Specific_Text } 
                         key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
-                        </div>
+
                 )
     }
 
     )
-    // return  (
-    //     <div className="graph-lnks" style={ Container_for_Graph_Specific }>
-    //         { Graph_Specific }
-    //     </div>
-    //     )
+    return  (
+        <div className="graph-lnks" style={ Container_for_Graph_Specific }>
+            { Graph_Specific }
+        </div>
+        )
 
 }
 
