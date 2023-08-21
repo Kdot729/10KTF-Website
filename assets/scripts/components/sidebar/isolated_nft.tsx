@@ -42,9 +42,9 @@ export function Isolated_NFT(): JSX.Element[]
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span_of_NFT />
-                                <Display_Graphs_of_NFT />
+                                {/* <Display_Graphs_of_NFT /> */}
+                                { Condtion_to_Display_Graphs_of_NFT } 
                             </Isolated_NFT_in_Category.Provider>
-                            {/* { Condtion_to_Display_Graphs_of_NFT }  */}
                         </div>
                     );
         
