@@ -27,6 +27,9 @@ export function Display_Graphs_of_NFT(): JSX.Element
                                 gridRow: `2 / span ${Length_of_Keys}`,
                                 gridTemplateColumns: "150px",
                                 gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
+
+                                //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
+                                zIndex: 0
                             }
 
     
@@ -34,7 +37,6 @@ export function Display_Graphs_of_NFT(): JSX.Element
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            //Note Adding a z index could help solve the hover effects
             <div id={ ID_of_Isolated_NFT_Graphs } style={Graph_Div_Style}>
                 <Isolated_Graph />
             </div>
