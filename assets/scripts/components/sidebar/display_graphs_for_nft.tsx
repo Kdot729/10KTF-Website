@@ -4,7 +4,7 @@ import { Create_Navlinks_Elements } from "./navlinks";
 import { useGrid } from "../data/custom_hook";
 import { Text_for_Graph_Specific } from "./graph_specific_text";
 
-export function Display_Graphs_for_NFT(): JSX.Element
+export function Display_Graphs_of_NFT(): JSX.Element
 {
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
@@ -73,7 +73,7 @@ export function Display_Graphs_for_NFT(): JSX.Element
 
 
 
-// export function Display_Graphs_for_NFT1(): JSX.Element[]
+// export function Display_Graphs_of_NFT1(): JSX.Element[]
 // {
 
 //     let [isToggle, {
