@@ -3,6 +3,7 @@ import { Create_Hover_Elements } from "./hover_elements";
 import { Create_Navlinks_Elements } from "./navlinks";
 import { useGrid } from "../data/custom_hook";
 import { Text_for_Graph_Specific } from "./graph_specific_text";
+import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 
 export function Display_Graphs_of_NFT(): JSX.Element
 {
@@ -14,7 +15,7 @@ export function Display_Graphs_of_NFT(): JSX.Element
                             "Heatmap": ["Heatmap"]
                         };
 
-    let Graph_Specifc =  Object.entries(Graphs_Type)
+    let Graph_Specifc = Object.entries(Graphs_Type)
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
@@ -63,9 +64,14 @@ export function Display_Graphs_of_NFT(): JSX.Element
                                 gridTemplateColumns: "150px",
                                 gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
                             }
+    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    
+    let ID_of_Isolated_NFT_Graphs = `${Isolated_NFT}-graphs`
+
     return  (
+        	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             //Note Adding a z index could help solve the hover effects
-            <div className="graph-div" style={Graph_Div_Style}>
+            <div id={ ID_of_Isolated_NFT_Graphs } style={Graph_Div_Style}>
                 { Graph_Specifc }
             </div>
             )
