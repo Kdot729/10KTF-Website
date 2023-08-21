@@ -1,4 +1,4 @@
-import { Single_NFT } from "./isolated_nft";
+import { Isolated_NFT } from "./isolated_nft";
 import { useGrid } from "../data/custom_hook";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 
@@ -24,7 +24,7 @@ export function Horizontal_Bar_of_NFTs()
 	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
     return  (
 				<div id={ ID_for_Category } style={Horiztonal_Bar_Grid} onMouseEnter={Display_Grid} onMouseLeave={ Hide_Grid }> 
-					<Single_NFT /> 
+					<Isolated_NFT /> 
 				</div>
             )
 }
