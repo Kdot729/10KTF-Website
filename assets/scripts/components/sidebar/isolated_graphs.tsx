@@ -1,7 +1,8 @@
 import { useGrid } from "../data/custom_hook";
 import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 import { Text_for_Graph_Specific } from "./graph_specific_text";
-export function Isolated_Graph()
+
+export function Isolated_Graph(): JSX.Element[]
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
         //Note Key is the text for "span" elements. Values are text for the "navlink" elements
@@ -11,7 +12,7 @@ export function Isolated_Graph()
             "Heatmap": ["Heatmap"]
         };
 
-    let Graph_Specifc = Object.entries(Graphs_Type)
+    return Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
     .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
     {
