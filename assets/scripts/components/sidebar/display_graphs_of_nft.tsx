@@ -21,6 +21,7 @@ export function Display_Graphs_of_NFT(): JSX.Element
         //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
         .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
         {
+            console.log(Outer_index, Graph_Type[1])
 
             let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
             // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
@@ -44,12 +45,13 @@ export function Display_Graphs_of_NFT(): JSX.Element
                                         gridTemplateColumns: "150px",
                                     }
 
+            //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
             let Text =  <Text_for_Graph_Specific row_number={ Outer_index } graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
             let Condition_for_Testing = isToggle ? Text : null;
             
 
             let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
-            
+
             return  (
                     <div id={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                         <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
