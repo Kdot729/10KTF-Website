@@ -51,7 +51,7 @@ export function Isolated_Graph(): JSX.Element[]
         <div id={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
             <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
             {/* { Condition_for_Testing } */}
-            {/* { Text } */}
+            { Text }
         </div>
         )
     });

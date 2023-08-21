@@ -8,6 +8,8 @@ export function Text_for_Graph_Specific(properties: any): any
 {
     let { graph_type, row_number, graph_list } = properties;
 
+    let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
+    
     //! Aren't Isolated_NFT and Current_Hovered_NFT doing the same thing
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
       
@@ -23,10 +25,10 @@ export function Text_for_Graph_Specific(properties: any): any
                                             gridTemplateRows: `repeat(1, 50px)`,
                                         };
 
+    let ID_of_Div_Holding_Navlinks = `${Isolated_NFT}`;
 
-    return graph_list.map((Graph_List: string, index: number) =>
+    let Navlinks =  graph_list.map((Graph_List: string, index: number) =>
     {
-        let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
         let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Current_Hovered_NFT}`;
@@ -40,17 +42,21 @@ export function Text_for_Graph_Specific(properties: any): any
             backgroundColor: "#c9c7c5"
         };
 
-        let ID_of_Div_Holding_Navlinks = `${Isolated_NFT}-${Lowercase_Graph_Specificity}`;
+
 
         //TODO There's a problem with the "volume" and "transactions". It renders a grid for each instead of one for both
-        return  (        
-                    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                    <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid }>
+        return  (       
                         <NavLink className="center-nav-link" style={ Navlink_Text } 
                                 key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
-                    </div>
                 )
     });
+
+    return  (
+            //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+            <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid }>
+                { Navlinks}
+            </div>
+            )
 };
 
 let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
