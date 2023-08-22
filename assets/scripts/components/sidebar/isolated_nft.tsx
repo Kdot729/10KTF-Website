@@ -39,13 +39,24 @@ export function Isolated_NFT(): JSX.Element[]
 
             let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
             
+            let Testing = {
+                display: "grid",
+                gridColumn: `1 / span 1`,
+                gridRow: "1",
+
+                //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
+                gridTemplateColumns: `50px 100px`,
+                gridAutoRows: "50px"
+            }
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position } 
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
+                                <div style={ Testing }>
                                 <Image_of_NFT />
                                 <Span_of_NFT />
+                                </div>
                                 <Display_Graphs_of_NFT />
                                 {/* { Condtion_to_Display_Graphs_of_NFT }  */}
                             </Isolated_NFT_in_Category.Provider>
@@ -63,8 +74,7 @@ function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
                 gridColumn: `${index} / span 1`,
                 gridRow: "1",
 
-                //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
-                gridTemplateColumns: `50px 100px`,
+                gridTemplateColumns: `150px`,
                 gridAutoRows: "50px"
             }
 
