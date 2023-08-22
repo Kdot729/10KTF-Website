@@ -22,7 +22,7 @@ export function Span_of_NFT(): JSX.Element
         Set_Hover_Text_Background_Color(false)
     };
 
-    let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(Isolated_NFT);
+    let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Isolated_NFT);
     return  (<>
                 <span style={ Background_Color_for_Span } className="position-stockroom-text center-text" id={ Value_of_ID } 
                     onMouseEnter={ Change_Background_Color_of_Span_Element } onMouseLeave={ Reset_Background_Color_of_Span_Element }>
@@ -32,7 +32,7 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modifying_NFT_Text(NFT: string): Record<string, string>
+function Modify_NFT_Text_for_CSS_Attributes(NFT: string): Record<string, string>
 {
     //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
     //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
@@ -42,10 +42,11 @@ function Modifying_NFT_Text(NFT: string): Record<string, string>
 
     let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-    return { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word};
+    return { Value_of_ID, Capitalized_and_Spaced_Word};
 }
 function Capitalize_First_Letter_and_Space_Word(word: string): string
 {
+    //Note The NFT that is passed still has "_". Not "-"
     let Word_is_Spaced = word.replaceAll('_', ' ');
     let Array_of_Word = Word_is_Spaced.split(" ");
 
