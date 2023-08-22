@@ -43,15 +43,15 @@ export function Text_for_Graph_Specific(properties: any): any
         };
 
         return  (       
-                    <NavLink className="center-nav-link" style={ Navlink_Text } 
+                    <NavLink className="center-navlink" style={ Navlink_Text } 
                             key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
                 )
     });
 
     return  (
-            //TODO Rename navlink-testing to something. Mimic this class to the other grids
+            //TODO Rename navlink-container to something. Mimic this class to the other grids
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Div_Holding_Navlinks } className="navlink-testing" onMouseEnter={ Display_Grid }>
+            <div id={ ID_of_Div_Holding_Navlinks } className="navlink-container" onMouseEnter={ Display_Grid }>
                 { Navlinks}
             </div>
             )

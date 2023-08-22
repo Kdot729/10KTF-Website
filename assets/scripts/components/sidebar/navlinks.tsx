@@ -28,7 +28,7 @@ export let Create_Navlinks_Elements = (List_of_Graphs: string[], Lowercase_Graph
 
             return  (
                         <div style={ Style_for_Div_Holding_Graph_Specificity }>
-                            <NavLink className="center-nav-link" style={ Change_Background_Color } 
+                            <NavLink className="center-navlink" style={ Change_Background_Color } 
                                 key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_Specificity }</NavLink>
                         </div>
                     );
