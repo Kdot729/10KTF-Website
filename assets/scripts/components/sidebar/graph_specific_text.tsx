@@ -17,13 +17,13 @@ export function Text_for_Graph_Specific(properties: any): any
 
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
 
-    // let Container_for_Navlink = {
-    //                                 display: "grid",
-    //                                 gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
-    //                                 gridRow: `1 / span 1`,
-    //                                 gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
-    //                                 gridTemplateRows: `repeat(1, 50px)`,
-    //                             };
+    let Container_for_Navlink = {
+                                    display: "grid",
+                                    gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
+                                    gridRow: `1 / span 1`,
+                                    gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
+                                    gridTemplateRows: `repeat(1, 50px)`,
+                                };
 
     let ID_of_Div_Holding_Navlinks = `${Isolated_NFT}`;
 
@@ -51,7 +51,7 @@ export function Text_for_Graph_Specific(properties: any): any
     return  (
             //TODO Rename navlink-container to something. Mimic this class to the other grids
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Div_Holding_Navlinks } className="navlink-container" onMouseEnter={ Display_Grid }>
+            <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid }>
                 { Navlinks}
             </div>
             )

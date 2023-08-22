@@ -1,7 +1,20 @@
-.navlink-container {
+/* This class doesn't work? */
+.horizontal-bar-container {
   display: grid;
   grid-column: 2;
   grid-row: 1 / span 1;
   grid-auto-columns: 150px;
-  grid-template-rows: repeat(1, 50px)
+
+  /*Note Need z-index of 1 because it needs to go over the graph background color */
+  z-index: 1;
 };
+
+/* This class doesn't work? */
+.navlink-container 
+{
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 1;
+  grid-auto-columns: 150px;
+  grid-template-rows: 50px;
+}
