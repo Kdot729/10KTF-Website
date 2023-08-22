@@ -1,17 +1,10 @@
-.stockroom-text
+.position-stockroom-text
 {
   border: 1px solid black;
   background-color: #c9c7c5;
   grid-column: 2 / span 2;
   grid-row: 1 / span 1;
   color: black;
-  /* grid-template-columns: 100px;
-  grid-template-rows: 50px; */
-  
-  /*Note Align text in the center. Need all 3 statements underneath */
-  align-items: center; 
-  justify-content: center;
-  display: flex;
 }
 
 .div-holding-span-for-text
