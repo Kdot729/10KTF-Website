@@ -16,7 +16,6 @@ export function Isolated_Graph(): JSX.Element[]
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
     .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
     {
-    console.log(Outer_index, Graph_Type[1])
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
     // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
