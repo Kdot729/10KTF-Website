@@ -39,7 +39,7 @@ export function Isolated_Graph(): JSX.Element[]
     let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
 
     return  (
-        <div id={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+        <div id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
             <span className="center-text">{ Graph_Type[0] }</span>
             {/* { Condition_for_Testing } */}
             {/* { Text } */}
