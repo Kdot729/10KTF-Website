@@ -24,9 +24,9 @@ export function Display_Graphs_of_NFT(): JSX.Element
     let Graph_Div_Style =   {
                                 display: "grid",
                                 gridColumn: "1 / span 1",
-                                gridRow: `2 / span ${Length_of_Keys}`,
+                                gridRow: `2`,
                                 gridTemplateColumns: "150px",
-                                gridTemplateRows: `repeat(${Length_of_Keys}, 50px)`,
+                                gridAutoRows: `50px`,
 
                                 //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
                                 zIndex: 0
