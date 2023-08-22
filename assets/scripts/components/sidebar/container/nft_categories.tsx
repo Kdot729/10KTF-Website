@@ -9,10 +9,10 @@ export function NFT_Categories(): JSX.Element[]
     let Categories = {
         // "Tool": ["thimble"],
          "Tool": ["thimble", "scissor", "tape"],
-                            "Collection 1": ["daypack", "high_tops"],
-                            "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
-                            "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
-                            "Misc": ["g_tag"]  
+                            // "Collection 1": ["daypack", "high_tops"],
+                            // "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
+                            // "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
+                            // "Misc": ["g_tag"]  
                             };
 
 
@@ -36,13 +36,12 @@ export function NFT_Categories(): JSX.Element[]
         //CSS Search up div[id$="category"] to see CSS affecting the div
         let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
                                             onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-                                            {/* onMouseLeave={ Hide_Grid } */}
 
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image />
 
-                                                {/* <Horizontal_Bar_of_NFTs /> */}
-                                                { Condition_for_Horizontal_Bar_of_NFTs }
+                                                <Horizontal_Bar_of_NFTs />
+                                                {/* { Condition_for_Horizontal_Bar_of_NFTs } */}
                                             </List_of_NFTs.Provider>
                                         </div>
 
