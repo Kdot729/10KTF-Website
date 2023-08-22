@@ -11,7 +11,7 @@ export function Image_of_NFT(): JSX.Element
     //Delete? What is the reference being using for?
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
-     //Note Need the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
+    //Note Need the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
     //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
     let Alternatve_Value_of_NFT = Isolated_NFT.replaceAll('_', '-');
 
