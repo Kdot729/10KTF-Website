@@ -43,7 +43,7 @@ export function Isolated_NFT(): JSX.Element[]
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span_of_NFT />
-                                {/* <Display_Graphs_of_NFT /> */}
+                                <Display_Graphs_of_NFT />
                                 {/* { Condtion_to_Display_Graphs_of_NFT }  */}
                             </Isolated_NFT_in_Category.Provider>
                         </div>
@@ -59,8 +59,9 @@ function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1",
-                //TODO Why is the column 50px when it should be 150
-                gridTemplateColumns: "50px",
+
+                //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
+                gridTemplateColumns: `50px 100px`,
                 gridAutoRows: "50px"
             }
 
