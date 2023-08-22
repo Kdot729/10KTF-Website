@@ -60,8 +60,7 @@ function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
                 gridAutoColumns: "50px",
-                gridTemplateRows: "50px",
-                // zIndex: 2
+                gridTemplateRows: "50px"
             }
 
 }
