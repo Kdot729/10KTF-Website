@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
 import { useGrid } from "../data/custom_hook";
 import { Display_Graphs_of_NFT } from "./display_graphs_of_nft";
-import { Span_of_NFT } from "./image_and_span";
+import { Span_of_NFT } from "./isolated_span_of_nft";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 import { Isolated_NFT_in_Category } from "../data/custom_hook";
 import { Image_of_NFT } from "./isolated_image_of_nft";
