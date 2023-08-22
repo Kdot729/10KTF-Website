@@ -23,22 +23,14 @@ export function Isolated_Graph(): JSX.Element[]
     // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
     let Graph_Text_Div =    {
-                        display: "grid",
-                        gridColumn: "1 / span 1",
-                        gridRow: `${++Outer_index} / span 1`,
-                        gridTemplateRows: "50px",
-                        gridTemplateColumns: "150px",
-                
-                        }
+                                display: "grid",
+                                gridColumn: "1 / span 1",
+                                gridRow: `${++Outer_index} / span 1`,
+                                gridTemplateRows: "50px",
+                                gridTemplateColumns: "150px",
+                                backgroundColor: "#c9c7c5",
+                            }
 
-    let Graph_Text_Span =   {
-                            display: "flex",
-                            // display: "grid",
-                            gridColumn: "1 / span 1",
-                            gridRow: "1 / span 1",
-                            gridTemplateRows: "50px",
-                            gridTemplateColumns: "150px",
-                        }
 
     //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
     let Text =  <Text_for_Graph_Specific graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
@@ -49,7 +41,8 @@ export function Isolated_Graph(): JSX.Element[]
 
     return  (
         <div id={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-            <span style={Graph_Text_Span} >{ Graph_Type[0] }</span>
+            {/*CSS Search up div > span to see CSS affecting the span */}
+            <span >{ Graph_Type[0] }</span>
             { Condition_for_Testing }
             {/* { Text } */}
         </div>
