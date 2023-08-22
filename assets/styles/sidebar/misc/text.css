@@ -5,6 +5,10 @@
   grid-row: 1 / span 1;
 }
 
+.black-border
+{
+  border: 2px solid black;
+}
 .div-holding-span-for-text
 {
   grid-column: 1 / span 1;
