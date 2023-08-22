@@ -41,8 +41,7 @@ export function Isolated_Graph(): JSX.Element[]
 
     return  (
         <div id={ ID_of_Div } style={ Graph_Text_Div } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-            {/*CSS Search up div > span to see CSS affecting the span */}
-            <span >{ Graph_Type[0] }</span>
+            <span className="center-text">{ Graph_Type[0] }</span>
             { Condition_for_Testing }
             {/* { Text } */}
         </div>

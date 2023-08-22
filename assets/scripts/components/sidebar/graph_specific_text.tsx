@@ -43,7 +43,7 @@ export function Text_for_Graph_Specific(properties: any): any
         };
 
         return  (       
-                    <NavLink className="center-navlink" style={ Navlink_Text } 
+                    <NavLink className="center-text" style={ Navlink_Text } 
                             key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
                 )
     });
