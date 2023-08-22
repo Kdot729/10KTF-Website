@@ -15,7 +15,7 @@ export function Image_of_NFT(): JSX.Element
     let Images_URL = Images_Generator();
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
-    // let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(Isolated_NFT);
-    return <img src={ Images_URL[Isolated_NFT] } className="stockroom-images" alt={ "" }></img>;
+    console.log(Isolated_NFT)
+    return <img src={ Images_URL[Isolated_NFT] } className="stockroom-images" alt={ Isolated_NFT }></img>;
 
 }

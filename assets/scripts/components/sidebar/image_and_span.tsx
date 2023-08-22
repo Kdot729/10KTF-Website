@@ -27,7 +27,7 @@ export function Image_and_Span_of_NFT(): JSX.Element
 
     let { Value_of_Alternate_Text, Value_of_ID, Capitalized_and_Spaced_Word} = Modifying_NFT_Text(Isolated_NFT);
     return  (<>
-                <img src={ Images_URL[Isolated_NFT] } className="stockroom-images" alt={ Value_of_Alternate_Text }></img>
+                {/* <img src={ Images_URL[Isolated_NFT] } className="stockroom-images" alt={ Value_of_Alternate_Text }></img> */}
                 <span style={ Background_Color_for_Span } className="position-stockroom-text center-text" id={ Value_of_ID } 
                     onMouseEnter={ Change_Background_Color_of_Span_Element } onMouseLeave={ Reset_Background_Color_of_Span_Element }>
                     {Capitalized_and_Spaced_Word}

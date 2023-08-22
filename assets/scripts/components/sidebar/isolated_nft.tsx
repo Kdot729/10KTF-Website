@@ -6,6 +6,8 @@ import { Display_Graphs_of_NFT } from "./display_graphs_of_nft";
 import { Image_and_Span_of_NFT } from "./image_and_span";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 import { Isolated_NFT_in_Category } from "../data/custom_hook";
+import { Image_of_NFT } from "./isolated_image_of_nft";
+
 export function Isolated_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
@@ -42,6 +44,7 @@ export function Isolated_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position } 
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
+                                <Image_of_NFT />
                                 <Image_and_Span_of_NFT />
                                 <Display_Graphs_of_NFT />
                                 {/* { Condtion_to_Display_Graphs_of_NFT }  */}
