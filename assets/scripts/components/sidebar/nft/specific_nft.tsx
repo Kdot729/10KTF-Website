@@ -4,7 +4,7 @@ import { Change_Links } from "../../redux/slices/NFT_slices";
 import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { NFT_Container } from "./nft_container";
 
-export function Isolated_NFT(): JSX.Element[]
+export function Specific_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
     
