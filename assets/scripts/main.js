@@ -10,7 +10,7 @@ import App from "./main.tsx"
 let Root_Element = document.getElementById("root");
 let Root_Container = createRoot(Root_Element)
 
-Root_Container.render(<App />)
+Root_Container.render(<StrictMode><App /></StrictMode>)
 
 
 
