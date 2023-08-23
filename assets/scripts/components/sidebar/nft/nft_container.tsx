@@ -3,11 +3,11 @@ import { Span_of_NFT } from "./isolated_span_of_nft";
 import { Display_Graphs_of_NFT } from "../graph/display_graphs_of_nft";
 import { useGrid } from "../../data/custom_hook";
 
-export function Image_and_Span()
+export function NFT_Container()
 {
     let [isToggle, { setToggle, Display_Grid, Hide_Grid} ] = useGrid(false);
 
-    let Container_for_Image_and_Span_Style = {
+    let Grid_of_NFT_Container = {
         display: "grid",
         gridColumn: `1 / span 1`,
         gridRow: "1",
@@ -20,7 +20,7 @@ export function Image_and_Span()
     let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
 
     return  (
-            <div id="container-for-image-and-span" style={ Container_for_Image_and_Span_Style } 
+            <div id="container-for-image-and-span" style={ Grid_of_NFT_Container } 
                 onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                 <Image_of_NFT />
                 <Span_of_NFT />

@@ -2,7 +2,7 @@ import { useRef} from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../../redux/slices/NFT_slices";
 import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../../data/custom_hook";
-import { Image_and_Span } from "./image_and_span";
+import { NFT_Container } from "./nft_container";
 
 export function Isolated_NFT(): JSX.Element[]
 {
@@ -35,7 +35,7 @@ export function Isolated_NFT(): JSX.Element[]
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
-                                <Image_and_Span />
+                                <NFT_Container />
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
