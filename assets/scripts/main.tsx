@@ -1,4 +1,4 @@
-import Sidebar_Container from "./components/sidebar/container/sidebar"
+import Sidebar_Container from "./components/sidebar/sidebar"
 import { store } from "../scripts/components/redux/store"
 import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
