@@ -14,6 +14,7 @@ export function Horizontal_Bar_of_NFTs()
 									gridColumn: `2 / span ${Amount_of_NFTs_in_Category}`,
 									gridRow: "1 / span 1",
 									gridTemplateColumns: `repeat(${Amount_of_NFTs_in_Category}, 150px)`,
+									gridTemplateRows: "50px",
 									// backgroundColor: "blue",
 
 									//Note Need z-index of 1 because it needs to go over the graph background color
