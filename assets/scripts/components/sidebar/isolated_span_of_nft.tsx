@@ -24,7 +24,7 @@ export function Span_of_NFT(): JSX.Element
 
     let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Isolated_NFT);
     return  (<>
-                <span style={ Background_Color_for_Span } className="position-stockroom-text center-text" id={ Value_of_ID } 
+                <span style={ Background_Color_for_Span } className="position-stockroom-text border-around-text center-text" id={ Value_of_ID } 
                     onMouseEnter={ Change_Background_Color_of_Span_Element } onMouseLeave={ Reset_Background_Color_of_Span_Element }>
                     {Capitalized_and_Spaced_Word}
                 </span>
