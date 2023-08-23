@@ -1,5 +1,4 @@
-import Images_Generator from "./images_generator"
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 
 export function Span_of_NFT(): JSX.Element
