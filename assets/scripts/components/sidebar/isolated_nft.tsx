@@ -24,6 +24,7 @@ export function Isolated_NFT(): JSX.Element[]
             //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
             let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[Isolated_NFT] ??= { current: null };
 
+            //Delete? This function might be useless now because it was created before React. Now we can load the links
             let Modify_Href = () => 
             {
                 dispatch(Change_Links(Isolated_NFT)); 
@@ -33,8 +34,7 @@ export function Isolated_NFT(): JSX.Element[]
             
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
-                            onMouseEnter={ Modify_Href }>
+                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span />
                             </Isolated_NFT_in_Category.Provider>
@@ -45,13 +45,12 @@ export function Isolated_NFT(): JSX.Element[]
         });
 }
 
-function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
+function Create_Grid_for_Isolated_NFT(index: number): Record<string, string | number>
 {
     return  {
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
-
                 gridTemplateColumns: `150px`,
                 gridTemplateRows: "50px"
             }
