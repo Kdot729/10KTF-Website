@@ -50,15 +50,15 @@ export function Isolated_NFT(): JSX.Element[]
             }
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT }
+                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <div style={ Testing }>
                                 <Image_of_NFT />
                                 <Span_of_NFT />
                                 </div>
-                                <Display_Graphs_of_NFT />
-                                {/* { Condtion_to_Display_Graphs_of_NFT }  */}
+                                {/* <Display_Graphs_of_NFT /> */}
+                                { Condtion_to_Display_Graphs_of_NFT } 
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
