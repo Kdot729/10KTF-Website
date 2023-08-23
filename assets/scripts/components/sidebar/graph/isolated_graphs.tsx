@@ -1,5 +1,5 @@
-import { useGrid } from "../data/custom_hook";
-import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
+import { useGrid } from "../../data/custom_hook";
+import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { Text_for_Graph_Specific } from "./graph_specific_text";
 
 export function Isolated_Graph(): JSX.Element[]

@@ -1,8 +1,8 @@
-import { Hex_Color } from "../../type_casting/type";
+import { Hex_Color } from "../../../type_casting/type";
 import { NavLink } from "react-router-dom";
-import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
-import { useGrid } from "../data/custom_hook";
-import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
+import { Selector_for_Current_Hovered_NFT } from "../../redux/selector";
+import { useGrid } from "../../data/custom_hook";
+import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 
 export function Text_for_Graph_Specific(properties: any): any
 {
