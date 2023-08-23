@@ -3,10 +3,9 @@ import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
 import { useGrid } from "../data/custom_hook";
 import { Display_Graphs_of_NFT } from "./display_graphs_of_nft";
-import { Span_of_NFT } from "./isolated_span_of_nft";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 import { Isolated_NFT_in_Category } from "../data/custom_hook";
-import { Image_of_NFT } from "./isolated_image_of_nft";
+import { Image_and_Span } from "./image_and_span";
 
 export function Isolated_NFT(): JSX.Element[]
 {
@@ -53,10 +52,7 @@ export function Isolated_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
                             onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
-                                <div style={ Testing }>
-                                <Image_of_NFT />
-                                <Span_of_NFT />
-                                </div>
+                                <Image_and_Span />
                                 {/* <Display_Graphs_of_NFT /> */}
                                 { Condtion_to_Display_Graphs_of_NFT } 
                             </Isolated_NFT_in_Category.Provider>
