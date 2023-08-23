@@ -37,7 +37,7 @@ export function Display_Graphs_of_NFT(): JSX.Element
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Isolated_NFT_Graphs } style={Graph_Div_Style}>
+            <div id={ ID_of_Isolated_NFT_Graphs } >
                 <Isolated_Graph />
             </div>
             )
