@@ -1,6 +1,6 @@
-import Images_Generator from "./images_generator"
+import Images_Generator from "../images_generator"
 import { useRef } from "react";
-import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
+import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 
 export function Image_of_NFT(): JSX.Element
 {

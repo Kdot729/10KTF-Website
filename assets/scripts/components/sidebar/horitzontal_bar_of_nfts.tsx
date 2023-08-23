@@ -1,4 +1,4 @@
-import { Isolated_NFT } from "./isolated_nft";
+import { Isolated_NFT } from "./nft/isolated_nft";
 import { useGrid } from "../data/custom_hook";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 

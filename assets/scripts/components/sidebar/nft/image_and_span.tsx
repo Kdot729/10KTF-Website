@@ -1,7 +1,7 @@
 import { Image_of_NFT } from "./isolated_image_of_nft";
 import { Span_of_NFT } from "./isolated_span_of_nft";
-import { Display_Graphs_of_NFT } from "./graph/display_graphs_of_nft";
-import { useGrid } from "../data/custom_hook";
+import { Display_Graphs_of_NFT } from "../graph/display_graphs_of_nft";
+import { useGrid } from "../../data/custom_hook";
 
 export function Image_and_Span()
 {
