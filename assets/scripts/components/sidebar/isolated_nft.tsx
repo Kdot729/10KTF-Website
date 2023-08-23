@@ -1,8 +1,7 @@
 import { useRef} from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
-import { Get_NFTs_in_Category } from "../data/custom_hook";
-import { Isolated_NFT_in_Category } from "../data/custom_hook";
+import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../data/custom_hook";
 import { Image_and_Span } from "./image_and_span";
 
 export function Isolated_NFT(): JSX.Element[]
