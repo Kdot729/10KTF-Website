@@ -3,7 +3,6 @@ import { Isolated_Graph } from "./isolated_graphs";
 
 export function Display_Graphs_of_NFT(): JSX.Element
 {
-
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
 
     let Graph_Div_Style =   {
@@ -15,18 +14,17 @@ export function Display_Graphs_of_NFT(): JSX.Element
 
                                 //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
                                 zIndex: 0
-                            }
+                            };
 
-    
-    let ID_of_Isolated_NFT_Graphs = `${Isolated_NFT}-graphs`
+    let ID_of_Isolated_NFT_Graphs = `${Isolated_NFT}-graphs`;
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <div id={ ID_of_Isolated_NFT_Graphs } style={ Graph_Div_Style }>
                 <Isolated_Graph />
             </div>
-            )
-}
+            );
+};
 
 //Delete? What's the point of this function
 // function Change_NFT_for_Href(Hovered_NFT: any): string
