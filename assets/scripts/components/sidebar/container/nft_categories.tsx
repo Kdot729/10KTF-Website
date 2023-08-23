@@ -2,18 +2,17 @@ import { useGrid } from "../../data/custom_hook";
 import { Horizontal_Bar_of_NFTs } from "../horitzontal_bar_of_nfts";
 import { Rotating_Image } from "../rotating_image";
 import { List_of_NFTs } from "../../data/custom_hook";
+
 export function NFT_Categories(): JSX.Element[]
 {
-
-
-    let Categories = {
-        // "Tool": ["thimble"],
-         "Tool": ["thimble", "scissor", "tape"],
+    let Categories =    {
+                            // "Tool": ["thimble"],
+                            "Tool": ["thimble", "scissor", "tape"],
                             "Collection 1": ["daypack", "high_tops"],
                             "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
                             "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
                             "Misc": ["g_tag"]  
-                            };
+                        };
 
 
 
@@ -25,9 +24,9 @@ export function NFT_Categories(): JSX.Element[]
 
         let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
 
-        let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`
+        let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 
-        let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null
+        let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null;
 
         //CSS Search up div[id$="category"] to see CSS affecting the div
         let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
@@ -42,14 +41,13 @@ export function NFT_Categories(): JSX.Element[]
                                         </div>
 
         NFT_Category_Components.push(Div_for_Each_NFT_Category)
-    }
+    };
 
     return NFT_Category_Components.map((NFT_Category_Component: JSX.Element) =>
                                     { 
                                         return NFT_Category_Component 
-                                    })
-
-}
+                                    });
+};
 
 
 
