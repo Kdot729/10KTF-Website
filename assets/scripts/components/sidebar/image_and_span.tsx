@@ -20,7 +20,8 @@ export function Image_and_Span()
     let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
 
     return  (
-            <div id="container-for-image-and-span"style={ Container_for_Image_and_Span_Style } onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+            <div id="container-for-image-and-span" style={ Container_for_Image_and_Span_Style } 
+                onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                 <Image_of_NFT />
                 <Span_of_NFT />
                 { Condtion_to_Display_Graphs_of_NFT }
