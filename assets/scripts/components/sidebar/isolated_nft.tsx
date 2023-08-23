@@ -1,8 +1,6 @@
 import { useRef} from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../redux/slices/NFT_slices";
-import { useGrid } from "../data/custom_hook";
-import { Display_Graphs_of_NFT } from "./display_graphs_of_nft";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 import { Isolated_NFT_in_Category } from "../data/custom_hook";
 import { Image_and_Span } from "./image_and_span";
@@ -18,8 +16,6 @@ export function Isolated_NFT(): JSX.Element[]
         (Isolated_NFT: string, index: number) =>
         {
         
-            let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(++index);
 
@@ -28,33 +24,19 @@ export function Isolated_NFT(): JSX.Element[]
             //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
             let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[Isolated_NFT] ??= { current: null };
 
-            let Modify_Href_and_Display_Grid = () => 
+            let Modify_Href = () => 
             {
                 dispatch(Change_Links(Isolated_NFT)); 
-                // Display_Grid();
             }
             
-            let ID_of_NFT_Div = `${Isolated_NFT}-nft`
-
-            let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
+            let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
             
-            let Testing = {
-                display: "grid",
-                gridColumn: `1 / span 1`,
-                gridRow: "1",
-
-                //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
-                gridTemplateColumns: `50px 100px`,
-                gridAutoRows: "50px"
-            }
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
-                            onMouseEnter={ Modify_Href_and_Display_Grid } onMouseLeave={ Hide_Grid }>
+                            onMouseEnter={ Modify_Href }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span />
-                                {/* <Display_Graphs_of_NFT /> */}
-                                {/* { Condtion_to_Display_Graphs_of_NFT }  */}
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
