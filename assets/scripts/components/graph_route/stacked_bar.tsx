@@ -1,7 +1,7 @@
 import { Create_X_Axis_for_Stacked_Bar } from "../graph_UI/bar/x_axis";
 import { Create_Y_Axis_for_Stacked_Bar } from "../graph_UI/bar/y_axis";
 import { Create_Stacked_Bar } from "../graph_UI/bar/bar_coordinates";
-import { Create_Titles_for_Graph } from "../sidebar/container/titles";
+import { Create_Titles_for_Graph } from "../graph_UI/title/titles";
 import { Generate_Function_of_X_Axis_for_Bar } from "../graph_UI/bar/generate_x_axis";
 import { Generate_Function_of_Y_Axis_for_Bar } from "../graph_UI/bar/generate_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../data/custom_hook";

@@ -1,4 +1,4 @@
-import { Create_Titles_for_Graph } from "../sidebar/container/titles";
+import { Create_Titles_for_Graph } from "../graph_UI/title/titles";
 import { Create_X_Axis } from "../graph_UI/heatmap/x_axis";
 import { Create_Y_Axis_for_Heatmap } from "../graph_UI/heatmap/y_axis";
 import { Create_Heatmap } from "../graph_UI/heatmap/heatmap_coordinates";
