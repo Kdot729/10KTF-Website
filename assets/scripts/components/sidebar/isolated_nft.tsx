@@ -45,7 +45,17 @@ export function Isolated_NFT(): JSX.Element[]
         });
 }
 
-function Create_Grid_for_Isolated_NFT(index: number): Record<string, string | number>
+interface Grid
+{
+    [key: string]: string;
+    display: string;
+    gridColumn: string;
+    gridRow: string;
+    gridTemplateColumns: string;
+    gridTemplateRows: string;
+}
+
+function Create_Grid_for_Isolated_NFT(index: number): Grid
 {
     return  {
                 display: "grid",
