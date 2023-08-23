@@ -31,7 +31,7 @@ export function Isolated_NFT(): JSX.Element[]
             let Modify_Href_and_Display_Grid = () => 
             {
                 dispatch(Change_Links(Isolated_NFT)); 
-                Display_Grid();
+                // Display_Grid();
             }
             
             let ID_of_NFT_Div = `${Isolated_NFT}-nft`
@@ -54,7 +54,7 @@ export function Isolated_NFT(): JSX.Element[]
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span />
                                 {/* <Display_Graphs_of_NFT /> */}
-                                { Condtion_to_Display_Graphs_of_NFT } 
+                                {/* { Condtion_to_Display_Graphs_of_NFT }  */}
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
