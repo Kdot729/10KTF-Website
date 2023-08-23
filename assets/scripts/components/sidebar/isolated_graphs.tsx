@@ -5,12 +5,13 @@ import { Text_for_Graph_Specific } from "./graph_specific_text";
 export function Isolated_Graph(): JSX.Element[]
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
-        //Note Key is the text for "span" elements. Values are text for the "navlink" elements
-        let Graphs_Type =   {
-            "Scatter": ["Basic"],
-            "Bar": ["Volume", "Transactions"],
-            "Heatmap": ["Heatmap"]
-        };
+    
+    //Note Key is the text for "span" elements. Values are text for the "navlink" elements
+    let Graphs_Type =   {
+        "Scatter": ["Basic"],
+        "Bar": ["Volume", "Transactions"],
+        "Heatmap": ["Heatmap"]
+    };
 
     return Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
