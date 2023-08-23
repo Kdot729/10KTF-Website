@@ -5,7 +5,7 @@ import { Text_for_Graph_Specific } from "./graph_specific_text";
 export function Isolated_Graph(): JSX.Element[]
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
-    
+
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     let Graphs_Type =   {
         "Scatter": ["Basic"],
@@ -40,7 +40,7 @@ export function Isolated_Graph(): JSX.Element[]
     let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
 
     return  (
-        <div className="black-border" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
+        <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
             onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
             <span className="center-text">{ Graph_Type[0] }</span>
             { Condition_for_Testing }

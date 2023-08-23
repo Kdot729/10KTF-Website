@@ -5,7 +5,7 @@
   grid-row: 1 / span 1;
 }
 
-.black-border
+.border-around-text
 {
   border: 1px solid black;
 }
