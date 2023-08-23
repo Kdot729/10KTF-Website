@@ -68,10 +68,10 @@ function Create_Grid_for_Isolated_NFT(index: number): Record<string, any>
     return  {
                 display: "grid",
                 gridColumn: `${index} / span 1`,
-                gridRow: "1",
+                gridRow: "1 / span 1",
 
                 gridTemplateColumns: `150px`,
-                gridAutoRows: "50px"
+                gridTemplateRows: "50px"
             }
 
 }
