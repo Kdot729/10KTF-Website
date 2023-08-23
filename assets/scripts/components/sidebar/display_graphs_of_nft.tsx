@@ -1,8 +1,3 @@
-import { Selector_for_Current_Hovered_NFT } from "../redux/selector";
-import { Create_Hover_Elements } from "./hover_elements";
-import { Create_Navlinks_Elements } from "./navlinks";
-import { useGrid } from "../data/custom_hook";
-import { Text_for_Graph_Specific } from "./graph_specific_text";
 import { Get_Isolated_NFT_in_Category } from "../data/custom_hook";
 import { Isolated_Graph } from "./isolated_graphs";
 
@@ -10,16 +5,6 @@ export function Display_Graphs_of_NFT(): JSX.Element
 {
 
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
-
-    //Note Key is the text for "span" elements. Values are text for the "navlink" elements
-    let Graphs_Type =   {
-                            "Scatter": ["Basic"],
-                            "Bar": ["Volume", "Transactions"],
-                            "Heatmap": ["Heatmap"]
-                        };
-
-
-    let Length_of_Keys = Object.keys(Graphs_Type).length;
 
     let Graph_Div_Style =   {
                                 display: "grid",
