@@ -1,30 +1,12 @@
-import { useState } from "react";
 import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 
 export function Span_of_NFT(): JSX.Element
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
-    let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false);
-
-    let Background_Color_for_Span = 
-    {
-        backgroundColor: Hover_Text_Background_Color ? "blue" : "#c9c7c5",
-    };
-
-    let Change_Background_Color_of_Span_Element = () => 
-    {
-        Set_Hover_Text_Background_Color(true);
-    };
-
-    let Reset_Background_Color_of_Span_Element = () => 
-    {
-        Set_Hover_Text_Background_Color(false)
-    };
 
     let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Isolated_NFT);
     return  (<>
-                <span style={ Background_Color_for_Span } className="position-stockroom-text border-around-text center-text" id={ Value_of_ID } 
-                    onMouseEnter={ Change_Background_Color_of_Span_Element } onMouseLeave={ Reset_Background_Color_of_Span_Element }>
+                <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID } >
                     {Capitalized_and_Spaced_Word}
                 </span>
             </>
