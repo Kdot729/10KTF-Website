@@ -1,7 +1,7 @@
 import { useGrid } from "../../data/custom_hook";
 import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
-
+import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 export function Specific_Graph(): JSX.Element[]
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
@@ -33,7 +33,9 @@ export function Specific_Graph(): JSX.Element[]
 
 
     //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
-    let Text =  <Div_of_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
+    let Text =  <Div_of_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }>
+                    <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
+                </Div_of_Navlinks>
     let Condition_for_Testing = isToggle ? Text : null;
 
 
