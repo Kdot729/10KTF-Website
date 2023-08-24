@@ -8,13 +8,6 @@
 {
   border: 1px solid black;
 }
-.div-holding-span-for-text
-{
-  grid-column: 1 / span 1;
-  grid-template-columns: 100px;
-  z-index: 2;
-  display: grid;
-}
 
 .center-text
 {
