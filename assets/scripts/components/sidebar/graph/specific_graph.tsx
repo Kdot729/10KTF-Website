@@ -2,16 +2,17 @@ import { useGrid } from "../../data/custom_hook";
 import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
+
 export function Specific_Graph(): JSX.Element[]
 {
     let Isolated_NFT = Get_Isolated_NFT_in_Category();
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     let Graphs_Type =   {
-        "Scatter": ["Basic"],
-        "Bar": ["Volume", "Transactions"],
-        "Heatmap": ["Heatmap"]
-    };
+                            "Scatter": ["Basic"],
+                            "Bar": ["Volume", "Transactions"],
+                            "Heatmap": ["Heatmap"]
+                        };
 
     return Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
@@ -19,7 +20,6 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-    // let Style_for_Graph_Text = Position_Graph_Text(++index, Graph_Type[1]);
     // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
     let Graph_Text_Div =    {
@@ -29,25 +29,25 @@ export function Specific_Graph(): JSX.Element[]
                                 gridTemplateRows: "50px",
                                 gridTemplateColumns: "150px",
                                 backgroundColor: "#c9c7c5",
-                            }
+                            };
 
 
     //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
-    let Text =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
-                    <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
-                </Div_of_Navlinks>
-    let Condition_for_Testing = isToggle ? Text : null;
+    let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
+                        <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
+                    </Div_of_Navlinks>;
 
+    let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
     let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
 
     return  (
-        <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
-            onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-            <span className="center-text">{ Graph_Type[0] }</span>
-            { Condition_for_Testing }
-            {/* { Text } */}
-        </div>
-        )
+            <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
+                onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+                <span className="center-text">{ Graph_Type[0] }</span>
+                { Condition_for_Navlinks }
+                {/* { Navlinks } */}
+            </div>
+            )
     });
 }
