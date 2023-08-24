@@ -1,6 +1,6 @@
 import { useGrid } from "../../data/custom_hook";
 import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
-import { Div_of_Navlinks } from "./graph_specific_text";
+import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 
 export function Specific_Graph(): JSX.Element[]
 {
