@@ -24,7 +24,8 @@ export function NFT_Container()
                 onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                 <Image_of_NFT />
                 <Span_of_NFT />
-                { Condtion_to_Display_Graphs_of_NFT }
+                <Display_Graphs_of_NFT /> 
+                {/* { Condtion_to_Display_Graphs_of_NFT } */}
             </div>
             )
 }

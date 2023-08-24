@@ -45,8 +45,8 @@ export function Specific_Graph(): JSX.Element[]
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
                 onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                 <span className="center-text">{ Graph_Type[0] }</span>
-                { Condition_for_Navlinks }
-                {/* { Navlinks } */}
+                {/* { Condition_for_Navlinks } */}
+                { Navlinks }
             </div>
             )
     });
