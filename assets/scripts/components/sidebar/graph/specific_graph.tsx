@@ -33,7 +33,7 @@ export function Specific_Graph(): JSX.Element[]
 
 
     //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
-    let Text =  <Div_of_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }>
+    let Text =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
                     <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>
                 </Div_of_Navlinks>
     let Condition_for_Testing = isToggle ? Text : null;
