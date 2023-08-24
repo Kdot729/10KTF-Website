@@ -28,7 +28,9 @@ export function Div_of_Navlinks(properties: any): any
 
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid } />
+            <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid } >
+                { properties.children }
+            </div>
             )
 };
 
