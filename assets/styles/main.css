@@ -16,5 +16,8 @@
 {
   position: absolute;
   top: 0px;
+
+  /*Delete? Not sure about over. Uncommenting this will give scroll bar for graph */
+  /* overflow: hidden; */
 }
 
