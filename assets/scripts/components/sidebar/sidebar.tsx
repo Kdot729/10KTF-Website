@@ -3,15 +3,8 @@ import { NFT_Categories } from "./nft_categories"
 
 export default function Sidebar_Container(): JSX.Element
 {
-    let Sidebar_Style = {
-        display: "grid",
-        gridColumn: `1 / span 1`,
-        gridAutoRows: "50px",
-        gridTemplateColumns: "50px"
-    }
-
     return  (
-            <div id="sidebar-container" style={ Sidebar_Style }>
+            <div id="sidebar-container" className="sidebar-images-grid">
                 <NFT_Categories />
                 <Outlet />
             </div>
