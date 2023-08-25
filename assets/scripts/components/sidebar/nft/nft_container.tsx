@@ -23,23 +23,6 @@ export function NFT_Container()
 
     let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#c9c7c5");
 
-    // let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(false);
-
-    // let Background_Color_for_Span = 
-    // {
-    //     backgroundColor: Hover_Text_Background_Color
-    // };
-
-    // let Change_Background_Color_of_Span_Element = () => 
-    // {
-    //     Set_Hover_Text_Background_Color(true);
-    // };
-
-    // let Reset_Background_Color_of_Span_Element = () => 
-    // {
-    //     Set_Hover_Text_Background_Color(false)
-    // };
-
     return  (
             <div id="container-for-image-and-span" style={ {...Grid_of_NFT_Container, ...Hover_Text_Background_Color} } 
                 onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }>
