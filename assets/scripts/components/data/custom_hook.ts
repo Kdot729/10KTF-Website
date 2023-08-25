@@ -117,3 +117,18 @@ export let useGrid = (initialState=false): any => {
     },
   ];
 };
+
+export let useBackground_Color = (initialState="#c9c7c5"): any => {
+  let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState(initialState);
+
+  let Change_Background_Color_of_Span_Element = () => Set_Hover_Text_Background_Color("blue");
+  let Reset_Background_Color_of_Span_Element = () => Set_Hover_Text_Background_Color("#c9c7c5");
+
+  return [
+    Hover_Text_Background_Color,
+    {
+      Change_Color: Change_Background_Color_of_Span_Element,
+      Reset_Color: Reset_Background_Color_of_Span_Element
+    },
+  ];
+};
