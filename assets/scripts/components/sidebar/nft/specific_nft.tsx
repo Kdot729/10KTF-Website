@@ -57,7 +57,8 @@ export function Specific_NFT(): JSX.Element[]
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <NFT_Container />
-                                {isToggle ? <Display_Graphs_of_NFT /> : null}
+                                <Display_Graphs_of_NFT />
+                                {/* {isToggle ? <Display_Graphs_of_NFT /> : null} */}
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
