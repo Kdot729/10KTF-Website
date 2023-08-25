@@ -1,7 +1,7 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
 
-export function NFT_Container()
+export function Image_and_Span_of_NFT(): JSX.Element
 {
 
     let Grid_of_NFT_Container = {
