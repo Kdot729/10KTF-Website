@@ -21,11 +21,8 @@ export function NFT_Container()
 
     let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
 
-    // let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
-
-    let Testing = {backgroundColor: "inherit"}
     return  (<>
-                <div id="container-for-image-and-span" style={ {...Grid_of_NFT_Container, ...Testing} } >
+                <div id="container-for-image-and-span" style={ Grid_of_NFT_Container } >
                     <Image_of_NFT />
                     <Span_of_NFT />
                     {/* { Condtion_to_Display_Graphs_of_NFT } */}
