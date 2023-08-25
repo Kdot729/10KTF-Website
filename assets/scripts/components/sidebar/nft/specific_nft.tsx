@@ -29,7 +29,7 @@ export function Specific_NFT(): JSX.Element[]
                 dispatch(Change_Links(Isolated_NFT)); 
             }
 
-            let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
+            let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
             
             let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
             
