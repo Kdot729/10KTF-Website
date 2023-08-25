@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { Change_Links } from "../../redux/slices/NFT_slices";
 import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { NFT_Container } from "./nft_container";
-
+import { useBackground_Color } from "../../data/custom_hook";
 export function Specific_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
@@ -28,12 +28,15 @@ export function Specific_NFT(): JSX.Element[]
             {
                 dispatch(Change_Links(Isolated_NFT)); 
             }
+
+            let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
             
             let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
             
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }>
+                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
+                            onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <NFT_Container />
                             </Isolated_NFT_in_Category.Provider>
