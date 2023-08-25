@@ -2,6 +2,7 @@ import { useGrid } from "../../data/custom_hook";
 import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
+import { useBackground_Color } from "../../data/custom_hook";
 
 export function Specific_Graph(): JSX.Element[]
 {
@@ -41,9 +42,15 @@ export function Specific_Graph(): JSX.Element[]
 
     let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
 
+    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#c9c7c5");
+
+    let Multiple_On_Mouse_Enter = () => {Display_Grid(), Change_Color()}
+
+    let Multiple_On_Mouse_Leave = () => {Hide_Grid(), Reset_Color()}
+
     return  (
-            <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ Graph_Text_Div } 
-                onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+            <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ {...Graph_Text_Div, ...Hover_Text_Background_Color} } 
+                onMouseEnter={ Multiple_On_Mouse_Enter } onMouseLeave={ Multiple_On_Mouse_Leave }>
                 <span className="center-text">{ Graph_Type[0] }</span>
                 {/* { Condition_for_Navlinks } */}
                 { Navlinks }
