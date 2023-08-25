@@ -32,6 +32,7 @@ export function Specific_Graph(): JSX.Element[]
                                 backgroundColor: "#c9c7c5",
                             };
 
+    //Note Graph_Type[0] is the key of Graphs_Type. Graph_Type[1] is the value of Graphs_Type which is an array
     let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
                         <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
