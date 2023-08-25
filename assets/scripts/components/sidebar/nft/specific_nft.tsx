@@ -46,7 +46,7 @@ export function Specific_NFT(): JSX.Element[]
 
             let Hide_Grid_and_Reset_Background_Color = (): void =>
             {
-                Display_Grid();
+                Hide_Grid();
                 Reset_Color();
             };
 
