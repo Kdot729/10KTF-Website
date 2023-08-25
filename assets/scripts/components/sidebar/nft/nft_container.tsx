@@ -22,12 +22,13 @@ export function NFT_Container()
     let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
 
     return  (<>
-                <div id="container-for-image-and-span" style={ Grid_of_NFT_Container } >
+                <div id="container-for-image-and-span" style={ Grid_of_NFT_Container } 
+                    onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                     <Image_of_NFT />
-                    <Span_of_NFT />
-                    {/* { Condtion_to_Display_Graphs_of_NFT } */}
+                    <Span_of_NFT />      
                 </div>
-                <Display_Graphs_of_NFT />
+                { Condtion_to_Display_Graphs_of_NFT }
+                {/* <Display_Graphs_of_NFT /> */}
             </>
             )
 }
