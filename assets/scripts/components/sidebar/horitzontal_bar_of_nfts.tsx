@@ -21,11 +21,13 @@ export function Horizontal_Bar_of_NFTs()
 								}
 
 
-    let ID_for_Category = NFTs_in_Category.toString().replaceAll(",", "-");
+    let NFT_in_Category = NFTs_in_Category.toString().replaceAll(",", "-");
+	
+	let ID_of_Category = `${NFT_in_Category}-horizontal-bar`;
 
 	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
     return  (
-				<div id={ ID_for_Category } style={Horiztonal_Bar_Grid} onMouseEnter={Display_Grid} onMouseLeave={ Hide_Grid }> 
+				<div id={ ID_of_Category } style={Horiztonal_Bar_Grid} onMouseEnter={Display_Grid} onMouseLeave={ Hide_Grid }> 
 					<Specific_NFT /> 
 				</div>
             )
