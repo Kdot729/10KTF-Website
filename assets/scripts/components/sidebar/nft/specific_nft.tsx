@@ -38,11 +38,23 @@ export function Specific_NFT(): JSX.Element[]
             
             let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
             
-            //TODO Add Change_Color to onMouseEnter and add Reset_Color to onMouseLeave to the div
+            let Display_Grid_and_Change_Background_Color = (): void =>
+            {
+                Display_Grid();
+                Change_Color();
+            };
+
+            let Hide_Grid_and_Reset_Background_Color = (): void =>
+            {
+                Display_Grid();
+                Reset_Color();
+            };
+
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
-                            onMouseEnter={ Display_Grid} onMouseLeave={ Hide_Grid }>
+                            onMouseEnter={ Display_Grid_and_Change_Background_Color } 
+                            onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <NFT_Container />
                                 {isToggle ? <Display_Graphs_of_NFT /> : null}
