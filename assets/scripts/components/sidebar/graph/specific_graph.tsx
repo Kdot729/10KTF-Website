@@ -32,8 +32,6 @@ export function Specific_Graph(): JSX.Element[]
                                 backgroundColor: "#c9c7c5",
                             };
 
-
-    //TODO This component is causing problem because it loops 4 times while which causes the 4 divs when you only need 3
     let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
                         <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
@@ -44,9 +42,9 @@ export function Specific_Graph(): JSX.Element[]
 
     let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#c9c7c5");
 
-    let Multiple_On_Mouse_Enter = () => {Display_Grid(), Change_Color()}
+    let Multiple_On_Mouse_Enter = () => {Display_Grid(), Change_Color()};
 
-    let Multiple_On_Mouse_Leave = () => {Hide_Grid(), Reset_Color()}
+    let Multiple_On_Mouse_Leave = () => {Hide_Grid(), Reset_Color()};
 
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ {...Graph_Text_Div, ...Hover_Text_Background_Color} } 
@@ -57,4 +55,4 @@ export function Specific_Graph(): JSX.Element[]
             </div>
             )
     });
-}
+};
