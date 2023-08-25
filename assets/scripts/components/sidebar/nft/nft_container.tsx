@@ -21,15 +21,16 @@ export function NFT_Container()
 
     let Condtion_to_Display_Graphs_of_NFT = isToggle ? <Display_Graphs_of_NFT /> : null;
 
-    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
+    // let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
 
+    let Testing = {backgroundColor: "inherit"}
     return  (<>
-            <div id="container-for-image-and-span" style={ {...Grid_of_NFT_Container, ...Hover_Text_Background_Color} } 
-                onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }>
-                <Image_of_NFT />
-                <Span_of_NFT />
-                {/* { Condtion_to_Display_Graphs_of_NFT } */}
-            </div>
-                            <Display_Graphs_of_NFT /> </>
+                <div id="container-for-image-and-span" style={ {...Grid_of_NFT_Container, ...Testing} } >
+                    <Image_of_NFT />
+                    <Span_of_NFT />
+                    {/* { Condtion_to_Display_Graphs_of_NFT } */}
+                </div>
+                <Display_Graphs_of_NFT />
+            </>
             )
 }
