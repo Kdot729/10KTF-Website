@@ -35,7 +35,7 @@ export function Specific_NFT(): JSX.Element[]
             
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ NFT_Grid_Position }
+                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
                             onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <NFT_Container />
