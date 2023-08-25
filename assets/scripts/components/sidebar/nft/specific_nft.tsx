@@ -4,6 +4,9 @@ import { Change_Links } from "../../redux/slices/NFT_slices";
 import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../../data/custom_hook";
 import { NFT_Container } from "./nft_container";
 import { useBackground_Color } from "../../data/custom_hook";
+import { Display_Graphs_of_NFT } from "../graph/display_graphs_of_nft";
+import { useGrid } from "../../data/custom_hook";
+
 export function Specific_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
@@ -15,6 +18,8 @@ export function Specific_NFT(): JSX.Element[]
         (Isolated_NFT: string, index: number) =>
         {
         
+            let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
+
             //Note Need to increment index because columns start at 1 not 0
             let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(++index);
 
@@ -36,9 +41,10 @@ export function Specific_NFT(): JSX.Element[]
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
-                            onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }>
+                            onMouseEnter={ Display_Grid} onMouseLeave={ Hide_Grid }>
                             <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <NFT_Container />
+                                {isToggle ? <Display_Graphs_of_NFT /> : null}
                             </Isolated_NFT_in_Category.Provider>
                         </div>
                     );
