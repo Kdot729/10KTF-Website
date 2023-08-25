@@ -41,7 +41,7 @@ export function Specific_Graph(): JSX.Element[]
 
     let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
 
-    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#c9c7c5");
+    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
 
     let Multiple_On_Mouse_Enter = () => {Display_Grid(), Change_Color()};
 

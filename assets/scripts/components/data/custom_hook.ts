@@ -118,7 +118,7 @@ export let useGrid = (initialState=false): any => {
   ];
 };
 
-export let useBackground_Color = (New_Background_Color="blue"): any => 
+export let useBackground_Color = (New_Background_Color="#2B75FF"): any => 
 {
   let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState({backgroundColor: "#c9c7c5"});
 
