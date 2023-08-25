@@ -23,7 +23,7 @@ export function NFT_Container()
 
     return  (<>
                 <div id="container-for-image-and-span" style={ Grid_of_NFT_Container } 
-                    onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+                    onMouseEnter={ Display_Grid } >
                     <Image_of_NFT />
                     <Span_of_NFT />      
                 </div>
