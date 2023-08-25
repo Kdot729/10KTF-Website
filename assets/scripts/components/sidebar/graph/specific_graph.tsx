@@ -43,13 +43,23 @@ export function Specific_Graph(): JSX.Element[]
 
     let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
 
-    let Multiple_On_Mouse_Enter = () => {Display_Grid(), Change_Color()};
+    //Note This might need a custom hook?
+    let Display_Grid_and_Change_Background_Color = () => 
+                                        {
+                                            Display_Grid(); 
+                                            Change_Color();
+                                        };
 
-    let Multiple_On_Mouse_Leave = () => {Hide_Grid(), Reset_Color()};
+    let Hide_Grid_and_Reset_Background_Color = () => 
+                                        {
+                                            Hide_Grid();
+                                            Reset_Color();
+                                        };
 
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ {...Graph_Text_Div, ...Hover_Text_Background_Color} } 
-                onMouseEnter={ Multiple_On_Mouse_Enter } onMouseLeave={ Multiple_On_Mouse_Leave }>
+                onMouseEnter={ Display_Grid_and_Change_Background_Color } 
+                onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                 <span className="center-text">{ Graph_Type[0] }</span>
                 {/* { Condition_for_Navlinks } */}
                 { Navlinks }
