@@ -17,7 +17,7 @@ export function Specific_Graph(): JSX.Element[]
 
     return Object.entries(Graphs_Type)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
-    .map((Graph_Type: [string, string[]], Outer_index: number): JSX.Element => 
+    .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
@@ -36,14 +36,8 @@ export function Specific_Graph(): JSX.Element[]
             Reset_Color();
         };
 
-    let Graph_Text_Div =    {
-                                display: "grid",
-                                gridColumn: "1 / span 1",
-                                gridRow: `${++Outer_index} / span 1`,
-                                gridTemplateRows: "50px",
-                                gridTemplateColumns: "150px",
-                                backgroundColor: "#c9c7c5",
-                            };
+    //Note Incrementing index because rows start at 1, not 0
+    let Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);
 
     let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
 
@@ -54,8 +48,9 @@ export function Specific_Graph(): JSX.Element[]
 
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
+    let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Hover_Text_Background_Color};
     return  (
-            <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ {...Graph_Text_Div, ...Hover_Text_Background_Color} } 
+            <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
                 onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                 onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                 <span className="center-text">{ Graph_Type[0] }</span>
@@ -65,3 +60,15 @@ export function Specific_Graph(): JSX.Element[]
             );
     });
 };
+
+function Create_Grid_for_Specific_Graph(Row_Number: number)
+{
+    return  {
+                display: "grid",
+                gridColumn: "1 / span 1",
+                gridRow: `${Row_Number} / span 1`,
+                gridTemplateRows: "50px",
+                gridTemplateColumns: "150px",
+                backgroundColor: "#c9c7c5",
+            };
+}
