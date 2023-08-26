@@ -4,18 +4,16 @@ import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Hex_Color } from "../../../type_casting/type";
+import { Get_Graph_Categories } from "../../../custom_hooks/context";
+
 export function Specific_Graph(): JSX.Element[]
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    //Note Key is the text for "span" elements. Values are text for the "navlink" elements
-    let Graphs_Type =   {
-                            "Scatter": ["Basic"],
-                            "Bar": ["Volume", "Transactions"],
-                            "Heatmap": ["Heatmap"]
-                        };
+    let Graph_Categories = Get_Graph_Categories();
 
-    return Object.entries(Graphs_Type)
+    //Note Key is the text for "span" elements. Values are text for the "navlink" elements
+    return Object.entries(Graph_Categories)
     //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
     .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
     {
