@@ -6,7 +6,7 @@ import { useBackground_Color } from "../../data/custom_hook";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    let Isolated_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Get_Specific_NFT_in_Category();
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     let Graphs_Type =   {
@@ -21,7 +21,6 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-    // let Lowercase_Graph_Type = Graph_Type[0].toLowerCase();
 
     let Graph_Text_Div =    {
                                 display: "grid",
@@ -39,7 +38,7 @@ export function Specific_Graph(): JSX.Element[]
 
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
-    let ID_of_Div = `${Isolated_NFT}-${Graph_Type[0].toLowerCase()}`;
+    let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
 
     let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
 
@@ -64,6 +63,6 @@ export function Specific_Graph(): JSX.Element[]
                 {/* { Condition_for_Navlinks } */}
                 { Navlinks }
             </div>
-            )
+            );
     });
 };
