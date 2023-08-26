@@ -20,8 +20,10 @@ export function Specific_NFT(): JSX.Element[]
         
             let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
 
-            //Note Need to increment index because columns 2 because we need the column to start at 2 for the first nft
-            let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(index+2);
+            //Note Grid columns start 1 so we incremenet by 1. 
+            //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
+            //Important In total we increment by 2
+            let NFT_Grid_Position = Create_Grid_for_Specific_NFT(index + 2);
 
             //Delete? Do I even need the Reference_of_Div. What am I using this for?
             //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
@@ -75,9 +77,10 @@ interface Grid
     gridRow: string;
     gridTemplateColumns: string;
     gridTemplateRows: string;
+    zIndex: string;
 }
 
-function Create_Grid_for_Isolated_NFT(index: number): Grid
+function Create_Grid_for_Specific_NFT(index: number): Grid
 {
     return  {
                 display: "grid",
