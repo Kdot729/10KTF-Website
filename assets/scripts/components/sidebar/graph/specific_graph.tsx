@@ -41,14 +41,14 @@ export function Specific_Graph(): JSX.Element[]
 
     console.log(Graph_Type[0], Graph_Type[1])
     //Note Graph_Type[0] is the key of Graph_Categories. Graph_Type[1] is the value of Graph_Categories which is an array
-    let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
-                        <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
+    let Navlinks =  <Div_of_Navlinks graph_navlinks={Graph_Type[1]} >
+                        <Specific_Graph_Navlinks graph_navlinks={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
 
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
     let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Hover_Text_Background_Color};
-    
+
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
                 onMouseEnter={ Display_Grid_and_Change_Background_Color } 

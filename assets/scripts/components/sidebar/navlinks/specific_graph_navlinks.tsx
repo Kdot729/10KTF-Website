@@ -6,18 +6,18 @@ import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {
-    let { graph_type, graph_list } = properties;
+    let { graph_type, graph_navlinks } = properties;
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    return  graph_list.map((Graph_List: string, index: number) =>
+    return  graph_navlinks.map((Navlink: string, index: number) =>
     {
 
         let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BE6FF");
         
-        let Lowercase_Graph_Specificity = Graph_List.toLowerCase();
+        let Lowercase_Graph_Specificity = Navlink.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
 
         //Note Increment index because column start at 1, not 0
@@ -28,7 +28,7 @@ export function Specific_Graph_Navlinks(properties: any): any
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
                         onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }
-                        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Graph_List }</NavLink>
+                        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Navlink }</NavLink>
                 );
     });
 };

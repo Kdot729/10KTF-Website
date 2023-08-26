@@ -4,13 +4,13 @@ import { Get_Graph_Categories } from "../../../custom_hooks/context";
 
 export function Div_of_Navlinks(properties: any): any
 {
-    let { graph_list } = properties;
+    let { graph_navlinks } = properties;
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
       
-    let Amount_of_Columns_for_Graph_Specific = graph_list.length;
+    let Amount_of_Columns_for_Graph_Specific = graph_navlinks.length;
 
     let Style_of_Div_of_Navlinks = {
                                     display: "grid",
