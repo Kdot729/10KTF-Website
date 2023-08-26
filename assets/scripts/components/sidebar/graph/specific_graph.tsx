@@ -39,7 +39,8 @@ export function Specific_Graph(): JSX.Element[]
 
     let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
 
-    //Note Graph_Type[0] is the key of Graphs_Type. Graph_Type[1] is the value of Graphs_Type which is an array
+    console.log(Graph_Type[0], Graph_Type[1])
+    //Note Graph_Type[0] is the key of Graph_Categories. Graph_Type[1] is the value of Graph_Categories which is an array
     let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
                         <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
@@ -47,6 +48,7 @@ export function Specific_Graph(): JSX.Element[]
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
     let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Hover_Text_Background_Color};
+    
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
                 onMouseEnter={ Display_Grid_and_Change_Background_Color } 
