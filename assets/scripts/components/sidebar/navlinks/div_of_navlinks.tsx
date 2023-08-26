@@ -1,5 +1,3 @@
-import { Hex_Color } from "../../../type_casting/type";
-import { Selector_for_Current_Hovered_NFT } from "../../redux/selector";
 import { useGrid } from "../../data/custom_hook";
 import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
@@ -9,11 +7,8 @@ export function Div_of_Navlinks(properties: any): any
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
-    //! Aren't Isolated_NFT and Current_Hovered_NFT doing the same thing
-    let Isolated_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Get_Specific_NFT_in_Category();
       
-    let Current_Hovered_NFT = Selector_for_Current_Hovered_NFT();
-
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
 
     let Container_for_Navlink = {
@@ -24,20 +19,12 @@ export function Div_of_Navlinks(properties: any): any
                                     gridTemplateRows: `repeat(1, 50px)`,
                                 };
 
-    let ID_of_Div_Holding_Navlinks = `${Isolated_NFT}`;
+    let ID_of_Div_Holding_Navlinks = `${Specific_NFT}`;
 
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid } >
                 { properties.children }
             </div>
-            )
-};
-
-let Change_Background_Color = ({isActive}: {isActive: boolean}): Record<string, Hex_Color> =>
-{
-    return  {
-                backgroundColor: isActive ? "#6C706E" : "#c9c7c5",
-                color: isActive ? "#000000 " : "#068A86"
-            };
+            );
 };
