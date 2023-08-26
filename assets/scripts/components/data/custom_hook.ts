@@ -74,6 +74,18 @@ export function Get_Graph_Context()
   // }
 }
 
+export let Graph_Categories = createContext({
+                                              "Scatter": ["Basic"],
+                                              "Bar": ["Volume", "Transactions"],
+                                              "Heatmap": ["Heatmap"]
+                                            });
+
+//TODO Create inteface for the return statement                                            
+export function Get_Graph_Categories(): Record<string, string[]>
+{
+  return useContext(Graph_Categories);
+}
+
 export let List_of_NFTs = createContext([]);
 
 export function Get_NFTs_in_Category(): string[] 
