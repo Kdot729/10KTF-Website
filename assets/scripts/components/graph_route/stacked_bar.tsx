@@ -5,7 +5,7 @@ import { Create_Titles_for_Graph } from "../graph_UI/title/titles";
 import { Generate_Function_of_X_Axis_for_Bar } from "../graph_UI/bar/generate_x_axis";
 import { Generate_Function_of_Y_Axis_for_Bar } from "../graph_UI/bar/generate_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
-import { Graph_Info } from "../../custom_hooks/custom_hook";
+import { Graph_Info } from "../../custom_hooks/context";
 
 export function Stacked_Bar()
 {
