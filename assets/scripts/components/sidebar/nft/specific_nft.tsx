@@ -67,7 +67,7 @@ export function Specific_NFT(): JSX.Element[]
         
             
         });
-}
+};
 
 interface Grid
 {
@@ -78,7 +78,7 @@ interface Grid
     gridTemplateColumns: string;
     gridTemplateRows: string;
     zIndex: string;
-}
+};
 
 function Create_Grid_for_Specific_NFT(index: number): Grid
 {
@@ -91,6 +91,6 @@ function Create_Grid_for_Specific_NFT(index: number): Grid
 
                 //Note Need z-index of 1 because it needs to go over the graph background color
                 zIndex: "1"
-            }
+            };
 
-}
+};
