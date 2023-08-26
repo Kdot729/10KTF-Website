@@ -1,11 +1,11 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
 
-    let Specific_NFT = Get_Isolated_NFT_in_Category();
+    let Specific_NFT = Get_Specific_NFT_in_Category();
 
     let Grid_of_NFT_Container = {
                                     display: "grid",

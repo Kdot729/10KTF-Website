@@ -1,8 +1,8 @@
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
 export function Span_of_NFT(): JSX.Element
 {
-    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    let Isolated_NFT = Get_Specific_NFT_in_Category();
 
     let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Isolated_NFT);
 

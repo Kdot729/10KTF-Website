@@ -1,7 +1,7 @@
 import { useRef} from "react";
 import { useDispatch } from 'react-redux';
 import { Change_Links } from "../../redux/slices/NFT_slices";
-import { Get_NFTs_in_Category, Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../data/custom_hook";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color } from "../../data/custom_hook";
 import { Display_Graphs_of_NFT } from "../graph/display_graphs_of_nft";
@@ -57,11 +57,11 @@ export function Specific_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Isolated_NFT_in_Category.Provider value={ Isolated_NFT }>
+                            <Specific_NFT_in_Category.Provider value={ Isolated_NFT }>
                                 <Image_and_Span_of_NFT />
                                 <Display_Graphs_of_NFT />
                                 {/* {isToggle ? <Display_Graphs_of_NFT /> : null} */}
-                            </Isolated_NFT_in_Category.Provider>
+                            </Specific_NFT_in_Category.Provider>
                         </div>
                     );
         

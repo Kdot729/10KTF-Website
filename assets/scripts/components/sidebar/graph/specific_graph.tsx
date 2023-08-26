@@ -1,12 +1,12 @@
 import { useGrid } from "../../data/custom_hook";
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { useBackground_Color } from "../../data/custom_hook";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    let Isolated_NFT = Get_Specific_NFT_in_Category();
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     let Graphs_Type =   {

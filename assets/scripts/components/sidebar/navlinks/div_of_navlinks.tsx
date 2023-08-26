@@ -1,7 +1,7 @@
 import { Hex_Color } from "../../../type_casting/type";
 import { Selector_for_Current_Hovered_NFT } from "../../redux/selector";
 import { useGrid } from "../../data/custom_hook";
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
 export function Div_of_Navlinks(properties: any): any
 {
@@ -10,7 +10,7 @@ export function Div_of_Navlinks(properties: any): any
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
 
     //! Aren't Isolated_NFT and Current_Hovered_NFT doing the same thing
-    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    let Isolated_NFT = Get_Specific_NFT_in_Category();
       
     let Current_Hovered_NFT = Selector_for_Current_Hovered_NFT();
 

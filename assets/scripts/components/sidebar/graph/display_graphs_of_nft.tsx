@@ -1,9 +1,9 @@
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 import { Specific_Graph } from "./specific_graph";
 
 export function Display_Graphs_of_NFT(): JSX.Element
 {
-    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    let Isolated_NFT = Get_Specific_NFT_in_Category();
 
     let Graph_Div_Style =   {
                                 //TODO The 3 is harded. Need to make it dynamic

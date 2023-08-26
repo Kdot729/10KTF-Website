@@ -81,11 +81,11 @@ export function Get_NFTs_in_Category(): string[]
   return useContext(List_of_NFTs);
 }
 
-export let Isolated_NFT_in_Category = createContext(undefined);
+export let Specific_NFT_in_Category = createContext(undefined);
 
-export function Get_Isolated_NFT_in_Category(): string
+export function Get_Specific_NFT_in_Category(): string
 {
-  return useContext(Isolated_NFT_in_Category);
+  return useContext(Specific_NFT_in_Category);
 }
 
 export function Returning_NFT_From_useParams(): string

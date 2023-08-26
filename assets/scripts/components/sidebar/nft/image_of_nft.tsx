@@ -1,9 +1,9 @@
 import Images_Generator from "../images_generator"
-import { Get_Isolated_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
 export function Image_of_NFT(): JSX.Element
 {
-    let Isolated_NFT = Get_Isolated_NFT_in_Category();
+    let Isolated_NFT = Get_Specific_NFT_in_Category();
     
     let Images_URL = Images_Generator();
 
