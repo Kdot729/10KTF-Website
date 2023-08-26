@@ -20,8 +20,8 @@ export function Specific_NFT(): JSX.Element[]
         
             let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
 
-            //Note Need to increment index because columns start at 1 not 0
-            let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(++index);
+            //Note Need to increment index because columns 2 because we need the column to start at 2 for the first nft
+            let NFT_Grid_Position = Create_Grid_for_Isolated_NFT(index+2);
 
             //Delete? Do I even need the Reference_of_Div. What am I using this for?
             //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
@@ -84,7 +84,10 @@ function Create_Grid_for_Isolated_NFT(index: number): Grid
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
                 gridTemplateColumns: `150px`,
-                gridTemplateRows: "50px"
+                gridTemplateRows: "50px",
+
+                //Note Need z-index of 1 because it needs to go over the graph background color
+                zIndex: "1"
             }
 
 }
