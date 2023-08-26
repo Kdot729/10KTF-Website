@@ -1,4 +1,4 @@
-import { Returning_Graph_Type_From_useParams } from "../../data/custom_hook";
+import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
 
 export function Y_Title(): JSX.Element
 {

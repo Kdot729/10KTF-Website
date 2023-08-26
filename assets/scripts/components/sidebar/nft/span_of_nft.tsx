@@ -1,4 +1,4 @@
-import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/custom_hook";
 
 export function Span_of_NFT(): JSX.Element
 {

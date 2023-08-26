@@ -1,8 +1,8 @@
-import { useGrid } from "../../data/custom_hook";
-import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
+import { useGrid } from "../../../custom_hooks/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
-import { useBackground_Color } from "../../data/custom_hook";
+import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Hex_Color } from "../../../type_casting/type";
 export function Specific_Graph(): JSX.Element[]
 {

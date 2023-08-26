@@ -1,8 +1,8 @@
 import { Hex_Color } from "../../../type_casting/type";
 import { NavLink } from "react-router-dom";
-import { useGrid } from "../../data/custom_hook";
-import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
-import { useBackground_Color } from "../../data/custom_hook";
+import { useGrid } from "../../../custom_hooks/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/custom_hook";
+import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {

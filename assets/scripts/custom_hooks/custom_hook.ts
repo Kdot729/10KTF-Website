@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext, createContext } from "react";
 import { useParams } from "react-router-dom"
-import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "./data_functions";
-import { Loop_Through_Data } from "./data_functions";
+import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "../components/data/data_functions";
+import { Loop_Through_Data } from "../components/data/data_functions";
 
 export function useFetch_Data()
 {

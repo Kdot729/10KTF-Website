@@ -1,5 +1,5 @@
-import { useGrid } from "../../data/custom_hook";
-import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
+import { useGrid } from "../../../custom_hooks/custom_hook";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/custom_hook";
 
 export function Div_of_Navlinks(properties: any): any
 {

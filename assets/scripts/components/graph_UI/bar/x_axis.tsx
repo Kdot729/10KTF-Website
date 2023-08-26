@@ -1,4 +1,4 @@
-import { Get_Graph_Context } from "../../data/custom_hook";
+import { Get_Graph_Context } from "../../../custom_hooks/custom_hook";
 
 function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, Height_of_Grid_Line: number): JSX.Element
 {

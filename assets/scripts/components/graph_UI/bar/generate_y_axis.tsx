@@ -1,6 +1,6 @@
-import { useFetch_Upper_Bound } from "../../data/custom_hook";
+import { useFetch_Upper_Bound } from "../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
-import { Returning_Graph_Type_From_useParams } from "../../data/custom_hook";
+import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
 
 function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
 {

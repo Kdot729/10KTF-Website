@@ -1,6 +1,6 @@
 import { Generate_X_Axis } from "./x_axis";
 import { Generate_Y_Axis } from "./y_axis";
-import { useFetch_Data } from "../../data/custom_hook";
+import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 
 interface Data_Format_of_Basic_Scatter
 {   

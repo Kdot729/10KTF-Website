@@ -1,6 +1,6 @@
 import Images_Generator from "./images_generator"
 import { useEffect, useState } from "react";
-import { Get_NFTs_in_Category } from "../data/custom_hook";
+import { Get_NFTs_in_Category } from "../../custom_hooks/custom_hook";
 
 export function Rotating_Image()
 {
