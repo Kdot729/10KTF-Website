@@ -2,7 +2,7 @@ import { useGrid } from "../data/custom_hook";
 import { Horizontal_Bar_of_NFTs } from "./horitzontal_bar_of_nfts";
 import { Rotating_Image } from "./rotating_image";
 import { List_of_NFTs } from "../data/custom_hook";
-
+import { Specific_NFT } from "./nft/specific_nft";
 export function NFT_Categories(): JSX.Element[]
 {
     let Categories =    {
@@ -35,7 +35,8 @@ export function NFT_Categories(): JSX.Element[]
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image />
 
-                                                <Horizontal_Bar_of_NFTs />
+                                                { isToggle ? <Specific_NFT /> : null }           
+                                                {/* <Specific_NFT /> */}
                                                 {/* { Condition_for_Horizontal_Bar_of_NFTs } */}
                                             </List_of_NFTs.Provider>
                                         </div>
