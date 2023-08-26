@@ -4,7 +4,7 @@ import { Get_Graph_Categories } from "../../../custom_hooks/context";
 
 export function Display_Graphs_of_NFT(): JSX.Element
 {
-    let Isolated_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Get_Specific_NFT_in_Category();
 
     let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
 
@@ -19,11 +19,11 @@ export function Display_Graphs_of_NFT(): JSX.Element
                                 zIndex: 0
                             };
 
-    let ID_of_Isolated_NFT_Graphs = `${Isolated_NFT}-graphs`;
+    let ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Isolated_NFT_Graphs } style={ Graph_Div_Style }>
+            <div id={ ID_of_Specific_NFT_Graphs } style={ Graph_Div_Style }>
                 <Specific_Graph />
             </div>
             );
