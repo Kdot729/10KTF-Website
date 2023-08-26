@@ -52,7 +52,7 @@ export function Specific_NFT(): JSX.Element[]
         });
 };
 
-interface Grid
+interface Grid_of_Specific_NFT
 {
     [key: string]: string;
     display: string;
@@ -63,7 +63,7 @@ interface Grid
     zIndex: string;
 };
 
-function Create_Grid_for_Specific_NFT(index: number): Grid
+function Create_Grid_for_Specific_NFT(index: number): Grid_of_Specific_NFT
 {
     return  {
                 display: "grid",
