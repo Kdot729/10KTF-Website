@@ -1,32 +1,59 @@
 import { Hex_Color } from "./type";
 
-interface Grid_of_Specific_Graph
+interface Grid_for_Sidebar_Elements
 {
     [key: string]: string;
     display: string;
     gridColumn: string;
     gridRow: string;
+    // gridTemplateRows: string;
+    // gridTemplateColumns: string;
+    // backgroundColor: Hex_Color;
+};
+
+interface Templates_Rows_and_Columns extends Grid_for_Sidebar_Elements
+{
     gridTemplateRows: string;
     gridTemplateColumns: string;
+};
+
+interface Z_Index extends Templates_Rows_and_Columns
+{
+    zIndex: string;
+};
+
+interface Background_Color extends Templates_Rows_and_Columns
+{
     backgroundColor: Hex_Color;
+};
+
+interface Grid_of_Specific_Graph
+{
+    [key: string]: string;
+    // display: string;
+    // gridColumn: string;
+    // gridRow: string;
+    // gridTemplateRows: string;
+    // gridTemplateColumns: string;
+    // backgroundColor: Hex_Color;
 };
 
 interface Grid_of_Specific_Graph_Navlinks
 {
     [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-    backgroundColor: Hex_Color;
+    // display: string;
+    // gridColumn: string;
+    // gridRow: string;
+    // backgroundColor: Hex_Color;
 };
 
 interface Grid_of_Specific_NFT
 {
     [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-    gridTemplateColumns: string;
-    gridTemplateRows: string;
-    zIndex: string;
+    // display: string;
+    // gridColumn: string;
+    // gridRow: string;
+    // gridTemplateColumns: string;
+    // gridTemplateRows: string;
+    // zIndex: string;
 };
