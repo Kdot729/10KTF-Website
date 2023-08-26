@@ -15,7 +15,7 @@ export function Specific_NFT(): JSX.Element[]
     let Image_and_Text_for_NFT_Reference = useRef({}) as any;
 
     return NFTs_in_Category.map(
-        (Isolated_NFT: string, index: number) =>
+        (Specific_NFT: string, index: number) =>
         {
         
             let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
@@ -27,7 +27,7 @@ export function Specific_NFT(): JSX.Element[]
 
             let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
             
-            let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
+            let ID_of_NFT_Div = `${Specific_NFT}-nft`;
             
             let Display_Grid_and_Change_Background_Color = (): void =>
             {
@@ -43,10 +43,10 @@ export function Specific_NFT(): JSX.Element[]
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
+                        <div id={ ID_of_NFT_Div } key={ Specific_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Specific_NFT_in_Category.Provider value={ Isolated_NFT }>
+                            <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
                                 <Image_and_Span_of_NFT />
                                 <Display_Graphs_of_NFT />
                                 {/* {isToggle ? <Display_Graphs_of_NFT /> : null} */}
