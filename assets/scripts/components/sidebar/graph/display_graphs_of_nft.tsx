@@ -2,7 +2,7 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
 import { Specific_Graph } from "./specific_graph";
 import { Get_Graph_Categories } from "../../../custom_hooks/context";
 
-export function Display_Graphs_of_NFT(): JSX.Element
+export function Graphs_of_NFT(): JSX.Element
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
 

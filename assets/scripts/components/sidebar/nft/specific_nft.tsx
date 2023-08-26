@@ -1,7 +1,7 @@
 import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_hooks/context";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
-import { Display_Graphs_of_NFT } from "../graph/display_graphs_of_nft";
+import { Graphs_of_NFT } from "../graph/display_graphs_of_nft";
 import { useGrid } from "../../../custom_hooks/custom_hook";
 
 export function Specific_NFT(): JSX.Element[]
@@ -44,8 +44,8 @@ export function Specific_NFT(): JSX.Element[]
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
                                 <Image_and_Span_of_NFT />
-                                <Display_Graphs_of_NFT />
-                                {/* {isToggle ? <Display_Graphs_of_NFT /> : null} */}
+                                <Graphs_of_NFT />
+                                {/* {isToggle ? <Graphs_of_NFT /> : null} */}
                             </Specific_NFT_in_Category.Provider>
                         </div>
                     );
