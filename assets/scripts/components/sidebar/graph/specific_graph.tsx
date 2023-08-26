@@ -39,7 +39,6 @@ export function Specific_Graph(): JSX.Element[]
 
     let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
 
-    console.log(Graph_Type[0], Graph_Type[1])
     //Note Graph_Type[0] is the key of Graph_Categories. Graph_Type[1] is the value of Graph_Categories which is an array
     let Navlinks =  <Div_of_Navlinks graph_navlinks={Graph_Type[1]} >
                         <Specific_Graph_Navlinks graph_navlinks={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
