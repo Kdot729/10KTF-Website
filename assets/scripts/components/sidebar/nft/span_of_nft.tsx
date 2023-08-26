@@ -2,9 +2,9 @@ import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 
 export function Span_of_NFT(): JSX.Element
 {
-    let Isolated_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Isolated_NFT);
+    let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
 
     return  (
                 <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID }>
