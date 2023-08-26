@@ -25,17 +25,6 @@ export function Specific_NFT(): JSX.Element[]
             //Important In total we increment by 2
             let NFT_Grid_Position = Create_Grid_for_Specific_NFT(index + 2);
 
-            //Delete? Do I even need the Reference_of_Div. What am I using this for?
-            //Note If "Image_and_Text_for_NFT_Reference.current[NFT]" is null then assign "current" as null
-            //Note "{Image_and_Text_for_NFT_Reference.current[NFT] ??= { current: null }}" can also be written as "Image_and_Text_for_NFT_Reference.current[NFT] ?? (Image_and_Text_for_NFT_Reference.current[NFT] = { current: null })"
-            let Reference_of_Div = Image_and_Text_for_NFT_Reference.current[Isolated_NFT] ??= { current: null };
-
-            //Delete? This function might be useless now because it was created before React. Now we can load the links
-            let Modify_Href = () => 
-            {
-                dispatch(Change_Links(Isolated_NFT)); 
-            }
-
             let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
             
             let ID_of_NFT_Div = `${Isolated_NFT}-nft`;
@@ -54,7 +43,7 @@ export function Specific_NFT(): JSX.Element[]
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } ref={ Reference_of_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
+                        <div id={ ID_of_NFT_Div } key={ Isolated_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Specific_NFT_in_Category.Provider value={ Isolated_NFT }>
