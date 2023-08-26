@@ -2,6 +2,7 @@ import { Specific_NFT } from "./nft/specific_nft";
 import { useGrid } from "../data/custom_hook";
 import { Get_NFTs_in_Category } from "../data/custom_hook";
 
+//TODO Remove this component. It seems redundant
 export function Horizontal_Bar_of_NFTs()
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
