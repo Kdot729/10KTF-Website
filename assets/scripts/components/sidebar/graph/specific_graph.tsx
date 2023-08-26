@@ -3,7 +3,7 @@ import { Get_Specific_NFT_in_Category } from "../../data/custom_hook";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { useBackground_Color } from "../../data/custom_hook";
-
+import { Hex_Color } from "../../../type_casting/type";
 export function Specific_Graph(): JSX.Element[]
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
@@ -61,7 +61,18 @@ export function Specific_Graph(): JSX.Element[]
     });
 };
 
-function Create_Grid_for_Specific_Graph(Row_Number: number)
+interface Grid_of_Specific_Graph
+{
+    [key: string]: string;
+    display: string;
+    gridColumn: string;
+    gridRow: string;
+    gridTemplateRows: string;
+    gridTemplateColumns: string;
+    backgroundColor: Hex_Color;
+};
+
+function Create_Grid_for_Specific_Graph(Row_Number: number): Grid_of_Specific_Graph
 {
     return  {
                 display: "grid",
@@ -71,4 +82,4 @@ function Create_Grid_for_Specific_Graph(Row_Number: number)
                 gridTemplateColumns: "150px",
                 backgroundColor: "#c9c7c5",
             };
-}
+};
