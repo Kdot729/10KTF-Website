@@ -1,5 +1,4 @@
 import { useGrid } from "../data/custom_hook";
-import { Horizontal_Bar_of_NFTs } from "./horitzontal_bar_of_nfts";
 import { Rotating_Image } from "./rotating_image";
 import { List_of_NFTs } from "../data/custom_hook";
 import { Specific_NFT } from "./nft/specific_nft";
@@ -26,7 +25,7 @@ export function NFT_Categories(): JSX.Element[]
 
         let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 
-        let Condition_for_Horizontal_Bar_of_NFTs = isToggle ? <Horizontal_Bar_of_NFTs /> : null;
+        let Condition_of_Specific_NFT = isToggle ? <Specific_NFT /> : null;
 
         //CSS Search up div[id$="category"] to see CSS affecting the div
         let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
@@ -35,9 +34,8 @@ export function NFT_Categories(): JSX.Element[]
                                             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                                                 <Rotating_Image />
 
-                                                { isToggle ? <Specific_NFT /> : null }           
-                                                {/* <Specific_NFT /> */}
-                                                {/* { Condition_for_Horizontal_Bar_of_NFTs } */}
+                                                {/* { Condition_of_Specific_NFT }            */}
+                                                <Specific_NFT />
                                             </List_of_NFTs.Provider>
                                         </div>
 
