@@ -21,6 +21,20 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
+    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
+
+        //Note This might need a custom hook?
+        let Display_Grid_and_Change_Background_Color = () => 
+        {
+            Display_Grid(); 
+            Change_Color();
+        };
+  
+        let Hide_Grid_and_Reset_Background_Color = () => 
+        {
+            Hide_Grid();
+            Reset_Color();
+        };
 
     let Graph_Text_Div =    {
                                 display: "grid",
@@ -31,29 +45,14 @@ export function Specific_Graph(): JSX.Element[]
                                 backgroundColor: "#c9c7c5",
                             };
 
+    let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
+
     //Note Graph_Type[0] is the key of Graphs_Type. Graph_Type[1] is the value of Graphs_Type which is an array
     let Navlinks =  <Div_of_Navlinks graph_list={Graph_Type[1]} >
                         <Specific_Graph_Navlinks graph_list={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
 
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
-
-    let ID_of_Div = `${Specific_NFT}-${Graph_Type[0].toLowerCase()}`;
-
-    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
-
-    //Note This might need a custom hook?
-    let Display_Grid_and_Change_Background_Color = () => 
-                                        {
-                                            Display_Grid(); 
-                                            Change_Color();
-                                        };
-
-    let Hide_Grid_and_Reset_Background_Color = () => 
-                                        {
-                                            Hide_Grid();
-                                            Reset_Color();
-                                        };
 
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ {...Graph_Text_Div, ...Hover_Text_Background_Color} } 
