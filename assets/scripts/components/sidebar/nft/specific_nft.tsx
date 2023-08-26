@@ -17,7 +17,7 @@ export function Specific_NFT(): JSX.Element[]
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
             //Important In total we increment by 2
-            let NFT_Grid_Position = Create_Grid_for_Specific_NFT(index + 2);
+            let Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
 
             let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
             
@@ -35,9 +35,11 @@ export function Specific_NFT(): JSX.Element[]
                 Reset_Color();
             };
 
+            let All_Specific_NFT_Styles = {...Grid_of_Specific_NFT, ...Hover_Text_Background_Color};
+
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } key={ Specific_NFT } style={ {...NFT_Grid_Position, ...Hover_Text_Background_Color} }
+                        <div id={ ID_of_NFT_Div } key={ Specific_NFT } style={ All_Specific_NFT_Styles }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
