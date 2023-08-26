@@ -7,7 +7,7 @@ export function Image_and_Span_of_NFT(): JSX.Element
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let Grid_of_NFT_Container = {
+    let Grid_of_Image_and_Span_of_NFT = {
                                     display: "grid",
                                     gridColumn: `1 / span 1`,
                                     gridRow: "1",
@@ -20,7 +20,7 @@ export function Image_and_Span_of_NFT(): JSX.Element
     let ID_of_Div = `${Specific_NFT}-image-and-span`;
 
     return  (
-                <div id={ ID_of_Div } style={ Grid_of_NFT_Container }>
+                <div id={ ID_of_Div } style={ Grid_of_Image_and_Span_of_NFT }>
                     <Image_of_NFT />
                     <Span_of_NFT />      
                 </div>
