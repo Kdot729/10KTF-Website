@@ -1,14 +1,16 @@
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
 import { Specific_Graph } from "./specific_graph";
+import { Get_Graph_Categories } from "../../../custom_hooks/context";
 
 export function Display_Graphs_of_NFT(): JSX.Element
 {
     let Isolated_NFT = Get_Specific_NFT_in_Category();
 
+    let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
+
     let Graph_Div_Style =   {
-                                //TODO The 3 is harded. Need to make it dynamic
                                 display: "grid",
-                                gridColumn: "1 / span 3",
+                                gridColumn: `1 / span ${Amount_of_Columns}`,
                                 gridRow: `2`,
                                 gridTemplateColumns: "150px",
                                 gridAutoRows: `50px`,
