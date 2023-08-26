@@ -11,7 +11,7 @@ export function Div_of_Navlinks(properties: any): any
       
     let Amount_of_Columns_for_Graph_Specific = graph_list.length;
 
-    let Container_for_Navlink = {
+    let Style_of_Div_of_Navlinks = {
                                     display: "grid",
                                     gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
                                     gridRow: `1 / span 1`,
@@ -23,7 +23,7 @@ export function Div_of_Navlinks(properties: any): any
 
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <div id={ ID_of_Div_Holding_Navlinks } style={ Container_for_Navlink } onMouseEnter={ Display_Grid } >
+            <div id={ ID_of_Div_Holding_Navlinks } style={ Style_of_Div_of_Navlinks } onMouseEnter={ Display_Grid } >
                 { properties.children }
             </div>
             );
