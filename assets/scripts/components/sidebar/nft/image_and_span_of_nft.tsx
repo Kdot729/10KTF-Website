@@ -10,11 +10,11 @@ export function Image_and_Span_of_NFT(): JSX.Element
     let Grid_of_Image_and_Span_of_NFT = {
                                     display: "grid",
                                     gridColumn: `1 / span 1`,
-                                    gridRow: "1",
+                                    gridRow: "1 / span 1",
 
                                     //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
                                     gridTemplateColumns: `50px 100px`,
-                                    gridAutoRows: "50px"
+                                    gridTemplateRows: "50px"
                                 };
 
     let ID_of_Div = `${Specific_NFT}-image-and-span`;
