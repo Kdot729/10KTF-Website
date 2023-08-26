@@ -1,6 +1,3 @@
-import { useRef} from "react";
-import { useDispatch } from 'react-redux';
-import { Change_Links } from "../../redux/slices/NFT_slices";
 import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../data/custom_hook";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color } from "../../data/custom_hook";
@@ -11,9 +8,6 @@ export function Specific_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
     
-    let dispatch = useDispatch();
-    let Image_and_Text_for_NFT_Reference = useRef({}) as any;
-
     return NFTs_in_Category.map(
         (Specific_NFT: string, index: number) =>
         {
