@@ -3,6 +3,7 @@ import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { useGrid } from "../../../custom_hooks/custom_hook";
+import { Grid_Has_Z_Index } from "../../../type_casting/sidebar_grid";
 
 export function Specific_NFT(): JSX.Element[]
 {
@@ -54,18 +55,7 @@ export function Specific_NFT(): JSX.Element[]
         });
 };
 
-interface Grid_of_Specific_NFT
-{
-    [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-    gridTemplateColumns: string;
-    gridTemplateRows: string;
-    zIndex: string;
-};
-
-function Create_Grid_for_Specific_NFT(index: number): Grid_of_Specific_NFT
+function Create_Grid_for_Specific_NFT(index: number): Grid_Has_Z_Index
 {
     return  {
                 display: "grid",
