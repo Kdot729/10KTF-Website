@@ -21,6 +21,8 @@ export default function App()
             <BrowserRouter>
                 <Provider store={store}>
                 <Sidebar_Container />
+
+                {/* The div is covering the white part because we don't have enought images to fill the sidebar */}
                 <div style={ Cover_Leftover_Sidebar_Space_Style }></div>
                     <Routes>
                         <Route path="graph/*" element={ <SVG_Component /> }>
