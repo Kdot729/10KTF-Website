@@ -28,33 +28,3 @@ export interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_C
 };
 
 export type Navlinks_Grid = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns'>;
-interface Grid_of_Specific_Graph
-{
-    [key: string]: string;
-    // display: string;
-    // gridColumn: string;
-    // gridRow: string;
-    // gridTemplateRows: string;
-    // gridTemplateColumns: string;
-    // backgroundColor: Hex_Color;
-};
-
-interface Grid_of_Specific_Graph_Navlinks
-{
-    [key: string]: string;
-    // display: string;
-    // gridColumn: string;
-    // gridRow: string;
-    // backgroundColor: Hex_Color;
-};
-
-interface Grid_of_Specific_NFT
-{
-    [key: string]: string;
-    // display: string;
-    // gridColumn: string;
-    // gridRow: string;
-    // gridTemplateColumns: string;
-    // gridTemplateRows: string;
-    // zIndex: string;
-};
