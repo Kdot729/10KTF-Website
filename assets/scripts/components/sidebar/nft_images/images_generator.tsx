@@ -1,7 +1,35 @@
-export default function Images_Generator(): Record<string, string>
+interface NFT_Images
+{
+    [NFT_Key: string]: string;
+    cat_ear_hoodie: string;
+    combat_boots: string;
+    combat_helmet: string;
+    comfy_hoodie: string;
+    daypack: string
+    flamethrower: string;
+    fomo_sword: string;
+    g_tag: string;
+    high_tops: string;
+    kevlar_vest: string;
+    pilot_helmet: string;
+    scissor: string;
+    snapback: string;
+    sock_full_of_doorknobs: string;
+    socks: string;
+    tape: string;
+    thimble: string;
+};
+
+interface Emtpy_Dictionary 
+{
+    [key: string]: string;
+};
+
+
+export default function Images_Generator(): NFT_Images
 {
     let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(png|jpe?g|svg)$/);
-    let Images_URL: Record<string, string> = {};
+    let Images_URL: Emtpy_Dictionary = {};
 
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: string) => 
@@ -23,7 +51,5 @@ export default function Images_Generator(): Record<string, string>
                                 Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
 
                             });
-    
-    return Images_URL;
-
-}
+    return Images_URL as NFT_Images;
+};
