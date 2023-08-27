@@ -27,7 +27,7 @@ interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_Columns
     backgroundColor: Hex_Color;
 };
 
-type Navlinks = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns'>;
+type Navlinks_Grid = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns'>;
 interface Grid_of_Specific_Graph
 {
     [key: string]: string;
