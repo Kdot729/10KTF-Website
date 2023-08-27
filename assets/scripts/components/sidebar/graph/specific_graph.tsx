@@ -54,8 +54,7 @@ export function Specific_Graph(): JSX.Element[]
                 onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                 onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                 <span className="center-text">{ Graph_Type[0] }</span>
-                {/* { Condition_for_Navlinks } */}
-                { Navlinks }
+                { Condition_for_Navlinks }
             </div>
             );
     });
