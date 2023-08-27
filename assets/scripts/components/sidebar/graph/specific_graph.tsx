@@ -5,6 +5,7 @@ import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Categories } from "../../../custom_hooks/context";
+import { Grid_Has_Background_Color } from "../../../type_casting/sidebar_grid";
 
 export function Specific_Graph(): JSX.Element[]
 {
@@ -60,18 +61,7 @@ export function Specific_Graph(): JSX.Element[]
     });
 };
 
-interface Grid_of_Specific_Graph
-{
-    [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-    gridTemplateRows: string;
-    gridTemplateColumns: string;
-    backgroundColor: Hex_Color;
-};
-
-function Create_Grid_for_Specific_Graph(Row_Number: number): Grid_of_Specific_Graph
+function Create_Grid_for_Specific_Graph(Row_Number: number): Grid_Has_Background_Color
 {
     return  {
                 display: "grid",
