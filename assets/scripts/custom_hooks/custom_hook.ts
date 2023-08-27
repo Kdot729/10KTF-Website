@@ -77,10 +77,10 @@ export function Returning_Graph_Type_From_useParams(): string
 }
 
 
-export let useGrid = (initialState=false): any => 
+export let useGrid = (grid_state=false): any => 
 {
 
-  let [state, setState] = useState(initialState);
+  let [state, setState] = useState(grid_state);
 
   let Display_Grid= () => setState(true);
   let Hide_Grid = () => setState(false);
