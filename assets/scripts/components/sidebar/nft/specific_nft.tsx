@@ -50,8 +50,6 @@ export function Specific_NFT(): JSX.Element[]
                             </Specific_NFT_in_Category.Provider>
                         </div>
                     );
-        
-            
         });
 };
 
