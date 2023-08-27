@@ -1,8 +1,8 @@
-import { Hex_Color } from "../../../type_casting/type";
 import { NavLink } from "react-router-dom";
 import { useGrid } from "../../../custom_hooks/custom_hook";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
+import { Navlinks_Grid } from "../../../type_casting/sidebar_grid";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {
@@ -33,16 +33,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     });
 };
 
-interface Grid_of_Specific_Graph_Navlinks
-{
-    [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-    backgroundColor: Hex_Color;
-};
-
-function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): Grid_of_Specific_Graph_Navlinks
+function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): Navlinks_Grid
 {
     return  {
                 display: "flex",
