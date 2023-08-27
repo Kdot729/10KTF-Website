@@ -20,7 +20,7 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-    let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
+    let [ Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
 
         //Note This might need a custom hook?
         let Display_Grid_and_Change_Background_Color = () => 
@@ -47,7 +47,7 @@ export function Specific_Graph(): JSX.Element[]
 
     let Condition_for_Navlinks = isToggle ? Navlinks : null;
 
-    let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Hover_Text_Background_Color};
+    let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Background_Color};
 
     return  (
             <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 

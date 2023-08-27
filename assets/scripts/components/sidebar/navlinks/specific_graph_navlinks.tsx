@@ -15,7 +15,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     return  graph_navlinks.map((Navlink: string, index: number) =>
     {
 
-        let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BE6FF");
+        let [Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BE6FF");
         
         let Lowercase_Graph_Specificity = Navlink.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
@@ -23,7 +23,7 @@ export function Specific_Graph_Navlinks(properties: any): any
         //Note Increment index because column start at 1, not 0
         let Grid_of_Specific_Graph_Navlinks = Create_Grid_for_Specific_Graph_Navlinks(++index);
 
-        let All_Specific_Graph_Navlinks_Styles = {...Grid_of_Specific_Graph_Navlinks, ...Hover_Text_Background_Color};
+        let All_Specific_Graph_Navlinks_Styles = {...Grid_of_Specific_Graph_Navlinks, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 

@@ -20,7 +20,7 @@ export function Specific_NFT(): JSX.Element[]
             //Important In total we increment by 2
             let Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
 
-            let [Hover_Text_Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
+            let [ Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
             
             let ID_of_NFT_Div = `${Specific_NFT}-nft`;
             
@@ -36,7 +36,7 @@ export function Specific_NFT(): JSX.Element[]
                 Reset_Color();
             };
 
-            let All_Specific_NFT_Styles = {...Grid_of_Specific_NFT, ...Hover_Text_Background_Color};
+            let All_Specific_NFT_Styles = {...Grid_of_Specific_NFT, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing

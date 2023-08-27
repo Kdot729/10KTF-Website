@@ -96,13 +96,13 @@ export let useGrid = (initialState=false): any => {
 
 export let useBackground_Color = (New_Background_Color="#2B75FF"): any => 
 {
-  let [Hover_Text_Background_Color, Set_Hover_Text_Background_Color] = useState({backgroundColor: "#c9c7c5"});
+  let [Background_Color, Set_Hover_Text_Background_Color] = useState({backgroundColor: "#c9c7c5"});
 
   let Change_Background_Color_of_Span_Element = () => Set_Hover_Text_Background_Color( {backgroundColor: New_Background_Color} );
   let Reset_Background_Color_of_Span_Element = () => Set_Hover_Text_Background_Color( {backgroundColor: "#c9c7c5"} );
 
   return [
-    Hover_Text_Background_Color,
+    Background_Color,
     {
       Change_Color: Change_Background_Color_of_Span_Element,
       Reset_Color: Reset_Background_Color_of_Span_Element,
