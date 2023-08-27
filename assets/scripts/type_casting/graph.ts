@@ -1,0 +1,1 @@
+export type Types_of_Graph = "basic" | "volume" | "transactions" | "heatmap"
