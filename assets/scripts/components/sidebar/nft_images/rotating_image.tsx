@@ -5,7 +5,7 @@ import { Get_NFTs_in_Category } from "../../../custom_hooks/context";
 export function Rotating_Image()
 {
 	let NFTs_in_Category  = Get_NFTs_in_Category();
-	//TODO Need to look at the actual. If images change every X seconds, we can get rid of the arrow button.
+
 	let [Current_Index, Set_Current_Index] = useState(0);
 
 	let Images_URL = Images_Generator();
