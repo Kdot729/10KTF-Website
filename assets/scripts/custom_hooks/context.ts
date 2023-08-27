@@ -5,11 +5,8 @@ export let Graph_Info = createContext(undefined);
 export function Get_Graph_Context() 
 {
   return useContext(Graph_Info);
-
-  // if (Info === undefined) {
-  //   throw new Error('Error');
-  // }
 };
+
 type Scatter_Specific = "Basic";
 type Bar_Specific = "Volume" | "Transactions";
 type Heatmap_Specific = "Heatmap";
