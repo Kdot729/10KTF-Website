@@ -10,12 +10,14 @@ export function Get_Graph_Context()
   //   throw new Error('Error');
   // }
 };
-
+type Scatter_Specific = "Basic";
+type Bar_Specific = "Volume" | "Transactions";
+type Heatmap_Specific = "Heatmap";
 interface Interface_Graph_Testing
 {
-  Scatter: Array<"Basic">;
-  Bar: Array<"Volume" | "Transactions">;
-  Heatmap: Array<"Heatmap">;
+  Scatter: Scatter_Specific[];
+  Bar: Bar_Specific[];
+  Heatmap: Heatmap_Specific[];
 };
 
 export let Graph_Categories: Context<Interface_Graph_Testing> = createContext(
