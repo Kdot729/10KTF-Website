@@ -20,20 +20,20 @@ export function Specific_NFT(): JSX.Element[]
             //Important In total we increment by 2
             let Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
 
-            let [ Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#1E3EB1");
+            let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#1E3EB1");
             
             let ID_of_NFT_Div = `${Specific_NFT}-nft`;
             
             let Display_Grid_and_Change_Background_Color = (): void =>
             {
                 Display_Grid();
-                Change_Color();
+                Change_Background_Color();
             };
 
             let Hide_Grid_and_Reset_Background_Color = (): void =>
             {
                 Hide_Grid();
-                Reset_Color();
+                Reset_Background_Color();
             };
 
             let All_Specific_NFT_Styles = {...Grid_of_Specific_NFT, ...Background_Color};

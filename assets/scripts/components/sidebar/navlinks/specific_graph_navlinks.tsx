@@ -15,7 +15,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     return  graph_navlinks.map((Navlink: string, index: number) =>
     {
 
-        let [Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BE6FF");
+        let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#2BE6FF");
         
         let Lowercase_Graph_Specificity = Navlink.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
@@ -27,7 +27,7 @@ export function Specific_Graph_Navlinks(properties: any): any
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
-                        onMouseEnter={ Change_Color } onMouseLeave={ Reset_Color }
+                        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
                         key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Navlink }</NavLink>
                 );
     });

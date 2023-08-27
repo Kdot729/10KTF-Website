@@ -20,19 +20,19 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
-    let [ Background_Color, { Change_Color, Reset_Color } ] = useBackground_Color("#2BC5FF");
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#2BC5FF");
 
         //Note This might need a custom hook?
         let Display_Grid_and_Change_Background_Color = () => 
         {
             Display_Grid(); 
-            Change_Color();
+            Change_Background_Color();
         };
   
         let Hide_Grid_and_Reset_Background_Color = () => 
         {
             Hide_Grid();
-            Reset_Color();
+            Reset_Background_Color();
         };
 
     //Note Incrementing index because rows start at 1, not 0
