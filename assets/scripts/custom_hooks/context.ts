@@ -1,4 +1,4 @@
-import { useContext, createContext } from "react";
+import { useContext, createContext, Context } from "react";
 
 export let Graph_Info = createContext(undefined);
 
@@ -11,14 +11,21 @@ export function Get_Graph_Context()
   // }
 };
 
-export let Graph_Categories = createContext({
-                                              "Scatter": ["Basic"],
-                                              "Bar": ["Volume", "Transactions"],
-                                              "Heatmap": ["Heatmap"]
-                                            });
+interface Interface_Graph_Testing
+{
+  Scatter: Array<"Basic">;
+  Bar: Array<"Volume" | "Transactions">;
+  Heatmap: Array<"Heatmap">;
+};
 
-//TODO Create inteface for the return statement                                            
-export function Get_Graph_Categories(): Record<string, string[]>
+export let Graph_Categories: Context<Interface_Graph_Testing> = createContext(
+{
+  "Scatter": ["Basic"],
+  "Bar": ["Volume", "Transactions"],
+  "Heatmap": ["Heatmap"]
+});
+
+export function Get_Graph_Categories(): Interface_Graph_Testing
 {
   return useContext(Graph_Categories);
 };
