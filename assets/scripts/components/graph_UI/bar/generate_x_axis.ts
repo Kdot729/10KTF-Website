@@ -2,6 +2,7 @@ import { Determine_Width_Accounting_for_Sidebar } from "../sizing_graph";
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { scaleBand, ScaleBand } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 
 export function Determine_X_Axis_Variable(): string
 {
@@ -33,15 +34,4 @@ export function Generate_Function_of_X_Axis_for_Bar(): ScaleBand<string>
 
 };
 
-function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
-{
-    let Type = Returning_Graph_Type_From_useParams();
-    
-    switch (Type)
-    {
-        case "transactions":
-            return Array_of_Values.slice(0, 20);
-    };
-    return Array_of_Values;
-};
 

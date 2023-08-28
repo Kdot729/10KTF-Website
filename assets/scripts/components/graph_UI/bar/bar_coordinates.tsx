@@ -4,7 +4,7 @@ import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Determine_X_Axis_Variable} from "./generate_x_axis";
-import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 
 interface Data_Format_of_Monthly_Volume
 {
@@ -38,7 +38,7 @@ export function Create_Stacked_Bar(): JSX.Element
     let [Stacked_Bar_Data] = useFetch_Data();
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
 
-    Stacked_Bar_Data = Determine_if_Data_Needs_to_be_Sliced_2(Stacked_Bar_Data);
+    Stacked_Bar_Data = Determine_if_Data_Needs_to_be_Sliced(Stacked_Bar_Data);
 
     //Important  Confused what "function stack(): d3.Stack<any, {[key: string]: number;}, string>" means
     let Stacked_Data = stack()
@@ -137,16 +137,4 @@ function Determine_Color_Palette(data: Possible_Data_Format_of_Bar): ScaleOrdina
         .domain(["Sold", "Bought"])
         .range(["#F33434","#16F480"]);
     }
-};
-
-function Determine_if_Data_Needs_to_be_Sliced_2(Array_of_Values: any): any
-{
-    let Type = Returning_Graph_Type_From_useParams();
-    
-    switch (Type)
-    {
-        case "transactions":
-            return Array_of_Values.slice(0, 20);
-    };
-    return Array_of_Values;
 };
