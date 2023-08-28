@@ -6,6 +6,7 @@ export interface Grid_of_Sidebar_Elements
     display: string;
     gridColumn: string;
     gridRow: string;
+    overflow: string;
 };
 
 export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements
