@@ -1,10 +1,19 @@
 
 import { useContext, createContext, Context } from "react";
+import { ScaleBand, ScaleLinear } from "d3"; 
 
-//Note Graph_Info is the X and Y Axis Generator and coordinates
+
+interface Bar_Graph_Context
+{
+    Type: "volume" | "transactions";
+    Function_of_X_Axis: ScaleBand<string>;
+    Function_of_Y_Axis: ScaleLinear<number, number, never>;
+};
+
 export let Graph_Info = createContext(undefined);
 
-export function Get_Graph_Context() 
+
+export function Get_Graph_Context(): Bar_Graph_Context
 {
     return useContext(Graph_Info);
 };
