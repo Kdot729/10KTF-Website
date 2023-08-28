@@ -67,5 +67,6 @@ function Create_Grid_for_Specific_Graph(Row_Number: number): Grid_Has_Background
                 gridTemplateRows: "50px",
                 gridTemplateColumns: "150px",
                 backgroundColor: "#c9c7c5",
+                overflow: "visible"
             };
 };

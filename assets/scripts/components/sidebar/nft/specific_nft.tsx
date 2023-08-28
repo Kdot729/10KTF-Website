@@ -61,7 +61,8 @@ function Create_Grid_for_Specific_NFT(index: number): Grid_Has_Z_Index
                 gridTemplateRows: "50px",
 
                 //Note Need z-index of 1 because it needs to go over the graph background color
-                zIndex: "1"
+                zIndex: "1",
+                overflow: "visible"
             };
 
 };

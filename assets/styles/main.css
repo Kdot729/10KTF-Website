@@ -8,8 +8,8 @@
   background: none;
   box-sizing: border-box;
 
-  /*Note Hide the scroll wheel */
-  /* overflow: hidden; */
+  /* Note Hide the scroll wheel */
+  overflow: hidden;
 }
 
 .svg-position

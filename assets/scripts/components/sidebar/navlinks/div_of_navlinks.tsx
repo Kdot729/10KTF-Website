@@ -17,6 +17,7 @@ export function Div_of_Navlinks(properties: any): any
                                     gridRow: `1 / span 1`,
                                     gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
                                     gridTemplateRows: `repeat(1, 50px)`,
+                                    overflow: "visible"
                                 };
 
     let ID_of_Div_Holding_Navlinks = `${Specific_NFT}`;

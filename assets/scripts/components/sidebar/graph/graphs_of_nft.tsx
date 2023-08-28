@@ -16,7 +16,8 @@ export function Graphs_of_NFT(): JSX.Element
                                 gridAutoRows: `50px`,
 
                                 //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
-                                zIndex: 0
+                                zIndex: 0,
+                                overflow: "visible"
                             };
 
     let ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
