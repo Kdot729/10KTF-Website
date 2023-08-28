@@ -37,8 +37,7 @@ export function Create_Stacked_Bar()
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 4);
 
-    //Important "function stack(): d3.Stack<any, {[key: string]: number;}, string>" as a return type is giving error
-    //Important Confused  what the return type is. So, using
+    //Important  Confused what "function stack(): d3.Stack<any, {[key: string]: number;}, string>" means
     let Stacked_Data = stack()
                         .keys(Color_Palette.domain())
                         (Stacked_Bar_Data);
@@ -87,21 +86,8 @@ export function Create_Stacked_Bar()
             });
     };
 
-    //Delete? Testing Interface for "Outer_Row_of_Data"
-    // type Outer_Row_of_Data =
-    // {
-    //     First_Index: number;
-    //     Second_Index: any;
-    //     Third_Index: any;
-    //     Fourth_Index: any;
-    //     index: number;
-    //     key: string;
-
-    // }
-
-    //Note [string, string[]] is a tuple. First index is a string. Second index is a array of strings
-    //TODO Need to figure what type "Outer_Row_of_Data" is
-    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data: any): JSX.Element => 
+    //Important Not sure Series<{[key: string]: number;}, string> means for the type of "Outer_Row_of_Data"
+    let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data): JSX.Element => 
                             {
                                 // console.log(Outer_Row_of_Data)
                                 let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color;
