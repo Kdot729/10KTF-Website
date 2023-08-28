@@ -16,7 +16,6 @@ export function Create_Heatmap()
 {
 
     let [Heatmap_Data] = useFetch_Data();
-    // Heatmap_Data = Heatmap_Data.slice(0, 20);
 
     let [ETH_Values] = useFetch_Array_of_Values("Weekday Total ETH");
 
