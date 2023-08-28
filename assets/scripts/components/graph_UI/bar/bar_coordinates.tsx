@@ -29,12 +29,13 @@ interface Data_Format_of_Transactions_Bar
     "Total Transactions": number;
 };
 
-export function Create_Stacked_Bar()
+export function Create_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
     let [Stacked_Bar_Data] = useFetch_Data();
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
+
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 4);
 
     //Important  Confused what "function stack(): d3.Stack<any, {[key: string]: number;}, string>" means
@@ -108,9 +109,11 @@ export function Create_Stacked_Bar()
             );
 };
 
+type Possible_Data_Format_of_Bar = Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined;
+
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
 //Important Not going to bother checking all of rows. Just checking the first row to make sure to see if it matches one of the interfaces
-function Determine_Color_Palette(data: Data_Format_of_Monthly_Volume[] | Data_Format_of_Transactions_Bar[] | undefined): ScaleOrdinal<string, unknown, never>
+function Determine_Color_Palette(data: Possible_Data_Format_of_Bar): ScaleOrdinal<string, unknown, never>
 {
     if (data[0] === undefined)
     {
