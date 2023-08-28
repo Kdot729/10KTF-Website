@@ -65,8 +65,8 @@ export function Create_Stacked_Bar()
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
-                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
+                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0] as number);
+                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1] as number);
                 
                 let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
                 let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
