@@ -4,7 +4,6 @@ import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 
 export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
 {
-    //TODO Get rid of the collapse and expand sidebar. It's uselss. Instead have a hover effect that tells you what collection it is.
     let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
     let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
 
