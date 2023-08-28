@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, createContext } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 import { Loop_Through_Data } from "../data/data_functions";
@@ -7,7 +7,7 @@ export function useFetch_Data()
 {
   let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
 
-  let { Type, NFT } = useParams()
+  let { Type, NFT } = useParams();
 
   useEffect(() => 
   {
@@ -40,13 +40,13 @@ export function useFetch_Upper_Bound(String_to_Index: string)
     Async_Function_to_Retrieve_Upper_Bound();
   }, []);
 
-  return [Upper_Bound]
-}
+  return [Upper_Bound];
+};
 
 export function useFetch_Array_of_Values(String_to_Index: string)
 {
   let [Array_of_Values, Set_Array_of_Values] = useState([]);
-  let { Type, NFT } = useParams()
+  let { Type, NFT } = useParams();
 
   useEffect(() => 
   {
@@ -60,54 +60,19 @@ export function useFetch_Array_of_Values(String_to_Index: string)
     Async_Function_to_Retrieve_Array_of_Values();
   }, []);
 
-  return [Array_of_Values]
-}
+  return [Array_of_Values];
+};
 
 
 export function Returning_NFT_From_useParams(): string
 {
   let { Type, NFT } = useParams();
   return NFT;
-}
+};
 
 export function Returning_Graph_Type_From_useParams(): string
 {
   let { Type, NFT } = useParams();
   return Type;
-}
-
-
-export let useGrid = (grid_state=false): any => 
-{
-
-  let [state, setState] = useState(grid_state);
-
-  let Display_Grid= () => setState(true);
-  let Hide_Grid = () => setState(false);
-  let handleToggle = () => setState(!state);
-
-  return [
-    state,
-    {
-      Display_Grid,
-      Hide_Grid,
-      setToggle: handleToggle,
-    },
-  ];
 };
 
-export let useBackground_Color = (New_Background_Color="#2B75FF"): any => 
-{
-  let [Background_Color, Set_Background_Color] = useState({backgroundColor: "#c9c7c5"});
-
-  let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color} );
-  let Reset_Background_Color = () => Set_Background_Color( {backgroundColor: "#c9c7c5"} );
-
-  return [
-    Background_Color,
-    {
-      Change_Background_Color,
-      Reset_Background_Color,
-    },
-  ];
-};
