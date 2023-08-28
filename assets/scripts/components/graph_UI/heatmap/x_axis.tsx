@@ -39,10 +39,13 @@ export function Create_X_Axis(): JSX.Element
                                     fontSize: "13px" 
                                 };
     let Text = <text style={ { textAnchor: 'middle', fontSize: "13px" } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
+    let Testing_X_Line = <line y1={Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" } transform={ Text_Transforming_and_Translating }/>
+    
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                 <line y2={ Height_of_Grid_Line - 10} stroke={ "#000000" } strokeWidth={ "1" }/>
-                {index % 2 == 0 ? Text : <></>}
+                {index % 2 == 0 ? Testing_X_Line : null}
+                {index % 2 == 0 ? Text : null}
             </g>
             )
     })
