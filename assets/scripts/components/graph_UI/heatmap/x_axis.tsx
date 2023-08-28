@@ -34,7 +34,11 @@ export function Create_X_Axis(): JSX.Element
 
     
 
-    let Text = <text style={ { textAnchor: 'middle' } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
+    let All_Styles_of_Text =    { 
+                                    textAnchor: 'middle', 
+                                    fontSize: "13px" 
+                                };
+    let Text = <text style={ { textAnchor: 'middle', fontSize: "13px" } } transform={ Text_Transforming_and_Translating } dy=".71em" y={ Height_of_Grid_Line }>{ X_Tick_Value }</text>
     return (
             <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
                 <line y2={ Height_of_Grid_Line - 10} stroke={ "#000000" } strokeWidth={ "1" }/>
