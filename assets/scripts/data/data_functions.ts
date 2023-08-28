@@ -40,12 +40,15 @@ export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: st
 
 export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
 {
-    let Type = Returning_Graph_Type_From_useParams();
-    
-    switch (Type)
+    let Length_of_Data = Array_of_Values.length;
+
+    //Note More than 50 and the graph will like very clutter, so that's why we're slicing when there's more than 50 bars
+    if (Length_of_Data > 50)
     {
-        case "transactions":
-            return Array_of_Values.slice(0, 20);
-    };
-    return Array_of_Values;
+      return Array_of_Values.slice(0, 50)
+    }
+    else
+    {
+      return Array_of_Values
+    }
 };
