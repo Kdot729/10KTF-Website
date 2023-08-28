@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { useGrid } from "../../../custom_hooks/custom_hook";
+import { useGrid, useBackground_Color } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
-import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Navlinks_Grid } from "../../../type_casting/sidebar_grid";
 
 export function Specific_Graph_Navlinks(properties: any): any

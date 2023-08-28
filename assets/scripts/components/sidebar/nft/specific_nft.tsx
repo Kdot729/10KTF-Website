@@ -1,8 +1,7 @@
 import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
-import { useBackground_Color } from "../../../custom_hooks/custom_hook";
+import { useBackground_Color, useGrid } from "../../../custom_hooks/hover_effects";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
-import { useGrid } from "../../../custom_hooks/custom_hook";
 import { Grid_Has_Z_Index } from "../../../type_casting/sidebar_grid";
 
 export function Specific_NFT(): JSX.Element[]
