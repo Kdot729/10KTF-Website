@@ -1,3 +1,4 @@
+//TODO Cleaned this file up by move parts to its own file
 import { useContext, createContext, Context } from "react";
 
 export let Graph_Info = createContext(undefined);
