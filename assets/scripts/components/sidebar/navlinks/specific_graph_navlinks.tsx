@@ -39,6 +39,5 @@ function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): Navlink
                 gridColumn: `${Column_Number} / span 1`,
                 gridRow: `1 / span 1`,
                 backgroundColor: "#c9c7c5",
-                // overflow: "visible"
             };
 };

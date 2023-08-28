@@ -13,8 +13,7 @@ export function Image_and_Span_of_NFT(): JSX.Element
 
                                             //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
                                             gridTemplateColumns: `50px 100px`,
-                                            gridTemplateRows: "50px",
-                                            // overflow: "hidden"
+                                            gridTemplateRows: "50px"
                                         };
 
     let ID_of_Div = `${Specific_NFT}-image-and-span`;
