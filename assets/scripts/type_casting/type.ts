@@ -1,7 +1,3 @@
-
-
-export type ETH = {"ETH": number };
-
 export type Hex_Color = `#${string}`;
 
 export type RGB_Color = `rgb(${number}, ${number}, ${number})`;
