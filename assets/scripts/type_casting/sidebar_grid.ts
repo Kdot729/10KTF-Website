@@ -6,15 +6,15 @@ export interface Grid_of_Sidebar_Elements
     display: string;
     gridColumn: string;
     gridRow: string;
-
-    //Note Overflow is mostly used for the divs
-    overflow?: string;
 };
 
 export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements
 {
     gridTemplateRows: string;
     gridTemplateColumns: string;
+
+    //Note Overflow is mostly used for the divs. If it's using template row or column it's probably a div
+    overflow?: string;
 };
 
 export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns
