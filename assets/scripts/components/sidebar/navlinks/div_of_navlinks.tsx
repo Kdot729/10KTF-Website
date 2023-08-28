@@ -1,6 +1,6 @@
 import { useGrid } from "../../../custom_hooks/custom_hook";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
-import { Get_Graph_Categories } from "../../../custom_hooks/context";
+import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
 
 export function Div_of_Navlinks(properties: any): any
 {
