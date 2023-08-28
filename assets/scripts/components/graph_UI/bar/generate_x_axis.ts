@@ -23,7 +23,6 @@ export function Generate_Function_of_X_Axis_for_Bar(): ScaleBand<string>
     let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
     let [Array_of_Values] = useFetch_Array_of_Values(Determine_X_Axis_Variable());
 
-    //TODO Limit the amount of bar so it's now a mess. Testing. Delete later
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values);
 
     return scaleBand()
