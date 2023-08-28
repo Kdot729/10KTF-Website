@@ -6,8 +6,6 @@ export function Generate_Y_Axis_for_Heatmap(): ScaleBand<string>
 
     let [Array_of_Values] = useFetch_Array_of_Values("Weekday Name");
 
-    //TODO Limit the amount of heatmap mess for testing. Delete later
-    // Array_of_Values = Array_of_Values.slice(0, 20);
     let Y_Axis_Generator = scaleBand()
             .domain(Array_of_Values)
             .range([innerHeight - 95, 0]);
