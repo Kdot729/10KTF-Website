@@ -1,4 +1,4 @@
-import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_hooks/context";
+import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color } from "../../../custom_hooks/custom_hook";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";

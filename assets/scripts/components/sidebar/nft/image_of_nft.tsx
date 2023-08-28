@@ -1,5 +1,5 @@
 import Images_Generator from "../nft_images/images_generator"
-import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 
 export function Image_of_NFT(): JSX.Element
 {

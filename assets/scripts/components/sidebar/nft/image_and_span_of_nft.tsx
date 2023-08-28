@@ -1,6 +1,6 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
-import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/context";
+import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {

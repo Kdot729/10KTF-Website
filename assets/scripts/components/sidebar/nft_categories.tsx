@@ -1,6 +1,6 @@
 import { useGrid } from "../../custom_hooks/custom_hook";
 import { Rotating_Image } from "./nft_images/rotating_image";
-import { List_of_NFTs } from "../../custom_hooks/context";
+import { List_of_NFTs } from "../../custom_hooks/nft_context";
 import { Specific_NFT } from "./nft/specific_nft";
 export function NFT_Categories(): JSX.Element[]
 {
