@@ -3,8 +3,7 @@ import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
 import { Hex_Color } from "../../../type_casting/type";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
-import { Determine_X_Axis_Variable} from "./generate_x_axis"
-
+import { Determine_X_Axis_Variable} from "./generate_x_axis";
 interface Data_Format_of_Monthly_Volume
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
@@ -50,23 +49,21 @@ export function Create_Stacked_Bar()
 
     interface Inner_Row_of_Data
     {
-        [key: string]: number | Record<string, string | number >;
-        First_Index: number;
-        Second_Index: number;
+        0: number;
+        1: number;
         data: Data_Format_of_Monthly_Volume| Data_Format_of_Transactions_Bar;
-    }
+    };
 
     let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color,  Day_of_Week: string): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
             {
-                // console.log(Inner_Row_of_Data)
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0] as number);
-                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1] as number);
+                let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
+                let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
                 
                 let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
                 let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
@@ -89,9 +86,8 @@ export function Create_Stacked_Bar()
                                         
 
                 return Rectangle_Element;
-            }
-        )
-    }
+            });
+    };
 
     //Delete? Testing Interface for "Outer_Row_of_Data"
     // type Outer_Row_of_Data =
@@ -121,11 +117,11 @@ export function Create_Stacked_Bar()
                             });
         
     
-    return(
-        <g className="stacked-bars">
-            { Stacked_Bars }
-        </g>
-        )
+    return  (
+            <g className="stacked-bars">
+                { Stacked_Bars }
+            </g>
+            );
 };
 
 //Note Checking undefined because the data is async, so while were waitng for the data. It will be undefined until we get it
