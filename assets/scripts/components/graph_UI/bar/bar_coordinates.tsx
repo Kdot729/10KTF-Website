@@ -17,7 +17,7 @@ interface Data_Format_of_Monthly_Volume
     "Saturday": number;
     "Sunday": number;
     "Total Month Sum": number;
-}
+};
 
 interface Data_Format_of_Transactions_Bar
 {
@@ -27,8 +27,7 @@ interface Data_Format_of_Transactions_Bar
     "Sold": number;
     "Bought": number;
     "Total Transactions": number;
-
-}
+};
 
 export function Create_Stacked_Bar()
 {
@@ -44,11 +43,10 @@ export function Create_Stacked_Bar()
                         .keys(Color_Palette.domain())
                         (Stacked_Bar_Data);
 
-
     let X_Axis_Variable = Determine_X_Axis_Variable();
-
     interface Inner_Row_of_Data
     {
+        [key: string]: number | Data_Format_of_Monthly_Volume| Data_Format_of_Transactions_Bar;
         0: number;
         1: number;
         data: Data_Format_of_Monthly_Volume| Data_Format_of_Transactions_Bar;
