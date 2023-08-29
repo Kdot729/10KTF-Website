@@ -15,7 +15,7 @@ export function SVG_Component(): JSX.Element
   return(
         <>
             <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
-              <Create_Background_for_Graph />
+              {/* <Create_Background_for_Graph /> */}
               <g className={"transforming-container"} transform={ Translating_Group_Element }>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
