@@ -28,7 +28,7 @@ export function Create_Y_Axis()
 
             return (
                     <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Transforming_and_Translating }>
-                            <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                            <line x1={ -5 } x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
                             <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>
                     </g>
                     )  
