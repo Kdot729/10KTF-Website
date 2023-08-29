@@ -8,16 +8,14 @@ export function X_Title(): JSX.Element
     switch (Type)
     {
         case "basic":
-            X_Title = "Date"
+        case "heatmap":
+            X_Title = "Month-Year"
             break;
         case "volume":
             X_Title = "Month and Year"
             break;
         case "transactions":
             X_Title = "Address"
-            break;
-        case "heatmap":
-            X_Title = ""
             break;
         default:
             X_Title = ""

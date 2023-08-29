@@ -16,7 +16,7 @@ export function Y_Title(): JSX.Element
             Y_Title = "Amount of Transactions"
             break;
         case "heatmap":
-            Y_Title = ""
+            Y_Title = "Weekday"
             break;
         default:
             Y_Title = ""
