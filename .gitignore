@@ -154,5 +154,6 @@ cython_debug/
 # Ignore bundling files
 bundle.js
 bundle.js.LICENSE.txt
+
 .vscode
-node_modules
+node_modules/*
