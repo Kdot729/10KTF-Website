@@ -3,7 +3,7 @@ import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 export function Text_in_Tooltip()
 {
     let { X_Coordinate, Y_Coordinate, Data_Row } = Get_Tooltip_Info();
-    console.log("🚀 ~ file: text_in_tooltip.tsx:6 ~ Data_Row:", Data_Row);
+    // console.log("🚀 ~ file: text_in_tooltip.tsx:6 ~ Data_Row:", Data_Row);
 
 
     // let Translating_Text = {transform: `translate(${X_Coordinate + 15}px, ${Y_Coordinate - 30}px)`};
@@ -17,8 +17,9 @@ export function Text_in_Tooltip()
     let All_Text_Labels = [];
     for (let [Column_Name, Value_of_Column] of Object.entries(Data_Row)) 
     {
+        let Span_Style = { color: "blue"}
         let Formatted_Text = `${Column_Name}: ${Value_of_Column}`
-        let Text_Element = <span>{ Formatted_Text }</span>
+        let Text_Element = <span style={ Span_Style }>{ Formatted_Text }</span>
 
     All_Text_Labels.push(Text_Element)
     };
