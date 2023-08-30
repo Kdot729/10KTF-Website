@@ -2,7 +2,7 @@ import { Generate_X_Axis } from "./x_axis";
 import { Generate_Y_Axis } from "./y_axis";
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { useState } from "react";
-import { Tooltip } from "../tooltip";
+import { Rectangle_of_Tooltip } from "../tooltip/rectangle_of_tooltip";
 interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
@@ -38,9 +38,7 @@ export function Create_Scatter_Coordinates()
                 return  (<g key={Key_of_Coordinates}>
                             <circle className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}/>
                         
-                            {index ==1 ? <Tooltip coordinate={ Coordinates } info={ Data_Row }/> : null}
-                            {/* {index ==1 ? <Tooltip interactionData={Testing } /> : null} */}
-                            {/* {index ==1 ? Rect : null} */}    
+                            {index ==1 ? <Rectangle_of_Tooltip coordinate={ Coordinates } info={ Data_Row }/> : null} 
                         </g>
                         );  
             });

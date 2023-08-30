@@ -1,5 +1,5 @@
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
-export function Tooltip(properties: any) 
+export function Rectangle_of_Tooltip(properties: any) 
 {    
     let { coordinate, info } = properties;
 
