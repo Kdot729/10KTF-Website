@@ -34,12 +34,10 @@ export function Create_Scatter_Coordinates()
 
                 let Key_of_Coordinates = `${index}, ${Data_Row.Hash}`;
                 
-                let Coordinates = {X_Coordinate, Y_Coordinate};
-                
-                let Data_to_Pass_to_Provider = {Coordinates, Data_Row};
-                
+                let Data_to_Pass_to_Provider = {X_Coordinate, Y_Coordinate, Data_Row};
+
                 let Tooltip =   <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
-                                    <Rectangle_of_Tooltip coordinate={ Coordinates } info={ Data_Row }/>
+                                    <Rectangle_of_Tooltip />
                                 </Tooltip_Info.Provider>;
                     
                 return  (<g key={Key_of_Coordinates}>;
