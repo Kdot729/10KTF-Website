@@ -35,14 +35,15 @@ export function Rectangle_of_Tooltip()
                         gridRow: `1 / span ${Amount_of_Keys}`,
                         gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
                         gridTemplateColumns: `repeat(1, ${Width_of_Div}px)`,
-                        backgroundColor: "#c9c7c5",
+                        backgroundColor: "rgba(218, 230, 221, 0.4)",
+                        
                     };
 
     let Div_in_Foreign_Object = <div style={ Div_Style }>
                                     <Text_in_Tooltip />
                                 </div>;
 
-    let Foreign_Object =    <foreignObject transform={ Translating_Rectangle_Element } fillOpacity={ 0.4 }
+    let Foreign_Object =    <foreignObject transform={ Translating_Rectangle_Element }
                                     width={ Width_of_Div } height={ Height_of_Div}>
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
