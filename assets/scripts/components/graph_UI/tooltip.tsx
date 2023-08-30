@@ -2,7 +2,7 @@
 export function Tooltip(properties: any)
 {    
 
-    let { coordinate } = properties;
+    let { coordinate, info } = properties;
 
     let Translating_Div = {transform: `translate(${coordinate.X_Coordinate}px , ${coordinate.Y_Coordinate + 20}px)`};
     let All_Styles = { ...Translating_Div }

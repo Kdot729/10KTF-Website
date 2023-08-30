@@ -38,7 +38,7 @@ export function Create_Scatter_Coordinates()
                 return  (<g key={Key_of_Coordinates}>
                             <circle className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}/>
                         
-                            {index ==1 ? <Tooltip coordinate={Coordinates}/> : null}
+                            {index ==1 ? <Tooltip coordinate={ Coordinates } info={ Data_Row }/> : null}
                             {/* {index ==1 ? <Tooltip interactionData={Testing } /> : null} */}
                             {/* {index ==1 ? Rect : null} */}    
                         </g>
