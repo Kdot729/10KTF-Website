@@ -17,9 +17,10 @@ export function Text_in_Tooltip()
     let All_Text_Labels = [];
     for (let [Column_Name, Value_of_Column] of Object.entries(Data_Row)) 
     {
+
         let Span_Style = { color: "blue"}
         let Formatted_Text = `${Column_Name}: ${Value_of_Column}`
-        let Text_Element = <span style={ Span_Style }>{ Formatted_Text }</span>
+        let Text_Element = <span key={ Formatted_Text } style={ Span_Style }>{ Formatted_Text }</span>
 
     All_Text_Labels.push(Text_Element)
     };
