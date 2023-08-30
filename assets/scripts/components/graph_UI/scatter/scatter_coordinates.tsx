@@ -35,13 +35,13 @@ export function Create_Scatter_Coordinates()
                 
                 let Coordinates = {X_Coordinate, Y_Coordinate};
                 
-                return  (<>
-                            <circle key={Key_of_Coordinates} className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}/>
+                return  (<g key={Key_of_Coordinates}>
+                            <circle className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}/>
                         
                             {index ==1 ? <Tooltip coordinate={Coordinates}/> : null}
                             {/* {index ==1 ? <Tooltip interactionData={Testing } /> : null} */}
                             {/* {index ==1 ? Rect : null} */}    
-                        </>
+                        </g>
                         );  
             });
             
