@@ -39,7 +39,7 @@ export function Rectangle_of_Tooltip()
                     };
 
     let Div_in_Foreign_Object = <div style={ Div_Style }>
-                                    {/* <Text_in_Tooltip /> */}
+                                    <Text_in_Tooltip />
                                 </div>;
 
     let Foreign_Object =    <foreignObject transform={ Translating_Rectangle_Element } opacity={ 0.4 }
