@@ -11,5 +11,6 @@ export function Text_in_Tooltip()
 
     let Testing_Address = <text style={ All_Styles } color={"white"}>{ Text_of_Text }</text>;
     let Testing_ETH = <text style={ All_Styles } color={"white"}>{ Data_Row.ETH }</text>;
+    
     return Testing_Address;
 };
