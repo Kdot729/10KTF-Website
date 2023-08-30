@@ -1,4 +1,4 @@
-import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 
 export function Text_in_Tooltip()
 {

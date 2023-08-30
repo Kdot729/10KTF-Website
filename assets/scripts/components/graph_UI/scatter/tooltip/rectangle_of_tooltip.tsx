@@ -1,4 +1,4 @@
-import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Text_in_Tooltip } from "./text_in_tooltip";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 // export function Rectangle_of_Tooltip() 
@@ -35,7 +35,7 @@ export function Rectangle_of_Tooltip()
                         gridRow: `1 / span ${Amount_of_Keys}`,
                         gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
                         gridTemplateColumns: `repeat(1, ${Width_of_Div}px)`,
-                        backgroundColor: "rgba(218, 230, 221, 0.4)",
+                        backgroundColor: "rgba(218, 230, 221, 1)",
                         
                     };
 

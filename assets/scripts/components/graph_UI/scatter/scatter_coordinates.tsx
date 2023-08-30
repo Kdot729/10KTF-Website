@@ -2,9 +2,9 @@ import { Generate_X_Axis } from "./x_axis";
 import { Generate_Y_Axis } from "./y_axis";
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { useState } from "react";
-import { Rectangle_of_Tooltip } from "../tooltip/rectangle_of_tooltip";
+import { Rectangle_of_Tooltip } from "./tooltip/rectangle_of_tooltip";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Text_in_Tooltip } from "../tooltip/text_in_tooltip";
+import { Text_in_Tooltip } from "./tooltip/text_in_tooltip";
 interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
