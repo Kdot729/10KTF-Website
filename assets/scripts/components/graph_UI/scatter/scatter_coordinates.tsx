@@ -4,6 +4,7 @@ import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { useState } from "react";
 import { Rectangle_of_Tooltip } from "../tooltip/rectangle_of_tooltip";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Text_in_Tooltip } from "../tooltip/text_in_tooltip";
 interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
@@ -38,11 +39,12 @@ export function Create_Scatter_Coordinates()
 
                 let Tooltip =   <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
                                     <Rectangle_of_Tooltip />
+                                    <Text_in_Tooltip />
                                 </Tooltip_Info.Provider>;
                     
-                return  (<g key={Key_of_Coordinates}>;
+                return  (
+                        <g key={Key_of_Coordinates}>
                             <circle className="mark" cx={X_Coordinate} cy={Y_Coordinate} r={5}/>
-                        
                             {index ==1 ? Tooltip : null} 
                         </g>
                         );  
