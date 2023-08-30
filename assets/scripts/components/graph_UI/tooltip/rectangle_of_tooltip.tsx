@@ -42,7 +42,7 @@ export function Rectangle_of_Tooltip()
                                     <Text_in_Tooltip />
                                 </div>;
 
-    let Foreign_Object =    <foreignObject transform={ Translating_Rectangle_Element } opacity={ 0.4 }
+    let Foreign_Object =    <foreignObject transform={ Translating_Rectangle_Element } fillOpacity={ 0.4 }
                                     width={ Width_of_Div } height={ Height_of_Div}>
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
