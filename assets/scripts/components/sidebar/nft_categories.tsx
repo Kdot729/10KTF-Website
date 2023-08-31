@@ -13,8 +13,6 @@ export function NFT_Categories(): JSX.Element[]
                             "Misc": ["g_tag"]  
                         };
 
-
-
     let NFT_Category_Components = [];
 
     //Note Category is key. NFTs_in_Category is value
@@ -36,15 +34,12 @@ export function NFT_Categories(): JSX.Element[]
 
                                                 { Condition_of_Specific_NFT }           
                                             </List_of_NFTs.Provider>
-                                        </div>
+                                        </div>;
 
-        NFT_Category_Components.push(Div_for_Each_NFT_Category)
+        NFT_Category_Components.push(Div_for_Each_NFT_Category);
     };
 
-    return NFT_Category_Components.map((NFT_Category_Component: JSX.Element) =>
-                                    { 
-                                        return NFT_Category_Component 
-                                    });
+    return NFT_Category_Components;
 };
 
 
