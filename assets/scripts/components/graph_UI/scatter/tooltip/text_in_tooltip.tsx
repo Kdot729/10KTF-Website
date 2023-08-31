@@ -12,7 +12,7 @@ export function Text_in_Tooltip()
                                 color: "blue",
                                 display: "flex",
                                 alignItems: "center",
-                                marginLeft: "5px"
+                                marginLeft: "10px"
                             };
                             
         let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
