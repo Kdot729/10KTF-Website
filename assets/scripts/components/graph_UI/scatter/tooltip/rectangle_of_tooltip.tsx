@@ -12,31 +12,26 @@ export function Rectangle_of_Tooltip() : JSX.Element
     
     let Individual_Row_Height = 30;
 
-    //Note? Add 2 because there's a border of 1px. Which is in total 2px more. I think
-    let Height_of_Div = (Amount_of_Keys * Individual_Row_Height);
+    //Note boxSizing: "border-box" doesn't work on the foreginObject. Need to add 1 to account for the border 1px for the div
+    let Height_of_Div = (Amount_of_Keys * Individual_Row_Height) + 1;
     let Width_of_Div = 600;
 
-    let Div_Style: CSSProperties = {
-                        display: "grid",
-                        gridColumn: `1 / span 1`,
-                        gridRow: `1 / span ${Amount_of_Keys}`,
-                        gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
-                        gridTemplateColumns: `repeat(1, ${Width_of_Div}px)`,
-                        backgroundColor: "rgba(218, 230, 221, 1)",
-                        borderRadius: "15px",
-                        border: "1px solid red",
-                        boxSizing: "border-box"
-                        
-                    };
+    let Div_Style: CSSProperties =  {
+                                        display: "grid",
+                                        gridColumn: `1 / span 1`,
+                                        gridRow: `1 / span ${Amount_of_Keys}`,
+                                        gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
+                                        gridTemplateColumns: `repeat(1, ${Width_of_Div}px)`,
+                                        backgroundColor: "rgba(218, 230, 221, 1)",
+                                        borderRadius: "15px",
+                                        border: "1px solid red"  
+                                    };
 
     let Div_in_Foreign_Object = <div style={ Div_Style }>
                                     <Text_in_Tooltip />
                                 </div>;
 
-    let Foreign_Object_Style: CSSProperties = {display: "grid",
-                                                boxSizing: "border-box"
-                                                }
-    let Foreign_Object =    <foreignObject style={ Foreign_Object_Style  } transform={ Translating_Rectangle_Element }
+    let Foreign_Object =    <foreignObject display={ "grid "} transform={ Translating_Rectangle_Element }
                                     width={ Width_of_Div } height={ Height_of_Div}>
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
