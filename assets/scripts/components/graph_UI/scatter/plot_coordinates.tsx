@@ -16,7 +16,9 @@ export function Plot_Coordinates()
                 <>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }/>
-                    { isToggle ? Tooltip : null }
+                        <Rectangle_of_Tooltip />
+                        <Text_in_Tooltip />
+                    {/* { isToggle ? Tooltip : null } */}
                 </>
             );  
 }
