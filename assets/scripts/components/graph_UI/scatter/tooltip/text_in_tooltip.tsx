@@ -28,7 +28,8 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
                                             color: "blue",
                                             display: "flex",
                                             alignItems: "center",
-                                            marginLeft: "10px",
+                                            marginLeft: "20px",
+                                            marginTop: "5px",
                                             textDecoration: 'none'
                                         };
 
@@ -36,20 +37,31 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
     {
         //Note target="_blank" rel="noopener noreferrer" means open in a new tab
         let Etherscan_Link = `https://etherscan.io/tx/${Value_of_Column}`;
-        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
-                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
-                    target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>;
+        return  (
+                <div style={ {...Background_Color} } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+                    <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
+                        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
+                        target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>
+                </div>
+                );
     }
     else if ((Column_Name == "Seller") || (Column_Name == "Buyer"))
     {
         let Etherscan_Link = `https://etherscan.io/address/${Value_of_Column}`;
-        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
-        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
-                    target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>;
+        return  (
+                <div style={ {...Background_Color} } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+                <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
+                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
+                    target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>
+                </div>
+                );
     }
     else
     {
-        return <span key={ Formatted_Text } style={ {...Info_Style, ...Background_Color} } 
-        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Formatted_Text }</span>;
+        return  (
+                <div style={ {...Background_Color} } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+                    <span key={ Formatted_Text } style={ {...Info_Style} }>{ Formatted_Text }</span>
+                </div>
+                );
     }
 };
