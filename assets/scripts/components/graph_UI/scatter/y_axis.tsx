@@ -33,7 +33,8 @@ export function Create_Y_Axis(): JSX.Element
         });
 
     return(
-            <g className="y-tick-container">
+            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+            <g id="y-tick-container">
             { Rendered_Y_Axis }
             </g>
             );

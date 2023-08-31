@@ -19,17 +19,19 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             // console.log(Key_Attribute_of_Y_Tick)
 
             let Y_Axis_with_Whole_Numbers = <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Translate_Y_Group_Element }>  
-                            <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                            <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>         
-                        </g>
-            return Y_Tick_Value % 1 == 0 ? Y_Axis_with_Whole_Numbers : <></>
+                                                <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                                                <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>         
+                                            </g>;
+                                            
+            return Y_Tick_Value % 1 == 0 ? Y_Axis_with_Whole_Numbers : <></>;
                     
                     
         });
 
     return(
-            <g className="y-tick-container">
+            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+            <g id="y-tick-container">
             { Rendered_Y_Axis }
             </g>
-            )
+            );
 };
