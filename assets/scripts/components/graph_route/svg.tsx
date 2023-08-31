@@ -17,7 +17,7 @@ export function SVG_Component(): JSX.Element
             <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
               {/* <Create_Background_for_Graph /> */}
 
-              //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+              {/* Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing */}
               <g id={"transforming-svg-container"} transform={ Translating_Group_Element }>
                   <Routes> 
                     <Route path="scatter/:Type/:NFT" element={<Default_Scatter_Component /> }/>
