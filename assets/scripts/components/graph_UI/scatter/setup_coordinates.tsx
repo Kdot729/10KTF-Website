@@ -14,7 +14,7 @@ interface Data_Format_of_Basic_Scatter
     "Buyer": string;
 };
 
-export function Create_Scatter_Coordinates(): JSX.Element
+export function Setup_Coordinates(): JSX.Element
 {
     
     let X_Axis_Generator = Generate_X_Axis();
