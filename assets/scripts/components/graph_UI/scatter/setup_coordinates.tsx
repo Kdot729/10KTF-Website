@@ -47,7 +47,8 @@ export function Setup_Coordinates(): JSX.Element
             });
             
     return  (
-            <g className="coordinates">
+            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+            <g id="coordinates-container">
                 { Scatter_Coordinates }
             </g>
             );

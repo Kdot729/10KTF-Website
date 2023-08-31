@@ -51,7 +51,8 @@ export function Create_X_Axis(): JSX.Element
     });
 
     return (
-            <g className="x-tick-container">
+            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+            <g id="x-tick-container">
             { Rendered_X_Axis } 
             </g>
             );
