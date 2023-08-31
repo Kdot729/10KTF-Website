@@ -1,6 +1,7 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
+import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 
 export function Text_in_Tooltip()
 {
@@ -18,21 +19,25 @@ export function Text_in_Tooltip()
 
 function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.Element
 {
+    //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
+    let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("rgb(218, 230, 221)");
+
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
 
-    let Info_Style: CSSProperties =    { 
-                            color: "blue",
-                            display: "flex",
-                            alignItems: "center",
-                            marginLeft: "10px",
-                            textDecoration: 'none'
-                        };
+    let Info_Style: CSSProperties =     { 
+                                            color: "blue",
+                                            display: "flex",
+                                            alignItems: "center",
+                                            marginLeft: "10px",
+                                            textDecoration: 'none'
+                                        };
 
     if (Column_Name == "Hash") 
     {
         //Note target="_blank" rel="noopener noreferrer" means open in a new tab
         let Etherscan_Link = `https://etherscan.io/tx/${Value_of_Column}`;
-        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ Info_Style } 
+        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
+                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
                     target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>;
     }
     else if ((Column_Name == "Seller") || (Column_Name == "Buyer"))
