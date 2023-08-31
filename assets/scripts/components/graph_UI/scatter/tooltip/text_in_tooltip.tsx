@@ -43,11 +43,13 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
     else if ((Column_Name == "Seller") || (Column_Name == "Buyer"))
     {
         let Etherscan_Link = `https://etherscan.io/address/${Value_of_Column}`;
-        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ Info_Style } 
+        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ {...Info_Style, ...Background_Color} } 
+        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
                     target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>;
     }
     else
     {
-        return <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>;
+        return <span key={ Formatted_Text } style={ {...Info_Style, ...Background_Color} } 
+        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Formatted_Text }</span>;
     }
 };
