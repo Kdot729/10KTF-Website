@@ -2,7 +2,8 @@ import { Rectangle_of_Tooltip } from "./tooltip/rectangle_of_tooltip";
 import { Text_in_Tooltip } from "./tooltip/text_in_tooltip";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-export function Plots()
+
+export function Plot_Coordinates()
 {
     let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
 

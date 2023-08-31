@@ -2,7 +2,7 @@ import { Generate_X_Axis } from "./x_axis";
 import { Generate_Y_Axis } from "./y_axis";
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Plots } from "./plots";
+import { Plot_Coordinates } from "./plot_coordinates";
 interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
@@ -40,7 +40,7 @@ export function Setup_Coordinates(): JSX.Element
                 return  (
                         <g key={Key_of_Coordinates}>
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
-                            <Plots />
+                            <Plot_Coordinates />
                             </Tooltip_Info.Provider>
                         </g>
                         );  
