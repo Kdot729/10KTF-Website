@@ -8,17 +8,13 @@ export function Plot_Coordinates()
     let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
 
     let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
-    let Tooltip =   <>
-                        <Rectangle_of_Tooltip />
-                        <Text_in_Tooltip />
-                    </>;
+
     return  (   
                 <>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }/>
                         <Rectangle_of_Tooltip />
-                        <Text_in_Tooltip />
-                    {/* { isToggle ? Tooltip : null } */}
+                    {/* { isToggle ? Rectangle_of_Tooltip : null } */}
                 </>
             );  
 }
