@@ -1,7 +1,7 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Text_in_Tooltip } from "./text_in_tooltip";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
-export function Rectangle_of_Tooltip() 
+export function Rectangle_of_Tooltip() : JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Data_Row } = Get_Tooltip_Info();
 
