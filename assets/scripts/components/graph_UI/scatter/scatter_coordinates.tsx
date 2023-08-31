@@ -12,19 +12,18 @@ interface Data_Format_of_Basic_Scatter
     "ETH": number;
     "Seller": string;
     "Buyer": string;
-}
+};
 
-export function Create_Scatter_Coordinates()
+export function Create_Scatter_Coordinates(): JSX.Element
 {
     
-
     let X_Axis_Generator = Generate_X_Axis();
-    let [Scatter_Data] = useFetch_Data();
-    
     let Y_Axis_Generator = Generate_Y_Axis();
 
-
-    let Scatter_Coordinates = Scatter_Data.map((Data_Row: Data_Format_of_Basic_Scatter, index: number) => 
+    let [Scatter_Data] = useFetch_Data();
+    
+    let Scatter_Coordinates = Scatter_Data.map(
+        (Data_Row: Data_Format_of_Basic_Scatter, index: number): JSX.Element => 
             {
 
                 let Arrow_Function_for_X_Values = (Data_Row: Data_Format_of_Basic_Scatter) => new Date(Data_Row.Date);
