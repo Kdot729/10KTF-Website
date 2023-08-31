@@ -39,13 +39,16 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any)
 
     if (Column_Name == "Hash") 
     {
+        //Note target="_blank" rel="noopener noreferrer" means open in a new tab
         let Etherscan_Link = `https://etherscan.io/tx/${Value_of_Column}`
-        return <Link to={ Etherscan_Link } style={ Span_Style } >{ Formatted_Text }</Link>
+        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ Span_Style } 
+                    target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>
     }
     else if ((Column_Name == "Seller") || (Column_Name == "Buyer"))
     {
         let Etherscan_Link = `https://etherscan.io/address/${Value_of_Column}`
-        return <Link to={ Etherscan_Link } style={ Span_Style } >{ Formatted_Text }</Link>
+        return <Link key={ Formatted_Text } to={ Etherscan_Link } style={ Span_Style } 
+                    target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>
     }
     else
     {
