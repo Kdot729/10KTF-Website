@@ -1,9 +1,10 @@
 import { CSSProperties } from "react";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
+import { Text_in_Tooltip } from "./text_in_tooltip";
 
 export function Div_of_Hover_Info(properties: any)
 {
-    let { X_Coordinate, Y_Coordinate, Data_Row } = Get_Tooltip_Info();
+    let { Data_Row } = Get_Tooltip_Info();
 
     let { Width_of_Rest_of_Div, Individual_Row_Height } = properties;
 
@@ -20,5 +21,9 @@ export function Div_of_Hover_Info(properties: any)
         border: "1px solid red"  
     };
 
-    return <div style={ Div_of_Hover_Info_Style }></div>
+    return  (
+            <div style={ Div_of_Hover_Info_Style }>
+                <Text_in_Tooltip />
+            </div>
+            );
 };
