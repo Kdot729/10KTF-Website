@@ -17,14 +17,19 @@ export function Rectangle_of_Tooltip() : JSX.Element
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject. Need to add 1 to account for the border 1px for the div
     let Height_of_Div = (Amount_of_Keys * Individual_Row_Height) + 1;
-    let Width_of_Div = 600;
+
+    //Note Plus 10 because radius of scatter is 5. Diameter is therefore, 10. Adding 10 more for extra room
+    //Note "Plot" will have is own column with the width of 10px
+    let Plot_Column = 20;
+    let Width_of_Div = 600 + Plot_Column;
+    let Width_of_Rest_of_Div = 600;
 
     let Div_Style: CSSProperties =  {
                                         display: "grid",
-                                        gridColumn: `1 / span 1`,
+                                        gridColumn: `1 / span 2`,
                                         gridRow: `1 / span ${Amount_of_Keys}`,
                                         gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
-                                        gridTemplateColumns: `repeat(1, ${Width_of_Div}px)`,
+                                        gridTemplateColumns: `${Plot_Column}px ${Width_of_Rest_of_Div}px`,
                                         backgroundColor: "rgba(218, 230, 221, 1)",
                                         borderRadius: "15px",
                                         border: "1px solid red"  
@@ -33,7 +38,8 @@ export function Rectangle_of_Tooltip() : JSX.Element
     let Div_in_Foreign_Object = Rectangle_Div(Div_Style);
 
     let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
-                                    width={ Width_of_Div } height={ Height_of_Div} onMouseLeave={ Hide_Grid }>
+                                    width={ Width_of_Div } height={ Height_of_Div}>
+                                    {/* onMouseLeave={ Hide_Grid } */}
                                 {/* { isToggle ? Div_in_Foreign_Object : null } */}
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
@@ -82,7 +88,7 @@ export function Rectangle_Div(Div_Style: CSSProperties)
 {
     let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(true);
 
-    let Div_in_Foreign_Object = <div style={ Div_Style } onMouseLeave={ Hide_Grid}>
+    let Div_in_Foreign_Object = <div style={ Div_Style }>
                                     <Text_in_Tooltip />
                                 </div>;
                   
