@@ -30,14 +30,10 @@ export function Rectangle_of_Tooltip() : JSX.Element
                                         border: "1px solid red"  
                                     };
 
-    // let Div_in_Foreign_Object = <div style={ Div_Style }
-    //                                 onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-    //                                 <Text_in_Tooltip />
-    //                             </div>;
     let Div_in_Foreign_Object = Rectangle_Div(Div_Style);
 
-    let Foreign_Object =    <foreignObject display={ "grid "} transform={ Translating_Rectangle_Element }
-                                    width={ Width_of_Div } height={ Height_of_Div}>
+    let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
+                                    width={ Width_of_Div } height={ Height_of_Div} onMouseLeave={ Hide_Grid }>
                                 {/* { isToggle ? Div_in_Foreign_Object : null } */}
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
@@ -47,11 +43,11 @@ export function Rectangle_of_Tooltip() : JSX.Element
 
 export function Rectangle_Div(Div_Style: CSSProperties)
 {
-    let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
+    let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(true);
 
-    let Div_in_Foreign_Object = <div style={ Div_Style }
-                                    onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+    let Div_in_Foreign_Object = <div style={ Div_Style } onMouseLeave={ Hide_Grid}>
                                     <Text_in_Tooltip />
                                 </div>;
-    return Div_in_Foreign_Object
+                  
+    return isToggle ? Div_in_Foreign_Object : null
 }
