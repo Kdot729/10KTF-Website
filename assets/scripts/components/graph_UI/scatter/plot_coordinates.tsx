@@ -12,7 +12,7 @@ export function Plot_Coordinates()
 
     let Amount_of_Keys = Object.keys(Data_Row).length;
 
-    let Translating_Rectangle_Element = `translate(${X_Coordinate + 10}, ${Y_Coordinate - 80})`
+    let Translating_Rectangle_Element = `translate(${X_Coordinate}, ${Y_Coordinate - 80})`
     
     let Individual_Row_Height = 30;
 
@@ -34,19 +34,20 @@ export function Plot_Coordinates()
     let Div_in_Foreign_Object = Rectangle_Div(Div_Style);
 
     let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
-                                    width={ Width_of_Div } height={ Height_of_Div} onMouseLeave={ Hide_Grid }>
+                                    width={ Width_of_Div } height={ Height_of_Div}>
                                 {/* { isToggle ? Div_in_Foreign_Object : null } */}
                                 { Div_in_Foreign_Object }
                             </foreignObject>;
 
     return  (   
-                <>
+                <g  onMouseLeave={ Hide_Grid }>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid }/>
                         { isToggle ? Foreign_Object : null}
+                        {/* {Foreign_Object} */}
                         {/* <Rectangle_of_Tooltip /> */}
                     {/* { isToggle ? <Rectangle_of_Tooltip /> : null } */}
-                </>
+                </g>
             );  
 }
 
@@ -95,5 +96,5 @@ export function Rectangle_Div(Div_Style: CSSProperties)
                                     {/* <Text_in_Tooltip /> */}
                                 </div>;
                   
-    return isToggle ? Div_in_Foreign_Object : null
+    return Div_in_Foreign_Object
 }
