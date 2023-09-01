@@ -2,7 +2,7 @@ import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Text_in_Tooltip } from "./text_in_tooltip";
 import { CSSProperties } from "react";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
-
+import { Div_of_Hover_Info } from "./div_of_hover_info";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Rectangle_of_Tooltip() : JSX.Element
 {    
@@ -39,6 +39,7 @@ export function Rectangle_of_Tooltip() : JSX.Element
 
     let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
                                     width={ Width_of_Div } height={ Height_of_Div}>
+                                        <Div_of_Hover_Info Width_of_Rest_of_Div={Width_of_Rest_of_Div} Individual_Row_Height={Individual_Row_Height}/>
                                     {/* onMouseLeave={ Hide_Grid } */}
                                 {/* { isToggle ? Div_in_Foreign_Object : null } */}
                                 { Div_in_Foreign_Object }
