@@ -30,8 +30,9 @@ export function Rectangle_of_Tooltip() : JSX.Element
                                         gridRow: `1 / span ${Amount_of_Keys}`,
                                         gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
                                         gridTemplateColumns: `${Plot_Column}px ${Width_of_Rest_of_Div}px`,
-                                        backgroundColor: "transparent"
-                                        // backgroundColor: "rgba(218, 230, 221, 1)"
+                                        borderRadius: "15px",
+                                        // backgroundColor: "transparent"
+                                        backgroundColor: "red"
                                     };
 
     let Div_in_Foreign_Object = Rectangle_Div(Div_Style);
