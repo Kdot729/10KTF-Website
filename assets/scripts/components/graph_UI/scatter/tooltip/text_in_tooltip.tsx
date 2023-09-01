@@ -65,7 +65,7 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
         case "ETH":
             return  (
                 <div style={ Background_Color } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                    <span key={ Formatted_Text } style={ {...Info_Style} }>{ Formatted_Text }</span>
+                    <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
                 </div>
                 );
     };
