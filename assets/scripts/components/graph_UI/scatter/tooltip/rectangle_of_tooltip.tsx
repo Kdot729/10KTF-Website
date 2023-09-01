@@ -39,10 +39,12 @@ export function Rectangle_of_Tooltip() : JSX.Element
 
     let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
                                     width={ Width_of_Div } height={ Height_of_Div}>
-                                        <Div_of_Hover_Info Width_of_Rest_of_Div={Width_of_Rest_of_Div} Individual_Row_Height={Individual_Row_Height}/>
+                                        <div style={ Div_Style }>
+                                            <Div_of_Hover_Info Width_of_Rest_of_Div={Width_of_Rest_of_Div} Individual_Row_Height={Individual_Row_Height}/>
+                                        </div>
                                     {/* onMouseLeave={ Hide_Grid } */}
                                 {/* { isToggle ? Div_in_Foreign_Object : null } */}
-                                { Div_in_Foreign_Object }
+                                {/* { Div_in_Foreign_Object } */}
                             </foreignObject>;
 
     return Foreign_Object;
