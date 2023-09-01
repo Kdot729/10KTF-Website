@@ -11,12 +11,12 @@ export function Plot_Coordinates()
     let { X_Coordinate, Y_Coordinate} = Get_Tooltip_Info();
 
     return  (   
-                // <g  onMouseLeave={ Hide_Grid }>
-                <g>
+                
+                <g onMouseLeave={ Hide_Grid }>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        {/* { isToggle ? <Rectangle_of_Tooltip /> : null} */}
-                        <Rectangle_of_Tooltip />
+                        { isToggle ? <Rectangle_of_Tooltip /> : null}
+                        {/* <Rectangle_of_Tooltip /> */}
                 </g>
             );  
 };
