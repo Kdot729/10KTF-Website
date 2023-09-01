@@ -20,7 +20,7 @@ export function Text_in_Tooltip()
 function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.Element
 {
     //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
-    let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("rgb(218, 230, 221)");
+    let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("green");
 
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
 
