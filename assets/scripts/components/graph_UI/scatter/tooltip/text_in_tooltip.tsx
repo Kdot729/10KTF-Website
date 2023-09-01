@@ -54,7 +54,6 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
             return  (
                     <div style={ Background_Color } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Link key={ Formatted_Text } to={ Final_Etherscran_Url } style={ Info_Style} 
-                        onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
                         target="_blank" rel="noopener noreferrer">{ Formatted_Text }</Link>
                     <button>
                         <image></image>
