@@ -12,7 +12,10 @@ export function Create_Link_for_Text(properties: any) : JSX.Element
                                             alignItems: "center",
                                             marginLeft: "10px",
                                             marginTop: "5px",
-                                            textDecoration: 'none'
+                                            textDecoration: 'none',
+                                            gridColumn: `1 / span 1`,
+                                            gridAutoRows: `1 / span 1`,
+
                                         };
 
     switch (Column_Name)
