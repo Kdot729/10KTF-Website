@@ -9,7 +9,7 @@ export function Div_of_Text(properties: any)
 
     return  (
             <div style={ Background_Color } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                <Create_Link_for_Text />
+                <Create_Link_for_Text Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>
             </div>
             );
 };
