@@ -12,9 +12,9 @@ export function Plot_Coordinates()
     return  (   
                 <>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
-                        onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }/>
-                        <Rectangle_of_Tooltip />
-                    {/* { isToggle ? <Rectangle_of_Tooltip /> : null } */}
+                        onMouseEnter={ Display_Grid }/>
+                        {/* <Rectangle_of_Tooltip /> */}
+                    { isToggle ? <Rectangle_of_Tooltip /> : null }
                 </>
             );  
 }
