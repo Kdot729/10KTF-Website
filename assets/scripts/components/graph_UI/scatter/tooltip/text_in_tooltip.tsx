@@ -28,7 +28,7 @@ function Create_Link_for_Text(Column_Name: string, Value_of_Column: any): JSX.El
                                             color: "blue",
                                             display: "flex",
                                             alignItems: "center",
-                                            marginLeft: "20px",
+                                            marginLeft: "10px",
                                             marginTop: "5px",
                                             textDecoration: 'none'
                                         };
