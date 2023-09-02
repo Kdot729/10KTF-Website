@@ -35,31 +35,28 @@ export function Testing_Images_Generator(file_extension_of_image: string)
     {
         //Note ? means zero or one occurrences of the preceding element
         //Example jpg or jpeg
-        Webpack_Image_Function= require.context('../../../../images/', true, /\.(png|jpe?g)$/);
+        Webpack_Image_Function= require.context('../../../../images/stockroom/', true, /\.(png|jpe?g)$/);
     }
     else if (file_extension_of_image == "svg")
     {
-        Webpack_Image_Function = require.context('../../../../images/', true, /\.(svg)$/);
+        Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
-    
+
     let Images_URL: Emtpy_Dictionary = {};
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: string) => 
                             { 
+                                let Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1];
 
-                                //Note "Cut_String_Part1" takes out "./stockroom/" and returns the stockroom NFT with ".jpeg"
-                                //Example "Cut_String_Part1" returns "kevlar vest.jpeg"
-                                let Cut_String_Part1 = Relative_Image_Path.split("/")[2];
-
-                                //Note "Cut_String_Part2" takes out ".jpeg" and returns the stockroom NFT with spaces included, if it's spaced
-                                //Note Replace all spaces with a dash
-                                //Example "Cut_String_Part2" returns "kevlar_vest"
-                                let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"_");
+                                //Note If it's spaced, Replace all spaces with a dash
+                                //Example "kevlar vest" would be "kevlar_vest"
+                                console.log(Image_Name_with_File_Extension.split(".")[0])
+                                let Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
 
                                 //Note Create the key and value pairs
-                                //Note "Cut_String_Part2" is the key
-                                //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
+                                //Note Image_Name_without_File_Extensio is the key
+                                //Note Webpack_Image_Function(Relative_Image_Path) is the url
+                                Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
 
                             });
         return Images_URL;
