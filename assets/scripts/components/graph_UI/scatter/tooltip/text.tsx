@@ -1,11 +1,9 @@
 import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import Images_Generator from "../../../sidebar/nft_images/images_generator";
 import { External_Website_Icon } from "./external_website_icon";
+
 export function Create_Link_for_Text(properties: any) : JSX.Element
 {
-    let Images_URL = Images_Generator();
-
     let { Column_Name, Value_of_Column } = properties;
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
 
@@ -20,14 +18,6 @@ export function Create_Link_for_Text(properties: any) : JSX.Element
                                             gridAutoRows: `1 / span 1`,
 
                                         };
-
-    let Testing_Image = { 
-                            height: "30px", 
-                            width: "30px",
-                            gridColumn: `2 / span 1`,
-                            gridAutoRows: `1 / span 1`,
-
-                        };
     switch (Column_Name)
     {
         case "Seller":

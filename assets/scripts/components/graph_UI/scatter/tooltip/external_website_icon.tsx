@@ -1,6 +1,15 @@
 
 export function External_Website_Icon()
 {
+    //Note Use this for the images
+    let Testing_Image = { 
+        height: "30px", 
+        width: "30px",
+        gridColumn: `2 / span 1`,
+        gridAutoRows: `1 / span 1`,
+
+    };
+
     //Note Copied Zapper.fi logo svg from their website 
     return  (
             <svg width="30" height="30" viewBox="0 0 500 500" fill="none" id="zapper.fi">
