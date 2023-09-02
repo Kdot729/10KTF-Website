@@ -1,6 +1,11 @@
 type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
 type Path_to_NFT_Images = `${Base_Path_to_Images_Bundled}.jpeg`
 type Path_to_Website_Icons = `${Base_Path_to_Images_Bundled}.svg`
+
+interface Emtpy_Dictionary 
+{
+    [key: string]: string;
+};
 interface NFT_Images
 {
     [NFT_Key: string]: Path_to_NFT_Images;
@@ -23,10 +28,6 @@ interface NFT_Images
     thimble: Path_to_NFT_Images;
 };
 
-interface Emtpy_Dictionary 
-{
-    [key: string]: string;
-};
 
 
 export default function Images_Generator(): NFT_Images
