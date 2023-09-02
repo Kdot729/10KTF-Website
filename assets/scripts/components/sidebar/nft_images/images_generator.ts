@@ -1,23 +1,26 @@
+type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
+type Path_to_NFT_Images = `${Base_Path_to_Images_Bundled}.jpeg`
+type Path_to_Website_Icons = `${Base_Path_to_Images_Bundled}.svg`
 interface NFT_Images
 {
-    [NFT_Key: string]: string;
-    cat_ear_hoodie: string;
-    combat_boots: string;
-    combat_helmet: string;
-    comfy_hoodie: string;
-    daypack: string
-    flamethrower: string;
-    fomo_sword: string;
-    g_tag: string;
-    high_tops: string;
-    kevlar_vest: string;
-    pilot_helmet: string;
-    scissor: string;
-    snapback: string;
-    sock_full_of_doorknobs: string;
-    socks: string;
-    tape: string;
-    thimble: string;
+    [NFT_Key: string]: Path_to_NFT_Images;
+    cat_ear_hoodie: Path_to_NFT_Images;
+    combat_boots: Path_to_NFT_Images;
+    combat_helmet: Path_to_NFT_Images;
+    comfy_hoodie: Path_to_NFT_Images;
+    daypack: Path_to_NFT_Images
+    flamethrower: Path_to_NFT_Images;
+    fomo_sword: Path_to_NFT_Images;
+    g_tag: Path_to_NFT_Images;
+    high_tops: Path_to_NFT_Images;
+    kevlar_vest: Path_to_NFT_Images;
+    pilot_helmet: Path_to_NFT_Images;
+    scissor: Path_to_NFT_Images;
+    snapback: Path_to_NFT_Images;
+    sock_full_of_doorknobs: Path_to_NFT_Images;
+    socks: Path_to_NFT_Images;
+    tape: Path_to_NFT_Images;
+    thimble: Path_to_NFT_Images;
 };
 
 interface Emtpy_Dictionary 
@@ -47,7 +50,6 @@ export default function Images_Generator(): NFT_Images
                                 //Note Create the key and value pairs
                                 //Note "Cut_String_Part2" is the key
                                 //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                //Example "http://127.0.0.1:8000/static/b768d4eb770945db8ee2.jpeg" which is the "value"
                                 Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
 
                             });
@@ -56,9 +58,9 @@ export default function Images_Generator(): NFT_Images
 
 interface Website_SVG
 {
-    [Website_Key: string]: string;
-    etherscan: string;
-    opensea: string;
+    [Website_Key: string]: Path_to_Website_Icons;
+    etherscan: Path_to_Website_Icons;
+    opensea: Path_to_Website_Icons;
 };
 
 export function Images_Generator_SVG(): Website_SVG
@@ -82,7 +84,6 @@ export function Images_Generator_SVG(): Website_SVG
                                 //Note Create the key and value pairs
                                 //Note "Cut_String_Part2" is the key
                                 //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                //Example "http://127.0.0.1:8000/static/a8605c60bfff185dc904.svg" which is the "value"
                                 Urls_of_Website_SVG[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
                             });
     // console.table(Urls_of_Website_SVG)
