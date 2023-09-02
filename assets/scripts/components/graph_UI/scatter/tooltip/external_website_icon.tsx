@@ -1,9 +1,8 @@
-import { Images_Generator_SVG } from "../../../sidebar/nft_images/images_generator";
 import { Testing_Images_Generator } from "../../../sidebar/nft_images/images_generator";
 export function External_Website_Icon()
 {
     console.table(Testing_Images_Generator("jpeg"))
-    let SVG = Images_Generator_SVG()
+    let SVG = Testing_Images_Generator("svg")
     //Note Use this for the images
     let Testing_Image = { 
         height: "30px", 
