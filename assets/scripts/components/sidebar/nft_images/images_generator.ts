@@ -50,11 +50,10 @@ export function Testing_Images_Generator(file_extension_of_image: string)
 
                                 //Note If it's spaced, Replace all spaces with a dash
                                 //Example "kevlar vest" would be "kevlar_vest"
-                                console.log(Image_Name_with_File_Extension.split(".")[0])
                                 let Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
 
                                 //Note Create the key and value pairs
-                                //Note Image_Name_without_File_Extensio is the key
+                                //Note Image_Name_without_File_Extension is the key
                                 //Note Webpack_Image_Function(Relative_Image_Path) is the url
                                 Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
 
