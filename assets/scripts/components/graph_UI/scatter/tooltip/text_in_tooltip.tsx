@@ -10,7 +10,7 @@ export function Text_in_Tooltip()
     let All_Text_Labels = [];
     for (let [Column_Name, Value_of_Column] of Object.entries(Data_Row)) 
     {
-        All_Text_Labels.push(<Div_of_Text Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>);
+        All_Text_Labels.push(<Div_of_Text key={ Column_Name }Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>);
     };
 
     return All_Text_Labels;
