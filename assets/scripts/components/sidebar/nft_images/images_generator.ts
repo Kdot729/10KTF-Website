@@ -28,7 +28,14 @@ interface NFT_Images
     thimble: Path_to_NFT_Images;
 };
 
-export function Testing_Images_Generator(file_extension_of_image: string)
+interface Website_SVG
+{
+    [Website_Key: string]: Path_to_Website_Icons;
+    etherscan: Path_to_Website_Icons;
+    opensea: Path_to_Website_Icons;
+};
+
+export function Testing_Images_Generator(file_extension_of_image: string): NFT_Images | Website_SVG
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (file_extension_of_image == "jpeg")
@@ -58,67 +65,5 @@ export function Testing_Images_Generator(file_extension_of_image: string)
                                 Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
 
                             });
-        return Images_URL;
-};
-
-
-export default function Images_Generator(): NFT_Images
-{
-    let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(png|jpe?g)$/);
-    let Images_URL: Emtpy_Dictionary = {};
-
-    Webpack_Image_Function.keys()
-                            .map((Relative_Image_Path: string) => 
-                            { 
-
-                                //Note "Cut_String_Part1" takes out "./stockroom/" and returns the stockroom NFT with ".jpeg"
-                                //Example "Cut_String_Part1" returns "kevlar vest.jpeg"
-                                let Cut_String_Part1 = Relative_Image_Path.split("/")[2];
-
-                                //Note "Cut_String_Part2" takes out ".jpeg" and returns the stockroom NFT with spaces included, if it's spaced
-                                //Note Replace all spaces with a dash
-                                //Example "Cut_String_Part2" returns "kevlar_vest"
-                                let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"_");
-
-                                //Note Create the key and value pairs
-                                //Note "Cut_String_Part2" is the key
-                                //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
-
-                            });
-    return Images_URL as NFT_Images;
-};
-
-interface Website_SVG
-{
-    [Website_Key: string]: Path_to_Website_Icons;
-    etherscan: Path_to_Website_Icons;
-    opensea: Path_to_Website_Icons;
-};
-
-export function Images_Generator_SVG(): Website_SVG
-{
-    let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(svg)$/);
-    let Urls_of_Website_SVG: Emtpy_Dictionary = {};
-
-    Webpack_Image_Function.keys()
-                            .map((Relative_Image_Path: string) => 
-                            { 
-                                
-                                //Note "Cut_String_Part1" takes out "./logo/" and returns the website with ".svg"
-                                //Example "Cut_String_Part1" returns "etherscan.svg"
-                                let Cut_String_Part1 = Relative_Image_Path.split("/")[2];
-
-                                //Note "Cut_String_Part2" takes out ".svg" and returns website with spaces included, if it's spaced
-                                //Note Replace all spaces with a dash
-                                //Example "Cut_String_Part2" returns "etherscan"
-                                let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"_");
-
-                                //Note Create the key and value pairs
-                                //Note "Cut_String_Part2" is the key
-                                //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                Urls_of_Website_SVG[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
-                            });
-    // console.table(Urls_of_Website_SVG)
-    return Urls_of_Website_SVG as Website_SVG;
+        return Images_URL as (NFT_Images | Website_SVG);
 };
