@@ -28,7 +28,7 @@ interface Emtpy_Dictionary
 
 export default function Images_Generator(): NFT_Images
 {
-    let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(png|jpe?g|svg)$/);
+    let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(png|jpe?g)$/);
     let Images_URL: Emtpy_Dictionary = {};
 
     Webpack_Image_Function.keys()
