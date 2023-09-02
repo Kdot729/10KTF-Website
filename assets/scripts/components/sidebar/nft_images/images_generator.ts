@@ -30,46 +30,38 @@ interface NFT_Images
 
 export function Testing_Images_Generator(file_extension_of_image: string)
 {
-    // var Regex_for_Image;
-    // var Relative_Path_for_Image;
-    var Webpack_Image_Function: __WebpackModuleApi.RequireContext
-        if (file_extension_of_image == "jpeg")
-        {
-            //Note ? means zero or one occurrences of the preceding element
-            //Example jpg or jpeg
-            Webpack_Image_Function= require.context('../../../../images/', true, /\.(png|jpe?g)$/);
-            // Regex_for_Image = /\.(jpe?g)$/;
-            // Relative_Path_for_Image = '../../../../images/stockroom/';
-        }
-        else if (file_extension_of_image == "svg")
-        {
-            Webpack_Image_Function = require.context('../../../../images', true, /\.(svg)$/);
-            // Regex_for_Image = /\.(svg)$/;
-            // Relative_Path_for_Image = '../../../../images/logo/';
-        }
-        // console.log(Relative_Path_for_Image)
-        
-        // let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images', true, /\.(svg)$/);
-        let Images_URL: Emtpy_Dictionary = {};
-        Webpack_Image_Function.keys()
-                                .map((Relative_Image_Path: string) => 
-                                { 
-                                    // console.log(Relative_Image_Path)
-                                    //Note "Cut_String_Part1" takes out "./stockroom/" and returns the stockroom NFT with ".jpeg"
-                                    //Example "Cut_String_Part1" returns "kevlar vest.jpeg"
-                                    let Cut_String_Part1 = Relative_Image_Path.split("/")[2];
+    var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
+    if (file_extension_of_image == "jpeg")
+    {
+        //Note ? means zero or one occurrences of the preceding element
+        //Example jpg or jpeg
+        Webpack_Image_Function= require.context('../../../../images/', true, /\.(png|jpe?g)$/);
+    }
+    else if (file_extension_of_image == "svg")
+    {
+        Webpack_Image_Function = require.context('../../../../images/', true, /\.(svg)$/);
+    };
+    
+    let Images_URL: Emtpy_Dictionary = {};
+    Webpack_Image_Function.keys()
+                            .map((Relative_Image_Path: string) => 
+                            { 
 
-                                    //Note "Cut_String_Part2" takes out ".jpeg" and returns the stockroom NFT with spaces included, if it's spaced
-                                    //Note Replace all spaces with a dash
-                                    //Example "Cut_String_Part2" returns "kevlar_vest"
-                                    let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"_");
+                                //Note "Cut_String_Part1" takes out "./stockroom/" and returns the stockroom NFT with ".jpeg"
+                                //Example "Cut_String_Part1" returns "kevlar vest.jpeg"
+                                let Cut_String_Part1 = Relative_Image_Path.split("/")[2];
 
-                                    //Note Create the key and value pairs
-                                    //Note "Cut_String_Part2" is the key
-                                    //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
-                                    Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
+                                //Note "Cut_String_Part2" takes out ".jpeg" and returns the stockroom NFT with spaces included, if it's spaced
+                                //Note Replace all spaces with a dash
+                                //Example "Cut_String_Part2" returns "kevlar_vest"
+                                let Cut_String_Part2 = Cut_String_Part1.split(".")[0].replace(/\s+/g,"_");
 
-                                });
+                                //Note Create the key and value pairs
+                                //Note "Cut_String_Part2" is the key
+                                //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
+                                Images_URL[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
+
+                            });
         return Images_URL;
 };
 
