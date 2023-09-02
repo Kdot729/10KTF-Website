@@ -54,7 +54,14 @@ export default function Images_Generator(): NFT_Images
     return Images_URL as NFT_Images;
 };
 
-export function Images_Generator_SVG()
+interface Website_SVG
+{
+    [Website_Key: string]: string;
+    etherscan: string;
+    opensea: string;
+};
+
+export function Images_Generator_SVG(): Website_SVG
 {
     let Webpack_Image_Function: __WebpackModuleApi.RequireContext = require.context('../../../../images/', true, /\.(svg)$/);
     let Urls_of_Website_SVG: Emtpy_Dictionary = {};
@@ -77,7 +84,7 @@ export function Images_Generator_SVG()
                                 //Note "Webpack_Image_Function(Relative_Image_Path)" is the url
                                 //Example "http://127.0.0.1:8000/static/a8605c60bfff185dc904.svg" which is the "value"
                                 Urls_of_Website_SVG[Cut_String_Part2] = Webpack_Image_Function(Relative_Image_Path); 
-
                             });
-    return Urls_of_Website_SVG;
+    // console.table(Urls_of_Website_SVG)
+    return Urls_of_Website_SVG as Website_SVG;
 };
