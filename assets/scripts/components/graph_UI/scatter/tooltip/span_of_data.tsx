@@ -45,8 +45,11 @@ export function Span_of_Data() : JSX.Element
     //                 );
     //     case "Date":
     //     case "ETH":
-     return  (
+     return     (
+                    <>
                     <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
+                    <External_Website_Icon />
+                    </>
                 );
     };
 // };
