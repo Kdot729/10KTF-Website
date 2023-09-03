@@ -1,5 +1,5 @@
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
-import { Create_Link_for_Text } from "./text";
+import { Span_of_Data } from "./span_of_data";
 import { CSSProperties } from "react";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 export function Row_of_Data(properties: any)
@@ -39,7 +39,7 @@ export function Row_of_Data(properties: any)
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Hover_Info.Provider value={ Data_for_Text }>
-                        <Create_Link_for_Text />
+                        <Span_of_Data />
                     </Hover_Info.Provider>
             </div>
             );

@@ -2,7 +2,7 @@ import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { External_Website_Icon } from "./icon/external_website_icon";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
-export function Create_Link_for_Text() : JSX.Element
+export function Span_of_Data() : JSX.Element
 {
 
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
