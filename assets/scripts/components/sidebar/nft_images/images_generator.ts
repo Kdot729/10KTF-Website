@@ -33,6 +33,7 @@ interface Website_SVG
     [Website_Key: string]: Path_to_Website_Icons;
     etherscan: Path_to_Website_Icons;
     opensea: Path_to_Website_Icons;
+    nftgo: Path_to_Website_Icons;
 };
 
 type Available_File_Extension_of_Image = "jpeg" | "svg";
