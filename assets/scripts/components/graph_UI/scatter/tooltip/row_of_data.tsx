@@ -32,10 +32,10 @@ export function Row_of_Data(properties: any)
             break;
     };
 
-    let Background_Color_and_Grid = { ...Background_Color,  ...Grid_Attributes};
+    let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes};
 
     return  (
-            <div id="row-of-data" style={ Background_Color_and_Grid } 
+            <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                 <Create_Link_for_Text Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>
             </div>
