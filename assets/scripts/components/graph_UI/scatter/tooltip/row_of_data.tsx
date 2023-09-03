@@ -19,7 +19,7 @@ export function Row_of_Data(properties: any)
         case "Seller":
         case "Buyer":
             Grid_Attributes.gridColumn = `1 / span 2`;
-            Grid_Attributes.gridTemplateColumns = "510px repeat(3, 30px)";
+            Grid_Attributes.gridTemplateColumns = "420px repeat(6, 30px)";
             break;
         case "Hash":
             Grid_Attributes.gridColumn = `1 / span 4`;
