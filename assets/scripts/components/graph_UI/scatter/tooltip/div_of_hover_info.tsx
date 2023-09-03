@@ -2,7 +2,7 @@ import { CSSProperties } from "react";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Text_in_Tooltip } from "./text_in_tooltip";
 
-export function Div_of_Hover_Info(properties: any)
+export function Hover_Info_Associated_with_Plot(properties: any)
 {
     let { Data_Row } = Get_Tooltip_Info();
 
@@ -10,7 +10,7 @@ export function Div_of_Hover_Info(properties: any)
 
     let Amount_of_Keys = Object.keys(Data_Row).length;
 
-    let Div_of_Hover_Info_Style: CSSProperties =  {
+    let Hover_Info_Associated_with_Plot_Style: CSSProperties =  {
         display: "grid",
         gridColumn: `2 / span 1`,
         gridRow: `1 / span ${Amount_of_Keys}`,
@@ -22,7 +22,7 @@ export function Div_of_Hover_Info(properties: any)
     };
 
     return  (
-            <div style={ Div_of_Hover_Info_Style }>
+            <div id={"Whole-Div_Container"} style={ Hover_Info_Associated_with_Plot_Style }>
                 <Text_in_Tooltip />
             </div>
             );
