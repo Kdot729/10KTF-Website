@@ -1,10 +1,11 @@
 import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { External_Website_Icon } from "./icon/external_website_icon";
-
-export function Create_Link_for_Text(properties: any) : JSX.Element
+import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
+export function Create_Link_for_Text() : JSX.Element
 {
-    let { Column_Name, Value_of_Column } = properties;
+
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
 
     let Info_Style: CSSProperties =     { 
