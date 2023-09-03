@@ -16,19 +16,39 @@ export function External_Website_Icon(): JSX.Element
                                                 };
 
     let Dimensions_of_Opensea_Image: CSSProperties =    { 
-        height: "30px", 
-        width: "30px",
-        gridColumn: `3 / span 1`,
-        gridAutoRows: `1 / span 1`
-    };
+                                                            height: "30px", 
+                                                            width: "30px",
+                                                            gridColumn: `3 / span 1`,
+                                                            gridAutoRows: `1 / span 1`
+                                                        };
 
-    
-    let Dimensions_of_Zapper_SVG: CSSProperties =    { 
-        height: "30px", 
-        width: "30px",
-        gridColumn: `4 / span 1`,
-        gridAutoRows: `1 / span 1`
-    };
+    let Dimensions_of_Zapper_SVG: CSSProperties =   { 
+                                                        height: "30px", 
+                                                        width: "30px",
+                                                        gridColumn: `4 / span 1`,
+                                                        gridAutoRows: `1 / span 1`
+                                                    };
+
+
+    let Dimensions_of_NFTGo: CSSProperties =    { 
+                                                    height: "30px", 
+                                                    width: "30px",
+                                                    gridColumn: `5 / span 1`,
+                                                    gridAutoRows: `1 / span 1`
+                                                };
+    let Dimensions_of_Flip_SVG: CSSProperties =     { 
+                                                        height: "30px", 
+                                                        width: "30px",
+                                                        gridColumn: `6 / span 1`,
+                                                        gridAutoRows: `1 / span 1`
+                                                    };
+    let Dimensions_of_Upshot_SVG: CSSProperties =   { 
+                                                        height: "30px", 
+                                                        width: "30px",
+                                                        gridColumn: `4 / span 1`,
+                                                        gridAutoRows: `1 / span 1`
+                                                    };
+
 
 
     switch (Column_Name)
