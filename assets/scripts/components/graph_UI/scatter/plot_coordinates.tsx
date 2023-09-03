@@ -1,4 +1,4 @@
-import { Tooltip_Container } from "./tooltip/rectangle_of_tooltip";
+import { Tooltip_Container } from "./tooltip/tooltip_container";
 import { Text_in_Tooltip } from "./tooltip/text_in_tooltip";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
