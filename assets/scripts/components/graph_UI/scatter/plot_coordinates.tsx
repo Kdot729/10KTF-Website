@@ -1,4 +1,4 @@
-import { Rectangle_of_Tooltip } from "./tooltip/rectangle_of_tooltip";
+import { Tooltip_Container } from "./tooltip/rectangle_of_tooltip";
 import { Text_in_Tooltip } from "./tooltip/text_in_tooltip";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
@@ -15,8 +15,8 @@ export function Plot_Coordinates()
                 <g onMouseLeave={ Hide_Grid }>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        {/* { isToggle ? <Rectangle_of_Tooltip /> : null} */}
-                        <Rectangle_of_Tooltip />
+                        {/* { isToggle ? <Tooltip_Container /> : null} */}
+                        <Tooltip_Container />
                 </g>
             );  
 };
