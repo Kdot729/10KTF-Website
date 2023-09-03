@@ -45,9 +45,14 @@ export function External_Website_Icon(): JSX.Element
 
         case "Seller":
         case "Buyer":
-            var Etherscan_URL = `https://etherscan.io/address/${Value_of_Column}`;
+            var Etherscan_URL = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
             let Opensea_URL = `https://opensea.io/${Value_of_Column}`
             let Zapper_URL = `https://zapper.xyz/account/${Value_of_Column}?tab=nft`;
+
+            //TODO Need to add space for NFTGo, Flip, Upshot
+            let NFTGo_URL = `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`;
+            let Flip_URL = `https://flip.xyz/art/wallets/${Value_of_Column}/collections`;
+            let Upshot_URL = `https://app.upshot.xyz/user/${Value_of_Column}`
             //Note Copied Zapper.fi logo svg from their website 
             return  (
                     <>
