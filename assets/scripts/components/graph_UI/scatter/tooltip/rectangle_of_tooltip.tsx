@@ -1,12 +1,10 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Text_in_Tooltip } from "./text_in_tooltip";
 import { CSSProperties } from "react";
-import { useGrid } from "../../../../custom_hooks/hover_effects";
 import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
+
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Rectangle_of_Tooltip() : JSX.Element
 {    
-    let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
     let { X_Coordinate, Y_Coordinate, Data_Row } = Get_Tooltip_Info();
 
     let Amount_of_Keys = Object.keys(Data_Row).length;
