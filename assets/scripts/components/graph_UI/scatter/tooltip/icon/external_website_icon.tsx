@@ -1,4 +1,4 @@
-import { Testing_Images_Generator } from "../../../sidebar/nft_images/images_generator";
+import { Testing_Images_Generator } from "../../../../sidebar/nft_images/images_generator";
 export function External_Website_Icon()
 {
     console.table(Testing_Images_Generator("jpeg"))

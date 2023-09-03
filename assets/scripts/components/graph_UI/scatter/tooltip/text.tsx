@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { External_Website_Icon } from "./external_website_icon";
+import { External_Website_Icon } from "./icon/external_website_icon";
 
 export function Create_Link_for_Text(properties: any) : JSX.Element
 {
