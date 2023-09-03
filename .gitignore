@@ -152,8 +152,7 @@ cython_debug/
 #.idea/
 
 # Ignore bundling files
-bundle.js
-bundle.js.LICENSE.txt
+analytics_website/core/static
 
 .vscode
 node_modules
