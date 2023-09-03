@@ -1,7 +1,7 @@
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Create_Link_for_Text } from "./text";
 import { CSSProperties } from "react";
-
+import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 export function Row_of_Data(properties: any)
 {
     let Grid_Attributes: CSSProperties =    {
@@ -34,10 +34,16 @@ export function Row_of_Data(properties: any)
 
     let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes};
 
+    let Data_for_Text = {
+        Column_Name,
+        Value_of_Column
+    }
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                <Create_Link_for_Text Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>
+                    <Hover_Info.Provider value={ Data_for_Text }>
+                        <Create_Link_for_Text />
+                    </Hover_Info.Provider>
             </div>
             );
 };
