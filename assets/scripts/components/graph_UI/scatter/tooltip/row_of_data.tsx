@@ -2,7 +2,7 @@ import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Create_Link_for_Text } from "./text";
 import { CSSProperties } from "react";
 
-export function Div_of_Text(properties: any)
+export function Row_of_Data(properties: any)
 {
     let Grid_Attributes: CSSProperties =  {
                                                 display: "grid",
