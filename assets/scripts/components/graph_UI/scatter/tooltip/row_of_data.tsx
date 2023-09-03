@@ -4,7 +4,7 @@ import { CSSProperties } from "react";
 
 export function Row_of_Data(properties: any)
 {
-    let Grid_Attributes: CSSProperties =  {
+    let Grid_Attributes: CSSProperties =    {
                                                 display: "grid",
                                                 gridAutoRows: `1 / span 1`,
                                             };
