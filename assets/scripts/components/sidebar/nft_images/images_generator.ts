@@ -35,16 +35,18 @@ interface Website_SVG
     opensea: Path_to_Website_Icons;
 };
 
-export function Testing_Images_Generator(file_extension_of_image: string): NFT_Images | Website_SVG
+type Available_File_Extension_of_Image = "jpeg" | "svg";
+
+export function Testing_Images_Generator(File_Extension_of_Image: Available_File_Extension_of_Image): NFT_Images | Website_SVG
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
-    if (file_extension_of_image == "jpeg")
+    if (File_Extension_of_Image == "jpeg")
     {
         //Note ? means zero or one occurrences of the preceding element
         //Example jpg or jpeg
         Webpack_Image_Function= require.context('../../../../images/stockroom/', true, /\.(png|jpe?g)$/);
     }
-    else if (file_extension_of_image == "svg")
+    else if (File_Extension_of_Image == "svg")
     {
         Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
