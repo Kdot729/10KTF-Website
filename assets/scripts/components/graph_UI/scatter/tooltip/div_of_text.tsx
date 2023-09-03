@@ -15,7 +15,7 @@ export function Div_of_Text(properties: any)
 
     let All_Style = { ...Background_Color,  ...Div_of_Text_Style}
     return  (
-            <div id="New Testing" style={ All_Style } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+            <div id="Div-of-Text" style={ All_Style } onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                 <Create_Link_for_Text Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>
             </div>
             );
