@@ -44,6 +44,7 @@ export function External_Website_Icon(): JSX.Element
         case "Seller":
         case "Buyer":
             var Etherscan_URL = `https://etherscan.io/address/${Value_of_Column}`;
+            let Zapper_URL = `https://zapper.xyz/account/${Value_of_Column}?tab=nft`
             //Note Copied Zapper.fi logo svg from their website 
             return  (
                     <>
@@ -53,13 +54,17 @@ export function External_Website_Icon(): JSX.Element
                         </Link>
                         </button>
                         <button>
-                            <img style={ Dimensions_of_Opensea_Image } src={ SVG["opensea"]}></img>
+                            <Link to={ Etherscan_URL } target="_blank" rel="noopener noreferrer">
+                                <img style={ Dimensions_of_Opensea_Image } src={ SVG["opensea"]}></img>
+                            </Link>
                         </button>
                         <button>
+                            <Link to={ Zapper_URL } target="_blank" rel="noopener noreferrer">
                             <svg style={ Dimensions_of_Zapper_SVG } viewBox="0 0 500 500" fill="none" id="zapper.fi">
                                 <path id="logo_exterior" d="M500 250C500 111.929 388.071 0 250 0C111.929 0 0 111.929 0 250C0 388.071 111.929 500 250 500C388.071 500 500 388.071 500 250Z" fill="#784FFE"></path>
                                 <path id="logo_interior" fillRule="evenodd" clipRule="evenodd" d="M154.338 187.869L330.605 187L288.404 250.6L388 250.118L345.792 312.652L168.382 313.787L211.25 250.633L112 250.595L154.338 187.869Z" fill="white"></path>
                             </svg>
+                            </Link>
                         </button>
                     </>
                     );
