@@ -1,16 +1,20 @@
 import { Testing_Images_Generator } from "../../../../sidebar/nft_images/images_generator";
+import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
+import { CSSProperties } from "react";
+
 export function External_Website_Icon()
 {
-    console.table(Testing_Images_Generator("jpeg"))
-    let SVG = Testing_Images_Generator("svg")
-    //Note Use this for the images
-    let Testing_Image = { 
-        height: "30px", 
-        width: "30px",
-        gridColumn: `2 / span 1`,
-        gridAutoRows: `1 / span 1`,
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
+    // console.table(Testing_Images_Generator("jpeg"))
+    let SVG = Testing_Images_Generator("svg");
 
-    };
+    //Note Use this for the images
+    let Dimensions_of_Image: CSSProperties =    { 
+                                                    height: "30px", 
+                                                    width: "30px",
+                                                    gridColumn: `2 / span 1`,
+                                                    gridAutoRows: `1 / span 1`
+                                                };
 
     //Note Copied Zapper.fi logo svg from their website 
     return  (
