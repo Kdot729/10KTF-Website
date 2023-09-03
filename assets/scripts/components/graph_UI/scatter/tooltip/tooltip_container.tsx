@@ -33,9 +33,9 @@ export function Tooltip_Container() : JSX.Element
                                         backgroundColor: "red"
                                     };
 
-    let Foreign_Object =    <foreignObject display={ "grid"} transform={ Translating_Rectangle_Element }
+    let Foreign_Object =    <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                                     width={ Width_of_Div } height={ Height_of_Div}>
-                                        <div style={ Div_Style }>
+                                        <div id="tooltip-whole-div" style={ Div_Style }>
                                             <Hover_Info_Associated_with_Plot Width_of_Rest_of_Div={Width_of_Rest_of_Div} Individual_Row_Height={Individual_Row_Height}/>
                                         </div>
                             </foreignObject>;

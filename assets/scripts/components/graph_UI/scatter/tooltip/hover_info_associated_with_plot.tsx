@@ -22,7 +22,7 @@ export function Hover_Info_Associated_with_Plot(properties: any)
     };
 
     return  (
-            <div id={"Whole-Div_Container"} style={ Hover_Info_Associated_with_Plot_Style }>
+            <div id="tooltip-visible-div" style={ Hover_Info_Associated_with_Plot_Style }>
                 <Text_in_Tooltip />
             </div>
             );
