@@ -4,7 +4,7 @@ import { CSSProperties } from "react";
 
 export function Div_of_Text(properties: any)
 {
-    let Div_of_Text_Style: CSSProperties =  {
+    let Grid_Attributes: CSSProperties =  {
                                                 display: "grid",
                                                 gridAutoRows: `1 / span 1`,
                                             };
@@ -18,21 +18,21 @@ export function Div_of_Text(properties: any)
     {
         case "Seller":
         case "Buyer":
-            Div_of_Text_Style.gridColumn = `1 / span 2`;
-            Div_of_Text_Style.gridTemplateColumns = "510px repeat(3, 30px)";
+            Grid_Attributes.gridColumn = `1 / span 2`;
+            Grid_Attributes.gridTemplateColumns = "510px repeat(3, 30px)";
             break;
         case "Hash":
-            Div_of_Text_Style.gridColumn = `1 / span 4`;
-            Div_of_Text_Style.gridTemplateColumns = "570px 30px";
+            Grid_Attributes.gridColumn = `1 / span 4`;
+            Grid_Attributes.gridTemplateColumns = "570px 30px";
             break;
         case "Date":
         case "ETH":
-            Div_of_Text_Style.gridColumn = `1 / span 1`;
-            Div_of_Text_Style.gridTemplateColumns = "600px";
+            Grid_Attributes.gridColumn = `1 / span 1`;
+            Grid_Attributes.gridTemplateColumns = "600px";
             break;
     };
 
-    let Background_Color_and_Grid = { ...Background_Color,  ...Div_of_Text_Style};
+    let Background_Color_and_Grid = { ...Background_Color,  ...Grid_Attributes};
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid } 
