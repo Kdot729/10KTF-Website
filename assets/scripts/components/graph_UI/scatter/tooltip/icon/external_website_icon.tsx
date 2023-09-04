@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
-import { Emtpy_Dictionary } from "../../../../sidebar/nft_images/images_generator";
 interface URLs_for_Addresses
 {
     [URL: string]: string;
@@ -11,61 +10,24 @@ interface URLs_for_Addresses
     nftgo: `https://nftgo.io/account/ETH/${string}/NFT`;
     flip: `https://flip.xyz/art/wallets/${string}/collections`;
     upshot: `https://app.upshot.xyz/user/${string}`;
-    etherscan?: `https://etherscan.io/tokenholdings?a=${string}`;
+    etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
 };
 
-interface Testing
-{
-    [URL: string]: string;
-    etherscan: `https://etherscan.io/tx/${string}`;
-}
-
-function URLs_for_Hash(Value_of_Column: string): Testing
-{
-    return {etherscan: `https://etherscan.io/tx/${Value_of_Column}`}
-};
-
-function URLs_for_Address(Value_of_Column: string): URLs_for_Addresses
-{
-    return {
-        opensea: `https://opensea.io/${Value_of_Column}`,
-        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
-        etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
-    };
-}
 export function External_Website_Icon(): JSX.Element[]
 {
-    let { Column_Name, Value_of_Column } = Get_Hover_Context();
+    let { Value_of_Column } = Get_Hover_Context();
 
     let Button_to_NFT_Website = [];
 
-    let Website_URLs: Emtpy_Dictionary = {};
-    var Only_Website_URLs: URLs_for_Addresses =     {
-                                                        opensea: `https://opensea.io/${Value_of_Column}`,
-                                                        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-                                                        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-                                                        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-                                                        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
-                                                    };
+    let Website_URLs: URLs_for_Addresses =     {
+                                                    opensea: `https://opensea.io/${Value_of_Column}`,
+                                                    zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                                                    nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                                                    flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                                                    upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
+                                                    etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
+                                                };
     
-    switch (Column_Name)
-    {
-        case "Hash":
-            Website_URLs["etherscan"] = `https://etherscan.io/tx/${Value_of_Column}`;
-            break;  
-        case "Seller":
-        case "Buyer":
-            Website_URLs = {... Only_Website_URLs};
-            Website_URLs["etherscan"] = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`;
-            break;
-        default:
-            //Note If default executes. We'll ignore the loop
-            return null;
-    };
-
     //Note Category is key. NFTs_in_Category is value
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs)) 
     {
