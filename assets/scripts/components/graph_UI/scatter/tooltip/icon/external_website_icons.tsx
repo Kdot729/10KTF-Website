@@ -106,6 +106,7 @@ function Render_Image_or_SVG(NFT_Website: Available_NFT_Websites): JSX.Element
         case "opensea":
         case "nftgo":
         case "flip":
+        case "debank":
             return <img style={ Dimensions_of_Icon } src={ SVG[NFT_Website]}></img>;
         case "zapper":
             //Note Copied Zapper.fi svg from their website by inspecting element
