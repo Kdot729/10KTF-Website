@@ -1,8 +1,7 @@
 import { useContext, createContext, Context } from "react";
+import { Data_Format_of_Basic_Scatter } from "../components/graph_UI/scatter/setup_coordinates";
 
-export type Scatter_Columns_Names = "Date" | "Hash" | "ETH" | "Seller" | "Buyer";
-
-
+export type Scatter_Columns_Names = keyof Data_Format_of_Basic_Scatter
 interface Hover_Info_Attributes
 {
     Column_Name: Scatter_Columns_Names,
