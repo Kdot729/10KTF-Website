@@ -5,7 +5,7 @@ import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../custom_hooks/hover_info_context";
 
-export function Row_of_Data(properties: any)
+export function Row_of_Data(properties: any): JSX.Element
 {
     let Grid_Attributes: CSSProperties =    {
                                                 display: "grid",
@@ -37,7 +37,8 @@ export function Row_of_Data(properties: any)
 
     let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes};
 
-    let Data_for_Text = {Column_Name, Value_of_Column}
+    let Data_for_Text = {Column_Name, Value_of_Column};
+
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
