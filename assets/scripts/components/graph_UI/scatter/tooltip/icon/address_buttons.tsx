@@ -38,6 +38,7 @@ export function Address_Buttons()
 
 function Render_Image_or_SVG(NFT_Website: string)
 {
+    //Note Don't need to explicity say the grid column position because it automatically place it
     let Dimensions_of_Icon: CSSProperties = { 
                                                 height: "30px", 
                                                 width: "30px"
