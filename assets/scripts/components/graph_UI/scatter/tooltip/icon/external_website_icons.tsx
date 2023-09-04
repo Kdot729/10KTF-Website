@@ -3,8 +3,23 @@ import { Generate_Images } from "../../../../sidebar/nft_images/images_generator
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
+type Available_NFT_Websites = "opensea" | "zapper" | "nftgo" | "flip" | "upshot" | "etherscan";
+type Available_URL_of_NFT_Websites =    `https://etherscan.io/tx/${string}` | 
+                                        `https://opensea.io/${string}` |
+                                        `https://zapper.xyz/account/${string}?tab=nft` |
+                                        `https://nftgo.io/account/ETH/${string}/NFT` |
+                                        `https://flip.xyz/art/wallets/${string}/collections` |
+                                        `https://app.upshot.xyz/user/${string}` | 
+                                        `https://etherscan.io/tokenholdings?a=${string}`;
+
+type ActionInstances =  {
+                            [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites;
+                        };
+
+//! Testing above. Go to Ahttps://stackoverflow.com/questions/54438012/an-index-signature-parameter-type-cannot-be-a-union-type-consider-using-a-mappe for more infot
 interface URLs_for_Hash
 {
+    // [key in Available_NFT_Websites]: string;
     [URL: string]: string;
     etherscan: `https://etherscan.io/tx/${string}`;
 };
@@ -85,8 +100,6 @@ function Create_Buttons(Website_URLs: URLs_for_Addresses | URLs_for_Hash)
                     
     return Button_to_NFT_Website;  
 };
-
-type Available_NFT_Websites = "opensea" | "zapper" | "nftgo" | "flip" | "upshot" | "etherscan";
 
 function Render_Image_or_SVG(NFT_Website: Available_NFT_Websites): JSX.Element
 {
