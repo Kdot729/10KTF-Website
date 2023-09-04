@@ -16,6 +16,8 @@ type Available_URL_of_NFT_Websites_for_Address =    `https://etherscan.io/tokenh
                                                     `https://app.upshot.xyz/user/${string}` | 
                                                     `https://etherscan.io/tokenholdings?a=${string}` |
                                                     `https://debank.com/profile/${string}/nft`
+
+type All_Available_URL_of_NFT_Websites = Available_URL_of_NFT_Websites_for_Hash | Available_URL_of_NFT_Websites_for_Address;
 type Testing_Address =  {
                             [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites_for_Address;
                         };
@@ -70,12 +72,12 @@ export function External_Website_Icons()
 }
 
 
-function Create_Buttons(Website_URLs: Testing_Hash | Testing_Address)
+function Create_Buttons(Website_Names_and_URLs: Testing_Hash | Testing_Address)
 {
     let Button_to_NFT_Website = [];
 
     //Note Category is key. NFTs_in_Category is value
-    for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs) as [Available_NFT_Websites, Available_URL_of_NFT_Websites_for_Address | Available_URL_of_NFT_Websites_for_Hash][])
+    for (let [NFT_Website, NFT_URL] of Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][])
     {
         let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
         let Button_of_NFT_Website = <button key={ NFT_Website }>
