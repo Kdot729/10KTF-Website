@@ -3,6 +3,7 @@ import { Span_of_Data } from "./span_of_data";
 import { CSSProperties } from "react";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { External_Website_Icons } from "./icon/external_website_icons";
+import { Scatter_Columns_Names } from "../../../../custom_hooks/hover_info_context";
 
 export function Row_of_Data(properties: any)
 {
@@ -11,7 +12,7 @@ export function Row_of_Data(properties: any)
                                                 gridAutoRows: `1 / span 1`,
                                             };
 
-    let { Column_Name, Value_of_Column } = properties;
+    let { Column_Name, Value_of_Column }: { Column_Name: Scatter_Columns_Names, Value_of_Column: string | number } = properties;
     
     //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
     let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("green");
