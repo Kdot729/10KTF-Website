@@ -75,7 +75,8 @@ function Create_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Addre
 {
     let Button_to_NFT_Website = [];
 
-    //Note Category is key. NFTs_in_Category is value
+    //Note NFT_Website is key which is type of Available_NFT_Websites
+    //Note NFT_URL is value which is type of All_Available_URL_of_NFT_Websites
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][])
     {
         let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
