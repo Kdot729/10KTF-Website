@@ -72,9 +72,9 @@ function Create_Grid_for_External_Website_Icons(): CSSProperties
 {
         //Note Use this for the images
         return  { 
-                    height: "30px", 
-                    width: "30px",
-                    gridColumn: `span 1`,
-                    gridAutoRows: `span 1`
+                    // height: "30px", 
+                    // width: "30px",
+                    gridColumn: `30px`,
+                    gridAutoRows: `30px`
                 };
 };
