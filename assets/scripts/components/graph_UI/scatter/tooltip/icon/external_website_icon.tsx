@@ -12,9 +12,7 @@ export function External_Website_Icon(): JSX.Element
     //Note Use this for the images
     let Dimensions_of_Etherscan_Image: CSSProperties =  { 
                                                             height: "30px", 
-                                                            width: "30px",
-                                                            gridColumn: `2 / span 1`,
-                                                            gridAutoRows: `1 / span 1`
+                                                            width: "30px"
                                                         };
 
     switch (Column_Name)
