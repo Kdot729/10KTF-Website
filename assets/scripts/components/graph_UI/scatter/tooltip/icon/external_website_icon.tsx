@@ -11,7 +11,7 @@ interface URLs_for_Addresses
     nftgo: `https://nftgo.io/account/ETH/${string}/NFT`;
     flip: `https://flip.xyz/art/wallets/${string}/collections`;
     upshot: `https://app.upshot.xyz/user/${string}`;
-    etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
+    etherscan?: `https://etherscan.io/tokenholdings?a=${string}`;
 };
 
 interface Testing
@@ -43,21 +43,23 @@ export function External_Website_Icon(): JSX.Element[]
     let Button_to_NFT_Website = [];
 
     let Website_URLs: Emtpy_Dictionary = {};
-    // let Only_Website_URLs: URLs_for_Addresses =     {
-    //                                                     opensea: `https://opensea.io/${Value_of_Column}`,
-    //                                                     zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-    //                                                     nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-    //                                                     flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-    //                                                     upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
-    //                                                 };
+    var Only_Website_URLs: URLs_for_Addresses =     {
+                                                        opensea: `https://opensea.io/${Value_of_Column}`,
+                                                        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                                                        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                                                        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                                                        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
+                                                    };
     
     switch (Column_Name)
     {
         case "Hash":
-            Website_URLs =  URLs_for_Hash(Value_of_Column as string)
+            Website_URLs["etherscan"] = `https://etherscan.io/tx/${Value_of_Column}`;
+            break;  
         case "Seller":
         case "Buyer":
-            Website_URLs = URLs_for_Address(Value_of_Column as string);
+            Website_URLs = {... Only_Website_URLs};
+            Website_URLs["etherscan"] = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`;
             break;
         default:
             //Note If default executes. We'll ignore the loop
