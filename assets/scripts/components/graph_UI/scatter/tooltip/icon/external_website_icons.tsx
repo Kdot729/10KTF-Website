@@ -3,69 +3,58 @@ import { Generate_Images } from "../../../../sidebar/nft_images/images_generator
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
-type Available_NFT_Websites = "opensea" | "zapper" | "nftgo" | "flip" | "upshot" | "etherscan";
-type Available_URL_of_NFT_Websites =    `https://etherscan.io/tx/${string}` | 
-                                        `https://opensea.io/${string}` |
-                                        `https://zapper.xyz/account/${string}?tab=nft` |
-                                        `https://nftgo.io/account/ETH/${string}/NFT` |
-                                        `https://flip.xyz/art/wallets/${string}/collections` |
-                                        `https://app.upshot.xyz/user/${string}` | 
-                                        `https://etherscan.io/tokenholdings?a=${string}`;
+type Etherscan = "etherscan" 
+type Available_NFT_Websites = Etherscan | "debank" | "zapper" | "nftgo" | "flip" | "upshot" | "opensea";
 
-type ActionInstances =  {
-                            [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites;
+type Available_URL_of_NFT_Websites_for_Hash = `https://etherscan.io/tx/${string}`;
+
+type Available_URL_of_NFT_Websites_for_Address =    `https://etherscan.io/tokenholdings?a=${string}` | 
+                                                    `https://opensea.io/${string}` |
+                                                    `https://zapper.xyz/account/${string}?tab=nft` |
+                                                    `https://nftgo.io/account/ETH/${string}/NFT` |
+                                                    `https://flip.xyz/art/wallets/${string}/collections` |
+                                                    `https://app.upshot.xyz/user/${string}` | 
+                                                    `https://etherscan.io/tokenholdings?a=${string}` |
+                                                    `https://debank.com/profile/${string}/nft`
+type Testing_Address =  {
+                            [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites_for_Address;
                         };
 
-//! Testing above. Go to Ahttps://stackoverflow.com/questions/54438012/an-index-signature-parameter-type-cannot-be-a-union-type-consider-using-a-mappe for more infot
-interface URLs_for_Hash
-{
-    // [key in Available_NFT_Websites]: string;
-    [URL: string]: string;
-    etherscan: `https://etherscan.io/tx/${string}`;
-};
+type Testing_Hash = {
+                        [key in Etherscan]: Available_URL_of_NFT_Websites_for_Hash;
+                    };
 
-export function External_Website_Icon_for_Hash(): URLs_for_Hash
+
+export function External_Website_Icon_for_Hash(): Testing_Address
 {
 
     let { Value_of_Column } = Get_Hover_Context();
 
-    //TODO Add DeBank
     return  {
                 etherscan: `https://etherscan.io/tx/${Value_of_Column}`
             };
 };
 
-interface URLs_for_Addresses
-{
-    [URL: string]: string;
-    opensea: `https://opensea.io/${string}`;
-    zapper: `https://zapper.xyz/account/${string}?tab=nft`;
-    nftgo: `https://nftgo.io/account/ETH/${string}/NFT`;
-    flip: `https://flip.xyz/art/wallets/${string}/collections`;
-    upshot: `https://app.upshot.xyz/user/${string}`;
-    etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
-};
 
-export function External_Website_Icon_for_Address(): URLs_for_Addresses
+export function External_Website_Icon_for_Address(): Testing_Address
 {
 
     let { Value_of_Column } = Get_Hover_Context();
 
-    //TODO Add DeBank
     return  {
-        opensea: `https://opensea.io/${Value_of_Column}`,
-        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
-        etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
-    };
+                opensea: `https://opensea.io/${Value_of_Column}`,
+                zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
+                etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`,
+                debank: `https://debank.com/profile/${Value_of_Column}/nft`
+            };
 };
 
 export function External_Website_Icons()
 {
     let { Column_Name } = Get_Hover_Context();
-    console.log("🚀 ~ file: external_website_icons.tsx:53 ~ Column_Name:", Column_Name);
 
     switch (Column_Name)
     {
@@ -81,7 +70,7 @@ export function External_Website_Icons()
 }
 
 
-function Create_Buttons(Website_URLs: URLs_for_Addresses | URLs_for_Hash)
+function Create_Buttons(Website_URLs: Testing_Address | Testing_Address)
 {
     let Button_to_NFT_Website = [];
 
