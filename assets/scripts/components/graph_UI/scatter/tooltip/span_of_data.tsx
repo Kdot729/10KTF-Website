@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
-import { Loops_Icons } from "./icon/loop_icons";
+import { Loops_Icons } from "./icon/external_website_icons";
 export function Span_of_Data() : JSX.Element
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
