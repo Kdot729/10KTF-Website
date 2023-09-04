@@ -5,10 +5,12 @@ import { Generate_Images } from "../../../../sidebar/nft_images/images_generator
 
 export function Address_Buttons(): JSX.Element[]
 {
-    let { Value_of_Column } = Get_Hover_Context();
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
 
-    let Website_URLs =  {
-                            etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
+    let Button_to_NFT_Website = [];
+
+    let Website_URLs: any =  {
+                            // etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
                             opensea: `https://opensea.io/${Value_of_Column}`,
                             zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
                             nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
@@ -16,7 +18,18 @@ export function Address_Buttons(): JSX.Element[]
                             upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
                         };
     
-    let Button_to_NFT_Website = [];
+    switch (Column_Name)
+    {
+        case "Hash":
+            Website_URLs["etherscan"] = `https://etherscan.io/tx/${Value_of_Column}`;
+            break;  
+        case "Seller":
+        case "Buyer":
+            Website_URLs["etherscan"] = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`;
+            break;
+        default:
+            return null;
+    };
 
     //Note Category is key. NFTs_in_Category is value
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs)) 
