@@ -3,54 +3,19 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Address_Buttons } from "./address_buttons";
+
 export function External_Website_Icon(): JSX.Element
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
     let SVG = Testing_Images_Generator("svg");
 
     //Note Use this for the images
-    let Dimensions_of_Etherscan_Image: CSSProperties =    { 
-                                                    height: "30px", 
-                                                    width: "30px",
-                                                    gridColumn: `2 / span 1`,
-                                                    gridAutoRows: `1 / span 1`
-                                                };
-
-    let Dimensions_of_Opensea_Image: CSSProperties =    { 
+    let Dimensions_of_Etherscan_Image: CSSProperties =  { 
                                                             height: "30px", 
                                                             width: "30px",
-                                                            gridColumn: `3 / span 1`,
+                                                            gridColumn: `2 / span 1`,
                                                             gridAutoRows: `1 / span 1`
                                                         };
-
-    let Dimensions_of_Zapper_SVG: CSSProperties =   { 
-                                                        height: "30px", 
-                                                        width: "30px",
-                                                        gridColumn: `4 / span 1`,
-                                                        gridAutoRows: `1 / span 1`
-                                                    };
-
-
-    let Dimensions_of_NFTGo: CSSProperties =    { 
-                                                    height: "30px", 
-                                                    width: "30px",
-                                                    gridColumn: `5 / span 1`,
-                                                    gridAutoRows: `1 / span 1`
-                                                };
-    let Dimensions_of_Flip_SVG: CSSProperties =     { 
-                                                        height: "30px", 
-                                                        width: "30px",
-                                                        gridColumn: `6 / span 1`,
-                                                        gridAutoRows: `1 / span 1`
-                                                    };
-    let Dimensions_of_Upshot_SVG: CSSProperties =   { 
-                                                        height: "30px", 
-                                                        width: "30px",
-                                                        gridColumn: `7 / span 1`,
-                                                        gridAutoRows: `1 / span 1`
-                                                    };
-
-
 
     switch (Column_Name)
     {
