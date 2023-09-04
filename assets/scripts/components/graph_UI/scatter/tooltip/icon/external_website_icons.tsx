@@ -47,8 +47,8 @@ export function External_Website_Icon_for_Address(): Testing_Address
                 nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
                 flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
                 upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
-                etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`,
-                debank: `https://debank.com/profile/${Value_of_Column}/nft`
+                debank: `https://debank.com/profile/${Value_of_Column}/nft`,
+                etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
             };
 };
 
@@ -75,7 +75,7 @@ function Create_Buttons(Website_URLs: Testing_Hash | Testing_Address)
     let Button_to_NFT_Website = [];
 
     //Note Category is key. NFTs_in_Category is value
-    for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs) as [Available_NFT_Websites, string][])
+    for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs) as [Available_NFT_Websites, Available_URL_of_NFT_Websites_for_Address | Available_URL_of_NFT_Websites_for_Hash][])
     {
         let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
         let Button_of_NFT_Website = <button key={ NFT_Website }>
