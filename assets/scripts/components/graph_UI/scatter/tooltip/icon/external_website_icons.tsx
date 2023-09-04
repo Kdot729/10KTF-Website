@@ -15,7 +15,7 @@ type Available_URL_of_NFT_Websites_for_Address =    `https://etherscan.io/tokenh
                                                     `https://flip.xyz/art/wallets/${string}/collections` |
                                                     `https://app.upshot.xyz/user/${string}` | 
                                                     `https://etherscan.io/tokenholdings?a=${string}` |
-                                                    `https://debank.com/profile/${string}/nft`
+                                                    `https://debank.com/profile/${string}/nft`;
 
 type All_Available_URL_of_NFT_Websites = Available_URL_of_NFT_Websites_for_Hash | Available_URL_of_NFT_Websites_for_Address;
 
