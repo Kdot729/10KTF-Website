@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
-import { External_Website_Icon } from "./icon/address_buttons";
+import { External_Website_Icon } from "./icon/external_website_icon";
 
 export function Span_of_Data() : JSX.Element
 {
