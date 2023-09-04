@@ -9,14 +9,15 @@ export function Address_Buttons(): JSX.Element[]
 
     let Button_to_NFT_Website = [];
 
-    let Website_URLs: any =  {
-                            // etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
-                            opensea: `https://opensea.io/${Value_of_Column}`,
-                            zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-                            nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-                            flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-                            upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
-                        };
+    let Website_URLs: any = {};
+    let Only_Website_URLs: any =    {
+                                        // etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
+                                        opensea: `https://opensea.io/${Value_of_Column}`,
+                                        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                                        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                                        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                                        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
+                                    };
     
     switch (Column_Name)
     {
@@ -25,9 +26,11 @@ export function Address_Buttons(): JSX.Element[]
             break;  
         case "Seller":
         case "Buyer":
+            Website_URLs = {... Only_Website_URLs};
             Website_URLs["etherscan"] = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`;
             break;
         default:
+            //Note If default executes. We'll ignore the loop
             return null;
     };
 
