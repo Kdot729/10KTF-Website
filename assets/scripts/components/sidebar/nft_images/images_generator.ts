@@ -39,7 +39,7 @@ interface Website_SVG
 
 type Available_File_Extension_of_Image = "jpeg" | "svg";
 
-export function Testing_Images_Generator(File_Extension_of_Image: Available_File_Extension_of_Image): NFT_Images | Website_SVG
+export function Generate_Images(File_Extension_of_Image: Available_File_Extension_of_Image): NFT_Images | Website_SVG
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == "jpeg")

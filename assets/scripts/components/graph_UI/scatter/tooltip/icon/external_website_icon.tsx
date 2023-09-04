@@ -1,4 +1,4 @@
-import { Testing_Images_Generator } from "../../../../sidebar/nft_images/images_generator";
+import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { CSSProperties } from "react";
 import { Link } from "react-router-dom";
@@ -7,7 +7,7 @@ import { Address_Buttons } from "./address_buttons";
 export function External_Website_Icon(): JSX.Element
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
-    let SVG = Testing_Images_Generator("svg");
+    let SVG = Generate_Images("svg");
 
     //Note Use this for the images
     let Dimensions_of_Etherscan_Image: CSSProperties =  { 

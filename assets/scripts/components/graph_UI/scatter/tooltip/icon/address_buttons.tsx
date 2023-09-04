@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
-import { Testing_Images_Generator } from "../../../../sidebar/nft_images/images_generator";
+import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 
 export function Address_Buttons()
 {
@@ -44,7 +44,7 @@ function Render_Image_or_SVG(NFT_Website: string)
                                                 width: "30px"
                                             };
 
-    let SVG = Testing_Images_Generator("svg");
+    let SVG = Generate_Images("svg");
 
     switch (NFT_Website)
     {
