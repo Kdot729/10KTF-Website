@@ -1,10 +1,66 @@
 import { Link } from "react-router-dom";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 import { CSSProperties } from "react";
+import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
-export function Loops_Icons(properties: any)
+interface URLs_for_Hash
 {
-    let { Website_URLs } = properties;
+    [URL: string]: string;
+    etherscan: `https://etherscan.io/tx/${string}`;
+};
+
+export function External_Website_Icon_for_Hash(Value_of_Column: string): URLs_for_Hash
+{
+
+    //TODO Add DeBank
+    return  {
+                etherscan: `https://etherscan.io/tx/${Value_of_Column}`
+            };
+};
+
+interface URLs_for_Addresses
+{
+    [URL: string]: string;
+    opensea: `https://opensea.io/${string}`;
+    zapper: `https://zapper.xyz/account/${string}?tab=nft`;
+    nftgo: `https://nftgo.io/account/ETH/${string}/NFT`;
+    flip: `https://flip.xyz/art/wallets/${string}/collections`;
+    upshot: `https://app.upshot.xyz/user/${string}`;
+    etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
+};
+
+export function External_Website_Icon_for_Address(Value_of_Column: string): URLs_for_Addresses
+{
+
+    //TODO Add DeBank
+    return  {
+        opensea: `https://opensea.io/${Value_of_Column}`,
+        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
+        etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
+    };
+};
+
+export function Loops_Icons()
+{
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
+    let Website_URLs = {};
+    switch (Column_Name)
+    {
+        case "Hash":
+            Website_URLs =  External_Website_Icon_for_Hash(Value_of_Column as string);
+        case "Seller":
+        case "Buyer":
+            Website_URLs = External_Website_Icon_for_Address(Value_of_Column as string);
+            break;
+        default:
+            //Note If default executes. We'll ignore the loop
+            return null;
+
+    }
+
 
     let Button_to_NFT_Website = [];
 
