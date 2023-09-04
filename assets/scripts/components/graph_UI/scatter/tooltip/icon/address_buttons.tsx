@@ -1,29 +1,41 @@
 import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
+import { Testing_Images_Generator } from "../../../../sidebar/nft_images/images_generator";
 
 export function Address_Buttons()
 {
     let { Value_of_Column } = Get_Hover_Context();
 
-    let Website_Urls =  [
-                        `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
-                        `https://opensea.io/${Value_of_Column}`,
-                        `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-                        `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-                        `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-                        `https://app.upshot.xyz/user/${Value_of_Column}`
-                        ];
+    let SVG = Testing_Images_Generator("svg");
 
-    return Website_Urls.map((URL: string, index: number) =>
+    let Website_URLs =  {
+                            etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
+                            opensea: `https://opensea.io/${Value_of_Column}`,
+                            zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                            nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                            flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                            upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
+                        };
+    
+    let Button_to_NFT_Website = [];
+
+    //Note Category is key. NFTs_in_Category is value
+    for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs)) 
     {
-        return  (
-                <button>
-                    <Link to={ URL } target="_blank" rel="noopener noreferrer">
-                    </Link>
-                </button>
-                );
-    });
+
+
+        let Button_of_NFT_Website = <button>
+                                        <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
+                                        </Link>
+                                    </button>
+
+        Button_to_NFT_Website.push(Button_of_NFT_Website);
+    };
+                    
+    return Button_to_NFT_Website;                    
+
+
     //Note Copied Zapper.fi logo svg from their website 
     return  (
             <>
@@ -66,6 +78,11 @@ export function Address_Buttons()
             );
 };
 
+function Render_Image_or_SVG()
+{
+    let SVG = Testing_Images_Generator("svg");
+
+}
 function Create_Grid_for_External_Website_Icons(Column_Number: number): CSSProperties
 {
         //Note Use this for the images
