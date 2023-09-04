@@ -4,7 +4,7 @@ import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
 type Etherscan = "etherscan";
-type Available_NFT_Websites = Etherscan | "debank" | "zapper" | "nftgo" | "flip" | "upshot" | "opensea";
+type Available_NFT_Websites = "opensea" | "nftgo" |  "flip" | "debank" | "zapper"  | "upshot" | Etherscan ;
 
 type Available_URL_of_NFT_Websites_for_Hash = `https://etherscan.io/tx/${string}`;
 
@@ -30,7 +30,6 @@ type Format_of_Hash = {
 
 export function External_Website_Icon_for_Hash(): Format_of_Hash
 {
-
     let { Value_of_Column } = Get_Hover_Context();
 
     return  {
@@ -46,11 +45,11 @@ export function External_Website_Icon_for_Address(): Format_of_Address
 
     return  {
                 opensea: `https://opensea.io/${Value_of_Column}`,
-                zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
                 nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
                 flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-                upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
                 debank: `https://debank.com/profile/${Value_of_Column}/nft`,
+                zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                upshot: `https://app.upshot.xyz/user/${Value_of_Column}`,
                 etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
             };
 };
@@ -104,11 +103,11 @@ function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
 
     switch (NFT_Website)
     {
-        case "etherscan":
         case "opensea":
         case "nftgo":
         case "flip":
         case "debank":
+        case "etherscan":
             return <img style={ Dimensions_of_Icon } src={ SVG[NFT_Website]}></img>;
         case "zapper":
             //Note Copied Zapper.fi svg from their website by inspecting element
