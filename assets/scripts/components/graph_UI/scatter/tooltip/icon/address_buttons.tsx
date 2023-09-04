@@ -1,16 +1,29 @@
 import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
+import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
 export function Address_Buttons()
 {
-    var Etherscan_URL = `https://etherscan.io/tokenholdings?a=${Value_of_Column}`
-    let Opensea_URL = `https://opensea.io/${Value_of_Column}`
-    let Zapper_URL = `https://zapper.xyz/account/${Value_of_Column}?tab=nft`;
+    let { Value_of_Column } = Get_Hover_Context();
 
-    //TODO Need to add space for NFTGo, Flip, Upshot
-    let NFTGo_URL = `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`;
-    let Flip_URL = `https://flip.xyz/art/wallets/${Value_of_Column}/collections`;
-    let Upshot_URL = `https://app.upshot.xyz/user/${Value_of_Column}`
+    let Website_Urls =  [
+                        `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
+                        `https://opensea.io/${Value_of_Column}`,
+                        `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                        `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                        `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                        `https://app.upshot.xyz/user/${Value_of_Column}`
+                        ];
+
+    return Website_Urls.map((URL: string, index: number) =>
+    {
+        return  (
+                <button>
+                    <Link to={ URL } target="_blank" rel="noopener noreferrer">
+                    </Link>
+                </button>
+                );
+    });
     //Note Copied Zapper.fi logo svg from their website 
     return  (
             <>
