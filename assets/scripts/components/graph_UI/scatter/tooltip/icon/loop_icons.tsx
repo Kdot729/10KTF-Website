@@ -9,8 +9,10 @@ interface URLs_for_Hash
     etherscan: `https://etherscan.io/tx/${string}`;
 };
 
-export function External_Website_Icon_for_Hash(Value_of_Column: string): URLs_for_Hash
+export function External_Website_Icon_for_Hash(): URLs_for_Hash
 {
+
+    let { Value_of_Column } = Get_Hover_Context();
 
     //TODO Add DeBank
     return  {
@@ -29,8 +31,10 @@ interface URLs_for_Addresses
     etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
 };
 
-export function External_Website_Icon_for_Address(Value_of_Column: string): URLs_for_Addresses
+export function External_Website_Icon_for_Address(): URLs_for_Addresses
 {
+
+    let { Value_of_Column } = Get_Hover_Context();
 
     //TODO Add DeBank
     return  {
@@ -45,23 +49,24 @@ export function External_Website_Icon_for_Address(Value_of_Column: string): URLs
 
 export function Loops_Icons()
 {
-    let { Column_Name, Value_of_Column } = Get_Hover_Context();
-    let Website_URLs = {};
+    let { Column_Name } = Get_Hover_Context();
+
     switch (Column_Name)
     {
         case "Hash":
-            Website_URLs =  External_Website_Icon_for_Hash(Value_of_Column as string);
+            return Create_Buttons(External_Website_Icon_for_Hash());
         case "Seller":
         case "Buyer":
-            Website_URLs = External_Website_Icon_for_Address(Value_of_Column as string);
-            break;
+            return Create_Buttons(External_Website_Icon_for_Address());
         default:
-            //Note If default executes. We'll ignore the loop
             return null;
 
-    }
+    };
+}
 
 
+function Create_Buttons(Website_URLs: URLs_for_Addresses | URLs_for_Hash)
+{
     let Button_to_NFT_Website = [];
 
     //Note Category is key. NFTs_in_Category is value
