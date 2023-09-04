@@ -2,7 +2,8 @@ import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Span_of_Data } from "./span_of_data";
 import { CSSProperties } from "react";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
-import { Loops_Icons } from "./icon/external_website_icons";
+import { External_Website_Icons } from "./icon/external_website_icons";
+
 export function Row_of_Data(properties: any)
 {
     let Grid_Attributes: CSSProperties =    {
@@ -41,7 +42,7 @@ export function Row_of_Data(properties: any)
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Hover_Info.Provider value={ Data_for_Text }>
                         <Span_of_Data />
-                        <Loops_Icons />
+                        <External_Website_Icons />
                     </Hover_Info.Provider>
             </div>
             );
