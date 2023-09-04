@@ -77,7 +77,7 @@ function Create_Buttons(Website_URLs: Testing_Hash | Testing_Address)
     //Note Category is key. NFTs_in_Category is value
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs) as [Available_NFT_Websites, string][])
     {
-        let Image_of_SVG_Element = Render_Image_or_SVG(NFT_Website);
+        let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
         let Button_of_NFT_Website = <button key={ NFT_Website }>
                                         <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
                                             { Image_of_SVG_Element }
@@ -90,7 +90,7 @@ function Create_Buttons(Website_URLs: Testing_Hash | Testing_Address)
     return Button_to_NFT_Website;  
 };
 
-function Render_Image_or_SVG(NFT_Website: Available_NFT_Websites): JSX.Element
+function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
 {
     //Note Don't need to explicitly say the grid column position because it automatically places it in the right spot
     let Dimensions_of_Icon: CSSProperties = { 
