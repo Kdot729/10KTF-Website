@@ -4,7 +4,7 @@ import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Coordinates } from "./plot_coordinates";
 import { useGrid } from "../../../custom_hooks/hover_effects";
-interface Data_Format_of_Basic_Scatter
+export interface Data_Format_of_Basic_Scatter
 {   
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
     [key: string]: number | string;
