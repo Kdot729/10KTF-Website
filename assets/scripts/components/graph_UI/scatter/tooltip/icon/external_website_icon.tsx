@@ -2,22 +2,32 @@ import { Link } from "react-router-dom";
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
+import { Emtpy_Dictionary } from "../../../../sidebar/nft_images/images_generator";
 
+interface URLs_for_Addresses
+{
+    [URL: string]: string;
+    opensea: `https://opensea.io/${string}`;
+    zapper: `https://zapper.xyz/account/${string}?tab=nft`;
+    nftgo: `https://nftgo.io/account/ETH/${string}/NFT`;
+    flip: `https://flip.xyz/art/wallets/${string}/collections`;
+    upshot: `https://app.upshot.xyz/user/${string}`;
+    etherscan?: `https://etherscan.io/tokenholdings?a=${string}`;
+};
 export function External_Website_Icon(): JSX.Element[]
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
 
     let Button_to_NFT_Website = [];
 
-    let Website_URLs: any = {};
-    let Only_Website_URLs: any =    {
-                                        // etherscan: `https://etherscan.io/tokenholdings?a=${Value_of_Column}`, 
-                                        opensea: `https://opensea.io/${Value_of_Column}`,
-                                        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
-                                        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
-                                        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
-                                        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
-                                    };
+    let Website_URLs: Emtpy_Dictionary = {};
+    let Only_Website_URLs: URLs_for_Addresses =     {
+                                                        opensea: `https://opensea.io/${Value_of_Column}`,
+                                                        zapper: `https://zapper.xyz/account/${Value_of_Column}?tab=nft`,
+                                                        nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
+                                                        flip: `https://flip.xyz/art/wallets/${Value_of_Column}/collections`,
+                                                        upshot: `https://app.upshot.xyz/user/${Value_of_Column}`
+                                                    };
     
     switch (Column_Name)
     {
@@ -37,14 +47,12 @@ export function External_Website_Icon(): JSX.Element[]
     //Note Category is key. NFTs_in_Category is value
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs)) 
     {
-
-
         let Image_of_SVG_Element = Render_Image_or_SVG(NFT_Website);
         let Button_of_NFT_Website = <button>
                                         <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
                                             { Image_of_SVG_Element }
                                         </Link>
-                                    </button>
+                                    </button>;
 
         Button_to_NFT_Website.push(Button_of_NFT_Website);
     };
@@ -54,7 +62,7 @@ export function External_Website_Icon(): JSX.Element[]
 
 function Render_Image_or_SVG(NFT_Website: string): JSX.Element
 {
-    //Note Don't need to explicity say the grid column position because it automatically place it
+    //Note Don't need to explicitly say the grid column position because it automatically places it in the right spot
     let Dimensions_of_Icon: CSSProperties = { 
                                                 height: "30px", 
                                                 width: "30px"
