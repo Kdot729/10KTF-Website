@@ -3,17 +3,7 @@ import { Generate_Y_Axis } from "./y_axis";
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Coordinates } from "./plot_coordinates";
-import { useGrid } from "../../../custom_hooks/hover_effects";
-export interface Data_Format_of_Basic_Scatter
-{   
-    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
-    [key: string]: number | string;
-    "Date": string;
-    "Hash": string;
-    "ETH": number;
-    "Seller": string;
-    "Buyer": string;
-};
+import { Data_Format_of_Basic_Scatter } from "../../../type_casting/scatter";
 
 export function Setup_Coordinates(): JSX.Element
 {
