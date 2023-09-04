@@ -73,7 +73,7 @@ function Create_Buttons(Website_URLs: URLs_for_Addresses | URLs_for_Hash)
     for (let [NFT_Website, NFT_URL] of Object.entries(Website_URLs)) 
     {
         let Image_of_SVG_Element = Render_Image_or_SVG(NFT_Website);
-        let Button_of_NFT_Website = <button>
+        let Button_of_NFT_Website = <button key={ NFT_Website }>
                                         <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
                                             { Image_of_SVG_Element }
                                         </Link>
