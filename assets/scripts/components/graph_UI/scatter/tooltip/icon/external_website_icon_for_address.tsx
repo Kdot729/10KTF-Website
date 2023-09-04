@@ -13,7 +13,7 @@ interface URLs_for_Addresses
     etherscan: `https://etherscan.io/tokenholdings?a=${string}`;
 };
 
-export function External_Website_Icon(): JSX.Element[]
+export function External_Website_Icon_for_Address(): JSX.Element[]
 {
     let { Value_of_Column } = Get_Hover_Context();
 
