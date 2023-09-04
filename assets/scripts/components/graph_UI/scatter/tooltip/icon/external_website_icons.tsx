@@ -60,36 +60,36 @@ export function External_Website_Icons()
     switch (Column_Name)
     {
         case "Hash":
-            return Create_Buttons(External_Website_Icon_for_Hash());
+            return Create_Logo_Buttons(External_Website_Icon_for_Hash());
         case "Seller":
         case "Buyer":
-            return Create_Buttons(External_Website_Icon_for_Address());
+            return Create_Logo_Buttons(External_Website_Icon_for_Address());
         default:
             return null;
     };
 };
 
-function Create_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Address)
+function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Address)
 {
-    let Button_to_NFT_Website = [];
+    let Logos_of_NFT_Websites = [];
 
     let Condensed_Object_Entries = Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][];
-    
+
     //Note NFT_Website is key which is type of Available_NFT_Websites
     //Note NFT_URL is value which is type of All_Available_URL_of_NFT_Websites
     for (let [NFT_Website, NFT_URL] of Condensed_Object_Entries)
     {
         let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
-        let Button_of_NFT_Website = <button key={ NFT_Website }>
-                                        <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
-                                            { Image_of_SVG_Element }
-                                        </Link>
-                                    </button>;
+        let Buttons_of_NFT_Website_with_Links = <button key={ NFT_Website }>
+                                                    <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
+                                                        { Image_of_SVG_Element }
+                                                    </Link>
+                                                </button>;
 
-        Button_to_NFT_Website.push(Button_of_NFT_Website);
+        Logos_of_NFT_Websites.push(Buttons_of_NFT_Website_with_Links);
     };
                     
-    return Button_to_NFT_Website;  
+    return Logos_of_NFT_Websites;  
 };
 
 function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
