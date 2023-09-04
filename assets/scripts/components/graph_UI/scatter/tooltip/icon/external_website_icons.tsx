@@ -3,7 +3,7 @@ import { Generate_Images } from "../../../../sidebar/nft_images/images_generator
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 
-type Etherscan = "etherscan" 
+type Etherscan = "etherscan";
 type Available_NFT_Websites = Etherscan | "debank" | "zapper" | "nftgo" | "flip" | "upshot" | "opensea";
 
 type Available_URL_of_NFT_Websites_for_Hash = `https://etherscan.io/tx/${string}`;
@@ -18,16 +18,17 @@ type Available_URL_of_NFT_Websites_for_Address =    `https://etherscan.io/tokenh
                                                     `https://debank.com/profile/${string}/nft`
 
 type All_Available_URL_of_NFT_Websites = Available_URL_of_NFT_Websites_for_Hash | Available_URL_of_NFT_Websites_for_Address;
-type Testing_Address =  {
+
+type Format_of_Address =  {
                             [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites_for_Address;
                         };
 
-type Testing_Hash = {
+type Format_of_Hash = {
                         [key in Etherscan]: Available_URL_of_NFT_Websites_for_Hash;
                     };
 
 
-export function External_Website_Icon_for_Hash(): Testing_Hash
+export function External_Website_Icon_for_Hash(): Format_of_Hash
 {
 
     let { Value_of_Column } = Get_Hover_Context();
@@ -38,7 +39,7 @@ export function External_Website_Icon_for_Hash(): Testing_Hash
 };
 
 
-export function External_Website_Icon_for_Address(): Testing_Address
+export function External_Website_Icon_for_Address(): Format_of_Address
 {
 
     let { Value_of_Column } = Get_Hover_Context();
@@ -71,8 +72,7 @@ export function External_Website_Icons()
     };
 }
 
-
-function Create_Buttons(Website_Names_and_URLs: Testing_Hash | Testing_Address)
+function Create_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Address)
 {
     let Button_to_NFT_Website = [];
 
