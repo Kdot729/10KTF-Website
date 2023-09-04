@@ -50,6 +50,7 @@ export function External_Website_Icon_for_Address(): URLs_for_Addresses
 export function Loops_Icons()
 {
     let { Column_Name } = Get_Hover_Context();
+    console.log("🚀 ~ file: external_website_icons.tsx:53 ~ Column_Name:", Column_Name);
 
     switch (Column_Name)
     {
