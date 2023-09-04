@@ -3,7 +3,7 @@ import { Span_of_Data } from "./span_of_data";
 import { CSSProperties } from "react";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { External_Website_Icons } from "./icon/external_website_icons";
-import { Scatter_Columns_Names } from "../../../../custom_hooks/hover_info_context";
+import { Scatter_Columns_Names } from "../../../../type_casting/scatter";
 
 export function Row_of_Data(properties: any): JSX.Element
 {
