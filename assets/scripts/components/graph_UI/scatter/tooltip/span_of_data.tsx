@@ -20,6 +20,8 @@ export function Span_of_Data() : JSX.Element
     return  (
                 <>
                 <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
+                {/* { Column_Name == "Hash" ? <External_Website_Icon /> : null}
+                { (Column_Name == "Seller" || "Buyer") ? <External_Website_Icon /> : null} */}
                 <External_Website_Icon />
                 </>
             );
