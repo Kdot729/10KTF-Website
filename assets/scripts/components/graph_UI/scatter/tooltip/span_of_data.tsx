@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
 import { External_Website_Icon_for_Hash } from "./icon/external_website_icons_for_hash";
+import { External_Website_Icon_for_Address } from "./icon/external_website_icon";
 
 export function Span_of_Data() : JSX.Element
 {
@@ -21,8 +22,8 @@ export function Span_of_Data() : JSX.Element
                 <>
                 <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
                 { Column_Name == "Hash" ? <External_Website_Icon_for_Hash /> : null}
-                {/* { (Column_Name == "Seller" || "Buyer") ? <External_Website_Icon /> : null} */}
-                {/* <External_Website_Icon /> */}
+                { Column_Name == "Seller" ? <External_Website_Icon_for_Address /> : null}
+                { Column_Name == "Buyer" ? <External_Website_Icon_for_Address /> : null}
                 </>
             );
 };
