@@ -1,6 +1,6 @@
 import { useContext, createContext, Context } from "react";
 
-type Scatter_Columns_Names = "Date" | "Hash" | "ETH" | "Seller" | "Buyer";
+export type Scatter_Columns_Names = "Date" | "Hash" | "ETH" | "Seller" | "Buyer";
 
 
 interface Hover_Info_Attributes
