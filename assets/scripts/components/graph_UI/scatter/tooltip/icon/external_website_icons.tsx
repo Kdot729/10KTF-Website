@@ -25,7 +25,7 @@ type Testing_Hash = {
                     };
 
 
-export function External_Website_Icon_for_Hash(): Testing_Address
+export function External_Website_Icon_for_Hash(): Testing_Hash
 {
 
     let { Value_of_Column } = Get_Hover_Context();
@@ -70,7 +70,7 @@ export function External_Website_Icons()
 }
 
 
-function Create_Buttons(Website_URLs: Testing_Address | Testing_Address)
+function Create_Buttons(Website_URLs: Testing_Hash | Testing_Address)
 {
     let Button_to_NFT_Website = [];
 
