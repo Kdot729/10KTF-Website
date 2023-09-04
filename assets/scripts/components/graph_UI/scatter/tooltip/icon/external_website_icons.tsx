@@ -53,7 +53,7 @@ export function External_Website_Icon_for_Address(): Format_of_Address
             };
 };
 
-export function External_Website_Icons()
+export function External_Website_Icons(): JSX.Element[] | null
 {
     let { Column_Name } = Get_Hover_Context();
 
@@ -69,7 +69,7 @@ export function External_Website_Icons()
     };
 };
 
-function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Address)
+function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_Address): JSX.Element[]
 {
     let Logos_of_NFT_Websites = [];
 
