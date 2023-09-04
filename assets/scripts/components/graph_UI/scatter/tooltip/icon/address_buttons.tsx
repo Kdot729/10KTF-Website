@@ -3,7 +3,7 @@ import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 
-export function Address_Buttons()
+export function Address_Buttons(): JSX.Element[]
 {
     let { Value_of_Column } = Get_Hover_Context();
 
@@ -36,7 +36,7 @@ export function Address_Buttons()
     return Button_to_NFT_Website;                    
 };
 
-function Render_Image_or_SVG(NFT_Website: string)
+function Render_Image_or_SVG(NFT_Website: string): JSX.Element
 {
     //Note Don't need to explicity say the grid column position because it automatically place it
     let Dimensions_of_Icon: CSSProperties = { 
