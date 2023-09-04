@@ -3,7 +3,7 @@ import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 
-export function Address_Buttons(): JSX.Element[]
+export function External_Website_Icon(): JSX.Element[]
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
 

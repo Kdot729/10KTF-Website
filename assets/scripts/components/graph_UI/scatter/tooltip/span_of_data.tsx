@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
-import { Address_Buttons } from "./icon/address_buttons";
+import { External_Website_Icon } from "./icon/address_buttons";
 
 export function Span_of_Data() : JSX.Element
 {
@@ -20,7 +20,7 @@ export function Span_of_Data() : JSX.Element
     return  (
                 <>
                 <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
-                <Address_Buttons />
+                <External_Website_Icon />
                 </>
             );
 };
