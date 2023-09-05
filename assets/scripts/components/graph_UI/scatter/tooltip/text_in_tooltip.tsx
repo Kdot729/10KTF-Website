@@ -6,7 +6,7 @@ import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_casting/scatter";
 
-export function Text_in_Tooltip()
+export function Text_in_Tooltip(): JSX.Element[]
 {
     let { Data_Row } = Get_Tooltip_Info();
 
