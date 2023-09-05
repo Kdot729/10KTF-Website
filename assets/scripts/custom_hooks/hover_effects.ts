@@ -5,10 +5,10 @@ type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "setToggle";
 type Grid_Functions =   {
                             [key in Name_of_Grid_Functions]: () => void;
                         };
-                        
-export let useGrid = (grid_state=false): [boolean, Grid_Functions]  => 
+//TODO Fix variable names and clean up code for useGrid and useBackground_Color
+export let useGrid = (Grid_State=false): [boolean, Grid_Functions]  => 
 {
-    let [state, setState] = useState(grid_state);
+    let [state, setState] = useState(Grid_State);
 
     let Display_Grid= () => setState(true);
     let Hide_Grid = () => setState(false);
