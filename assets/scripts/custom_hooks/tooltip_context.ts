@@ -1,6 +1,6 @@
 import { useContext, createContext, Context } from "react";
 import { Data_Format_of_Basic_Scatter } from "../type_casting/scatter";
-interface Data_Passing_to_Tooltip_Provider
+interface Data_Passed_to_Tooltip_Provider
 {
     X_Coordinate: number;
     Y_Coordinate: number;
@@ -8,9 +8,9 @@ interface Data_Passing_to_Tooltip_Provider
     Amount_of_Rows_for_Tooltip: number;
 };
 
-export let Tooltip_Info: Context<undefined | Data_Passing_to_Tooltip_Provider> = createContext(undefined);
+export let Tooltip_Info: Context<undefined | Data_Passed_to_Tooltip_Provider> = createContext(undefined);
 
-export function Get_Tooltip_Info(): Data_Passing_to_Tooltip_Provider
+export function Get_Tooltip_Info(): Data_Passed_to_Tooltip_Provider
 {
     return useContext(Tooltip_Info);
 };
