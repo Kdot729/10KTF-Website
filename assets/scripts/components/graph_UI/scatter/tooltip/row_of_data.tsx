@@ -1,5 +1,5 @@
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
-import { Text_Info_in_Span } from "./span_of_data";
+import { Text_Info_in_Span } from "./text_info_in_span";
 import { CSSProperties } from "react";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { External_Website_Icons } from "./icon/external_website_icons";
