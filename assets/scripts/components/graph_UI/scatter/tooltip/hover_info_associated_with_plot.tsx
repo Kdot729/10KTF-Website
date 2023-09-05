@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Text_in_Tooltip } from "./div_of_each_hover_info_text";
+import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
 
 export function Hover_Info_Associated_with_Plot(properties: any)
 {
@@ -23,7 +23,7 @@ export function Hover_Info_Associated_with_Plot(properties: any)
 
     return  (
             <div id="tooltip-visible-div" style={ Hover_Info_Associated_with_Plot_Style }>
-                <Text_in_Tooltip />
+                <Div_of_Each_Hover_Info_Text />
             </div>
             );
 };

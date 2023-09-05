@@ -7,7 +7,7 @@ import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_casting/scatter";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 
-export function Text_in_Tooltip(): JSX.Element[]
+export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
     let { Data_Row } = Get_Tooltip_Info();
 
