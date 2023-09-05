@@ -1,8 +1,18 @@
 import { useState } from "react";
 
-type Grid_Handlers = "Display_Grid" | "Hide_Grid" | "setToggle";
+type Grid_Functions = "Display_Grid" | "Hide_Grid" | "setToggle";
+// interface Grid_Functions
+// {
+//     [Grid_Function: string]: () => void
+//     Display_Grid: () => void;
+//     Hide_Grid: () => void;
+//     setToggle: () => void;
+// };
 
-export let useGrid = (grid_state=false): [boolean, Record<Grid_Handlers, () => void>]  => 
+type Grid_Handlers =    {
+                            [key in Grid_Functions]: () => void;
+                        };
+export let useGrid = (grid_state=false): [boolean, Grid_Handlers]  => 
 {
     let [state, setState] = useState(grid_state);
 
