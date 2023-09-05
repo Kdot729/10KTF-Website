@@ -35,7 +35,7 @@ export function Tooltip_Container() : JSX.Element
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Foreign_Object } height={ Height_of_Foreign_Object}>
                         <div id="tooltip-whole-div" style={ CSS_of_Invisible_Div_of_Tooltip }>
-                            <Hover_Info_Associated_with_Plot Width_of_Rest_of_Div={ Width_of_Visible_Div_of_Tooltip } 
+                            <Hover_Info_Associated_with_Plot Width_of_Visible_Div_of_Tooltip={ Width_of_Visible_Div_of_Tooltip } 
                                 Individual_Row_Height={ Individual_Row_Height }/>
                         </div>
             </foreignObject>
