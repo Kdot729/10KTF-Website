@@ -5,9 +5,9 @@ import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_pl
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container() : JSX.Element
 {    
-    let { X_Coordinate, Y_Coordinate, Data_Row } = Get_Tooltip_Info();
+    let { X_Coordinate, Y_Coordinate, Dataset_of_Scatter } = Get_Tooltip_Info();
 
-    let Amount_of_Keys = Object.keys(Data_Row).length;
+    let Amount_of_Keys = Object.keys(Dataset_of_Scatter).length;
 
     let Translating_Rectangle_Element = `translate(${X_Coordinate}, ${Y_Coordinate - 80})`
     

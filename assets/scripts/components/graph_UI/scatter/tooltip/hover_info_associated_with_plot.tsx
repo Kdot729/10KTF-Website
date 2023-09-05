@@ -4,11 +4,11 @@ import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
 
 export function Hover_Info_Associated_with_Plot(properties: any)
 {
-    let { Data_Row } = Get_Tooltip_Info();
+    let { Dataset_of_Scatter } = Get_Tooltip_Info();
 
     let { Width_of_Rest_of_Div, Individual_Row_Height } = properties;
 
-    let Amount_of_Keys = Object.keys(Data_Row).length;
+    let Amount_of_Keys = Object.keys(Dataset_of_Scatter).length;
 
     let Hover_Info_Associated_with_Plot_Style: CSSProperties =  {
         display: "grid",

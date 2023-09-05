@@ -9,11 +9,11 @@ import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
-    let { Data_Row } = Get_Tooltip_Info();
+    let { Dataset_of_Scatter } = Get_Tooltip_Info();
 
     let Row_of_Info = [];
 
-    let Type_Asserting_Data_Row = Object.entries(Data_Row) as [Scatter_Columns_Names, number | string][];
+    let Type_Asserting_Data_Row = Object.entries(Dataset_of_Scatter) as [Scatter_Columns_Names, number | string][];
 
     for (let [Column_Name, Value_of_Column] of Type_Asserting_Data_Row) 
     {
