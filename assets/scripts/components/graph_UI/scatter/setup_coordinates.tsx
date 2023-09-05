@@ -26,7 +26,8 @@ export function Setup_Coordinates(): JSX.Element
 
                 let Key_of_Coordinates = `${index}, ${Dataset_of_Scatter.Hash}`;
                 
-                let Data_to_Pass_to_Provider = {X_Coordinate, Y_Coordinate, Dataset_of_Scatter};
+                let Amount_of_Rows_for_Tooltip = Object.keys(Dataset_of_Scatter).length;
+                let Data_to_Pass_to_Provider = {X_Coordinate, Y_Coordinate, Dataset_of_Scatter, Amount_of_Rows_for_Tooltip};
 
                 return  (
                         <g key={Key_of_Coordinates}>
