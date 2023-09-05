@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Text_in_Tooltip } from "./text_in_tooltip";
+import { Text_in_Tooltip } from "./div_of_each_hover_info_text";
 
 export function Hover_Info_Associated_with_Plot(properties: any)
 {
