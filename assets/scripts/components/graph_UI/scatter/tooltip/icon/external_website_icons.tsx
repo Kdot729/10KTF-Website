@@ -100,7 +100,7 @@ function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
                                                 width: "30px"
                                             };
 
-    let SVG = Generate_Images("svg");
+    let SVG_of_Website_Logos = Generate_Images("svg");
 
     switch (NFT_Website)
     {
@@ -109,7 +109,7 @@ function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
         case "flip":
         case "debank":
         case "etherscan":
-            return <img style={ Dimensions_of_Icon } src={ SVG[NFT_Website]}></img>;
+            return <img style={ Dimensions_of_Icon } src={ SVG_of_Website_Logos[NFT_Website]}></img>;
         case "zapper":
             //Note Copied Zapper.fi svg from their website by inspecting element
             return  (
