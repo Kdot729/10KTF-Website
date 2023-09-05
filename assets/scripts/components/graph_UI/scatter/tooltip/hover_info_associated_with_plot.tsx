@@ -19,7 +19,6 @@ export function Hover_Info_Associated_with_Plot(properties: Dimensions_of_Visibl
                                                             gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
                                                             gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
                                                             gridTemplateColumns: `${Width_of_Visible_Div_of_Tooltip}px`,
-                                                            backgroundColor: "blue",
                                                             borderRadius: "15px",
                                                             border: "1px solid red"  
                                                         };
