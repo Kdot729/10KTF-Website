@@ -1,7 +1,7 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
 
-export function Span_of_Data() : JSX.Element
+export function Text_Info_in_Span() : JSX.Element
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
