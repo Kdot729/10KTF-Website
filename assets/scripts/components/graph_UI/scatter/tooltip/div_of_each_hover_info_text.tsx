@@ -21,7 +21,7 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
         
         Row_of_Info.push(
                             <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                                <Row_of_Data />
+                                <Creating_Div_of_Each_Hover_Info_Text />
                             </Hover_Info.Provider>
                             );
     };
@@ -29,7 +29,7 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
     return Row_of_Info;
 };
 
-export function Row_of_Data(): JSX.Element
+export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 {
     let Grid_Attributes: CSSProperties =    {
                                                 display: "grid",
