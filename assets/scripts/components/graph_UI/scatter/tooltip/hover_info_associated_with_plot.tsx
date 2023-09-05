@@ -13,7 +13,7 @@ export function Hover_Info_Associated_with_Plot(properties: Dimensions_of_Visibl
 
     let { Width_of_Visible_Div_of_Tooltip, Individual_Row_Height } = properties;
 
-    let CSS_of_Visible_Div_of_Tooltop: CSSProperties =  {
+    let CSS_of_Visible_Div_of_Tooltip: CSSProperties =  {
                                                             display: "grid",
                                                             gridColumn: `2 / span 1`,
                                                             gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
@@ -25,7 +25,7 @@ export function Hover_Info_Associated_with_Plot(properties: Dimensions_of_Visibl
                                                         };
 
     return  (
-            <div id="tooltip-visible-div" style={ CSS_of_Visible_Div_of_Tooltop }>
+            <div id="tooltip-visible-div" style={ CSS_of_Visible_Div_of_Tooltip }>
                 <Div_of_Each_Hover_Info_Text />
             </div>
             );
