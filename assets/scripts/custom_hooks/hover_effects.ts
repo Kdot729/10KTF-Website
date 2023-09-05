@@ -1,6 +1,20 @@
 import { useState } from "react";
 
-export let useGrid = (grid_state=false): any => 
+export type Testing = (boolean | 
+                {
+                    Display_Grid: () => void;
+                    Hide_Grid: () => void;
+                    setToggle: () => void;
+                })[]
+
+export interface Testing2
+{
+    Display_Grid: () => void;
+    Hide_Grid: () => void;
+    setToggle: () => void;
+}
+
+export let useGrid = (grid_state=false) => 
 {
     let [state, setState] = useState(grid_state);
 
