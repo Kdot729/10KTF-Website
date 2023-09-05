@@ -11,19 +11,22 @@ export function Text_in_Tooltip(): JSX.Element[]
 {
     let { Data_Row } = Get_Tooltip_Info();
 
-    let All_Text_Labels = [];
-    for (let [Column_Name, Value_of_Column] of Object.entries(Data_Row)) 
+    let Row_of_Info = [];
+
+    let Type_Asserting_Data_Row = Object.entries(Data_Row) as [Scatter_Columns_Names, number | string][];
+
+    for (let [Column_Name, Value_of_Column] of Type_Asserting_Data_Row) 
     {
         let Info_for_Text = { Column_Name, Value_of_Column };
         
-        All_Text_Labels.push(
+        Row_of_Info.push(
                             <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                 <Row_of_Data />
                             </Hover_Info.Provider>
                             );
     };
 
-    return All_Text_Labels;
+    return Row_of_Info;
 };
 
 export function Row_of_Data(): JSX.Element
@@ -32,7 +35,7 @@ export function Row_of_Data(): JSX.Element
                                                 display: "grid",
                                                 gridAutoRows: `1 / span 1`,
                                             };
-                                            
+
     let { Column_Name } = Get_Hover_Context();
 
     //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
