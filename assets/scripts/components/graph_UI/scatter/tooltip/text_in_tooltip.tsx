@@ -13,7 +13,7 @@ export function Text_in_Tooltip(): JSX.Element[]
     let All_Text_Labels = [];
     for (let [Column_Name, Value_of_Column] of Object.entries(Data_Row)) 
     {
-        All_Text_Labels.push(<Row_of_Data key={ Column_Name }Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>);
+        All_Text_Labels.push(<Row_of_Data key={ Column_Name } Column_Name={ Column_Name } Value_of_Column={ Value_of_Column }/>);
     };
 
     return All_Text_Labels;
@@ -29,7 +29,7 @@ export function Row_of_Data(properties: any): JSX.Element
     let { Column_Name, Value_of_Column }: { Column_Name: Scatter_Columns_Names, Value_of_Column: string | number } = properties;
     
     //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
-    let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("green");
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("green");
 
     switch (Column_Name)
     {
@@ -51,12 +51,12 @@ export function Row_of_Data(properties: any): JSX.Element
 
     let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes};
 
-    let Data_for_Text = {Column_Name, Value_of_Column};
+    let Info_for_Text = { Column_Name, Value_of_Column };
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                    <Hover_Info.Provider value={ Data_for_Text }>
+                    <Hover_Info.Provider value={ Info_for_Text }>
                         <Text_Info_in_Span />
                         <External_Website_Icons />
                     </Hover_Info.Provider>
