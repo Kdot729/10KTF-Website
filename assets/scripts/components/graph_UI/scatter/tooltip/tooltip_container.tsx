@@ -5,16 +5,14 @@ import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_pl
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container() : JSX.Element
 {    
-    let { X_Coordinate, Y_Coordinate, Dataset_of_Scatter } = Get_Tooltip_Info();
-
-    let Amount_of_Keys = Object.keys(Dataset_of_Scatter).length;
+    let { X_Coordinate, Y_Coordinate, Dataset_of_Scatter, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
     let Translating_Rectangle_Element = `translate(${X_Coordinate}, ${Y_Coordinate - 80})`
     
     let Individual_Row_Height = 30;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject. Need to add 1 to account for the border 1px for the div
-    let Height_of_Div = (Amount_of_Keys * Individual_Row_Height) + 1;
+    let Height_of_Div = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 1;
 
     //Note Plus 10 because radius of scatter is 5. Diameter is therefore, 10. Adding 10 more for extra room
     //Note "Plot" will have is own column with the width of 10px
@@ -25,8 +23,8 @@ export function Tooltip_Container() : JSX.Element
     let Div_Style: CSSProperties =  {
                                         display: "grid",
                                         gridColumn: `1 / span 2`,
-                                        gridRow: `1 / span ${Amount_of_Keys}`,
-                                        gridTemplateRows: `repeat(${Amount_of_Keys}, ${Individual_Row_Height}px)`,
+                                        gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
+                                        gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
                                         gridTemplateColumns: `${Plot_Column}px ${Width_of_Rest_of_Div}px`,
                                         borderRadius: "15px",
                                         // backgroundColor: "transparent"
