@@ -1,13 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { useGrid, useBackground_Color } from "../../../custom_hooks/hover_effects";
+import { useBackground_Color } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 import { Navlinks_Grid } from "../../../type_casting/sidebar_grid";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {
     let { graph_type, graph_navlinks } = properties;
-
-    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
