@@ -18,7 +18,7 @@ export function Specific_Graph(): JSX.Element[]
     {
 
     let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#2BC5FF");
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BC5FF");
 
         //Note This might need a custom hook?
         let Display_Grid_and_Change_Background_Color = () => 

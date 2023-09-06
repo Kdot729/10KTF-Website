@@ -12,7 +12,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     return  graph_navlinks.map((Navlink: string, index: number) =>
     {
 
-        let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#2BE6FF");
+        let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
         
         let Lowercase_Graph_Specificity = Navlink.toLowerCase();
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;

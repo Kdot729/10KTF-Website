@@ -19,7 +19,7 @@ export function Specific_NFT(): JSX.Element[]
             //Important In total we increment by 2
             let Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
 
-            let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#1E3EB1");
+            let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
             
             let ID_of_NFT_Div = `${Specific_NFT}-nft`;
             
