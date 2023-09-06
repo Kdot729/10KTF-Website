@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { CSSProperties } from "react";
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
 type Grid_Functions =   {
@@ -30,12 +30,10 @@ type Background_Color_Functions_Functions =   {
                             [key in Name_of_Background_Color_Functions]: () => void;
                         };
 
-interface CSS_Background_Color
-{
-    backgroundColor: string;
-};
 
-export let useBackground_Color = (New_Background_Color="#2B75FF"): [CSS_Background_Color, Background_Color_Functions_Functions] => 
+type Only_Background_Color = Pick<CSSProperties, "backgroundColor">;
+
+export let useBackground_Color = (New_Background_Color="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
 {
     let [ Background_Color, Set_Background_Color ] = useState({backgroundColor: "#c9c7c5"});
 
