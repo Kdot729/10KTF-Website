@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "setToggle";
+type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
 type Grid_Functions =   {
                             [key in Name_of_Grid_Functions]: () => void;
@@ -12,13 +12,13 @@ export let useGrid = (Grid_State=false): [boolean, Grid_Functions]  =>
 
     let Display_Grid= () => setState(true);
     let Hide_Grid = () => setState(false);
-    let handleToggle = () => setState(!state);
+    let Set_Grid = () => setState(!state);
 
     return  [state,
                 {
                     Display_Grid,
                     Hide_Grid,
-                    setToggle: handleToggle,
+                    Set_Grid
                 },
             ];
 };
