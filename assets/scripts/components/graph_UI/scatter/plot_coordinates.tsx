@@ -4,7 +4,7 @@ import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 
 export function Plot_Coordinates()
 {
-    let [ isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
+    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
 

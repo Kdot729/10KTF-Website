@@ -7,7 +7,7 @@ export function Specific_Graph_Navlinks(properties: any): any
 {
     let { graph_type, graph_navlinks } = properties;
 
-    let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
+    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 

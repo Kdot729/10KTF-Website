@@ -19,7 +19,7 @@ export function NFT_Categories(): JSX.Element[]
     for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
 
-        let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
+        let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
         let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 

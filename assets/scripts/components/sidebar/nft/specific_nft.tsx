@@ -12,7 +12,7 @@ export function Specific_NFT(): JSX.Element[]
         (Specific_NFT: string, index: number) =>
         {
         
-            let [isToggle, { Display_Grid, Hide_Grid, setToggle }] = useGrid(false);
+            let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column

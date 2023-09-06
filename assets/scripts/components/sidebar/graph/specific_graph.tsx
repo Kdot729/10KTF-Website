@@ -17,7 +17,7 @@ export function Specific_Graph(): JSX.Element[]
     .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
     {
 
-    let [isToggle, { setToggle, Display_Grid, Hide_Grid }] = useGrid(false);
+    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#2BC5FF");
 
         //Note This might need a custom hook?
