@@ -27,33 +27,9 @@ export let useGrid = (Grid_State=false): [boolean, Grid_Functions] =>
 
 type Name_of_Background_Color_Functions = "Change_Background_Color" | "Reset_Background_Color";
 
-type Background_Color_Functions_Functions =   {
-                            [key in Name_of_Background_Color_Functions]: () => void;
-                        };
-
-
-// interface DbUser {
-// id: ObjectId;
-// employer_id: ObjectId;
-
-// name: string;
-// age: number;
-// }
-
-// type MapObjectIdToString<PropType> = 
-// PropType extends ObjectId ? string : PropType;
-
-// type MapDbObject<T> = {
-// [PropertyKey in keyof T]:
-// MapObjectIdToString<T[PropertyKey]>;
-// }
-
-// type UiUser = MapDbObject<DbUser>;
-
-// type MapObjectIdToString<PropType> = 
-// PropType extends ObjectId ? string : PropType;
-
-// type Testing = MapDbObject<CSSProperties>;
+type Background_Color_Functions_Functions = {
+                                                [key in Name_of_Background_Color_Functions]: () => void;
+                                            };
 
 interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
@@ -61,7 +37,6 @@ interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor">
     backgroundColor: Hex_or_RGB;
 };
 
-// type Only_Background_Color = Pick<CSSProperties, "backgroundColor">;
 type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Only_Background_Color>>;
 
 export let useBackground_Color = (New_Background_Color: Hex_or_RGB ="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
