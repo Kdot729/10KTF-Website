@@ -8,7 +8,7 @@ type Grid_Functions =   {
                         };
 
 //TODO Fix variable names and clean up code for useGrid and useBackground_Color
-export let useGrid = (Grid_State=false): [boolean, Grid_Functions] => 
+export let useGrid = (Grid_State: boolean = false): [boolean, Grid_Functions] => 
 {
     let [ Current_Grid_State, Set_Grid_State ] = useState(Grid_State);
 
@@ -33,20 +33,21 @@ type Background_Color_Functions_Functions = {
 
 interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
-    
     backgroundColor: Hex_or_RGB;
 };
 
 type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Only_Background_Color>>;
+type Return_Type_for_useBackground_Color = [Only_Background_Color, Background_Color_Functions_Functions];
+type Type_Annotation_for_Descontructing_useBackground_Color = [Background_Color: Only_Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color];
 
-export let useBackground_Color = (New_Background_Color: Hex_or_RGB ="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
+export let useBackground_Color = (New_Background_Color: Hex_or_RGB ="#2B75FF"): Return_Type_for_useBackground_Color => 
 {
-    let [ Background_Color, Set_Background_Color ]: [Background_Color: Only_Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color] = useState({backgroundColor: "#c9c7c5"});
+    let [ Background_Color, Set_Background_Color ]: Type_Annotation_for_Descontructing_useBackground_Color = useState({backgroundColor: "#c9c7c5"});
 
     let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color});
     let Reset_Background_Color = () => Set_Background_Color( {backgroundColor: "#c9c7c5"} );
 
-    return  [Background_Color,
+    return  [ Background_Color,
                 {
                     Change_Background_Color,
                     Reset_Background_Color,
