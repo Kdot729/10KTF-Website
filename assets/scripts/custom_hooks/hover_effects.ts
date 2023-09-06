@@ -62,10 +62,11 @@ interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor">
 };
 
 // type Only_Background_Color = Pick<CSSProperties, "backgroundColor">;
+type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Only_Background_Color>>;
 
 export let useBackground_Color = (New_Background_Color: Hex_or_RGB ="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
 {
-    let [ Background_Color, Set_Background_Color ]: [Background_Color: Only_Background_Color, Set_Background_Color: Dispatch<SetStateAction<Only_Background_Color>>] = useState({backgroundColor: "#c9c7c5"});
+    let [ Background_Color, Set_Background_Color ]: [Background_Color: Only_Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color] = useState({backgroundColor: "#c9c7c5"});
 
     let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color});
     let Reset_Background_Color = () => Set_Background_Color( {backgroundColor: "#c9c7c5"} );
