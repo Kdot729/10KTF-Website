@@ -39,7 +39,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
     let { Column_Name } = Get_Hover_Context();
 
     //TODO Need to fix useBackground_Color so it accepts the default color and the color to chnage to
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("green");
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#29C8E8");
 
     switch (Column_Name)
     {
