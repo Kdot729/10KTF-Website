@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, SetStateAction, Dispatch } from "react";
 import { CSSProperties } from "react";
+import { Hex_or_RGB } from "../type_casting/type";
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
 type Grid_Functions =   {
@@ -31,13 +32,42 @@ type Background_Color_Functions_Functions =   {
                         };
 
 
-type Only_Background_Color = Pick<CSSProperties, "backgroundColor">;
+// interface DbUser {
+// id: ObjectId;
+// employer_id: ObjectId;
 
-export let useBackground_Color = (New_Background_Color="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
+// name: string;
+// age: number;
+// }
+
+// type MapObjectIdToString<PropType> = 
+// PropType extends ObjectId ? string : PropType;
+
+// type MapDbObject<T> = {
+// [PropertyKey in keyof T]:
+// MapObjectIdToString<T[PropertyKey]>;
+// }
+
+// type UiUser = MapDbObject<DbUser>;
+
+// type MapObjectIdToString<PropType> = 
+// PropType extends ObjectId ? string : PropType;
+
+// type Testing = MapDbObject<CSSProperties>;
+
+interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
-    let [ Background_Color, Set_Background_Color ] = useState({backgroundColor: "#c9c7c5"});
+    
+    backgroundColor: Hex_or_RGB;
+};
 
-    let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color} );
+// type Only_Background_Color = Pick<CSSProperties, "backgroundColor">;
+
+export let useBackground_Color = (New_Background_Color: Hex_or_RGB ="#2B75FF"): [Only_Background_Color, Background_Color_Functions_Functions] => 
+{
+    let [ Background_Color, Set_Background_Color ]: [Background_Color: Only_Background_Color, Set_Background_Color: Dispatch<SetStateAction<Only_Background_Color>>] = useState({backgroundColor: "#c9c7c5"});
+
+    let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color});
     let Reset_Background_Color = () => Set_Background_Color( {backgroundColor: "#c9c7c5"} );
 
     return  [Background_Color,
