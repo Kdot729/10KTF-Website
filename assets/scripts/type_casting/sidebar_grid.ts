@@ -29,9 +29,10 @@ export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Ele
     overflow?: Overflow_Values;
 };
 
-export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns
+type Z_Index = Pick<CSSProperties, "zIndex">
+export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z_Index
 {
-    zIndex: string;
+    zIndex: `${number}`;
 };
 
 export interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_Columns
