@@ -39,6 +39,6 @@ export interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_C
     backgroundColor: Hex_Color;
 };
 
-export type Navlinks_Grid = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
+export type Navlinks_Style = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                             & 
                             { "display": Display_is_Flex };
