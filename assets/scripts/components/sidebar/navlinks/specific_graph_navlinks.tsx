@@ -18,9 +18,9 @@ export function Specific_Graph_Navlinks(properties: any): any
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
 
         //Note Increment index because column start at 1, not 0
-        let Grid_of_Specific_Graph_Navlinks = Create_Grid_for_Specific_Graph_Navlinks(++index);
+        let Navlinks_Position_In_Grid = Create_Grid_for_Specific_Graph_Navlinks(++index);
 
-        let All_Specific_Graph_Navlinks_Styles = {...Grid_of_Specific_Graph_Navlinks, ...Background_Color};
+        let All_Specific_Graph_Navlinks_Styles = {...Navlinks_Position_In_Grid, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
