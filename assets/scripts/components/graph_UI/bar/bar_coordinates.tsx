@@ -1,11 +1,11 @@
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
-import { Hex_Color } from "../../../type_casting/type";
+import { Hex_Color } from "../../../type_annotations/type";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Determine_X_Axis_Variable} from "./generate_x_axis";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_casting/bar_interface";
+import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/bar_interface";
 
 export function Create_Stacked_Bar(): JSX.Element
 {

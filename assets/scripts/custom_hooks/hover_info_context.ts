@@ -1,5 +1,5 @@
 import { useContext, createContext, Context } from "react";
-import { Scatter_Columns_Names } from "../type_casting/scatter";
+import { Scatter_Columns_Names } from "../type_annotations/scatter";
 interface Hover_Info_Attributes
 {
     Column_Name: Scatter_Columns_Names,

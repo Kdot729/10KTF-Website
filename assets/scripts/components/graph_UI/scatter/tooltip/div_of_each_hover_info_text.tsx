@@ -4,7 +4,7 @@ import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
-import { Scatter_Columns_Names } from "../../../../type_casting/scatter";
+import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]

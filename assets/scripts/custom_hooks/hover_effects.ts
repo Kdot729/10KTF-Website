@@ -1,6 +1,6 @@
 import { useState, SetStateAction, Dispatch } from "react";
 import { CSSProperties } from "react";
-import { Hex_or_RGB } from "../type_casting/type";
+import { Hex_or_RGB } from "../type_annotations/type";
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
 type Grid_Functions =   {

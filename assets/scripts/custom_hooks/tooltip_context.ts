@@ -1,5 +1,5 @@
 import { useContext, createContext, Context } from "react";
-import { Data_Format_of_Basic_Scatter } from "../type_casting/scatter";
+import { Data_Format_of_Basic_Scatter } from "../type_annotations/scatter";
 interface Data_Passed_to_Tooltip_Provider
 {
     X_Coordinate: number;

@@ -3,7 +3,7 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context"
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
-import { Grid_Has_Background_Color } from "../../../type_casting/sidebar_grid";
+import { Grid_Has_Background_Color } from "../../../type_annotations/sidebar_grid";
 
 export function Specific_Graph(): JSX.Element[]
 {
