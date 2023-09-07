@@ -1,6 +1,6 @@
 import { Hex_Color } from "./type";
 import { CSSProperties } from "react";
-
+import { Only_Background_Color } from "../custom_hooks/hover_effects";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
@@ -35,10 +35,7 @@ export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z
     zIndex: `${number}`;
 };
 
-export interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_Columns
-{
-    backgroundColor: Hex_Color;
-};
+export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color
 
 export type Navlinks_Style = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                             & 
