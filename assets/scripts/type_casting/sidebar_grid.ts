@@ -6,7 +6,7 @@ type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "grid
 
 type Display_is_Grid = "grid";
 type Spanning_Grid = `${number} / span ${number}` | `span ${number}`;
-export interface Only_Background_Color extends Base_Grid_Attributes 
+export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
 {
     display: Display_is_Grid;
     gridColumn: Spanning_Grid;
@@ -14,21 +14,17 @@ export interface Only_Background_Color extends Base_Grid_Attributes
 };
 
 
-export interface Grid_of_Sidebar_Elements
-{
-    [key: string]: string;
-    display: string;
-    gridColumn: string;
-    gridRow: string;
-};
+type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
+type Grid_Templates_Format = `${number}px` | `repeat(${number}, ${number}px)`;
 
-export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements
+type Overflow_Values = "visible" | "hidden" | "scroll" | "auto";
+export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements, Grid_Templates
 {
-    gridTemplateRows: string;
-    gridTemplateColumns: string;
+    gridTemplateRows: Grid_Templates_Format;
+    gridTemplateColumns: Grid_Templates_Format;
 
     //Note Overflow is mostly used for the divs. If it's using template row or column it's probably a div
-    overflow?: string;
+    overflow?: Overflow_Values;
 };
 
 export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns
