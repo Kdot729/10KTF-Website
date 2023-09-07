@@ -1,4 +1,3 @@
-import { Hex_Color } from "./color";
 import { CSSProperties } from "react";
 import { Only_Background_Color } from "../custom_hooks/hover_effects";
 
@@ -15,7 +14,6 @@ export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes
     gridRow: Spanning_Grid;
 };
 
-
 type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
 type Grid_Templates_Format = `${number}px` | `repeat(${number}, ${number}px)`;
 
@@ -29,13 +27,13 @@ export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Ele
     overflow?: Overflow_Values;
 };
 
-type Z_Index = Pick<CSSProperties, "zIndex">
+type Z_Index = Pick<CSSProperties, "zIndex">;
 export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z_Index
 {
     zIndex: `${number}`;
 };
 
-export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color
+export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
 export type Navlinks_Style = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                             & 
