@@ -31,7 +31,7 @@ type Background_Color_Functions_Functions = {
                                                 [key in Name_of_Background_Color_Functions]: () => void;
                                             };
 
-interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
+export interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
     backgroundColor: Hex_or_RGB;
 };
