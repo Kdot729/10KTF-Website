@@ -1,4 +1,4 @@
-import { Hex_Color } from "./type";
+import { Hex_Color } from "./color";
 import { CSSProperties } from "react";
 import { Only_Background_Color } from "../custom_hooks/hover_effects";
 
