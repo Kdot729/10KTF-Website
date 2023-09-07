@@ -5,6 +5,8 @@ import { CSSProperties } from "react";
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
 type Display_is_Grid = "grid";
+type Display_is_Flex = "flex";
+
 type Spanning_Grid = `${number} / span ${number}` | `span ${number}`;
 export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
 {
@@ -37,4 +39,4 @@ export interface Grid_Has_Background_Color extends Grid_Has_Templates_Rows_and_C
     backgroundColor: Hex_Color;
 };
 
-export type Navlinks_Grid = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns'>;
+export type Navlinks_Grid = Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> & { "display": Display_is_Flex };
