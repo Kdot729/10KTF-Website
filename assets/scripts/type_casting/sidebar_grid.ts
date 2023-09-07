@@ -1,4 +1,18 @@
 import { Hex_Color } from "./type";
+import { CSSProperties } from "react";
+
+
+type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
+
+type Display_is_Grid = "grid";
+type Spanning_Grid = `${number} / span ${number}` | `span ${number}`;
+export interface Only_Background_Color extends Base_Grid_Attributes 
+{
+    display: Display_is_Grid;
+    gridColumn: Spanning_Grid;
+    gridRow: Spanning_Grid;
+};
+
 
 export interface Grid_of_Sidebar_Elements
 {
