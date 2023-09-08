@@ -3,7 +3,7 @@ import { CSSProperties } from "react";
 import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
-export function Tooltip_Container() : JSX.Element
+export function Tooltip_Container(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
