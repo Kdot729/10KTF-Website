@@ -4,9 +4,9 @@ import { Get_NFTs_in_Category } from "../../../custom_hooks/nft_context";
 
 export function Rotating_Image()
 {
-	let NFTs_in_Category  = Get_NFTs_in_Category();
+	let NFTs_in_Category = Get_NFTs_in_Category();
 
-	let [Current_Index, Set_Current_Index] = useState(0);
+	let [ Current_Index, Set_Current_Index ] = useState(0);
 
 	let Images_URL = Generate_Images("jpeg");
 	useEffect(() => 
