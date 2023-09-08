@@ -5,7 +5,7 @@ export function Div_of_Navlinks(properties: any): any
 {
     let { graph_navlinks } = properties;
 
-    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
       

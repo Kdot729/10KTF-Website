@@ -12,7 +12,7 @@ export function Specific_NFT(): JSX.Element[]
         (Specific_NFT: string, index: number) =>
         {
         
-            let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+            let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
@@ -44,7 +44,7 @@ export function Specific_NFT(): JSX.Element[]
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
                                 <Image_and_Span_of_NFT />
-                                {isToggle ? <Graphs_of_NFT /> : null}
+                                {Boolean_of_Display ? <Graphs_of_NFT /> : null}
                             </Specific_NFT_in_Category.Provider>
                         </div>
                     );

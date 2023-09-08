@@ -4,7 +4,7 @@ import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 
 export function Plot_Coordinates()
 {
-    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
 
@@ -13,7 +13,7 @@ export function Plot_Coordinates()
                 <g onMouseLeave={ Hide_Grid }>
                     <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        {/* { isToggle ? <Tooltip_Container /> : null} */}
+                        {/* { Boolean_of_Display ? <Tooltip_Container /> : null} */}
                         <Tooltip_Container />
                 </g>
             );  

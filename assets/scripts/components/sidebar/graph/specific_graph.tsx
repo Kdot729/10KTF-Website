@@ -17,7 +17,7 @@ export function Specific_Graph(): JSX.Element[]
     .map((Graph_Type: [string, string[]], index: number): JSX.Element => 
     {
 
-    let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BC5FF");
 
         //Note This might need a custom hook?
@@ -43,7 +43,7 @@ export function Specific_Graph(): JSX.Element[]
                         <Specific_Graph_Navlinks graph_navlinks={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                     </Div_of_Navlinks>;
 
-    let Condition_for_Navlinks = isToggle ? Navlinks : null;
+    let Condition_for_Navlinks = Boolean_of_Display ? Navlinks : null;
 
     let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Background_Color};
 
