@@ -73,11 +73,11 @@ function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_
 {
     let Logos_of_NFT_Websites = [];
 
-    let Type_Asserting_Website_Names_and_URLs = Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][];
+    let Annotating_Website_Names_and_URLs_Type = Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][];
 
     //Note NFT_Website is key which is type of Available_NFT_Websites
     //Note NFT_URL is value which is type of All_Available_URL_of_NFT_Websites
-    for (let [NFT_Website, NFT_URL] of Type_Asserting_Website_Names_and_URLs)
+    for (let [NFT_Website, NFT_URL] of Annotating_Website_Names_and_URLs_Type)
     {
         let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
         let Buttons_of_NFT_Website_with_Links = <button key={ NFT_Website }>
