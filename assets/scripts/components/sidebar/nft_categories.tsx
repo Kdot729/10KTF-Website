@@ -2,6 +2,9 @@ import { useGrid } from "../../custom_hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../custom_hooks/nft_context";
 import { Specific_NFT } from "./nft/specific_nft";
+import { All_Categories } from "../../custom_hooks/nft_context";
+
+type Name_of_NFT_Categories = "Tool" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc"
 
 export function NFT_Categories(): JSX.Element[]
 {
@@ -15,7 +18,9 @@ export function NFT_Categories(): JSX.Element[]
 
     let NFT_Category_Components = [];
 
-    for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
+    let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories][];
+
+    for (let [Category_Name, NFTs_in_Category] of Annotating_Categories_Type) 
     {
         let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
