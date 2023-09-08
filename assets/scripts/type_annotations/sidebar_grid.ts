@@ -38,10 +38,10 @@ export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & On
 type Using_Pixels = `${number}px`;
 type Border_Radius = Pick<CSSProperties, "borderRadius">;
 
-type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius
+type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
 export interface Grid_Has_Border_Radius extends Extending_Interfaces_Necessary_for_Tooltip_Container
 {
-    "gridTemplateColumns": `${number}px ${number}px`
+    "gridTemplateColumns": `${number}px ${number}px`;
     "borderRadius": Using_Pixels;
     "backgroundColor": "transparent";
 };
