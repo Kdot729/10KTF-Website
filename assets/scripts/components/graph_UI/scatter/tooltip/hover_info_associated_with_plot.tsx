@@ -20,7 +20,7 @@ export function Hover_Info_Associated_with_Plot(properties: Dimensions_of_Visibl
                                                             gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
                                                             gridTemplateColumns: `${Width_of_Visible_Div_of_Tooltip}px`,
                                                             borderRadius: "15px",
-                                                            border: "1px solid red"  
+                                                            border: "2px solid red"  
                                                         };
 
     return  (
