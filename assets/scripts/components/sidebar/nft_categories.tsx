@@ -2,10 +2,10 @@ import { useGrid } from "../../custom_hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../custom_hooks/nft_context";
 import { Specific_NFT } from "./nft/specific_nft";
+
 export function NFT_Categories(): JSX.Element[]
 {
     let Categories =    {
-                            // "Tool": ["thimble"],
                             "Tool": ["thimble", "scissor", "tape"],
                             "Collection 1": ["daypack", "high_tops"],
                             "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
@@ -15,10 +15,8 @@ export function NFT_Categories(): JSX.Element[]
 
     let NFT_Category_Components = [];
 
-    //Note Category is key. NFTs_in_Category is value
     for (let [Category_Name, NFTs_in_Category] of Object.entries(Categories)) 
     {
-
         let [ isToggle, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
         let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
