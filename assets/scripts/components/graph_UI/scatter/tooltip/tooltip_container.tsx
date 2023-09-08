@@ -27,8 +27,7 @@ export function Tooltip_Container() : JSX.Element
                                                                 gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
                                                                 gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
                                                                 borderRadius: "15px",
-                                                                // backgroundColor: "transparent"
-                                                                backgroundColor: "red"
+                                                                backgroundColor: "transparent"
                                                             };
 
     return  (
