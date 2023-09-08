@@ -35,6 +35,6 @@ export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z
 
 export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
-export type Navlinks_Style =    Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
+export type CSS_of_Navlinks =    Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                                 & 
                                 { "display": Display_is_Flex };

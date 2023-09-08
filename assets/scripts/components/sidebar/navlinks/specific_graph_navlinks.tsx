@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
-import { Navlinks_Style } from "../../../type_annotations/sidebar_grid";
+import { CSS_of_Navlinks } from "../../../type_annotations/sidebar_grid";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {
@@ -30,7 +30,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     });
 };
 
-function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): Navlinks_Style
+function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): CSS_of_Navlinks
 {
     return  {
                 display: "flex",
