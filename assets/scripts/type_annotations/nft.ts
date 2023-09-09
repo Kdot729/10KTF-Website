@@ -1,10 +1,10 @@
 type Tools = 'thimble' | 'scissor'| 'tape';
-type Collection_1 = 'daypack' | 'high_tops';
-type Collectioin_2 = 'socks' | 'snapback' | 'five_panel' | 'comfy_hoodie' | 'cat_ear_hoodie';
-type Collectioin_3 = 'combat_helmet' | 'kevlar_vest' | 'pilot_helmet' | 'sock_full_of_doorknobs' | 'fomo_sword' | 'flamethrower' | 'combat_boots';
-type Misc = 'g_tag';
+type Collection_1<Delimiter> = 'daypack' | 'high<Delimiter>tops';
+type Collectioin_2<Delimiter> = 'socks' | 'snapback' | `five<Delimiter>panel`| 'comfy<Delimiter>hoodie' | 'cat_ear<Delimiter>hoodie';
+type Collectioin_3<Delimiter> = 'combat<Delimiter>helmet' | 'kevlar<Delimiter>vest' | 'pilot<Delimiter>helmet' | 'sock<Delimiter>full<Delimiter>of<Delimiter>doorknobs' | 'fomo<Delimiter>sword' | 'flamethrower' | 'combat<Delimiter>boots';
+type Misc<Delimiter> = 'g<Delimiter>tag';
 
 export type Name_of_NFT_Categories = "Tools" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc";
 
-export type Single_NFT_in_Category = Tools | Collection_1 | Collectioin_2 | Collectioin_3 | Misc;
-export type All_Categories = Single_NFT_in_Category[];
+export type Single_NFT_in_Category<Delimiter> = Tools | Collection_1<Delimiter> | Collectioin_2<Delimiter> | Collectioin_3<Delimiter> | Misc<Delimiter>;
+export type All_Categories<Delimiter> = Single_NFT_in_Category<Delimiter>[];
