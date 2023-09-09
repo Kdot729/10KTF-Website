@@ -18,24 +18,25 @@ export function NFT_Categories(): JSX.Element[]
 
     let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories][];
 
-    return Annotating_Categories_Type.map(([Category_Name, NFTs_in_Category]) => 
-    { 
-        let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    return Annotating_Categories_Type.map(
+        ([Category_Name, NFTs_in_Category]): JSX.Element => 
+        { 
+            let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
-        let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
+            let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 
-        let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
+            let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
 
-        //CSS Search up div[id$="category"] to see CSS affecting the div
-        return  <div id={ Category_ID } key={ Category_Name }
-                    onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-                    <NFT_Context_Provider NFTs_in_Category={ NFTs_in_Category }>
-                        <Rotating_Image />
-                        { Condition_of_Specific_NFT }           
-                    </NFT_Context_Provider>
-                </div>;
+            //CSS Search up div[id$="category"] to see CSS affecting the div
+            return  <div id={ Category_ID } key={ Category_Name }
+                        onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
+                        <NFT_Context_Provider NFTs_in_Category={ NFTs_in_Category }>
+                            <Rotating_Image />
+                            { Condition_of_Specific_NFT }           
+                        </NFT_Context_Provider>
+                    </div>;
 
-    });
+        });
 };
 
 let NFT_Context_Provider = (properties: any): JSX.Element => 
