@@ -3,13 +3,14 @@ import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color, useGrid } from "../../../custom_hooks/hover_effects";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Grid_Has_Z_Index } from "../../../type_annotations/sidebar_grid";
+import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_annotations/nft";
 
 export function Specific_NFT(): JSX.Element[]
 {
     let NFTs_in_Category = Get_NFTs_in_Category();
     
     return NFTs_in_Category.map(
-        (Specific_NFT: string, index: number) =>
+        (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
         {
         
             let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
