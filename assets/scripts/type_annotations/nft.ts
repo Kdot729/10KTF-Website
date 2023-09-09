@@ -6,5 +6,5 @@ type Misc = 'g_tag';
 
 export type Name_of_NFT_Categories = "Tools" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc"
 
-export type All_Categories = Tools[] | Collection_1[] | Collectioin_2[] | Collectioin_3[] | Misc[];
 export type Single_NFT_in_Category = Tools | Collection_1 | Collectioin_2 | Collectioin_3 | Misc;
+export type All_Categories = Single_NFT_in_Category[]
