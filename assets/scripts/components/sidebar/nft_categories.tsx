@@ -31,12 +31,10 @@ export function NFT_Categories(): JSX.Element[]
         //CSS Search up div[id$="category"] to see CSS affecting the div
         let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
                                             onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-
-                                            <List_of_NFTs.Provider value={ NFTs_in_Category }>
+                                            <NFT_Context NFTs_in_Category={ NFTs_in_Category }>
                                                 <Rotating_Image />
-
                                                 { Condition_of_Specific_NFT }           
-                                            </List_of_NFTs.Provider>
+                                            </NFT_Context>
                                         </div>;
 
         NFT_Category_Components.push(Div_for_Each_NFT_Category);
@@ -45,6 +43,19 @@ export function NFT_Categories(): JSX.Element[]
     return NFT_Category_Components;
 };
 
+const NFT_Context = (properties: any) => 
+{
+    let { NFTs_in_Category } = properties;
+
+    return  (
+            <List_of_NFTs.Provider value={ NFTs_in_Category }>
+                {properties.children}
+                {/* <Rotating_Image />
+
+                { Condition_of_Specific_NFT }            */}
+            </List_of_NFTs.Provider>
+            );
+};
 
 
 //Delete? Don't think we need this function anymore
