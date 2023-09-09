@@ -8,3 +8,5 @@ export type Name_of_NFT_Categories = "Tools" | "Collection 1" | "Collection 2" |
 
 export type Single_NFT_in_Category<Delimiter> = Tools | Collection_1<Delimiter> | Collectioin_2<Delimiter> | Collectioin_3<Delimiter> | Misc<Delimiter>;
 export type All_Categories<Delimiter> = Single_NFT_in_Category<Delimiter>[];
+
+export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<"_">[];
