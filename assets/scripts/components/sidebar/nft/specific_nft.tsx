@@ -42,10 +42,10 @@ export function Specific_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } key={ Specific_NFT } style={ All_Specific_NFT_Styles }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
+                            <Specific_NFT_in_Category_Provider Specific_NFT={ Specific_NFT }>
                                 <Image_and_Span_of_NFT />
                                 {Boolean_of_Display ? <Graphs_of_NFT /> : null}
-                            </Specific_NFT_in_Category.Provider>
+                            </Specific_NFT_in_Category_Provider>
                         </div>
                     );
         });
@@ -65,4 +65,15 @@ function Create_Grid_for_Specific_NFT(index: number): Grid_Has_Z_Index
                 overflow: "visible"
             };
 
+};
+
+let Specific_NFT_in_Category_Provider = (properties: any): JSX.Element => 
+{
+    let { Specific_NFT } = properties;
+
+    return  (
+            <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
+                {properties.children}
+            </Specific_NFT_in_Category.Provider>
+            );
 };
