@@ -3,7 +3,7 @@ import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../custom_hooks/nft_context";
 import { Specific_NFT } from "./nft/specific_nft";
 import { All_Categories } from "../../custom_hooks/nft_context";
-import { memo } from "react";
+
 type Name_of_NFT_Categories = "Tool" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc"
 
 export function NFT_Categories(): JSX.Element[]
@@ -16,18 +16,14 @@ export function NFT_Categories(): JSX.Element[]
                                                                             "Misc": ["g_tag"]  
                                                                         };
 
-    let NFT_Category_Components = [];
-
     let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories][];
 
     return Annotating_Categories_Type.map(([Category_Name, NFTs_in_Category]) => 
     { 
-        console.log("🚀 ~ file: nft_categories.tsx:43 ~ Category_Name:", Category_Name);
         let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
         let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 
-        // console.log("🚀 ~ file: nft_categories.tsx:29 ~ Category_ID:", Category_ID);
         let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
 
         //CSS Search up div[id$="category"] to see CSS affecting the div
@@ -35,13 +31,11 @@ export function NFT_Categories(): JSX.Element[]
                     onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
                     <NFT_Context NFTs_in_Category={ NFTs_in_Category }>
                         <Rotating_Image />
-                        {/* { Condition_of_Specific_NFT }            */}
+                        { Condition_of_Specific_NFT }           
                     </NFT_Context>
                 </div>;
 
     });
-    //TODO Need to get rid of for loop and use map. Look at this link https://stackoverflow.com/questions/40950546/react-js-right-way-to-iterate-over-object-instead-of-object-entries
-
 };
 
 const NFT_Context = (properties: any) => 
