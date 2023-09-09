@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Only_Background_Color } from "../custom_hooks/hover_effects";
-import { Overflow_Values } from "./override_cssproperties";
+import { Overflow_Values } from "./overflow_css";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
