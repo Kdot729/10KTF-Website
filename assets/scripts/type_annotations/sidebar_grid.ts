@@ -1,5 +1,6 @@
 import { CSSProperties } from "react";
 import { Only_Background_Color } from "../custom_hooks/hover_effects";
+import { Overflow_Values } from "./override_cssproperties";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
@@ -17,7 +18,6 @@ export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes
 type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
 type Grid_Templates_Format = `${number}px` | `repeat(${number}, ${number}px)`;
 
-type Overflow_Values = "visible" | "hidden" | "scroll" | "auto";
 export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements, Grid_Templates
 {
     gridTemplateRows: Grid_Templates_Format;
