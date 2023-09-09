@@ -20,6 +20,7 @@ export function NFT_Categories(): JSX.Element[]
 
     let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories][];
 
+    //TODO Need to get rid of for loop and use map. Look at this link https://stackoverflow.com/questions/40950546/react-js-right-way-to-iterate-over-object-instead-of-object-entries
     for (let [Category_Name, NFTs_in_Category] of Annotating_Categories_Type) 
     {
         let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
