@@ -40,30 +40,8 @@ export function NFT_Categories(): JSX.Element[]
                 </div>;
 
     });
-
-
     //TODO Need to get rid of for loop and use map. Look at this link https://stackoverflow.com/questions/40950546/react-js-right-way-to-iterate-over-object-instead-of-object-entries
-    // for (let [Category_Name, NFTs_in_Category] of Annotating_Categories_Type) 
-    // {
-    //     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
-    //     let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
-
-    //     let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
-
-    //     //CSS Search up div[id$="category"] to see CSS affecting the div
-    //     let Div_for_Each_NFT_Category = <div id={ Category_ID } key={ Category_Name }
-    //                                         onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-    //                                         <NFT_Context NFTs_in_Category={ NFTs_in_Category }>
-    //                                             <Rotating_Image />
-    //                                             { Condition_of_Specific_NFT }           
-    //                                         </NFT_Context>
-    //                                     </div>;
-
-    //     NFT_Category_Components.push(Div_for_Each_NFT_Category);
-    // };
-
-    // return NFT_Category_Components;
 };
 
 const NFT_Context = (properties: any) => 
