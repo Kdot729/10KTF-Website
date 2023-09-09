@@ -1,1 +1,0 @@
-export type Overflow_Values = "visible" | "hidden" | "scroll" | "auto";
