@@ -6,15 +6,15 @@ import { All_Categories, Name_of_NFT_Categories } from "../../type_annotations/n
 
 export function NFT_Categories(): JSX.Element[]
 {
-    let Categories: Record<Name_of_NFT_Categories, All_Categories> =    {
-                                                                            "Tools": ["thimble", "scissor", "tape"],
-                                                                            "Collection 1": ["daypack", "high_tops"],
-                                                                            "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
-                                                                            "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
-                                                                            "Misc": ["g_tag"]  
-                                                                        };
+    let Categories: Record<Name_of_NFT_Categories, All_Categories<"_">> =  {
+                                                                                "Tools": ["thimble", "scissor", "tape"],
+                                                                                "Collection 1": ["daypack", "high_tops"] as All_Categories<"_">,
+                                                                                "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"] as All_Categories<"_">,
+                                                                                "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"] as All_Categories<"_">,
+                                                                                "Misc": ["g_tag"] as unknown as All_Categories<"_"> 
+                                                                            };
 
-    let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories][];
+    let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories<"_">][];
 
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 
@@ -39,7 +39,7 @@ export function NFT_Categories(): JSX.Element[]
 
 let NFT_Context_Provider = (properties: any): JSX.Element => 
 {
-    let { NFTs_in_Category }: {NFTs_in_Category: All_Categories} = properties;
+    let { NFTs_in_Category }: {NFTs_in_Category: All_Categories<"_">} = properties;
 
     return  (
             <List_of_NFTs.Provider value={ NFTs_in_Category }>
