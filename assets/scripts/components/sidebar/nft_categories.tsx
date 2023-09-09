@@ -29,25 +29,22 @@ export function NFT_Categories(): JSX.Element[]
         //CSS Search up div[id$="category"] to see CSS affecting the div
         return  <div id={ Category_ID } key={ Category_Name }
                     onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-                    <NFT_Context NFTs_in_Category={ NFTs_in_Category }>
+                    <NFT_Context_Provider NFTs_in_Category={ NFTs_in_Category }>
                         <Rotating_Image />
                         { Condition_of_Specific_NFT }           
-                    </NFT_Context>
+                    </NFT_Context_Provider>
                 </div>;
 
     });
 };
 
-const NFT_Context = (properties: any) => 
+let NFT_Context_Provider = (properties: any): JSX.Element => 
 {
-    let { NFTs_in_Category } = properties;
+    let { NFTs_in_Category }: {NFTs_in_Category: All_Categories} = properties;
 
     return  (
             <List_of_NFTs.Provider value={ NFTs_in_Category }>
                 {properties.children}
-                {/* <Rotating_Image />
-
-                { Condition_of_Specific_NFT }            */}
             </List_of_NFTs.Provider>
             );
 };
