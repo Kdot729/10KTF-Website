@@ -2,14 +2,12 @@ import { useGrid } from "../../custom_hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../custom_hooks/nft_context";
 import { Specific_NFT } from "./nft/specific_nft";
-import { All_Categories } from "../../custom_hooks/nft_context";
-
-type Name_of_NFT_Categories = "Tool" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc"
+import { All_Categories, Name_of_NFT_Categories } from "../../type_annotations/nft";
 
 export function NFT_Categories(): JSX.Element[]
 {
     let Categories: Record<Name_of_NFT_Categories, All_Categories> =    {
-                                                                            "Tool": ["thimble", "scissor", "tape"],
+                                                                            "Tools": ["thimble", "scissor", "tape"],
                                                                             "Collection 1": ["daypack", "high_tops"],
                                                                             "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
                                                                             "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
