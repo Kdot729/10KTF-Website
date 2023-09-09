@@ -10,3 +10,4 @@ export type Single_NFT_in_Category<Delimiter> = Tools | Collection_1<Delimiter> 
 export type All_Categories<Delimiter> = Single_NFT_in_Category<Delimiter>[];
 
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<"_">[];
+export type Single_NFT_in_Category_Underscore_Delimiter = Single_NFT_in_Category<"_">;
