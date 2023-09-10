@@ -8,7 +8,7 @@ type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "grid
 export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
-type Spanning_Grid = `${number} / span ${number}` | `span ${number}`;
+type Spanning_Grid = `${number} / span ${number}` | `span ${number}` | `${number}`;
 export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
 {
     display: Display_is_Grid;
@@ -28,7 +28,7 @@ export interface Grid_Templates_Rows_and_Columns extends Grid_of_Sidebar_Element
 
 export interface Grid_Templates_Columns_and_Auto_Rows extends Grid_of_Sidebar_Elements, Grid_Template_Column_and_Auto_Row
 {
-    griAutoRows: Using_Pixels;
+    gridAutoRows: Using_Pixels;
     gridTemplateColumns: Grid_Templates_Format;
 };
 
