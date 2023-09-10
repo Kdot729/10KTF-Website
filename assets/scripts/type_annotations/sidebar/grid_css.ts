@@ -4,8 +4,8 @@ import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
-type Display_is_Grid = "grid";
-type Display_is_Flex = "flex";
+export type Display_is_Grid = "grid";
+export type Display_is_Flex = "flex";
 
 type Spanning_Grid = `${number} / span ${number}` | `span ${number}`;
 export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
@@ -15,7 +15,7 @@ export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes
     gridRow: Spanning_Grid;
 };
 
-type Using_Pixels = `${number}px`;
+export type Using_Pixels = `${number}px`;
 
 type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
 type Grid_Templates_Format = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
@@ -26,13 +26,13 @@ export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Ele
     gridTemplateColumns: Grid_Templates_Format;
 };
 
-type Z_Index = Pick<CSSProperties, "zIndex">;
+export type Z_Index = Pick<CSSProperties, "zIndex">;
 
-type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
+export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
 
 type Border_Radius = Pick<CSSProperties, "borderRadius">;
 
-type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
+export type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
