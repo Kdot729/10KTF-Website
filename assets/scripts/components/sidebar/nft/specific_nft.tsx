@@ -2,7 +2,7 @@ import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color, useGrid } from "../../../custom_hooks/hover_effects";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
-import { CSS_of_Specific_NFT } from "../../../type_annotations/sidebar/grid_css";
+import { CSS_of_Specific_NFT } from "../../../type_annotations/sidebar/component_grid";
 import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_annotations/nft";
 
 export function Specific_NFT(): JSX.Element[]
