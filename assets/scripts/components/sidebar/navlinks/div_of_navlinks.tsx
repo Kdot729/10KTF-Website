@@ -1,7 +1,8 @@
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
+import { CSSProperties } from "react";
 
-export function Div_of_Navlinks(properties: any): any
+export function Div_of_Navlinks(properties: any): JSX.Element
 {
     let { graph_navlinks } = properties;
 
@@ -11,14 +12,14 @@ export function Div_of_Navlinks(properties: any): any
       
     let Amount_of_Columns_for_Graph_Specific = graph_navlinks.length;
 
-    let Style_of_Div_of_Navlinks = {
-                                    display: "grid",
-                                    gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
-                                    gridRow: `1 / span 1`,
-                                    gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
-                                    gridTemplateRows: `repeat(1, 50px)`,
-                                    overflow: "visible"
-                                };
+    let Style_of_Div_of_Navlinks: CSSProperties =   {
+                                                        display: "grid",
+                                                        gridColumn: `2 / span ${Amount_of_Columns_for_Graph_Specific}`,
+                                                        gridRow: `1 / span 1`,
+                                                        gridTemplateColumns: `repeat(${Amount_of_Columns_for_Graph_Specific}, 150px)`,
+                                                        gridTemplateRows: `repeat(1, 50px)`,
+                                                        overflow: "visible"
+                                                    };
 
     let ID_of_Div_Holding_Navlinks = `${Specific_NFT}`;
 
