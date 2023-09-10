@@ -17,11 +17,18 @@ export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes
 };
 
 type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
+type Grid_Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
 type Grid_Templates_Format = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
 
 export interface Grid_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements, Grid_Templates
 {
     gridTemplateRows: Grid_Templates_Format;
+    gridTemplateColumns: Grid_Templates_Format;
+};
+
+export interface Grid_Templates_Columns_and_Auto_Rows extends Grid_of_Sidebar_Elements, Grid_Template_Column_and_Auto_Row
+{
+    griAutoRows: Using_Pixels;
     gridTemplateColumns: Grid_Templates_Format;
 };
 
