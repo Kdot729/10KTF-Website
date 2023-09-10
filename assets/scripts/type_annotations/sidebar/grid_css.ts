@@ -48,7 +48,7 @@ type Using_Pixels = `${number}px`;
 type Border_Radius = Pick<CSSProperties, "borderRadius">;
 
 type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
-export interface Grid_Has_Border_Radius extends Extending_Interfaces_Necessary_for_Tooltip_Container
+export interface CSS_of_Tooltip_Container extends Extending_Interfaces_Necessary_for_Tooltip_Container
 {
     "gridTemplateColumns": Two_Columns_in_Pixels;
     "borderRadius": Using_Pixels;
