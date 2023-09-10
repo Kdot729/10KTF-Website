@@ -1,4 +1,7 @@
-import { Grid_Templates_Rows_and_Columns, Grid_with_Background_Color, Extending_Interfaces_Necessary_for_Tooltip_Container, Two_Columns_in_Pixels, Display_is_Flex } from "./grid_css";
+import { Grid_Templates_Rows_and_Columns, 
+        Grid_with_Background_Color, 
+        Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns, 
+        Two_Columns_in_Pixels, Display_is_Flex } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 import { Z_Index, Using_Pixels } from "../css";
 export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
@@ -10,11 +13,11 @@ export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_
 
 export type CSS_of_Specific_Graph = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
-export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Extending_Interfaces_Necessary_for_Tooltip_Container
+export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {
     gridTemplateColumns: Two_Columns_in_Pixels;
 };
-export interface CSS_of_Tooltip_Container extends Extending_Interfaces_Necessary_for_Tooltip_Container
+export interface CSS_of_Tooltip_Container extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {
     "gridTemplateColumns": Two_Columns_in_Pixels;
     "borderRadius": Using_Pixels;
