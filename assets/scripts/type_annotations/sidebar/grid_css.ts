@@ -29,5 +29,5 @@ export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Grid_with_Background_Color = Grid_Templates_Rows_and_Columns & Only_Background_Color;
 
-
-export type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
+export type Background_Color_and_Border_Radius = Pick<CSSProperties, "backgroundColor"> & Border_Radius;;
+export type Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns = Omit<Grid_Templates_Rows_and_Columns, "gridTemplateColumns"> & Background_Color_and_Border_Radius;
