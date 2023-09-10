@@ -36,9 +36,10 @@ export interface CSS_of_Specific_NFT extends Grid_Has_Templates_Rows_and_Columns
     zIndex: `${number}`;
 };
 
+type Two_Columns_in_Pixels = `${number}px ${number}px`;
 export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Extending_Interfaces_Necessary_for_Tooltip_Container
 {
-    gridTemplateColumns: `${number}px ${number}px`
+    gridTemplateColumns: Two_Columns_in_Pixels
 };
 
 export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
@@ -49,7 +50,7 @@ type Border_Radius = Pick<CSSProperties, "borderRadius">;
 type Extending_Interfaces_Necessary_for_Tooltip_Container = Omit<Grid_Has_Templates_Rows_and_Columns, "gridTemplateColumns"> & Pick<CSSProperties, "backgroundColor"> & Border_Radius;
 export interface Grid_Has_Border_Radius extends Extending_Interfaces_Necessary_for_Tooltip_Container
 {
-    "gridTemplateColumns": `${number}px ${number}px`;
+    "gridTemplateColumns": Two_Columns_in_Pixels;
     "borderRadius": Using_Pixels;
     "backgroundColor": "transparent";
 };
