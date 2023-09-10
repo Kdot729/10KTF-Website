@@ -26,7 +26,7 @@ export function Specific_Graph(): JSX.Element[]
             Display_Grid(); 
             Change_Background_Color();
         };
-  
+
         let Hide_Grid_and_Reset_Background_Color = () => 
         {
             Hide_Grid();
