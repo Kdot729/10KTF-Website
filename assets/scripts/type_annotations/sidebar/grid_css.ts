@@ -30,7 +30,7 @@ export type Z_Index = Pick<CSSProperties, "zIndex">;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
-export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
+export type Grid_with_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
 
 type Border_Radius = Pick<CSSProperties, "borderRadius">;
