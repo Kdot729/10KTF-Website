@@ -1,5 +1,6 @@
-import { Grid_Templates_Rows_and_Columns, Z_Index, Grid_with_Background_Color, Extending_Interfaces_Necessary_for_Tooltip_Container, Using_Pixels, Two_Columns_in_Pixels, Display_is_Flex } from "./grid_css";
+import { Grid_Templates_Rows_and_Columns, Grid_with_Background_Color, Extending_Interfaces_Necessary_for_Tooltip_Container, Two_Columns_in_Pixels, Display_is_Flex } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
+import { Z_Index, Using_Pixels } from "../css";
 export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
 {
     gridTemplateColumns: `${number}px`,
