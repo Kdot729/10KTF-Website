@@ -1,0 +1,20 @@
+
+export interface CSS_of_Specific_NFT extends Grid_Has_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
+{
+    gridTemplateColumns: `${number}px`,
+    gridTemplateRows: `${number}px`,
+    zIndex: `${number}`;
+};
+
+export type CSS_of_Specific_Graph = Grid_Has_Background_Color & Override_Root_CSS_Overflow_to_Visible;
+
+export interface CSS_of_Tooltip_Container extends Extending_Interfaces_Necessary_for_Tooltip_Container
+{
+    "gridTemplateColumns": Two_Columns_in_Pixels;
+    "borderRadius": Using_Pixels;
+    "backgroundColor": "transparent";
+};
+
+export type CSS_of_Navlinks =   Omit<Grid_Has_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
+                                & 
+                                { "display": Display_is_Flex };
