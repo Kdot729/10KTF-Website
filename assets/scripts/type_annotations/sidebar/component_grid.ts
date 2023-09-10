@@ -1,6 +1,7 @@
 import { Grid_Templates_Rows_and_Columns, 
         Grid_with_Background_Color, 
-        Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns, 
+        Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns,
+        Grid_Templates_Columns_and_Auto_Rows, 
         Two_Columns_in_Pixels, Display_is_Flex } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 import { Z_Index, Using_Pixels } from "../css";
@@ -28,4 +29,4 @@ export type CSS_of_Navlinks =   Omit<Grid_with_Background_Color, 'gridTemplateRo
                                 & 
                                 { "display": Display_is_Flex };
 
-            
+export type CSS_of_Graphs_of_NFT = Grid_Templates_Columns_and_Auto_Rows & Z_Index & Override_Root_CSS_Overflow_to_Visible;
