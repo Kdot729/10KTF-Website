@@ -44,6 +44,8 @@ export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Extending_Inte
 
 export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
+export type CSS_of_Specific_Graph = Grid_Has_Background_Color & Override_Root_CSS_Overflow_to_Visible
+
 type Using_Pixels = `${number}px`;
 type Border_Radius = Pick<CSSProperties, "borderRadius">;
 
