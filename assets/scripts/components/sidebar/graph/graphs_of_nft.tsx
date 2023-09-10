@@ -1,15 +1,14 @@
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 import { Specific_Graph } from "./specific_graph";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
-import { CSSProperties } from "react";
-
+import { CSS_of_Graphs_of_NFT } from "../../../type_annotations/sidebar/component_grid";
 export function Graphs_of_NFT(): JSX.Element
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
     let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
 
-    let Graph_Div_Style: CSSProperties =    {
+    let Graph_Div_Style: CSS_of_Graphs_of_NFT =    {
                                                 display: "grid",
                                                 gridColumn: `1 / span ${Amount_of_Columns}`,
                                                 gridRow: `2`,
