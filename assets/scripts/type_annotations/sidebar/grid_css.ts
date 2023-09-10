@@ -36,6 +36,11 @@ export interface CSS_of_Specific_NFT extends Grid_Has_Templates_Rows_and_Columns
     zIndex: `${number}`;
 };
 
+export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Extending_Interfaces_Necessary_for_Tooltip_Container
+{
+    gridTemplateColumns: `${number}px ${number}px`
+};
+
 export type Grid_Has_Background_Color = Grid_Has_Templates_Rows_and_Columns & Only_Background_Color;
 
 type Using_Pixels = `${number}px`;
