@@ -1,6 +1,7 @@
 import { CSSProperties } from "react";
 import { Only_Background_Color } from "../../custom_hooks/hover_effects";
 import { Overflow_Values } from "../overflow_css";
+import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
 
@@ -24,11 +25,11 @@ export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Ele
     gridTemplateColumns: Grid_Templates_Format;
 
     //Note Overflow is mostly used for the divs. If it's using template row or column it's probably a div
-    overflow?: Overflow_Values;
+    // overflow?: Overflow_Values;
 };
 
 type Z_Index = Pick<CSSProperties, "zIndex">;
-export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z_Index
+export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
 {
     zIndex: `${number}`;
 };
