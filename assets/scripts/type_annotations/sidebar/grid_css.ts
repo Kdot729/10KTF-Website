@@ -29,8 +29,10 @@ export interface Grid_Has_Templates_Rows_and_Columns extends Grid_of_Sidebar_Ele
 };
 
 type Z_Index = Pick<CSSProperties, "zIndex">;
-export interface Grid_Has_Z_Index extends Grid_Has_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
+export interface CSS_of_Specific_NFT extends Grid_Has_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
 {
+    gridTemplateColumns: `${number}px`,
+    gridTemplateRows: `${number}px`,
     zIndex: `${number}`;
 };
 
