@@ -6,12 +6,15 @@ import { Grid_Templates_Rows_and_Columns,
         Grid_of_Sidebar_Elements } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 import { Z_Index, Using_Pixels } from "../css";
+import { Only_Background_Color } from "../../custom_hooks/hover_effects";
 export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
 {
     gridTemplateColumns: `${number}px`,
     gridTemplateRows: `${number}px`,
     zIndex: `${number}`;
 };
+
+export type All_CSS_of_Specific_NFT = CSS_of_Specific_NFT & Only_Background_Color;
 
 export interface CSS_of_Div_of_Navlinks extends Grid_Templates_Rows_and_Columns, Override_Root_CSS_Overflow_to_Visible
 {
