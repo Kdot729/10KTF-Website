@@ -45,7 +45,7 @@ export function Specific_Graph(): JSX.Element[]
 
         let Condition_for_Navlinks = Boolean_of_Display ? Navlinks : null;
 
-        let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Background_Color};
+        let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Background_Color} as CSS_of_Specific_Graph;
 
         return  (
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
@@ -58,7 +58,7 @@ export function Specific_Graph(): JSX.Element[]
     });
 };
 
-function Create_Grid_for_Specific_Graph(Row_Number: number): CSS_of_Specific_Graph
+function Create_Grid_for_Specific_Graph(Row_Number: number)
 {
     return  {
                 display: "grid",
@@ -66,7 +66,6 @@ function Create_Grid_for_Specific_Graph(Row_Number: number): CSS_of_Specific_Gra
                 gridRow: `${Row_Number} / span 1`,
                 gridTemplateRows: "50px",
                 gridTemplateColumns: "150px",
-                backgroundColor: "#c9c7c5",
                 overflow: "visible"
             };
 };
