@@ -12,6 +12,7 @@ export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_
     zIndex: `${number}`;
 };
 
+export type Pre_CSS_of_Specific_Graph = Omit<CSS_of_Specific_NFT, "zIndex">;
 export type CSS_of_Specific_Graph = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
 export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
