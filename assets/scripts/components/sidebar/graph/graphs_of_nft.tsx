@@ -31,19 +31,3 @@ export function Graphs_of_NFT(): JSX.Element
             </div>
             );
 };
-
-//Delete? What's the point of this function
-// function Change_NFT_for_Href(Hovered_NFT: any): string
-// {
-//     if (typeof Hovered_NFT !== "string")
-//     {    
-//         let Stringify_Redux_State = JSON.stringify(Hovered_NFT)
-//         let JSONify_Redux_State = JSON.parse(Stringify_Redux_State)
-        
-//         return JSONify_Redux_State["payload"]
-//     }
-//     else
-//     {
-//         return Hovered_NFT
-//     }
-// }
