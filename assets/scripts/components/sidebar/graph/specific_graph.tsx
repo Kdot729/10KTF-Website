@@ -45,7 +45,7 @@ export function Specific_Graph(): JSX.Element[]
 
         let Condition_for_Navlinks = Boolean_of_Display ? Navlinks : null;
 
-        let All_Specific_Graph_Styles = {...Grid_of_Specific_Graph, ...Background_Color} as CSS_of_Specific_Graph;
+        let All_Specific_Graph_Styles: CSS_of_Specific_Graph = {...Grid_of_Specific_Graph, ...Background_Color};
 
         return  (
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
