@@ -12,6 +12,12 @@ export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_
     zIndex: `${number}`;
 };
 
+export interface CSS_of_Div_of_Navlinks extends Grid_Templates_Rows_and_Columns, Override_Root_CSS_Overflow_to_Visible
+{
+    gridTemplateColumns: `repeat(${number}, ${Using_Pixels})`,
+    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`,
+};
+
 export type Pre_CSS_of_Specific_Graph = Omit<CSS_of_Specific_NFT, "zIndex">;
 export type CSS_of_Specific_Graph = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
