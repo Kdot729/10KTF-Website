@@ -39,4 +39,4 @@ export type CSS_of_Navlinks =   Omit<Grid_with_Background_Color, 'gridTemplateRo
 
 export type CSS_of_Graphs_of_NFT = Grid_Templates_Columns_and_Auto_Rows & Z_Index & Override_Root_CSS_Overflow_to_Visible;
 
-export type Pre_CSS_of_Specific_Graph_Navlinks = Omit<Grid_of_Sidebar_Elements, "display"> & { "display": Display_is_Flex }
+export type Pre_CSS_of_Specific_Graph_Navlinks = Omit<Grid_of_Sidebar_Elements, "display"> & { "display": Display_is_Flex };
