@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
 import { CSS_of_Navlinks, Pre_CSS_of_Specific_Graph_Navlinks } from "../../../type_annotations/sidebar/component_grid";
+import { Capitalize_Types_of_Graph } from "../../../type_annotations/graph";
 
 export function Specific_Graph_Navlinks(properties: any): any
 {
@@ -9,9 +10,8 @@ export function Specific_Graph_Navlinks(properties: any): any
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    return  graph_navlinks.map((Navlink: string, index: number) =>
+    return graph_navlinks.map((Navlink: Capitalize_Types_of_Graph, index: number) =>
     {
-
         let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
         
         let Lowercase_Graph_Specificity = Navlink.toLowerCase();
