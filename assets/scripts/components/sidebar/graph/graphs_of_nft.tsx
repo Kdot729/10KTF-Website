@@ -2,6 +2,7 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context"
 import { Specific_Graph } from "./specific_graph";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
 import { CSS_of_Graphs_of_NFT } from "../../../type_annotations/sidebar/component_grid";
+
 export function Graphs_of_NFT(): JSX.Element
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
@@ -9,17 +10,17 @@ export function Graphs_of_NFT(): JSX.Element
     let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
 
     let Graph_Div_Style: CSS_of_Graphs_of_NFT =    {
-                                                display: "grid",
-                                                gridColumn: `1 / span ${Amount_of_Columns}`,
-                                                gridRow: `2`,
-                                                gridTemplateColumns: "150px",
-                                                gridAutoRows: `50px`,
+                                                        display: "grid",
+                                                        gridColumn: `1 / span ${Amount_of_Columns}`,
+                                                        gridRow: `2`,
+                                                        gridTemplateColumns: "150px",
+                                                        gridAutoRows: `50px`,
 
-                                                //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
-                                                //Delete? Can probably deleted zIndex
-                                                // zIndex: 0,
-                                                overflow: "visible"
-                                            };
+                                                        //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
+                                                        //Delete? Can probably deleted zIndex
+                                                        // zIndex: 0,
+                                                        overflow: "visible"
+                                                    };
 
     let ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
 
