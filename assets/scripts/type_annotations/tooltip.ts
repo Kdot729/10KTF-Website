@@ -21,10 +21,12 @@ export interface CSS_of_Hover_Info extends All_Annotations_for_CSS_of_Hover_Info
 
 };
 
-type Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text = Pick<CSSProperties, "display" | "gridAutoRows">;
+type Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text = Pick<CSSProperties, "display" | "gridAutoRows" | "gridColumn" | "gridTemplateColumns">;
 
+//TODO Need to fix CSS_of_Div_of_Each_Hover_Info_Text. This is such a weird interface. Maybe in the component created a new to handle the columns. Then combine all the dictionaires at the end
 export interface CSS_of_Div_of_Each_Hover_Info_Text extends Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text
 {
     display: "grid"
-    gridAutoRows: `${number} / ${number}`
+    gridAutoRows: `${number} / span ${number}`
+    gridColumn?: `${number} / span ${number}`
 }
