@@ -1,12 +1,12 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { CSSProperties } from "react";
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
-import { CSS_of_Div_of_Each_Hover_Info_Text } from "../../../../type_annotations/tooltip";
+import { CSS_of_Div_of_Each_Hover_Info_Text,  CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
+import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
@@ -41,25 +41,9 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#29C8E8");
 
-    switch (Column_Name)
-    {
-        case "Seller":
-        case "Buyer":
-            Grid_Attributes.gridColumn = `1 / span 2`;
-            Grid_Attributes.gridTemplateColumns = "390px repeat(7, 30px)";
-            break;
-        case "Hash":
-            Grid_Attributes.gridColumn = `1 / span 4`;
-            Grid_Attributes.gridTemplateColumns = "570px 30px";
-            break;
-        case "Date":
-        case "ETH":
-            Grid_Attributes.gridColumn = `1 / span 1`;
-            Grid_Attributes.gridTemplateColumns = "600px";
-            break;
-    };
+    let Column_Grid_Attributes = Assign_CSS_Column_Properties(Column_Name);
 
-    let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes};
+    let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes, ...Column_Grid_Attributes};
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
@@ -69,3 +53,29 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
             </div>
             );
 };
+
+function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Scatter): CSS_of_Columns_of_Hover_Info
+{
+
+    var Column_Grid_Attributes: any = {};
+
+    switch (Column_Name)
+    {
+        case "Seller":
+        case "Buyer":
+            Column_Grid_Attributes.gridColumn = `1 / span 2`;
+            Column_Grid_Attributes.gridTemplateColumns = "390px repeat(7, 30px)";
+            break;
+        case "Hash":
+            Column_Grid_Attributes.gridColumn = `1 / span 4`;
+            Column_Grid_Attributes.gridTemplateColumns = "570px 30px";
+            break;
+        case "Date":
+        case "ETH":
+            Column_Grid_Attributes.gridColumn = `1 / span 1`;
+            Column_Grid_Attributes.gridTemplateColumns = "600px";
+            break;
+    };
+
+    return Column_Grid_Attributes
+}
