@@ -20,3 +20,11 @@ export interface CSS_of_Hover_Info extends All_Annotations_for_CSS_of_Hover_Info
     border: `${Using_Pixels} solid ${Hex_or_RGB}`;
 
 };
+
+type Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text = Pick<CSSProperties, "display" | "gridAutoRows">;
+
+export interface CSS_of_Div_of_Each_Hover_Info_Text extends Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text
+{
+    display: "grid"
+    gridAutoRows: `${number} / ${number}`
+}
