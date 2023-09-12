@@ -6,6 +6,7 @@ import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
+import { CSS_of_Div_of_Each_Hover_Info_Text } from "../../../../type_annotations/tooltip";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
@@ -31,7 +32,7 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 
 export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 {
-    let Grid_Attributes: CSSProperties =    {
+    let Grid_Attributes: CSS_of_Div_of_Each_Hover_Info_Text =    {
                                                 display: "grid",
                                                 gridAutoRows: `1 / span 1`,
                                             };
