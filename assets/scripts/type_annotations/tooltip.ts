@@ -3,6 +3,7 @@ import { Two_Columns_in_Pixels } from "./sidebar/grid_css";
 import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
+import { Hex_or_RGB } from "./color";
 export interface CSS_of_Tooltip_Container extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {
     gridTemplateColumns: Two_Columns_in_Pixels;
@@ -16,6 +17,6 @@ export interface CSS_of_Hover_Info extends All_Annotations_for_CSS_of_Hover_Info
     gridTemplateColumns: Using_Pixels;
     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
     borderRadius: Using_Pixels;
-    border: string
+    border: `${Using_Pixels} solid ${Hex_or_RGB}`;
 
 };
