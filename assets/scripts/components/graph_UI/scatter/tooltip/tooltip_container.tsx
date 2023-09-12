@@ -1,7 +1,7 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { CSSProperties } from "react";
 import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
-import { CSS_of_Tooltip_Container } from "../../../../type_annotations/sidebar/component_grid";
+import { CSS_of_Tooltip_Container } from "../../../../type_annotations/tooltip";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container(): JSX.Element
