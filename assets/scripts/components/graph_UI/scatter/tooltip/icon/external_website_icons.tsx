@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
+import { Sizing } from "../../../../../type_annotations/tooltip";
 
 type Etherscan = "etherscan";
 type Available_NFT_Websites = "opensea" | "nftgo" |  "flip" | "debank" | "zapper"  | "upshot" | Etherscan ;
@@ -95,10 +96,10 @@ function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_
 function Render_Website_Logo(NFT_Website: Available_NFT_Websites): JSX.Element
 {
     //Note Don't need to explicitly say the grid column position because it automatically places it in the right spot
-    let Dimensions_of_Icon: CSSProperties = { 
-                                                height: "30px", 
-                                                width: "30px"
-                                            };
+    let Dimensions_of_Icon: Sizing =    { 
+                                            height: "30px", 
+                                            width: "30px"
+                                        };
 
     let SVG_of_Website_Logos = Generate_Images("svg");
 
