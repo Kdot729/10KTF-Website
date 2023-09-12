@@ -29,4 +29,8 @@ export interface CSS_of_Div_of_Each_Hover_Info_Text extends Picking_CSS_Properti
     display: "grid"
     gridAutoRows: `${number} / span ${number}`
     gridColumn?: `${number} / span ${number}`
-}
+};
+
+export type Sizing =    Pick<CSSProperties, "height" | "width">
+                        & { height: "30px"}
+                        & { width: "30px"};
