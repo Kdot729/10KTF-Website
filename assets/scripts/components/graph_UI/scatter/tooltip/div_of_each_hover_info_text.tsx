@@ -52,6 +52,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
             );
 };
 
+//TODO Need to clean up this component and give it a better name
 function Hold_Other_Components(properties: any): JSX.Element
 {
     return properties.children
