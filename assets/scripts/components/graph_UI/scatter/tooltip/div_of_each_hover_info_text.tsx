@@ -7,6 +7,7 @@ import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 import { CSS_of_Div_of_Each_Hover_Info_Text,  CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
+import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
@@ -57,7 +58,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Scatter): CSS_of_Columns_of_Hover_Info
 {
 
-    var Column_Grid_Attributes: any = {};
+    var Column_Grid_Attributes: Emtpy_Dictionary = {};
 
     switch (Column_Name)
     {
@@ -77,5 +78,5 @@ function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Sc
             break;
     };
 
-    return Column_Grid_Attributes
+    return Column_Grid_Attributes as CSS_of_Columns_of_Hover_Info
 }
