@@ -11,22 +11,19 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
 
-    let Row_of_Info = [];
+    let Annotating_Data_Row_Type = Object.entries(Dataset_of_Scatter) as [Scatter_Columns_Names, number | string][];
 
-    let Type_Asserting_Data_Row = Object.entries(Dataset_of_Scatter) as [Scatter_Columns_Names, number | string][];
-
-    for (let [Column_Name, Value_of_Column] of Type_Asserting_Data_Row) 
-    {
-        let Info_for_Text = { Column_Name, Value_of_Column };
-        
-        Row_of_Info.push(
-                            <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                                <Creating_Div_of_Each_Hover_Info_Text />
-                            </Hover_Info.Provider>
-                            );
-    };
-
-    return Row_of_Info;
+    return Annotating_Data_Row_Type.map(
+        ([Column_Name, Value_of_Column]) =>
+        {
+            let Info_for_Text = { Column_Name, Value_of_Column };
+            
+            return  (
+                    <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+                        <Creating_Div_of_Each_Hover_Info_Text />
+                    </Hover_Info.Provider>
+                    );
+        });
 };
 
 export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
