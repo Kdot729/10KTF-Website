@@ -3,6 +3,7 @@ import { Generate_Images } from "../../../../sidebar/nft_images/images_generator
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Sizing } from "../../../../../type_annotations/tooltip";
 
+//TODO Need to move all the types/interfaces to a seperate file. Too much clutter in this file
 type Etherscan = "etherscan";
 type Available_NFT_Websites = "opensea" | "nftgo" |  "flip" | "debank" | "zapper"  | "upshot" | Etherscan ;
 
