@@ -1,12 +1,10 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
-import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
+import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
-import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
-import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
-import { CSS_of_Div_of_Each_Hover_Info_Text,  CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
-import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
+import { Scatter_Columns_Names, Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
+import { CSS_of_Div_of_Each_Hover_Info_Text,  CSS_of_Columns_of_Hover_Info, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
@@ -44,7 +42,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let Column_Grid_Attributes = Assign_CSS_Column_Properties(Column_Name);
 
-    let Background_Color_and_Grid_Attributes = { ...Background_Color,  ...Grid_Attributes, ...Column_Grid_Attributes};
+    let Background_Color_and_Grid_Attributes: All_CSS_CSS_of_Columns_of_Hover_Info = { ...Background_Color,  ...Grid_Attributes, ...Column_Grid_Attributes};
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
