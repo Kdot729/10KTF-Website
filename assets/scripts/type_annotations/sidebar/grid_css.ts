@@ -26,14 +26,14 @@ export type Template_Row_and_Column =   Base_Grid &
                                             gridTemplateColumns: Format_of_Templates;
                                         };
 
-type Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
-export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
+export type Template_Column_and_Auto_Row =  Base_Grid &
+                                            Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns"> &
+                                            {
+                                                gridAutoRows: Using_Pixels;
+                                                gridTemplateColumns: Format_of_Templates;
+                                            };
 
-export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Template_Column_and_Auto_Row
-{
-    gridAutoRows: Using_Pixels;
-    gridTemplateColumns: Format_of_Templates;
-};
+export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
