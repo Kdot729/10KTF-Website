@@ -4,7 +4,7 @@ import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
-import { Only_Background_Color } from "./css";
+import { Background_Color } from "./css";
 export interface CSS_of_Tooltip_Container extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {
     gridTemplateColumns: Two_Columns_in_Pixels;
@@ -41,7 +41,7 @@ export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" |
                                                                     `${number}px`
                                             };
 
-export type All_CSS_CSS_of_Columns_of_Hover_Info = Only_Background_Color & CSS_of_Div_of_Each_Hover_Info_Text & CSS_of_Columns_of_Hover_Info;
+export type All_CSS_CSS_of_Columns_of_Hover_Info = Background_Color & CSS_of_Div_of_Each_Hover_Info_Text & CSS_of_Columns_of_Hover_Info;
 
 export type Sizing =    Pick<CSSProperties, "height" | "width">
                         & { height: "30px", width: "30px"};

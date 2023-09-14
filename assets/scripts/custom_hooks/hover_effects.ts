@@ -1,5 +1,5 @@
 import { useState, SetStateAction, Dispatch } from "react";
-import { Only_Background_Color } from "../type_annotations/css";
+import { Background_Color } from "../type_annotations/css";
 import { Hex_or_RGB } from "../type_annotations/color";
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
@@ -31,9 +31,9 @@ type Background_Color_Functions_Functions = {
                                                 [key in Name_of_Background_Color_Functions]: () => void;
                                             };
 
-type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Only_Background_Color>>;
-type Return_Type_for_useBackground_Color = [ Only_Background_Color, Background_Color_Functions_Functions ];
-type Type_Annotation_for_Descontructing_useBackground_Color = [ Background_Color: Only_Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color ];
+type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Background_Color>>;
+type Return_Type_for_useBackground_Color = [ Background_Color, Background_Color_Functions_Functions ];
+type Type_Annotation_for_Descontructing_useBackground_Color = [ Background_Color: Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color ];
 
 export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c5", New_Background_Color: Hex_or_RGB = "#2B75FF"): Return_Type_for_useBackground_Color => 
 {

@@ -6,7 +6,7 @@ import { Grid_Templates_Rows_and_Columns,
         Grid_of_Sidebar_Elements } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 import { Z_Index, Using_Pixels } from "../css";
-import { Only_Background_Color } from "../css";
+import { Background_Color } from "../css";
 export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_Index, Override_Root_CSS_Overflow_to_Visible
 {
     gridTemplateColumns: `${number}px`;
@@ -14,7 +14,7 @@ export interface CSS_of_Specific_NFT extends Grid_Templates_Rows_and_Columns, Z_
     zIndex: `${number}`;
 };
 
-export type All_CSS_of_Specific_NFT = CSS_of_Specific_NFT & Only_Background_Color;
+export type All_CSS_of_Specific_NFT = CSS_of_Specific_NFT & Background_Color;
 
 export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {

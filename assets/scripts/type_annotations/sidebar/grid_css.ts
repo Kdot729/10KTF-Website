@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { Only_Background_Color } from "../css";
+import { Background_Color } from "../css";
 import { Using_Pixels, Border_Radius } from "../css";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
@@ -33,7 +33,7 @@ export interface Grid_Templates_Columns_and_Auto_Rows extends Grid_of_Sidebar_El
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
-export type Grid_with_Background_Color = Grid_Templates_Rows_and_Columns & Only_Background_Color;
+export type Grid_with_Background_Color = Grid_Templates_Rows_and_Columns & Background_Color;
 
 export type Background_Color_and_Border_Radius = Pick<CSSProperties, "backgroundColor"> & Border_Radius;;
 export type Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns = Omit<Grid_Templates_Rows_and_Columns, "gridTemplateColumns"> & Background_Color_and_Border_Radius;
