@@ -2,7 +2,14 @@ import { CSSProperties } from "react";
 import { Background_Color } from "../css";
 import { Using_Pixels, Border_Radius } from "../css";
 
-type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
+export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">
+                        &
+                        {
+                            display: Display_is_Grid;
+                            gridColumn: Vector;
+                            gridRow: Vector;
+                        };
+
 
 export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
@@ -10,12 +17,7 @@ export type Display_is_Flex = "flex";
 type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
-export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
-{
-    display: Display_is_Grid;
-    gridColumn: Vector;
-    gridRow: Vector;
-};
+
 
 type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
 type Grid_Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
