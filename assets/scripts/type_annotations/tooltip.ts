@@ -42,5 +42,11 @@ export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" |
 export type All_CSS_CSS_of_Columns_of_Hover_Info = Only_Background_Color & CSS_of_Div_of_Each_Hover_Info_Text & CSS_of_Columns_of_Hover_Info;
 
 export type Sizing =    Pick<CSSProperties, "height" | "width">
-                        & { height: "30px"}
-                        & { width: "30px"};
+                        & { height: "30px", width: "30px"};
+
+export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
+                                    | "alignItems" | "marginLeft"
+                                    | "marginTop" | "textDecoration" |
+                                    "gridColumn" | "gridAutoRows">
+                                    & { color: Hex_or_RGB,
+                                    }
