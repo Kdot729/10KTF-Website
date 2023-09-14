@@ -23,13 +23,13 @@ type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColu
 type Grid_Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
 export type Grid_Templates_Format = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
 
-export interface Grid_Templates_Rows_and_Columns extends Grid_of_Sidebar_Elements, Grid_Templates
+export interface Grid_Templates_Rows_and_Columns extends Base_Grid, Grid_Templates
 {
     gridTemplateRows: Grid_Templates_Format;
     gridTemplateColumns: Grid_Templates_Format;
 };
 
-export interface Grid_Templates_Columns_and_Auto_Rows extends Grid_of_Sidebar_Elements, Grid_Template_Column_and_Auto_Row
+export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Grid_Template_Column_and_Auto_Row
 {
     gridAutoRows: Using_Pixels;
     gridTemplateColumns: Grid_Templates_Format;

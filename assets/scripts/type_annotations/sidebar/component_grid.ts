@@ -3,7 +3,7 @@ import { Grid_Templates_Rows_and_Columns,
         Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns,
         Grid_Templates_Columns_and_Auto_Rows, 
         Two_Columns_in_Pixels, Display_is_Flex,
-        Grid_of_Sidebar_Elements } from "./grid_css";
+        Base_Grid } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
 import { Z_Index, Using_Pixels } from "../css";
 import { Background_Color } from "../css";
@@ -32,7 +32,7 @@ export interface CSS_of_Div_of_Navlinks extends Grid_Templates_Rows_and_Columns,
     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
 };
 
-export type Pre_CSS_of_Specific_Graph_Navlinks = Omit<Grid_of_Sidebar_Elements, "display"> & { "display": Display_is_Flex };
+export type Pre_CSS_of_Specific_Graph_Navlinks = Omit<Base_Grid, "display"> & { "display": Display_is_Flex };
 
 export type CSS_of_Navlinks =   Omit<Grid_with_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                                 & 
