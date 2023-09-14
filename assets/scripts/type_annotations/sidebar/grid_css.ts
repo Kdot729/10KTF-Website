@@ -8,6 +8,8 @@ export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
 type Spanning_Grid = `${number} / span ${number}` | `span ${number}` | `${number}`;
+
+type Specify_Vector_and_Amount_Spanning = Extract<Spanning_Grid, `${number} / span ${number}`>;
 export interface Grid_of_Sidebar_Elements extends Base_Grid_Attributes 
 {
     display: Display_is_Grid;
