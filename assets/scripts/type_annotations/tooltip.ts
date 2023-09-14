@@ -1,5 +1,5 @@
 import { Display_is_Flex, Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns } from "./sidebar/grid_css";
-import { Two_Columns_in_Pixels } from "./sidebar/grid_css";
+import { Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning } from "./sidebar/grid_css";
 import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
@@ -28,14 +28,14 @@ type Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text = Pick<CSSProperties
 export interface CSS_of_Div_of_Each_Hover_Info_Text extends Picking_CSS_Properties_for_Div_of_Each_Hover_Info_Text
 {
     display: "grid";
-    gridAutoRows: `${number} / span ${number}`;
-    gridColumn?: `${number} / span ${number}`;
+    gridAutoRows: Specify_Vector_and_Amount_Spanning;
+    gridColumn?: Specify_Vector_and_Amount_Spanning;
 };
 
 export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
                                             & 
                                             { 
-                                            gridColumn: `${number} / span ${number}`,
+                                            gridColumn: Specify_Vector_and_Amount_Spanning,
                                             gridTemplateColumns:    `${number}px repeat(${number}, ${number}px)` | 
                                                                     `${number}px ${number}px` | 
                                                                     `${number}px`
@@ -58,7 +58,7 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                         marginLeft: Using_Pixels,
                                         marginTop: Using_Pixels,
                                         textDecoration: "none",
-                                        gridColumn: `${number} / span ${number}`,
-                                        gridAutoRows: `${number} / span ${number}`
+                                        gridColumn: Specify_Vector_and_Amount_Spanning,
+                                        gridAutoRows: Specify_Vector_and_Amount_Spanning
 
                                     };
