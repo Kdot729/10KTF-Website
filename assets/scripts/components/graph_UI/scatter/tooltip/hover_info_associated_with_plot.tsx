@@ -1,4 +1,3 @@
-import { CSSProperties } from "react";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
 import { CSS_of_Hover_Info } from "../../../../type_annotations/tooltip";
