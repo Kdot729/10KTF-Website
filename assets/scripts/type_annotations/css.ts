@@ -2,7 +2,11 @@ import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
 export type Z_Index = Pick<CSSProperties, "zIndex">;
 
-export type Border_Radius = Pick<CSSProperties, "borderRadius">;
+
+export type Border_Radius = Pick<CSSProperties, "borderRadius"> &
+                            {
+                                borderRadius: Using_Pixels;
+                            };
 
 export type Using_Pixels = `${number}px`;
 
