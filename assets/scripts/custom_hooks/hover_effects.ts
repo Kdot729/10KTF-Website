@@ -31,11 +31,6 @@ type Background_Color_Functions_Functions = {
                                                 [key in Name_of_Background_Color_Functions]: () => void;
                                             };
 
-export interface Only_Background_Color extends Pick<CSSProperties, "backgroundColor"> 
-{
-    backgroundColor: Hex_or_RGB;
-};
-
 type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Only_Background_Color>>;
 type Return_Type_for_useBackground_Color = [ Only_Background_Color, Background_Color_Functions_Functions ];
 type Type_Annotation_for_Descontructing_useBackground_Color = [ Background_Color: Only_Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color ];
