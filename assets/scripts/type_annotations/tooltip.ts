@@ -22,12 +22,12 @@ export interface CSS_of_Hover_Info extends All_Annotations_for_CSS_of_Hover_Info
 
 };
 
-type Display_Grid_with_Auto_Rows =  Pick<CSSProperties, "display" | "gridAutoRows">
-                                    &
-                                    {
-                                        display: Display_is_Grid,
-                                        gridAutoRows: Specify_Vector_and_Amount_Spanning
-                                    };
+export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
+                                            &
+                                            {
+                                                display: Display_is_Grid,
+                                                gridAutoRows: Specify_Vector_and_Amount_Spanning
+                                            };
 
 export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
                                             & 
