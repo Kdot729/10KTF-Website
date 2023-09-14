@@ -4,7 +4,7 @@ import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_in
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names, Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
-import { Display_Grid_with_Auto_Rows,  CSS_of_Columns_of_Hover_Info, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
+import { Display_Grid_with_Auto_Rows,  Specifing_Columns_and_Templates_Columns, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
@@ -56,9 +56,9 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 function Hold_Other_Components(properties: any): JSX.Element
 {
     return properties.children
-}
+};
 
-function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Scatter): CSS_of_Columns_of_Hover_Info
+function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Scatter): Specifing_Columns_and_Templates_Columns
 {
 
     var Column_Grid_Attributes: Emtpy_Dictionary = {};
@@ -81,5 +81,5 @@ function Assign_CSS_Column_Properties(Column_Name: keyof Data_Format_of_Basic_Sc
             break;
     };
 
-    return Column_Grid_Attributes as CSS_of_Columns_of_Hover_Info
+    return Column_Grid_Attributes as Specifing_Columns_and_Templates_Columns;
 }
