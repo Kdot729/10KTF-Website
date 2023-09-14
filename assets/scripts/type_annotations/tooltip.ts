@@ -12,8 +12,8 @@ export interface CSS_of_Tooltip_Container extends Grid_with_Background_Color_and
     backgroundColor: "transparent";
 };
 
-type All_Annotations_for_CSS_of_Hover_Info = Grid_Templates_Rows_and_Columns & Pick<CSSProperties, "borderRadius" | "border">
-export interface CSS_of_Hover_Info extends All_Annotations_for_CSS_of_Hover_Info
+type Grid_Vector_Templates_with_Border = Grid_Templates_Rows_and_Columns & Pick<CSSProperties, "borderRadius" | "border">
+export interface CSS_of_Hover_Info extends Grid_Vector_Templates_with_Border
 {
     gridTemplateColumns: Using_Pixels;
     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
