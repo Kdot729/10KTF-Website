@@ -4,7 +4,7 @@ import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_in
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names, Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
-import { CSS_of_Div_of_Each_Hover_Info_Text,  CSS_of_Columns_of_Hover_Info, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
+import { Display_Grid_with_Auto_Rows,  CSS_of_Columns_of_Hover_Info, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
@@ -28,10 +28,10 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 
 export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 {
-    let Grid_Attributes: CSS_of_Div_of_Each_Hover_Info_Text =    {
-                                                display: "grid",
-                                                gridAutoRows: `1 / span 1`,
-                                            };
+    let Grid_Attributes: Display_Grid_with_Auto_Rows =  {
+                                                            display: "grid",
+                                                            gridAutoRows: `1 / span 1`,
+                                                        };
 
     let { Column_Name } = Get_Hover_Context();
 
