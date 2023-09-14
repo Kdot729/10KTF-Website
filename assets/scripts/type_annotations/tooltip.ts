@@ -1,4 +1,4 @@
-import { Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns } from "./sidebar/grid_css";
+import { Display_is_Flex, Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns } from "./sidebar/grid_css";
 import { Two_Columns_in_Pixels } from "./sidebar/grid_css";
 import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
@@ -50,5 +50,15 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     | "alignItems" | "marginLeft"
                                     | "marginTop" | "textDecoration" |
                                     "gridColumn" | "gridAutoRows">
-                                    & { color: Hex_or_RGB,
-                                    }
+                                    & 
+                                    { 
+                                        color: Hex_or_RGB,
+                                        display: Display_is_Flex
+                                        alignItems: "center",
+                                        marginLeft: Using_Pixels,
+                                        marginTop: Using_Pixels,
+                                        textDecoration: "none",
+                                        gridColumn: `${number} / span ${number}`,
+                                        gridAutoRows: `${number} / span ${number}`
+
+                                    };
