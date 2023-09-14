@@ -40,8 +40,8 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
 
 export type All_CSS_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
 
-export type Sizing =    Pick<CSSProperties, "height" | "width">
-                        & { height: "30px", width: "30px"};
+export type Logo_Dimensions =   Pick<CSSProperties, "height" | "width">
+                                & { height: "30px", width: "30px"};
 
 export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     | "alignItems" | "marginLeft"
