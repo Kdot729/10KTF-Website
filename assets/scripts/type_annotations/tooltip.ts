@@ -29,16 +29,16 @@ export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gri
                                                 gridAutoRows: Specify_Vector_and_Amount_Spanning
                                             };
 
-export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
-                                            & 
-                                            { 
-                                            gridColumn: Specify_Vector_and_Amount_Spanning,
-                                            gridTemplateColumns:    `${number}px repeat(${number}, ${number}px)` | 
-                                                                    `${number}px ${number}px` | 
-                                                                    `${number}px`
-                                            };
+export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
+                                                        & 
+                                                        { 
+                                                        gridColumn: Specify_Vector_and_Amount_Spanning,
+                                                        gridTemplateColumns:    `${number}px repeat(${number}, ${number}px)` | 
+                                                                                `${number}px ${number}px` | 
+                                                                                `${number}px`
+                                                        };
 
-export type All_CSS_CSS_of_Columns_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & CSS_of_Columns_of_Hover_Info;
+export type All_CSS_CSS_of_Columns_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
 
 export type Sizing =    Pick<CSSProperties, "height" | "width">
                         & { height: "30px", width: "30px"};
