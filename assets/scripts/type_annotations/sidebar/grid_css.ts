@@ -19,15 +19,15 @@ type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
 
 
-type Template_Row_and_Column = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
+export type Template_Row_and_Column =   Base_Grid &
+                                        Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
+                                        {
+                                            gridTemplateRows: Format_of_Templates;
+                                            gridTemplateColumns: Format_of_Templates;
+                                        };
+
 type Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
 export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
-
-export interface Grid_Templates_Rows_and_Columns extends Base_Grid, Template_Row_and_Column
-{
-    gridTemplateRows: Format_of_Templates;
-    gridTemplateColumns: Format_of_Templates;
-};
 
 export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Template_Column_and_Auto_Row
 {
@@ -37,7 +37,8 @@ export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Templat
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
-export type Grid_with_Background_Color = Grid_Templates_Rows_and_Columns & Background_Color;
+export type Grid_with_Background_Color = Template_Row_and_Column & Background_Color;
 
 export type Background_Color_and_Border_Radius = Pick<CSSProperties, "backgroundColor"> & Border_Radius;;
-export type Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns = Omit<Grid_Templates_Rows_and_Columns, "gridTemplateColumns"> & Background_Color_and_Border_Radius;
+export type Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns = Omit<Template_Row_and_Column, "gridTemplateColumns"> & 
+                                                                                    Background_Color_and_Border_Radius;
