@@ -1,5 +1,5 @@
 import { Display_is_Flex, Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns } from "./sidebar/grid_css";
-import { Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning } from "./sidebar/grid_css";
+import { Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning, Grid_Templates_Format } from "./sidebar/grid_css";
 import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
@@ -29,7 +29,6 @@ export interface CSS_of_Div_of_Each_Hover_Info_Text extends Picking_CSS_Properti
 {
     display: "grid";
     gridAutoRows: Specify_Vector_and_Amount_Spanning;
-    gridColumn?: Specify_Vector_and_Amount_Spanning;
 };
 
 export type CSS_of_Columns_of_Hover_Info =  Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
