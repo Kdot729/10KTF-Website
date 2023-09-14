@@ -4,7 +4,7 @@ import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_in
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names, Data_Format_of_Basic_Scatter } from "../../../../type_annotations/scatter";
-import { Display_Grid_with_Auto_Rows,  Specifing_Columns_and_Templates_Columns, All_CSS_CSS_of_Columns_of_Hover_Info } from "../../../../type_annotations/tooltip";
+import { Display_Grid_with_Auto_Rows,  Specifing_Columns_and_Templates_Columns, All_CSS_of_Hover_Info } from "../../../../type_annotations/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
@@ -39,7 +39,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let Column_Grid_Attributes = Assign_CSS_Column_Properties(Column_Name);
 
-    let Background_Color_and_Grid_Attributes: All_CSS_CSS_of_Columns_of_Hover_Info = { ...Background_Color,  ...Grid_Attributes, ...Column_Grid_Attributes};
+    let Background_Color_and_Grid_Attributes: All_CSS_of_Hover_Info = { ...Background_Color,  ...Grid_Attributes, ...Column_Grid_Attributes};
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 

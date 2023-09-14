@@ -38,7 +38,7 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
                                                                                 `${number}px`
                                                         };
 
-export type All_CSS_CSS_of_Columns_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
+export type All_CSS_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
 
 export type Sizing =    Pick<CSSProperties, "height" | "width">
                         & { height: "30px", width: "30px"};
