@@ -19,17 +19,17 @@ type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
 
 
-type Grid_Templates = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
-type Grid_Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
+type Template_Row_and_Column = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
+type Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
 export type Grid_Templates_Format = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
 
-export interface Grid_Templates_Rows_and_Columns extends Base_Grid, Grid_Templates
+export interface Grid_Templates_Rows_and_Columns extends Base_Grid, Template_Row_and_Column
 {
     gridTemplateRows: Grid_Templates_Format;
     gridTemplateColumns: Grid_Templates_Format;
 };
 
-export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Grid_Template_Column_and_Auto_Row
+export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Template_Column_and_Auto_Row
 {
     gridAutoRows: Using_Pixels;
     gridTemplateColumns: Grid_Templates_Format;
