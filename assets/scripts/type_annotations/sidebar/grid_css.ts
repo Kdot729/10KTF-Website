@@ -21,18 +21,18 @@ export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / sp
 
 type Template_Row_and_Column = Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns">; 
 type Template_Column_and_Auto_Row = Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns">; 
-export type Grid_Templates_Format = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
+export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
 
 export interface Grid_Templates_Rows_and_Columns extends Base_Grid, Template_Row_and_Column
 {
-    gridTemplateRows: Grid_Templates_Format;
-    gridTemplateColumns: Grid_Templates_Format;
+    gridTemplateRows: Format_of_Templates;
+    gridTemplateColumns: Format_of_Templates;
 };
 
 export interface Grid_Templates_Columns_and_Auto_Rows extends Base_Grid, Template_Column_and_Auto_Row
 {
     gridAutoRows: Using_Pixels;
-    gridTemplateColumns: Grid_Templates_Format;
+    gridTemplateColumns: Format_of_Templates;
 };
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
