@@ -4,7 +4,7 @@ import { Using_Pixels } from "./css";
 import { Grid_Templates_Rows_and_Columns } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
-import { Only_Background_Color } from "../custom_hooks/hover_effects";
+import { Only_Background_Color } from "./css";
 export interface CSS_of_Tooltip_Container extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
 {
     gridTemplateColumns: Two_Columns_in_Pixels;

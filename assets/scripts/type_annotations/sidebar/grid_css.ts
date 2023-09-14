@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { Only_Background_Color } from "../../custom_hooks/hover_effects";
+import { Only_Background_Color } from "../css";
 import { Using_Pixels, Border_Radius } from "../css";
 
 type Base_Grid_Attributes = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">; 
