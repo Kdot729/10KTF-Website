@@ -1,5 +1,5 @@
 import { useState, SetStateAction, Dispatch } from "react";
-import { CSSProperties } from "react";
+import { Only_Background_Color } from "../type_annotations/css";
 import { Hex_or_RGB } from "../type_annotations/color";
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
