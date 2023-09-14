@@ -7,7 +7,7 @@ export function Text_Info_in_Span() : JSX.Element
     let Formatted_Text = `${Column_Name}: ${Value_of_Column}`;
 
     let Info_Style: CSSProperties =     { 
-                                            color: "blue",
+                                            color: "#0E88B0",
                                             display: "flex",
                                             alignItems: "center",
                                             marginLeft: "10px",
