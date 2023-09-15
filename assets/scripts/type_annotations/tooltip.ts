@@ -6,9 +6,13 @@ import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
 import { Background_Color, Background_is_Transparent } from "./css";
 import { Border_Radius } from "./css";
+
 export type CSS_of_Tooltip_Container =  Border_Radius &
                                         Background_is_Transparent & 
-                                        Template_Row_and_Column
+                                        Template_Row_and_Column & 
+                                        {
+                                            gridTemplateColumns: Two_Columns_in_Pixels
+                                        };
 
 
 type Grid_Vector_Templates_with_Border = Template_Row_and_Column & Pick<CSSProperties, "borderRadius" | "border">
