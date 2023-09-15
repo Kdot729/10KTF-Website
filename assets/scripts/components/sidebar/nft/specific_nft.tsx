@@ -2,7 +2,7 @@ import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../custom_
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { useBackground_Color, useGrid } from "../../../custom_hooks/hover_effects";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
-import { Overflow_and_Z_Index_Grid, All_CSS_of_Specific_NFT } from "../../../type_annotations/sidebar/component_grid";
+import { Overflow_and_Z_Index_Grid, Overflow_Z_Index_and_Background_Color_Grid  } from "../../../type_annotations/sidebar/component_grid";
 import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_annotations/nft";
 
 export function Specific_NFT(): JSX.Element[]
@@ -36,7 +36,7 @@ export function Specific_NFT(): JSX.Element[]
                 Reset_Background_Color();
             };
 
-            let All_Specific_NFT_Styles: All_CSS_of_Specific_NFT = {...Grid_of_Specific_NFT, ...Background_Color};
+            let All_Specific_NFT_Styles: Overflow_Z_Index_and_Background_Color_Grid  = {...Grid_of_Specific_NFT, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
@@ -61,7 +61,7 @@ function Create_Grid_for_Specific_NFT(index: number): Overflow_and_Z_Index_Grid
                 gridTemplateColumns: `150px`,
                 gridTemplateRows: "50px",
 
-                //Note Need z-index of 1 because it needs to go over the graph background color
+                //Note Need z-index of 1 because it needs to go over the graph's background color
                 zIndex: "1",
                 overflow: "visible"
             };

@@ -13,7 +13,7 @@ export interface Overflow_and_Z_Index_Grid extends Template_Column_and_Row, Z_In
     zIndex: `${number}`;
 };
 
-export type All_CSS_of_Specific_NFT = Overflow_and_Z_Index_Grid & Background_Color;
+export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
 
 export type CSS_of_Container_for_Image_and_NFT =    Template_Column_and_Row & 
                                                     { 
