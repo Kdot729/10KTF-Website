@@ -13,7 +13,7 @@ export function Specific_NFT(): JSX.Element[]
         (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
         {
 
-            let Testing = State_of_Grid_and_Background_Color()
+            let Testing = State_of_Grid_and_Background_Color();
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
