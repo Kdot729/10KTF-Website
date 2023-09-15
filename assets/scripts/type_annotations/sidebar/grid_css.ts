@@ -22,15 +22,15 @@ export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / sp
 export type Template_Row_and_Column =   Base_Grid &
                                         Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
                                         {
-                                            gridTemplateRows: Format_of_Templates;
                                             gridTemplateColumns: Format_of_Templates;
+                                            gridTemplateRows: Format_of_Templates;
                                         };
 
 export type Template_Column_and_Auto_Row =  Base_Grid &
                                             Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns"> &
                                             {
-                                                gridAutoRows: Using_Pixels;
                                                 gridTemplateColumns: Format_of_Templates;
+                                                gridAutoRows: Using_Pixels;
                                             };
 
 export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})` | Two_Columns_in_Pixels;
