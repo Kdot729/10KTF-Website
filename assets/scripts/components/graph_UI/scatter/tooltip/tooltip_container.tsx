@@ -20,15 +20,15 @@ export function Tooltip_Container(): JSX.Element
     let Width_of_Foreign_Object = 600 + Accounting_for_Scatter_Plot_Width;
     let Width_of_Visible_Div_of_Tooltip = 600;
 
-    let CSS_of_Invisible_Div_of_Tooltip: CSS_of_Tooltip_Container=    {
-                                                                display: "grid",
-                                                                gridColumn: `1 / span 2`,
-                                                                gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
-                                                                gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
-                                                                gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
-                                                                borderRadius: "15px",
-                                                                backgroundColor: "transparent"
-                                                            };
+    let CSS_of_Invisible_Div_of_Tooltip: CSS_of_Tooltip_Container = {
+                                                                        display: "grid",
+                                                                        gridColumn: `1 / span 2`,
+                                                                        gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
+                                                                        gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
+                                                                        gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
+                                                                        borderRadius: "15px",
+                                                                        backgroundColor: "transparent"
+                                                                    };
 
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
