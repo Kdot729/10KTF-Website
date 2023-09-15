@@ -1,6 +1,6 @@
 import { Template_Row_and_Column, 
         Grid_with_Background_Color, 
-        Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns,
+        // Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns,
         Template_Column_and_Auto_Row, 
         Two_Columns_in_Pixels, Display_is_Flex,
         Base_Grid } from "./grid_css";
@@ -16,10 +16,10 @@ export interface CSS_of_Specific_NFT extends Template_Row_and_Column, Z_Index, O
 
 export type All_CSS_of_Specific_NFT = CSS_of_Specific_NFT & Background_Color;
 
-export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
-{
-    gridTemplateColumns: Two_Columns_in_Pixels;
-};
+// export interface CSS_of_Div_Holding_Image_and_Span_of_NFT extends Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns
+// {
+//     gridTemplateColumns: Two_Columns_in_Pixels;
+// };
 
 export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Z_Index & Override_Root_CSS_Overflow_to_Visible;
 

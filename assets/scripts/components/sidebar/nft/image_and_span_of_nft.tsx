@@ -1,13 +1,12 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
-import { CSS_of_Div_Holding_Image_and_Span_of_NFT } from "../../../type_annotations/sidebar/component_grid";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let Grid_of_Image_and_Span_of_NFT: CSS_of_Div_Holding_Image_and_Span_of_NFT =  {
+    let Grid_of_Image_and_Span_of_NFT =  {
                                                             display: "grid",
                                                             gridColumn: `1 / span 1`,
                                                             gridRow: "1 / span 1",

@@ -39,6 +39,3 @@ export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Grid_with_Background_Color = Template_Row_and_Column & Background_Color;
 
-export type Background_Color_and_Border_Radius = Pick<CSSProperties, "backgroundColor"> & Border_Radius;;
-export type Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns = Omit<Template_Row_and_Column, "gridTemplateColumns"> & 
-                                                                                    Background_Color_and_Border_Radius;

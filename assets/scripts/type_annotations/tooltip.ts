@@ -1,16 +1,15 @@
-import { Display_is_Flex, Display_is_Grid, Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns } from "./sidebar/grid_css";
+import { Display_is_Flex, Display_is_Grid} from "./sidebar/grid_css";
 import { Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning } from "./sidebar/grid_css";
 import { Using_Pixels } from "./css";
 import { Template_Row_and_Column } from "./sidebar/grid_css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
 import { Background_Color, Background_is_Transparent } from "./css";
-
-export type CSS_of_Tooltip_Container =  Grid_with_Background_Color_and_Border_Radius_and_No_Template_Columns &
+import { Border_Radius } from "./css";
+export type CSS_of_Tooltip_Container =  Border_Radius &
                                         Background_is_Transparent & 
-                                        {
-                                            gridTemplateColumns: Two_Columns_in_Pixels;
-                                        };
+                                        Template_Row_and_Column
+
 
 type Grid_Vector_Templates_with_Border = Template_Row_and_Column & Pick<CSSProperties, "borderRadius" | "border">
 export interface CSS_of_Hover_Info extends Grid_Vector_Templates_with_Border
