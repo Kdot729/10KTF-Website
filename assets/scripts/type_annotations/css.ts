@@ -15,6 +15,7 @@ export interface Background_Color extends Pick<CSSProperties, "backgroundColor">
     backgroundColor: Hex_or_RGB;
 };
 
-export type Background_is_Transparent =     {
+export type Background_is_Transparent =     Pick<CSSProperties, "backgroundColor"> &
+                                            {
                                                 backgroundColor: "transparent";
                                             };
