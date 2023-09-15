@@ -49,3 +49,21 @@ export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c
                 },
             ];
 };
+
+export let Display_Grid_and_Change_Background_Color = (): void =>
+{
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
+
+    Display_Grid();
+    Change_Background_Color();
+};
+
+export let Hide_Grid_and_Reset_Background_Color = (): void =>
+{
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid}] = useGrid(false);
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
+
+    Hide_Grid();
+    Reset_Background_Color();
+};
