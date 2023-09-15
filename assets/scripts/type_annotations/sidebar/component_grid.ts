@@ -15,9 +15,10 @@ export interface CSS_of_Specific_NFT extends Template_Row_and_Column, Z_Index, O
 
 export type All_CSS_of_Specific_NFT = CSS_of_Specific_NFT & Background_Color;
 
-export type CSS_of_Container_for_Image_and_NFT =    Template_Column_and_Auto_Row & 
+export type CSS_of_Container_for_Image_and_NFT =    Template_Row_and_Column & 
                                                     { 
-                                                        gridTemplateColumns: Two_Columns_in_Pixels
+                                                        gridTemplateColumns: Two_Columns_in_Pixels,
+                                                        gridTemplateRows: Using_Pixels
                                                     };
 
 export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Z_Index & Override_Root_CSS_Overflow_to_Visible;
