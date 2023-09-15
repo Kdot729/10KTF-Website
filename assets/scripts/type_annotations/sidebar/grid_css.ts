@@ -1,6 +1,5 @@
 import { CSSProperties } from "react";
-import { Background_Color } from "../css";
-import { Using_Pixels, Border_Radius } from "../css";
+import { Background_Color, Using_Pixels } from "../css";
 
 export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">
                         &
@@ -9,8 +8,7 @@ export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow"
                             gridColumn: Vector;
                             gridRow: Vector;
                         };
-
-
+                        
 export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
@@ -18,6 +16,9 @@ type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
 
+export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
+
+export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})` | Two_Columns_in_Pixels;
 
 export type Template_Column_and_Row =   Base_Grid &
                                         Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
@@ -32,10 +33,6 @@ export type Template_Column_and_Auto_Row =  Base_Grid &
                                                 gridTemplateColumns: Format_of_Templates;
                                                 gridAutoRows: Using_Pixels;
                                             };
-
-export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})` | Two_Columns_in_Pixels;
-
-export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Grid_with_Background_Color = Template_Column_and_Row & Background_Color;
 
