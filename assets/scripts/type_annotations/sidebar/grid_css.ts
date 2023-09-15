@@ -33,7 +33,7 @@ export type Template_Column_and_Auto_Row =  Base_Grid &
                                                 gridTemplateColumns: Format_of_Templates;
                                             };
 
-export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})`;
+export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixels})` | Two_Columns_in_Pixels;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
