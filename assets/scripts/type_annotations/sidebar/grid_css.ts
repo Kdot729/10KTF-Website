@@ -19,7 +19,7 @@ type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
 
 
-export type Template_Row_and_Column =   Base_Grid &
+export type Template_Column_and_Row =   Base_Grid &
                                         Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
                                         {
                                             gridTemplateColumns: Format_of_Templates;
@@ -37,5 +37,5 @@ export type Format_of_Templates = Using_Pixels | `repeat(${number}, ${Using_Pixe
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
-export type Grid_with_Background_Color = Template_Row_and_Column & Background_Color;
+export type Grid_with_Background_Color = Template_Column_and_Row & Background_Color;
 
