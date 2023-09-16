@@ -38,6 +38,4 @@ export interface CSS_of_Div_of_Navlinks extends Template_Column_and_Row, Overrid
 export type Flex_Inside_Grid =  Omit<Base_Grid, "display"> & 
                                 { "display": Display_is_Flex };
 
-export type CSS_of_Navlinks =   Omit<Grid_with_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
-                                & 
-                                { "display": Display_is_Flex };
+export type Flex_and_Background_Color_Grid = Flex_Inside_Grid & Background_Color;
