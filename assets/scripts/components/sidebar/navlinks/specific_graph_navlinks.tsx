@@ -4,7 +4,7 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context"
 import { Flex_and_Background_Color_Grid, Flex_Inside_Grid } from "../../../type_annotations/sidebar/component_grid";
 import { Capitalize_Types_of_Graph } from "../../../type_annotations/graph";
 
-export function Specific_Graph_Navlinks(properties: any): any
+export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {
     let { graph_type, graph_navlinks } = properties;
 
