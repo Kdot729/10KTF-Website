@@ -79,31 +79,4 @@ export let Use_Grid_and_Background_Color = (): any =>
             Hide_Grid_and_Reset_Background_Color
         }
     };
-    // return [ Boolean_of_Display, Background_Color, { Display_Grid, Hide_Grid, Change_Background_Color, Reset_Background_Color } ]
-
-    // return Boolean_of_Display
 };
-
-//Delete? Under
-// export let Display_Grid_and_Change_Background_Color = (): any =>
-// {
-//     let [ Boolean_of_Display, { Display_Grid, Hide_Grid}] = useGrid(false);
-//     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
-
-//     Display_Grid();
-//     Change_Background_Color();
-
-//     // return Boolean_of_Display
-// };
-
-
-// export let Hide_Grid_and_Reset_Background_Color = (): any =>
-// {
-//     let [ Boolean_of_Display, { Display_Grid, Hide_Grid}] = useGrid(false);
-//     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
-
-//     Hide_Grid();
-//     Reset_Background_Color();
-
-//     // return Boolean_of_Display
-// };
