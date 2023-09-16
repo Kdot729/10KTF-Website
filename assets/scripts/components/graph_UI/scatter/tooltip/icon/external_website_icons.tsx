@@ -2,32 +2,8 @@ import { Link } from "react-router-dom";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Logo_Dimensions } from "../../../../../type_annotations/tooltip/tooltip";
-
-//TODO Need to move all the types/interfaces to a seperate file. Too much clutter in this file
-type Etherscan = "etherscan";
-type Available_NFT_Websites = "opensea" | "nftgo" |  "flip" | "debank" | "zapper"  | "upshot" | Etherscan ;
-
-type Available_URL_of_NFT_Websites_for_Hash = `https://etherscan.io/tx/${string}`;
-
-type Available_URL_of_NFT_Websites_for_Address =    `https://etherscan.io/tokenholdings?a=${string}` | 
-                                                    `https://opensea.io/${string}` |
-                                                    `https://zapper.xyz/account/${string}?tab=nft` |
-                                                    `https://nftgo.io/account/ETH/${string}/NFT` |
-                                                    `https://flip.xyz/art/wallets/${string}/collections` |
-                                                    `https://app.upshot.xyz/user/${string}` | 
-                                                    `https://etherscan.io/tokenholdings?a=${string}` |
-                                                    `https://debank.com/profile/${string}/nft`;
-
-type All_Available_URL_of_NFT_Websites = Available_URL_of_NFT_Websites_for_Hash | Available_URL_of_NFT_Websites_for_Address;
-
-type Format_of_Address =  {
-                            [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites_for_Address;
-                        };
-
-type Format_of_Hash = {
-                        [key in Etherscan]: Available_URL_of_NFT_Websites_for_Hash;
-                    };
-
+import {    Format_of_Hash, Format_of_Address, 
+            Available_NFT_Websites, All_Available_URL_of_NFT_Websites } from "../../../../../type_annotations/tooltip/website";
 
 export function External_Website_Icon_for_Hash(): Format_of_Hash
 {
@@ -37,7 +13,6 @@ export function External_Website_Icon_for_Hash(): Format_of_Hash
                 etherscan: `https://etherscan.io/tx/${Value_of_Column}`
             };
 };
-
 
 export function External_Website_Icon_for_Address(): Format_of_Address
 {
