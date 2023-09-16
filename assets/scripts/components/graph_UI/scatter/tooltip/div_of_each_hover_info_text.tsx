@@ -3,7 +3,7 @@ import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
-import { Scatter_Columns_Names } from "../../../../type_annotations/scatter";
+import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
 import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 

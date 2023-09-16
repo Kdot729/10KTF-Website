@@ -1,4 +1,5 @@
 export type Month_Year_Format = `${string}-${number}`;
+
 export interface Data_Format_of_Monthly_Volume
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
