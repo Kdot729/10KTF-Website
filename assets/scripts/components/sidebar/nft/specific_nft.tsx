@@ -12,8 +12,7 @@ export function Specific_NFT(): JSX.Element[]
     return NFTs_in_Category.map(
         (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
         {
-
-            let Testing = Use_Grid_and_Background_Color();
+            let { values: { Boolean_of_Display, Background_Color }, actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
@@ -22,16 +21,16 @@ export function Specific_NFT(): JSX.Element[]
 
             let ID_of_NFT_Div = `${Specific_NFT}-nft`;
 
-            let All_Specific_NFT_Styles: Overflow_Z_Index_and_Background_Color_Grid  = {...Grid_of_Specific_NFT, ...Testing.values["Background_Color"]};
+            let All_Specific_NFT_Styles: Overflow_Z_Index_and_Background_Color_Grid  = {...Grid_of_Specific_NFT, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
                         <div id={ ID_of_NFT_Div } key={ Specific_NFT } style={ All_Specific_NFT_Styles }
-                            onMouseEnter={ Testing.actions.Display_Grid_and_Change_Background_Color } 
-                            onMouseLeave={ Testing.actions.Hide_Grid_and_Reset_Background_Color }>
+                            onMouseEnter={ Display_Grid_and_Change_Background_Color } 
+                            onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Specific_NFT_in_Category_Provider Specific_NFT={ Specific_NFT }>
                                 <Image_and_Span_of_NFT />
-                                {Testing.values["Boolean_of_Display"] ? <Graphs_of_NFT /> : null}
+                                { Boolean_of_Display ? <Graphs_of_NFT /> : null }
                             </Specific_NFT_in_Category_Provider>
                         </div>
                     );
