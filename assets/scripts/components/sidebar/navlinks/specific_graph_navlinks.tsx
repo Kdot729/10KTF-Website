@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../custom_hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
-import { CSS_of_Navlinks, Flex_Inside_Grid } from "../../../type_annotations/sidebar/component_grid";
+import { Flex_and_Background_Color_Grid, Flex_Inside_Grid } from "../../../type_annotations/sidebar/component_grid";
 import { Capitalize_Types_of_Graph } from "../../../type_annotations/graph";
 
 export function Specific_Graph_Navlinks(properties: any): any
@@ -20,7 +20,7 @@ export function Specific_Graph_Navlinks(properties: any): any
         //Note Increment index because column start at 1, not 0
         let Navlinks_Position_In_Grid = Create_Grid_for_Specific_Graph_Navlinks(++index);
 
-        let All_Specific_Graph_Navlinks_Styles: CSS_of_Navlinks = {...Navlinks_Position_In_Grid, ...Background_Color};
+        let All_Specific_Graph_Navlinks_Styles: Flex_and_Background_Color_Grid = {...Navlinks_Position_In_Grid, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
