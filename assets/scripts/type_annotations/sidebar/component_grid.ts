@@ -22,7 +22,7 @@ export interface Double_Pixel_Column_and_Single_Pixel_Row_Grid extends Template_
     gridTemplateRows: Using_Pixels
 };
 
-export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Override_Root_CSS_Overflow_to_Visible;
+export type Visible_Template_Column_and_Auto_Row_Grid = Template_Column_and_Auto_Row & Override_Root_CSS_Overflow_to_Visible;
 
 export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
