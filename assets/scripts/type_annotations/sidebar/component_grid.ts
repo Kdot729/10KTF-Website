@@ -29,7 +29,7 @@ export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Z_Index & Over
 
 export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
-export interface CSS_of_Div_of_Navlinks extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
+export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
 {
     gridTemplateColumns: `repeat(${number}, ${Using_Pixels})`;
     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
