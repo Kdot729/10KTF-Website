@@ -12,10 +12,7 @@ export interface Overflow_Grid extends Template_Column_and_Row, Override_Root_CS
     gridTemplateColumns: Using_Pixels;
     gridTemplateRows: Using_Pixels;
 };
-export interface Overflow_and_Z_Index_Grid extends Overflow_Grid, Z_Index
-{
-    zIndex: `${number}`;
-};
+export type Overflow_and_Z_Index_Grid = Overflow_Grid & Z_Index;
 
 export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
 
