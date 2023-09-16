@@ -50,7 +50,27 @@ export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c
             ];
 };
 
-export let Use_Grid_and_Background_Color = (): any =>
+type Type_Annotation_for_Set_Grid_and_Background_Color = Dispatch<SetStateAction<Background_Color>>;
+type Type_Annotation_for_Descontructing_Use_Grid_and_Background_Color= [ Background_Color: Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color ];
+
+//TODO Need to add type annotation to function, "Use_Grid_and_Background_Color"
+//! "Outer_Key" and "Testing" was an attempt to add type annotations
+type Outer_Key = "values" | "actions";
+
+// type Testing = 
+// {
+//     [key in Outer_Key]: Record<string, boolean | string | Function | Background_Color>;
+// };
+
+type Testing = 
+{
+    values: Record<"Background_Color", Background_Color> & Record<"Boolean_of_Display", boolean>;
+    actions: Record<"Display_Grid_and_Change_Background_Color" | "Hide_Grid_and_Reset_Background_Color", () => void>;
+    // [key in Outer_Key]: Record<"Boolean_of_Display" | "Background_Color" | "Display_Grid_and_Change_Background_Color" | "Hide_Grid_and_Reset_Background_Color", boolean | Function | any>;
+};
+
+
+export let Use_Grid_and_Background_Color = (): Testing =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
@@ -67,6 +87,12 @@ export let Use_Grid_and_Background_Color = (): any =>
         Reset_Background_Color();
     };
 
+    console.table({
+        values: 
+        {
+            Boolean_of_Display,
+            Background_Color
+        }})
     return {
         values: 
         {
