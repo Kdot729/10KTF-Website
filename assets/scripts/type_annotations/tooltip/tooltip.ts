@@ -1,10 +1,10 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
-        Template_Column_and_Row } from "./sidebar/grid_css";
+        Template_Column_and_Row } from "../sidebar/grid_css";
 import { Using_Pixels, Background_Color, 
-        Background_is_Transparent, Border_Radius } from "./override_css/css";
+        Background_is_Transparent, Border_Radius } from "../override_css/css";
 import { CSSProperties } from "react";
-import { Hex_or_RGB } from "./override_css/color";
+import { Hex_or_RGB } from "../override_css/color";
 
 export type CSS_of_Tooltip_Container =  Border_Radius &
                                         Background_is_Transparent & 

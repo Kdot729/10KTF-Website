@@ -4,7 +4,7 @@ import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_in
 import { Text_Info_in_Span } from "./text_info_in_span";
 import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
-import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip";
+import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]

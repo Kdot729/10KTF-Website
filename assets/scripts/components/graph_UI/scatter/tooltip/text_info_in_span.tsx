@@ -1,5 +1,5 @@
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";    
-import { Picked_Types_for_Span } from "../../../../type_annotations/tooltip";
+import { Picked_Types_for_Span } from "../../../../type_annotations/tooltip/tooltip";
 
 export function Text_Info_in_Span() : JSX.Element
 {
