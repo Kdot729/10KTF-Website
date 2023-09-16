@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { Background_Color, Using_Pixels } from "../css";
+import { Background_Color, Using_Pixels } from "../override_css/css";
 
 export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">
                         &

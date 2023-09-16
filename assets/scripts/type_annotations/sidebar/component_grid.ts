@@ -4,8 +4,8 @@ import { Template_Column_and_Row,
         Two_Columns_in_Pixels, Display_is_Flex,
         Base_Grid } from "./grid_css";
 import { Override_Root_CSS_Overflow_to_Visible } from "../overflow_css";
-import { Z_Index, Using_Pixels } from "../css";
-import { Background_Color } from "../css";
+import { Z_Index, Using_Pixels } from "../override_css/css";
+import { Background_Color } from "../override_css/css";
 
 export interface Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
 {
