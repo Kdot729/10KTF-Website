@@ -18,9 +18,9 @@ export function Specific_Graph_Navlinks(properties: any): any
         let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
 
         //Note Increment index because column start at 1, not 0
-        let Navlinks_Position_In_Grid = Create_Grid_for_Specific_Graph_Navlinks(++index);
+        let Flex_and_Vectors = Specify_Column_in_Grid(++index);
 
-        let All_Specific_Graph_Navlinks_Styles: Flex_and_Background_Color_Grid = {...Navlinks_Position_In_Grid, ...Background_Color};
+        let All_Specific_Graph_Navlinks_Styles: Flex_and_Background_Color_Grid = {...Flex_and_Vectors, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
@@ -30,7 +30,7 @@ export function Specific_Graph_Navlinks(properties: any): any
     });
 };
 
-function Create_Grid_for_Specific_Graph_Navlinks(Column_Number: number): Flex_Inside_Grid
+function Specify_Column_in_Grid(Column_Number: number): Flex_Inside_Grid
 {
     return  {
                 display: "flex",
