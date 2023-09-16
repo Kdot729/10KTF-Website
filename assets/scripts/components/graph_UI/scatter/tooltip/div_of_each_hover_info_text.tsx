@@ -37,7 +37,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#29C8E8");
 
-    let Column_Grid_Attributes = Assign_CSS_Column_Properties(Column_Name);
+    let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
     let Background_Color_and_Grid_Attributes: Background_Color_Auto_Rows_and_Template_Columns = {   ...Background_Color,  
                                                                                                     ...Grid_Attributes, 
@@ -60,7 +60,7 @@ function Hold_Other_Components(properties: any): JSX.Element
     return properties.children
 };
 
-function Assign_CSS_Column_Properties(Column_Name: Scatter_Columns_Names): Specifing_Columns_and_Templates_Columns
+function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifing_Columns_and_Templates_Columns
 {
     var Column_Grid_Attributes: Emtpy_Dictionary = {};
 
