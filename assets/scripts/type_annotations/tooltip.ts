@@ -40,11 +40,12 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
                                                                                 `${number}px`
                                                         };
 
-export type All_CSS_of_Hover_Info = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
+export type Background_Color_Auto_Rows_and_Template_Columns = Background_Color & Display_Grid_with_Auto_Rows & Specifing_Columns_and_Templates_Columns;
 
 export type Logo_Dimensions =   Pick<CSSProperties, "height" | "width">
                                 & { height: "30px", width: "30px"};
 
+//TODO Need to short code for Picked_Types_for_Span
 export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     | "alignItems" | "marginLeft"
                                     | "marginTop" | "textDecoration" |
