@@ -13,6 +13,12 @@ export interface Overflow_and_Z_Index_Grid extends Template_Column_and_Row, Z_In
     zIndex: `${number}`;
 };
 
+export interface Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
+{
+    gridTemplateColumns: Using_Pixels;
+    gridTemplateRows: Using_Pixels;
+};
+
 export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
 
 export type CSS_of_Container_for_Image_and_NFT =    Template_Column_and_Row & 
