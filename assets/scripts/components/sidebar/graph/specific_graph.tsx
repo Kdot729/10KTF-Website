@@ -2,7 +2,7 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context"
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
-import { CSS_of_Specific_Graph, Overflow_Grid } from "../../../type_annotations/sidebar/component_grid";
+import { Background_Color_and_Visible_Grid, Overflow_Grid } from "../../../type_annotations/sidebar/component_grid";
 import { Object_Entries_of_Graph } from "../../../type_annotations/graph";
 import { Use_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
 
@@ -30,7 +30,7 @@ export function Specific_Graph(): JSX.Element[]
                             <Specific_Graph_Navlinks graph_navlinks={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                         </Div_of_Navlinks>;
 
-        let All_Specific_Graph_Styles: CSS_of_Specific_Graph = {...Grid_of_Specific_Graph, ...Background_Color};
+        let All_Specific_Graph_Styles: Background_Color_and_Visible_Grid = {...Grid_of_Specific_Graph, ...Background_Color};
 
         return  (
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 

@@ -27,7 +27,7 @@ export type CSS_of_Container_for_Image_and_NFT =    Template_Column_and_Row &
 
 export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Z_Index & Override_Root_CSS_Overflow_to_Visible;
 
-export type CSS_of_Specific_Graph = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
+export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
 
 export interface CSS_of_Div_of_Navlinks extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
 {
