@@ -5,19 +5,15 @@ import { Logo_Dimensions } from "../../../../../type_annotations/tooltip/tooltip
 import {    Format_of_Hash, Format_of_Address, 
             Available_NFT_Websites, All_Available_URL_of_NFT_Websites } from "../../../../../type_annotations/tooltip/website";
 
-export function External_Website_Icon_for_Hash(): Format_of_Hash
+export function External_Website_Icon_for_Hash(Value_of_Column: string): Format_of_Hash
 {
-    let { Value_of_Column } = Get_Hover_Context();
-
     return  {
                 etherscan: `https://etherscan.io/tx/${Value_of_Column}`
             };
 };
 
-export function External_Website_Icon_for_Address(): Format_of_Address
+export function External_Website_Icon_for_Address(Value_of_Column: string): Format_of_Address
 {
-    let { Value_of_Column } = Get_Hover_Context();
-
     return  {
                 opensea: `https://opensea.io/${Value_of_Column}`,
                 nftgo: `https://nftgo.io/account/ETH/${Value_of_Column}/NFT`,
@@ -31,15 +27,15 @@ export function External_Website_Icon_for_Address(): Format_of_Address
 
 export function External_Website_Icons(): JSX.Element[] | null
 {
-    let { Column_Name } = Get_Hover_Context();
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
 
     switch (Column_Name)
     {
         case "Hash":
-            return Create_Logo_Buttons(External_Website_Icon_for_Hash());
+            return Create_Logo_Buttons(External_Website_Icon_for_Hash(Value_of_Column as string));
         case "Seller":
         case "Buyer":
-            return Create_Logo_Buttons(External_Website_Icon_for_Address());
+            return Create_Logo_Buttons(External_Website_Icon_for_Address(Value_of_Column as string));
         default:
             return null;
     };
