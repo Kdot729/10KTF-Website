@@ -50,7 +50,7 @@ export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c
             ];
 };
 
-export let State_of_Grid_and_Background_Color = (): any =>
+export let Use_Grid_and_Background_Color = (): any =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");

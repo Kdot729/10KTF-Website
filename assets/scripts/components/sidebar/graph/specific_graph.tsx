@@ -4,7 +4,7 @@ import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
 import { CSS_of_Specific_Graph, Pre_CSS_of_Specific_Graph } from "../../../type_annotations/sidebar/component_grid";
 import { Object_Entries_of_Graph } from "../../../type_annotations/graph";
-import { State_of_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
+import { Use_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
 
 export function Specific_Graph(): JSX.Element[]
 {
@@ -17,7 +17,7 @@ export function Specific_Graph(): JSX.Element[]
     .map((Graph_Type: Object_Entries_of_Graph, index: number): JSX.Element => 
     {
 
-        let Testing = State_of_Grid_and_Background_Color();
+        let Testing = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
         let Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);

@@ -3,7 +3,7 @@ import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Overflow_and_Z_Index_Grid, Overflow_Z_Index_and_Background_Color_Grid  } from "../../../type_annotations/sidebar/component_grid";
 import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_annotations/nft";
-import { State_of_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
+import { Use_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
 
 export function Specific_NFT(): JSX.Element[]
 {
@@ -13,7 +13,7 @@ export function Specific_NFT(): JSX.Element[]
         (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
         {
 
-            let Testing = State_of_Grid_and_Background_Color();
+            let Testing = Use_Grid_and_Background_Color();
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
