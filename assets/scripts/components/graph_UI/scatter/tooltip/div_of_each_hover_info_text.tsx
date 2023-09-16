@@ -46,16 +46,16 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                    <Hold_Other_Components>
+                    <Render_Children>
                         <Text_Info_in_Span />
                         <External_Website_Icons />
-                    </Hold_Other_Components>
+                    </Render_Children>
             </div>
             );
 };
 
 //TODO Need to clean up this component and give it a better name
-function Hold_Other_Components(properties: any): JSX.Element
+function Render_Children(properties: any): JSX.Element
 {
     return properties.children
 };
