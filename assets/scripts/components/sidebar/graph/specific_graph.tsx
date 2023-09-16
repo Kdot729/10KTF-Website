@@ -17,7 +17,8 @@ export function Specific_Graph(): JSX.Element[]
     .map((Graph_Type: Object_Entries_of_Graph, index: number): JSX.Element => 
     {
 
-        let Testing = Use_Grid_and_Background_Color();
+        let {   values: { Boolean_of_Display, Background_Color }, 
+                actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
         let Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);
@@ -29,14 +30,14 @@ export function Specific_Graph(): JSX.Element[]
                             <Specific_Graph_Navlinks graph_navlinks={Graph_Type[1]} graph_type={ Graph_Type[0] }/>  
                         </Div_of_Navlinks>;
 
-        let All_Specific_Graph_Styles: CSS_of_Specific_Graph = {...Grid_of_Specific_Graph, ...Testing.values["Background_Color"]};
+        let All_Specific_Graph_Styles: CSS_of_Specific_Graph = {...Grid_of_Specific_Graph, ...Background_Color};
 
         return  (
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
-                    onMouseEnter={ Testing.actions.Display_Grid_and_Change_Background_Color } 
-                    onMouseLeave={ Testing.actions.Hide_Grid_and_Reset_Background_Color }>
+                    onMouseEnter={ Display_Grid_and_Change_Background_Color } 
+                    onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                     <span className="center-text">{ Graph_Type[0] }</span>
-                    { Testing.values["Boolean_of_Display"] ? Navlinks : null }
+                    { Boolean_of_Display ? Navlinks : null }
                 </div>
                 );
     });
