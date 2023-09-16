@@ -35,7 +35,8 @@ export interface CSS_of_Div_of_Navlinks extends Template_Column_and_Row, Overrid
     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
 };
 
-export type Pre_CSS_of_Specific_Graph_Navlinks = Omit<Base_Grid, "display"> & { "display": Display_is_Flex };
+export type Flex_Inside_Grid =  Omit<Base_Grid, "display"> & 
+                                { "display": Display_is_Flex };
 
 export type CSS_of_Navlinks =   Omit<Grid_with_Background_Color, 'gridTemplateRows' | 'gridTemplateColumns' | "display"> 
                                 & 
