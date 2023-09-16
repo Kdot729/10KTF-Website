@@ -18,8 +18,8 @@ export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Gr
 
 export interface Double_Pixel_Column_and_Single_Pixel_Row_Grid extends Template_Column_and_Row 
 { 
-    gridTemplateColumns: Two_Columns_in_Pixels,
-    gridTemplateRows: Using_Pixels
+    gridTemplateColumns: Two_Columns_in_Pixels;
+    gridTemplateRows: Using_Pixels;
 };
 
 export type Visible_Template_Column_and_Auto_Row_Grid = Template_Column_and_Auto_Row & Override_Root_CSS_Overflow_to_Visible;
@@ -33,6 +33,6 @@ export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and
 };
 
 export type Flex_Inside_Grid =  Omit<Base_Grid, "display"> & 
-                                { "display": Display_is_Flex };
+                                { "display": Display_is_Flex; };
 
 export type Flex_and_Background_Color_Grid = Flex_Inside_Grid & Background_Color;
