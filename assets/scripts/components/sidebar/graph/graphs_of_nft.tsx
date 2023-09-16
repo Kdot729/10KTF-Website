@@ -15,10 +15,6 @@ export function Graphs_of_NFT(): JSX.Element
                                                         gridRow: `2`,
                                                         gridTemplateColumns: "150px",
                                                         gridAutoRows: `50px`,
-
-                                                        //Note Not sure why zIndex is needed when it's 0 but it fixes the problem of not being able to hover over navlinks
-                                                        //Delete? Can probably deleted zIndex
-                                                        // zIndex: 0,
                                                         overflow: "visible"
                                                     };
 
