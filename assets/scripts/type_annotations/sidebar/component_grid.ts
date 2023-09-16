@@ -19,11 +19,11 @@ export interface Overflow_and_Z_Index_Grid extends Overflow_Grid, Z_Index
 
 export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
 
-export type CSS_of_Container_for_Image_and_NFT =    Template_Column_and_Row & 
-                                                    { 
-                                                        gridTemplateColumns: Two_Columns_in_Pixels,
-                                                        gridTemplateRows: Using_Pixels
-                                                    };
+export interface Double_Pixel_Column_and_Single_Pixel_Row_Grid extends Template_Column_and_Row 
+{ 
+    gridTemplateColumns: Two_Columns_in_Pixels,
+    gridTemplateRows: Using_Pixels
+};
 
 export type CSS_of_Graphs_of_NFT = Template_Column_and_Auto_Row & Z_Index & Override_Root_CSS_Overflow_to_Visible;
 
