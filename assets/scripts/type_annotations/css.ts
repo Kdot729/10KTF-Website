@@ -1,7 +1,8 @@
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
-export type Z_Index = Pick<CSSProperties, "zIndex">;
 
+export type Z_Index =   Pick<CSSProperties, "zIndex"> &
+                        {zIndex: `${number}`};
 
 export type Border_Radius = Pick<CSSProperties, "borderRadius"> &
                             {
