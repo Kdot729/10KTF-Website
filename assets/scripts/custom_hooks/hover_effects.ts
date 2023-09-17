@@ -1,13 +1,13 @@
 import { useState, SetStateAction, Dispatch } from "react";
 import { Background_Color } from "../type_annotations/override_css/css";
 import { Hex_or_RGB } from "../type_annotations/override_css/color";
+
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
 type Grid_Functions =   {
                             [key in Name_of_Grid_Functions]: () => void;
                         };
 
-//TODO Fix variable names and clean up code for useGrid and useBackground_Color
 export let useGrid = (Grid_State: boolean = false): [boolean, Grid_Functions] => 
 {
     let [ Current_Grid_State, Set_Grid_State ] = useState(Grid_State);
@@ -45,7 +45,7 @@ export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c
     return  [ Background_Color,
                 {
                     Change_Background_Color,
-                    Reset_Background_Color,
+                    Reset_Background_Color
                 },
             ];
 };
