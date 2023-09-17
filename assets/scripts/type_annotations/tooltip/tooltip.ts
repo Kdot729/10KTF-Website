@@ -15,7 +15,7 @@ export type CSS_of_Tooltip_Container =  Border_Radius &
 
 type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
 
-export type CSS_of_Hover_Info = Grid_Vector_Templates_with_Border &
+export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_Border &
                                 {
                                     gridTemplateColumns: Using_Pixels;
                                     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
