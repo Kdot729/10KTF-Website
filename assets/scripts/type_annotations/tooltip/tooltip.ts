@@ -13,14 +13,14 @@ export type CSS_of_Tooltip_Container =  Border_Radius &
                                             gridTemplateColumns: Two_Columns_in_Pixels
                                         };
 
-type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Pick<CSSProperties, "borderRadius" | "border">;
-export interface CSS_of_Hover_Info extends Grid_Vector_Templates_with_Border
-{
-    gridTemplateColumns: Using_Pixels;
-    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
-    borderRadius: Using_Pixels;
-    border: `${Using_Pixels} solid ${Hex_or_RGB}`;
-};
+type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
+
+export type CSS_of_Hover_Info = Grid_Vector_Templates_with_Border &
+                                {
+                                    gridTemplateColumns: Using_Pixels;
+                                    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
+                                    border: `${Using_Pixels} solid ${Hex_or_RGB}`;
+                                };
 
 export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
                                             &
