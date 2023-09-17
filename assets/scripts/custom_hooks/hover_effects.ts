@@ -37,7 +37,7 @@ type Type_Annotation_for_Descontructing_useBackground_Color = [ Background_Color
 
 export let useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c5", New_Background_Color: Hex_or_RGB = "#2B75FF"): Return_Type_for_useBackground_Color => 
 {
-    let [ Background_Color, Set_Background_Color ]: Type_Annotation_for_Descontructing_useBackground_Color = useState( {backgroundColor: "#c9c7c5"} );
+    let [ Background_Color, Set_Background_Color ]: Type_Annotation_for_Descontructing_useBackground_Color = useState( {backgroundColor: Default_Background_Color} );
 
     let Change_Background_Color = () => Set_Background_Color( {backgroundColor: New_Background_Color} );
     let Reset_Background_Color = () => Set_Background_Color( {backgroundColor: Default_Background_Color} );
