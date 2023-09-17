@@ -35,7 +35,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let { Column_Name } = Get_Hover_Context();
 
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#29C8E8");
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
 
     let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
