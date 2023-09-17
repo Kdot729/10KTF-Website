@@ -2,7 +2,8 @@ import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
         Template_Column_and_Row } from "../sidebar/grid_css";
 import { Using_Pixels, Background_Color, 
-        Background_is_Transparent, Border_Radius } from "../override_css/css";
+        Background_is_Transparent, Border_Radius,
+        Format_of_Border } from "../override_css/css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "../override_css/color";
 
@@ -19,7 +20,7 @@ export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_B
                                 {
                                     gridTemplateColumns: Using_Pixels;
                                     gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
-                                    border: `${Using_Pixels} solid ${Hex_or_RGB}`;
+                                    border: Format_of_Border;
                                 };
 
 export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
