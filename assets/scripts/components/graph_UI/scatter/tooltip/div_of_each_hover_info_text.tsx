@@ -6,7 +6,7 @@ import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
 import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
-
+import { Border_Bottom } from "../../../../type_annotations/override_css/css";
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
@@ -39,8 +39,8 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 
     let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
-    //TODO Testing Bottom_Border. Need to add it to the interface
-    let Bottom_Border = {borderBottom: "2px solid #B934FB"};
+
+    let Bottom_Border: Border_Bottom = { borderBottom: "2px solid #B934FB" };
     let Background_Color_and_Grid_Attributes: Background_Color_Auto_Rows_and_Template_Columns = {   ...Background_Color,  
                                                                                                     ...Grid_Attributes, 
                                                                                                     ...Column_Grid_Attributes,
