@@ -1,6 +1,6 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
-import { CSS_of_Tooltip_Container } from "../../../../type_annotations/tooltip/tooltip";
+import { Transparent_Grid_with_Border_Radius } from "../../../../type_annotations/tooltip/tooltip";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container(): JSX.Element
@@ -20,15 +20,15 @@ export function Tooltip_Container(): JSX.Element
     let Width_of_Foreign_Object = 600 + Accounting_for_Scatter_Plot_Width;
     let Width_of_Visible_Div_of_Tooltip = 600;
 
-    let CSS_of_Invisible_Div_of_Tooltip: CSS_of_Tooltip_Container = {
-                                                                        display: "grid",
-                                                                        gridColumn: `1 / span 2`,
-                                                                        gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
-                                                                        gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
-                                                                        gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
-                                                                        borderRadius: "15px",
-                                                                        backgroundColor: "transparent"
-                                                                    };
+    let CSS_of_Invisible_Div_of_Tooltip: Transparent_Grid_with_Border_Radius =  {
+                                                                                    display: "grid",
+                                                                                    gridColumn: `1 / span 2`,
+                                                                                    gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
+                                                                                    gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
+                                                                                    gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
+                                                                                    borderRadius: "15px",
+                                                                                    backgroundColor: "transparent"
+                                                                                };
 
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }

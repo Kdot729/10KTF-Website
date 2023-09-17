@@ -6,12 +6,12 @@ import { Using_Pixels, Background_Color,
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "../override_css/color";
 
-export type CSS_of_Tooltip_Container =  Border_Radius &
-                                        Background_is_Transparent & 
-                                        Template_Column_and_Row & 
-                                        {
-                                            gridTemplateColumns: Two_Columns_in_Pixels
-                                        };
+export type Transparent_Grid_with_Border_Radius =   Border_Radius &
+                                                    Background_is_Transparent & 
+                                                    Template_Column_and_Row & 
+                                                    {
+                                                        gridTemplateColumns: Two_Columns_in_Pixels
+                                                    };
 
 type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
 
