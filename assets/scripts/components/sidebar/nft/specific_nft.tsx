@@ -12,7 +12,8 @@ export function Specific_NFT(): JSX.Element[]
     return NFTs_in_Category.map(
         (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
         {
-            let { values: { Boolean_of_Display, Background_Color }, actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
+            let {   values: { Boolean_of_Display, Background_Color }, 
+                    actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
