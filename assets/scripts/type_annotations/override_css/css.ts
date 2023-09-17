@@ -13,6 +13,11 @@ export type Using_Pixels = `${number}px`;
 
 export type Format_of_Border = `${Using_Pixels} solid ${Hex_or_RGB}`;
 
+export type Border_Bottom = Pick<CSSProperties, "borderBottom"> &
+                            {
+                                borderBottom: Format_of_Border;
+                            };
+
 export interface Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
     backgroundColor: Hex_or_RGB;
