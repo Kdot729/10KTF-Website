@@ -11,6 +11,8 @@ export type Border_Radius = Pick<CSSProperties, "borderRadius"> &
 
 export type Using_Pixels = `${number}px`;
 
+export type Format_of_Border = `${Using_Pixels} solid ${Hex_or_RGB}`;
+
 export interface Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
     backgroundColor: Hex_or_RGB;
