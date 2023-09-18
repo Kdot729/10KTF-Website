@@ -15,7 +15,14 @@ export function Text_Info_in_Span() : JSX.Element
                                                 gridColumn: `1 / span 1`,
                                                 gridAutoRows: `1 / span 1`,
                                             };
+
     return  (
-                <span key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
+                <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
+                key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
             );
+};
+
+async function Copy_to_Clipboard(Text_Being_Copied: any)
+{
+    await navigator.clipboard.writeText(Text_Being_Copied)
 };
