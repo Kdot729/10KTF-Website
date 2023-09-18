@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function Copy_to_Clipboard()
+export function Copy_to_Clipboard(Text_Being_Copied: string | number)
 {
     let [Copy, Set_Copy] = useState(null);
 
