@@ -1,6 +1,5 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
-import { Transparent_Grid_with_Border_Radius } from "../../../../type_annotations/tooltip/tooltip";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container(): JSX.Element
