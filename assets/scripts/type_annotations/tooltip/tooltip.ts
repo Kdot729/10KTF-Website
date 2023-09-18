@@ -46,7 +46,7 @@ export type Logo_Dimensions =   Pick<CSSProperties, "height" | "width"> &
 //TODO Need to short code for Picked_Types_for_Span
 export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     | "alignItems" | "marginLeft"
-                                    | "marginTop" | "textDecoration" |
+                                    | "textDecoration" |
                                     "gridColumn" | "gridAutoRows">
                                     & 
                                     { 
@@ -54,7 +54,6 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                         display: Display_is_Flex
                                         alignItems: "center",
                                         marginLeft: Using_Pixels,
-                                        marginTop: Using_Pixels,
                                         textDecoration: "none",
                                         gridColumn: Specify_Vector_and_Amount_Spanning,
                                         gridAutoRows: Specify_Vector_and_Amount_Spanning

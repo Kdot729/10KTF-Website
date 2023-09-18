@@ -11,7 +11,6 @@ export function Text_Info_in_Span() : JSX.Element
                                                 display: "flex",
                                                 alignItems: "center",
                                                 marginLeft: "10px",
-                                                marginTop: "5px",
                                                 textDecoration: 'none',
                                                 gridColumn: `1 / span 1`,
                                                 gridAutoRows: `1 / span 1`,

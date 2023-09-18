@@ -15,8 +15,8 @@ export function Plot_Coordinates()
                         x={ X_Coordinate } y={ Y_Coordinate }
                         width={ 5 } height={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        { Boolean_of_Display ? <Tooltip_Container /> : null}
-                        {/* <Tooltip_Container /> */}
+                        {/* { Boolean_of_Display ? <Tooltip_Container /> : null} */}
+                        <Tooltip_Container />
                 </g>
             );  
 };
