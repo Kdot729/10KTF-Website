@@ -11,10 +11,12 @@ export function Plot_Coordinates()
     return  (   
                 
                 <g onMouseLeave={ Hide_Grid }>
-                    <circle className="mark" cx={ X_Coordinate } cy={ Y_Coordinate } r={ 5 }
+                    <rect className="plot" 
+                        x={ X_Coordinate } y={ Y_Coordinate }
+                        width={ 5 } height={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        {/* { Boolean_of_Display ? <Tooltip_Container /> : null} */}
-                        <Tooltip_Container />
+                        { Boolean_of_Display ? <Tooltip_Container /> : null}
+                        {/* <Tooltip_Container /> */}
                 </g>
             );  
 };
