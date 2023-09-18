@@ -40,11 +40,11 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
     let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
 
-    let Bottom_Border: Outline_Border = { outline: "2px solid #B934FB" };
+    let Outline: Outline_Border = { outline: "2px solid #B934FB" };
     let Background_Color_and_Grid_Attributes: Background_Color_Auto_Rows_and_Template_Columns = {   ...Background_Color,  
                                                                                                     ...Grid_Attributes, 
                                                                                                     ...Column_Grid_Attributes,
-                                                                                                    ...Bottom_Border};
+                                                                                                    ...Outline};
 
     return  (
             <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
