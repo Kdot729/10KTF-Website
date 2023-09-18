@@ -7,7 +7,8 @@ export function Tooltip_Container(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
-    let Translating_Rectangle_Element = `translate(${X_Coordinate}, ${Y_Coordinate - 80})`
+    //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
+    let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`
     
     let Individual_Row_Height = 30;
 
@@ -20,23 +21,23 @@ export function Tooltip_Container(): JSX.Element
     let Width_of_Foreign_Object = 600 + Accounting_for_Scatter_Plot_Width;
     let Width_of_Visible_Div_of_Tooltip = 600;
 
-    let CSS_of_Invisible_Div_of_Tooltip: Transparent_Grid_with_Border_Radius =  {
-                                                                                    display: "grid",
-                                                                                    gridColumn: `1 / span 2`,
-                                                                                    gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
-                                                                                    gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
-                                                                                    gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
-                                                                                    borderRadius: "15px",
-                                                                                    backgroundColor: "transparent"
-                                                                                };
+    // let CSS_of_Invisible_Div_of_Tooltip: Transparent_Grid_with_Border_Radius =  {
+    //                                                                                 display: "grid",
+    //                                                                                 gridColumn: `1 / span 2`,
+    //                                                                                 gridRow: `1 / span ${Amount_of_Rows_for_Tooltip}`,
+    //                                                                                 gridTemplateRows: `repeat(${Amount_of_Rows_for_Tooltip}, ${Individual_Row_Height}px)`,
+    //                                                                                 gridTemplateColumns: `${Accounting_for_Scatter_Plot_Width}px ${Width_of_Visible_Div_of_Tooltip}px`,
+    //                                                                                 borderRadius: "15px",
+    //                                                                                 backgroundColor: "black"
+    //                                                                             };
 
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Foreign_Object } height={ Height_of_Foreign_Object}>
-                        <div id="tooltip-whole-div" style={ CSS_of_Invisible_Div_of_Tooltip }>
+                        {/* <div id="tooltip-whole-div" style={ CSS_of_Invisible_Div_of_Tooltip }> */}
                             <Hover_Info_Associated_with_Plot Width_of_Visible_Div_of_Tooltip={ Width_of_Visible_Div_of_Tooltip } 
                                 Individual_Row_Height={ Individual_Row_Height }/>
-                        </div>
+                        {/* </div> */}
             </foreignObject>
             );
 };
