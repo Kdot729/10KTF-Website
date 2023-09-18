@@ -3,7 +3,7 @@ import { Display_is_Flex, Display_is_Grid,
         Template_Column_and_Row } from "../sidebar/grid_css";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
-        Format_of_Border, Border_Bottom } from "../override_css/css";
+        Format_of_Border, Outline_Border } from "../override_css/css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "../override_css/color";
 
@@ -35,7 +35,7 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
 export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
                                                                 Display_Grid_with_Auto_Rows & 
                                                                 Specifing_Columns_and_Templates_Columns &
-                                                                Border_Bottom;
+                                                                Outline_Border;
 
 export type Logo_Dimensions =   Pick<CSSProperties, "height" | "width"> & 
                                 { 
