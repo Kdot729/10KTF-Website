@@ -24,8 +24,8 @@ export function Hover_Info_Associated_with_Plot(properties: Dimensions_of_Visibl
                                                                                 };
 
     return  (
-            <div id="tooltip-container" style={ CSS_of_Visible_Div_of_Tooltip }>
+            // <div id="tooltip-container" style={ CSS_of_Visible_Div_of_Tooltip }>
                 <Div_of_Each_Hover_Info_Text />
-            </div>
+            // </div>
             );
 };
