@@ -1,5 +1,5 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Hover_Info_Associated_with_Plot } from "./hover_info_associated_with_plot";
+import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Tooltip_Container(): JSX.Element
@@ -12,16 +12,16 @@ export function Tooltip_Container(): JSX.Element
     let Individual_Row_Height = 30;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject
-    //Note Need to add 4 to account for the border 2px which is 2px for the top and bottom. So, 4px in total
-    let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 4;
+    //Note Need to add 4 to account for the border 2px which is 2px for the top and bottom. So, 4px in total. Might delete this comment
+    //Note Need add 17. 5 rows times 3. Then plus 2 for the border
+    let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 17;
 
     let Width_of_Hover_Info = 600;
 
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object}>
-                            <Hover_Info_Associated_with_Plot Width_of_Visible_Div_of_Tooltip={ Width_of_Hover_Info  } 
-                                Individual_Row_Height={ Individual_Row_Height }/>
+                            <Div_of_Each_Hover_Info_Text />
             </foreignObject>
             );
 };
