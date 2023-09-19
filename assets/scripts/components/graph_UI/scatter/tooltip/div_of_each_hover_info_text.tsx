@@ -7,6 +7,7 @@ import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatte
 import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 import { Outline_Border } from "../../../../type_annotations/override_css/css";
+import { CSSProperties } from "react";
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
@@ -30,7 +31,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
 {
     let Grid_Attributes: Display_Grid_with_Auto_Rows =  {
                                                             display: "grid",
-                                                            gridAutoRows: `1 / span 1`,
+                                                            gridAutoRows: `30px`,
                                                         };
 
     let { Column_Name } = Get_Hover_Context();
@@ -40,8 +41,8 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
     let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
 
-    let Outline: Outline_Border = { outline: "2px solid #B934FB" };
-    let Background_Color_and_Grid_Attributes: Background_Color_Auto_Rows_and_Template_Columns = {   ...Background_Color,  
+    let Outline: CSSProperties = { border: "2px solid #20036D" };
+    let Background_Color_and_Grid_Attributes: CSSProperties = {   ...Background_Color,  
                                                                                                     ...Grid_Attributes, 
                                                                                                     ...Column_Grid_Attributes,
                                                                                                     ...Outline};
