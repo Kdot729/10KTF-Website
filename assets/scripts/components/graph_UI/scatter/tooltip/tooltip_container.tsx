@@ -12,8 +12,8 @@ export function Tooltip_Container(): JSX.Element
     let Individual_Row_Height = 30;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject
-    //Note Need to add 4 to account for the border 2px which is 2px for the top and bottom. So, 4px in total. Might delete this comment
     //Note Need add 17. 5 rows times 3. Then plus 2 for the border
+    //TODO Not sure if the math adds up. Need to recaculate
     let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 17;
 
     let Width_of_Hover_Info = 600;
