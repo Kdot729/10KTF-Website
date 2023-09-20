@@ -71,11 +71,11 @@ function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifin
     {
         case "Seller":
         case "Buyer":
-            Column_Grid_Attributes.gridColumn = `1 / span 2`;
+            Column_Grid_Attributes.gridColumn = `1 / span 8`;
             Column_Grid_Attributes.gridTemplateColumns = "390px repeat(7, 30px)";
             break;
         case "Hash":
-            Column_Grid_Attributes.gridColumn = `1 / span 4`;
+            Column_Grid_Attributes.gridColumn = `1 / span 2`;
             Column_Grid_Attributes.gridTemplateColumns = "570px 30px";
             break;
         case "Date":
