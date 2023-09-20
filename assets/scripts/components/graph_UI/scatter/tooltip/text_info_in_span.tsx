@@ -19,7 +19,7 @@ export function Text_Info_in_Span() : JSX.Element
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
     return  (
                 <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
-                key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text }</span>
+                key={ Formatted_Text } style={ Info_Style }>{ Formatted_Text.substring(0,25) }</span>
             );
 };
 
