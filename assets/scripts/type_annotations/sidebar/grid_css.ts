@@ -12,11 +12,11 @@ export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow"
 export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
-type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
+type Vector = `${number} / span ${Using_Pixels}` | `span ${Using_Pixels}` | Using_Pixels;
 
 export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
 
-export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
+export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${Using_Pixels}`>;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
