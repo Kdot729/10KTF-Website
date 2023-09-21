@@ -13,13 +13,11 @@ export function Text_Info_in_Span() : JSX.Element
         case "Buyer":
             //Note Need to assert type or substring will give us a error
             Value_of_Column = Value_of_Column as string
-            console.log("🚀 ~ file: text_info_in_span.tsx:14 ~ Value_of_Column:", Value_of_Column);
-            
+
             let Beginning_of_Keccak256  = Value_of_Column.substring(0, 5)
             let Ending_of_Keccak256 = Value_of_Column.substring(Value_of_Column.length - 5, Value_of_Column.length)
             
             Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`
-            console.log("🚀 ~ file: text_info_in_span.tsx:14 ~ Column_Name:", Value_of_Column);
             break;
     };
 
