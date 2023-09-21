@@ -14,6 +14,8 @@ export type Display_is_Flex = "flex";
 
 type Vector = `${number} / span ${number}` | `span ${number}` | `${number}`;
 
+export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
+
 export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
