@@ -52,7 +52,7 @@ export function Creating_Div_of_Each_Hover_Info_Text(): JSX.Element
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Text_Info_in_Span />
-                        <External_Website_Icons />
+                        {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
             );
@@ -71,16 +71,16 @@ function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifin
     {
         case "Seller":
         case "Buyer":
-            Column_Grid_Attributes.gridColumn = `1 / span 8`;
+            Column_Grid_Attributes.gridColumn = `1 / span 9`;
             Column_Grid_Attributes.gridTemplateColumns = "100px 290px repeat(7, 30px)";
             break;
         case "Hash":
-            Column_Grid_Attributes.gridColumn = `1 / span 2`;
+            Column_Grid_Attributes.gridColumn = `1 / span 3`;
             Column_Grid_Attributes.gridTemplateColumns = "100px 470px 30px";
             break;
         case "Date":
         case "ETH":
-            Column_Grid_Attributes.gridColumn = `1 / span 1`;
+            Column_Grid_Attributes.gridColumn = `1 / span 2`;
             Column_Grid_Attributes.gridTemplateColumns = "100px 500px";
             break;
     };
