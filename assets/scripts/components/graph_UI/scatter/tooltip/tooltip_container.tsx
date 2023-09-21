@@ -7,7 +7,7 @@ export function Tooltip_Container(): JSX.Element
     let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
-    let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`
+    let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`;
     
     let Individual_Row_Height = 30;
 
