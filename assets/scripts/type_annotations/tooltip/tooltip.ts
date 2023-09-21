@@ -1,6 +1,6 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
-        Template_Column_and_Row } from "../sidebar/grid_css";
+        Template_Column_and_Row, Specify_Vector_in_Pixels } from "../sidebar/grid_css";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
         Format_of_Border, Outline_Border } from "../override_css/css";
@@ -20,7 +20,7 @@ export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gri
                                             &
                                             {
                                                 display: Display_is_Grid,
-                                                gridAutoRows: Specify_Vector_and_Amount_Spanning
+                                                gridAutoRows: Specify_Vector_in_Pixels
                                             };
 
 export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
