@@ -1,4 +1,4 @@
-import { Tooltip_Container } from "./tooltip/tooltip_container";
+import { Foreign_Object } from "./tooltip/tooltip_container";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 
@@ -16,7 +16,7 @@ export function Plot_Coordinates()
                         width={ 5 } height={ 5 }
                         onMouseEnter={ Display_Grid }/>
                         {/* { Boolean_of_Display ? <Tooltip_Container /> : null} */}
-                        <Tooltip_Container />
+                        <Foreign_Object />
                 </g>
             );  
 };

@@ -2,7 +2,7 @@ import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
-export function Tooltip_Container(): JSX.Element
+export function Foreign_Object(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
