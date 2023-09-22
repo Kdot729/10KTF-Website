@@ -2,12 +2,11 @@ import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 import { Hover_Info, Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 import { Text_Info_in_Span } from "./text_info_in_span";
-import { External_Website_Icons } from "./icon/external_website_icons";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
-import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns, Background_Color_Auto_Rows_and_Template_Columns } from "../../../../type_annotations/tooltip/tooltip";
+import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns} from "../../../../type_annotations/tooltip/tooltip";
 import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
-import { Outline_Border } from "../../../../type_annotations/override_css/css";
 import { CSSProperties } from "react";
+
 export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
 {
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
@@ -19,11 +18,17 @@ export function Div_of_Each_Hover_Info_Text(): JSX.Element[]
         {
             let Info_for_Text = { Column_Name, Value_of_Column };
             
-            return  (
-                    <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                        <Creating_Div_of_Each_Hover_Info_Text />
-                    </Hover_Info.Provider>
-                    );
+            let Component = <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+                                <Creating_Div_of_Each_Hover_Info_Text />
+                            </Hover_Info.Provider>
+            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : null;
+
+            return Testing;
+            // return  (
+            //         <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+            //             <Creating_Div_of_Each_Hover_Info_Text />
+            //         </Hover_Info.Provider>
+            //         );
         });
 };
 
