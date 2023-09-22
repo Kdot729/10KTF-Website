@@ -1,5 +1,6 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Div_of_Each_Hover_Info_Text } from "./div_of_each_hover_info_text";
+import { Tooltip_Container } from "./tooltip_container";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Foreign_Object(): JSX.Element
@@ -21,7 +22,8 @@ export function Foreign_Object(): JSX.Element
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object}>
-                            <Div_of_Each_Hover_Info_Text />
+                            <Tooltip_Container />
+                            {/* <Div_of_Each_Hover_Info_Text /> */}
             </foreignObject>
             );
 };
