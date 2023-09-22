@@ -20,12 +20,12 @@ export function Keccak256()
 
     let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
 
-
-    let Outline: CSSProperties = { border: "2px solid #20036D" };
-    let Background_Color_and_Grid_Attributes: CSSProperties = {   ...Background_Color,  
-                                                    ...Grid_Attributes, 
-                                                    ...Column_Grid_Attributes,
-                                                    ...Outline};
+    let Background_Color_and_Grid_Attributes: CSSProperties =   {   
+                                                                    ...Background_Color,  
+                                                                    ...Grid_Attributes, 
+                                                                    ...Column_Grid_Attributes,
+                                                                    border: "2px solid #20036D"
+                                                                };
 
     return  (
         <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
