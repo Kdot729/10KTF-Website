@@ -32,7 +32,7 @@ export function Keccak256()
         <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
             onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                 {/* <Render_Children> */}
-                    {/* <Testing_Span /> */}
+                    <Testing_Span />
                     {/* <Text_Info_in_Span /> */}
                     {/* <External_Website_Icons /> */}
                 {/* </Render_Children> */}
@@ -44,8 +44,8 @@ export function Keccak256()
 function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifing_Columns_and_Templates_Columns
 {
     var Column_Grid_Attributes: CSSProperties = {
-                                                    gridColumn:`1 / span 1`,
-                                                    gridTemplateColumns: "600px"
+                                                    gridColumn:`1 / span 2`,
+                                                    gridTemplateColumns: "repeat(2, 100px)"
                                                 };
 
     switch (Column_Name)
