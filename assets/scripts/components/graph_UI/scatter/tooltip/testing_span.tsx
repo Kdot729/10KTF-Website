@@ -18,22 +18,24 @@ export function Testing_Span()
 
     let Formatted_Text = `${Column_Name}:`;
 
-    let Value_Style: Picked_Types_for_Span = { 
+    let Value_Style: CSSProperties = { 
                                                 color: "#020FC5",
                                                 display: "flex",
                                                 alignItems: "center",
                                                 // marginLeft: "10px",
                                                 textDecoration: 'none',
                                                 gridColumn: `2 / span 1`,
+                                                justifyContent: "center"
                                                 // gridAutoRows: `1 / span 1`,
                                             };
-    let Column_Style: Picked_Types_for_Span = { 
+    let Column_Style: CSSProperties = { 
         color: "#020FC5",
         display: "flex",
         alignItems: "center",
         marginLeft: "10px",
         textDecoration: 'none',
         gridColumn: `1 / span 1`,
+        boxSizing: "border-box",
         // gridAutoRows: `1 / span 1`,
     };
 
