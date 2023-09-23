@@ -11,10 +11,10 @@ export function Keccak256()
 {
     let Grid_Attributes: Display_Grid_with_Auto_Rows =  {
         display: "grid",
-        gridAutoRows: `30px`,
     };
 
     let { Column_Name } = Get_Hover_Context();
+    console.log("🚀 ~ file: keccak256.tsx:17 ~ Column_Name:", Column_Name);
 
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
 
@@ -27,14 +27,15 @@ export function Keccak256()
                                                                     border: "2px solid #20036D"
                                                                 };
 
+    let Div_ID = `${Column_Name}-row`
     return  (
-        <div id="row-of-data" style={ Background_Color_and_Grid_Attributes } 
+        <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
             onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                <Render_Children>
-                    <Testing_Span />
+                {/* <Render_Children> */}
+                    {/* <Testing_Span /> */}
                     {/* <Text_Info_in_Span /> */}
                     {/* <External_Website_Icons /> */}
-                </Render_Children>
+                {/* </Render_Children> */}
         </div>
         );
 };
@@ -42,18 +43,21 @@ export function Keccak256()
 
 function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifing_Columns_and_Templates_Columns
 {
-    var Column_Grid_Attributes: Emtpy_Dictionary = {};
+    var Column_Grid_Attributes: CSSProperties = {
+                                                    gridColumn:`1 / span 1`,
+                                                    gridTemplateColumns: "600px"
+                                                };
 
     switch (Column_Name)
     {
-        case "Seller":
-        case "Buyer":
-            Column_Grid_Attributes.gridColumn = `1 / span 9`;
-            Column_Grid_Attributes.gridTemplateColumns = "100px 290px repeat(7, 30px)";
-            break;
         case "Hash":
-            Column_Grid_Attributes.gridColumn = `1 / span 3`;
-            Column_Grid_Attributes.gridTemplateColumns = "100px 470px 30px";
+            Column_Grid_Attributes.gridRow = `1 / span 1`;
+            break;
+        case "Seller":
+            Column_Grid_Attributes.gridRow = `2 / span 1`;
+            break;
+        case "Buyer":
+            Column_Grid_Attributes.gridRow = `3 / span 1`;
             break;
         default:
             break;
