@@ -45,7 +45,7 @@ function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifin
 {
     var Column_Grid_Attributes: CSSProperties = {
                                                     gridColumn:`1 / span 2`,
-                                                    gridTemplateColumns: "repeat(2, 100px)"
+                                                    gridTemplateColumns: "65px 125px"
                                                 };
 
     switch (Column_Name)
