@@ -11,10 +11,12 @@ export function Combined_Row()
 {
     let Grid_Attributes: CSSProperties =  {
         display: "grid",
-        gridColumn: "1 / span 2",
-        gridTemplateColumns: "300px 300px",
+        // gridColumn: "1 / span 2",
+        // gridColumn: "span 1",
+        gridAutoColumns: "300px",
+        // gridAutoRows: "30px",
         gridRow: "4 / span 1",
-        gridTemplateRows: "30px",
+        // gridTemplateRows: "30px",
     };
 
     let { Column_Name } = Get_Hover_Context();
@@ -31,11 +33,32 @@ export function Combined_Row()
     return  (
         <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
             onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                
+                <span></span>
+                <span></span>
                 {/* <Render_Children> */}
                     {/* <Span_Combined_Row /> */}
                     {/* <Text_Info_in_Span /> */}
                 {/* </Render_Children> */}
         </div>
         );
+};
+
+function Assign_Position_in_Grid()
+{
+    let { Column_Name } = Get_Hover_Context();
+
+    switch(Column_Name)
+    {
+        case "Date":
+            return {
+                display: "grid",
+                // gridColumn: "1 / span 2",
+                // gridTemplateColumns: "300px 300px",
+                // gridRow: "4 / span 1",
+                // gridTemplateRows: "30px",
+            } as CSSProperties;
+            break;
+        case "ETH":
+
+    }
 };
