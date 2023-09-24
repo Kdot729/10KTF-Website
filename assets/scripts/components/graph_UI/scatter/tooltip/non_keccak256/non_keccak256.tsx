@@ -23,14 +23,12 @@ export function Non_Keccak256()
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (
-        <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
-            onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
-                <span></span>
-                <span></span>
-                <Render_Children>
-                    <></>
-                </Render_Children>
-        </div>
-        );
+            <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
+                onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+                    <Render_Children>
+                        <></>
+                    </Render_Children>
+            </div>
+            );
 };
 
