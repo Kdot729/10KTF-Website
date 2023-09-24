@@ -18,13 +18,13 @@ export function Keccak256_Span()
 
     let Formatted_Text = `${Column_Name}:`;
 
-    let Base_CSS_of_Span =    {
-                                    display: "flex",
-                                    textDecoration: 'none',
-                                    color: "#020FC5",
-                                    alignItems: "center",
-                                    justifyContent: "center"
-                                };
+    let Base_CSS_of_Span =  {
+                                display: "flex",
+                                textDecoration: 'none',
+                                color: "#020FC5",
+                                alignItems: "center",
+                                justifyContent: "center"
+                            };
 
     let CSS_of_Column_Span =    {
                                     gridColumn: `1 / span 1`,
