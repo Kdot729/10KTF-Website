@@ -37,7 +37,7 @@ export function Tooltip_Container()
                                     <Non_Keccak256 />
                                 </Hover_Info.Provider>
 
-            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : Component2;
+            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : null;
             
             return Testing;
 
