@@ -2,6 +2,7 @@ import { CSSProperties } from "react";
 import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Render_Children } from "../children";
+import { Non_Keccak256_Span } from "./non_keccak256_span";
 
 export function Non_Keccak256()
 {
@@ -26,7 +27,7 @@ export function Non_Keccak256()
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
-                        <></>
+                        <Non_Keccak256_Span />
                     </Render_Children>
             </div>
             );
