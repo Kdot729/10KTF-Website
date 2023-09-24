@@ -10,9 +10,9 @@ export function Tooltip_Container()
     let CSS_Style: CSSProperties =  {
                                         display: "grid",
                                         gridColumn: "1 / span 1",
-                                        gridRow: "1 / span 4",
-                                        gridTemplateColumns: "600px",
-                                        gridTemplateRows: "repeat(4, 30px)",
+                                        gridRow: "1 / span 5",
+                                        gridTemplateColumns: "300",
+                                        gridTemplateRows: "repeat(5, 30px)",
                                         // gridColumn: "1 / span 4",
                                         // gridRow: "1 / span 4",
                                         // gridTemplateColumns: "repeat(4, 150px)",
@@ -39,7 +39,6 @@ export function Tooltip_Container()
 
             let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : Component2;
             
-            // let Non_Keccak256 = 
             return Testing;
 
         });
