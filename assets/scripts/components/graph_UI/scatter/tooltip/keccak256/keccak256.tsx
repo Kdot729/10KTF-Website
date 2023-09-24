@@ -25,7 +25,8 @@ export function Keccak256()
                                                                     border: "2px solid #20036D"
                                                                 };
 
-    let Div_ID = `${Column_Name}-row`;
+    Column_Name = Column_Name as string
+    let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
