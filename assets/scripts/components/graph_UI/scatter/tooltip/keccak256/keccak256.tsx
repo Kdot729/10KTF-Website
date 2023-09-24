@@ -4,7 +4,7 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns } from "../../../../../type_annotations/tooltip/tooltip";
 import { Scatter_Columns_Names } from "../../../../../type_annotations/graph/scatter";
 import { Emtpy_Dictionary } from "../../../../sidebar/nft_images/images_generator";
-import { Testing_Span } from "../testing_span";
+import { Testing_Span } from "../keccak256_span";
 import { Render_Children } from "../children";
 
 export function Keccak256()
