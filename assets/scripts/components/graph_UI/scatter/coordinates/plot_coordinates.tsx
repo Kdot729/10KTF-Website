@@ -1,6 +1,6 @@
-import { Foreign_Object } from "./tooltip/foreign_object";
-import { useGrid } from "../../../custom_hooks/hover_effects";
-import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Foreign_Object } from "../tooltip/foreign_object";
+import { useGrid } from "../../../../custom_hooks/hover_effects";
+import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 
 export function Plot_Coordinates()
 {
