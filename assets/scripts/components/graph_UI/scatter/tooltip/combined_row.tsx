@@ -7,7 +7,7 @@ import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
 import { Span_Combined_Row } from "../span_of_text/span_combined_row";
 import { Render_Children } from "./children";
 
-export function Combined_Row()
+export function Non_Keccak256()
 {
     let Grid_Attributes: CSSProperties =  {
         display: "grid",
