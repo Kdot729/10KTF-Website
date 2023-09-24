@@ -1,5 +1,5 @@
-import { Generate_X_Axis } from "./x_axis";
-import { Generate_Y_Axis } from "./y_axis";
+import { Generate_X_Axis } from "./axis/x_axis";
+import { Generate_Y_Axis } from "./axis/y_axis";
 import { useFetch_Data } from "../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Coordinates } from "./plot_coordinates";
