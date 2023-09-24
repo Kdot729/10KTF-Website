@@ -4,6 +4,7 @@ import { Keccak256 } from "./keccak256";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
+import { Combined_Row } from "./combined_row";
 export function Tooltip_Container()
 {
     let CSS_Style: CSSProperties =  {
@@ -31,7 +32,13 @@ export function Tooltip_Container()
             let Component = <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                 <Keccak256 />
                             </Hover_Info.Provider>
-            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : null;
+
+            let Component2 = <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+                                    <Combined_Row />
+                                </Hover_Info.Provider>
+
+            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Component : Component2;
+            
             // let Non_Keccak256 = 
             return Testing;
 
