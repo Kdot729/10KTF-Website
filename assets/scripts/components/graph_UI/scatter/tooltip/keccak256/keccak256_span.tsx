@@ -47,6 +47,7 @@ export function Keccak256_Span()
             );
 };
 
+//TODO Need to fix the copy because it's not copying the full address. It's copying part of the address with "..."
 async function Copy_to_Clipboard(Text_Being_Copied: any)
 {
     await navigator.clipboard.writeText(Text_Being_Copied)
