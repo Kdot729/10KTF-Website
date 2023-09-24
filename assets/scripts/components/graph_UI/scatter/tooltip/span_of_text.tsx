@@ -1,0 +1,58 @@
+import { CSSProperties } from "react";
+import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
+
+export function Keccak256_Span()
+{
+    let { Column_Name, Value_of_Column } = Get_Hover_Context();
+
+    switch (Column_Name)
+    {
+        case "Hash":
+        case "Seller":
+        case "Buyer":
+            //Note Need to assert type or substring will give us a error
+            Value_of_Column = Value_of_Column as string;
+
+            let Beginning_of_Keccak256  = Value_of_Column.substring(0, 5);
+            let Ending_of_Keccak256 = Value_of_Column.substring(Value_of_Column.length - 5, Value_of_Column.length);
+            
+            Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`;
+            break;
+        default:
+            break;
+    }
+
+    let Formatted_Text = `${Column_Name}:`;
+
+    let Base_CSS_of_Span =  {
+                                display: "flex",
+                                textDecoration: 'none',
+                                color: "#020FC5"
+                            };
+
+    let CSS_of_Column_Span =    {
+                                    gridColumn: `1 / span 1`,
+                                    ...Base_CSS_of_Span
+                                } as CSSProperties;
+
+    let CSS_of_Value_Span =    {
+                                    gridColumn: `2 / span 1`,
+                                    ...Base_CSS_of_Span
+                                } as CSSProperties;
+
+    //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
+    return  (
+                <>
+                <span style={ CSS_of_Column_Span }>{ Formatted_Text }</span>
+
+                <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
+                key={ Formatted_Text } style={ CSS_of_Value_Span }>{ Value_of_Column }</span>
+                </>
+            );
+};
+
+//TODO Need to fix the copy because it's not copying the full address. It's copying part of the address with "..."
+async function Copy_to_Clipboard(Text_Being_Copied: any)
+{
+    await navigator.clipboard.writeText(Text_Being_Copied)
+};
