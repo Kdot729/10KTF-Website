@@ -9,7 +9,7 @@ import { Render_Children } from "./children";
 
 export function Combined_Row()
 {
-    let Grid_Attributes: Display_Grid_with_Auto_Rows =  {
+    let Grid_Attributes: CSSProperties =  {
         display: "grid",
     };
 
@@ -17,12 +17,9 @@ export function Combined_Row()
 
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
 
-    let Column_Grid_Attributes = Assign_Amounts_of_Columns(Column_Name);
-
     let Background_Color_and_Grid_Attributes: CSSProperties =   {   
                                                                     ...Background_Color,  
                                                                     ...Grid_Attributes, 
-                                                                    ...Column_Grid_Attributes,
                                                                     border: "2px solid #20036D"
                                                                 };
 
@@ -31,29 +28,9 @@ export function Combined_Row()
         <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
             onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                 {/* <Render_Children> */}
-                    <Span_Combined_Row />
+                    {/* <Span_Combined_Row /> */}
                     {/* <Text_Info_in_Span /> */}
-                    {/* <External_Website_Icons /> */}
                 {/* </Render_Children> */}
         </div>
         );
 };
-
-
-function Assign_Amounts_of_Columns(Column_Name: Scatter_Columns_Names): Specifing_Columns_and_Templates_Columns
-{
-    var Column_Grid_Attributes: CSSProperties = {
-                                                    gridColumn:`1 / span 2`,
-                                                    gridTemplateColumns: "65px 125px"
-                                                };
-
-    switch (Column_Name)
-    {
-        case "Date":
-        case "ETH":
-        default:
-            break;
-    };
-
-    return Column_Grid_Attributes as Specifing_Columns_and_Templates_Columns;
-}
