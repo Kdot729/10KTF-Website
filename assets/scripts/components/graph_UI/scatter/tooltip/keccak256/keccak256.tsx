@@ -9,7 +9,9 @@ export function Keccak256()
 {
     let Grid_Attributes =   {
                                 display: "grid",
-                                gridAutoRows: "1 / span 1"
+                                gridAutoRows: "1 / span 1",
+                                gridColumn: "1 / span 1",
+                                gridTemplateColumns: "60px 190px"
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
