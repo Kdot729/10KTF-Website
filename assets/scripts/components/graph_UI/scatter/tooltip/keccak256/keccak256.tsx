@@ -1,7 +1,6 @@
 import { CSSProperties } from "react";
 import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
-import { Keccak256_Span } from "./keccak256_span";
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../span_of_text";
 
@@ -11,7 +10,7 @@ export function Keccak256()
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
                                 gridColumn: "1 / span 1",
-                                gridTemplateColumns: "60px 190px"
+                                gridTemplateColumns: "55px 215px"
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
