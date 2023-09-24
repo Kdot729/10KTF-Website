@@ -18,6 +18,9 @@ export function Span_of_Text(): JSX.Element
             
             Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`;
             break;
+        case "Date":
+            Value_of_Column = Value_of_Column as string;
+            Value_of_Column = Value_of_Column.replace("T", " ").concat(" UTC");
         default:
             break;
     }
