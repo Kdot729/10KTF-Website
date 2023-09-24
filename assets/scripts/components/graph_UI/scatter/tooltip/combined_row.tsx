@@ -11,6 +11,10 @@ export function Combined_Row()
 {
     let Grid_Attributes: CSSProperties =  {
         display: "grid",
+        gridColumn: "1 / span 2",
+        gridTemplateColumns: "300px 300px",
+        gridRow: "4 / span 1",
+        gridTemplateRows: "30px",
     };
 
     let { Column_Name } = Get_Hover_Context();
@@ -27,6 +31,7 @@ export function Combined_Row()
     return  (
         <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
             onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+                
                 {/* <Render_Children> */}
                     {/* <Span_Combined_Row /> */}
                     {/* <Text_Info_in_Span /> */}
