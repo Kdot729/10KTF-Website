@@ -1,6 +1,6 @@
 import { CSSProperties } from "react"
 import { Testing_Span } from "./testing_span"
-import { Keccak256 } from "./keccak256";
+import { Keccak256 } from "./keccak256/keccak256";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";

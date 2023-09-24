@@ -1,11 +1,11 @@
 import { CSSProperties } from "react";
-import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
-import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
-import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns } from "../../../../type_annotations/tooltip/tooltip";
-import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
-import { Emtpy_Dictionary } from "../../../sidebar/nft_images/images_generator";
-import { Testing_Span } from "./testing_span";
-import { Render_Children } from "./children";
+import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
+import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
+import { Display_Grid_with_Auto_Rows, Specifing_Columns_and_Templates_Columns } from "../../../../../type_annotations/tooltip/tooltip";
+import { Scatter_Columns_Names } from "../../../../../type_annotations/graph/scatter";
+import { Emtpy_Dictionary } from "../../../../sidebar/nft_images/images_generator";
+import { Testing_Span } from "../testing_span";
+import { Render_Children } from "../children";
 
 export function Keccak256()
 {
