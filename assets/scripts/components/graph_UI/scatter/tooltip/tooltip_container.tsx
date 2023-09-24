@@ -11,7 +11,7 @@ export function Tooltip_Container()
                                         display: "grid",
                                         gridColumn: "1 / span 1",
                                         gridRow: "1 / span 5",
-                                        gridTemplateColumns: "300",
+                                        gridTemplateColumns: "250px",
                                         gridTemplateRows: "repeat(5, 30px)",
                                         backgroundColor: "orange"
                                     };

@@ -16,7 +16,7 @@ export function Foreign_Object(): JSX.Element
     //TODO Not sure if the math adds up. Need to recaculate
     let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 17;
 
-    let Width_of_Hover_Info = 200;
+    let Width_of_Hover_Info = 250;
 
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
