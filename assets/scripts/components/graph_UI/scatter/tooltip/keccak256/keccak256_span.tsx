@@ -2,7 +2,7 @@ import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Picked_Types_for_Span } from "../../../../../type_annotations/tooltip/tooltip";
 
-export function Testing_Span()
+export function Keccak256_Span()
 {
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
 
