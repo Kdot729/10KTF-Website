@@ -3,7 +3,7 @@ import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Keccak256_Span } from "./keccak256_span";
 import { Render_Children } from "../children";
-
+import { Span_of_Text } from "../span_of_text";
 
 export function Keccak256()
 {
@@ -31,7 +31,7 @@ export function Keccak256()
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
-                        <Keccak256_Span />
+                        <Span_of_Text />
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
