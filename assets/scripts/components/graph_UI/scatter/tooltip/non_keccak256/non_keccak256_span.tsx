@@ -14,8 +14,8 @@ export function Non_Keccak256_Span()
                                 display: "flex",
                                 textDecoration: 'none',
                                 color: "#020FC5",
-                                alignItems: "center",
-                                justifyContent: "center"
+                                alignItems: "start",
+                                justifyContent: "start"
                             };
 
     let CSS_of_Column_Span =    {
