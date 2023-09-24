@@ -13,10 +13,6 @@ export function Tooltip_Container()
                                         gridRow: "1 / span 5",
                                         gridTemplateColumns: "300",
                                         gridTemplateRows: "repeat(5, 30px)",
-                                        // gridColumn: "1 / span 4",
-                                        // gridRow: "1 / span 4",
-                                        // gridTemplateColumns: "repeat(4, 150px)",
-                                        // gridTemplateRows: "repeat(4, 30px)",
                                         backgroundColor: "orange"
                                     };
 
@@ -24,7 +20,7 @@ export function Tooltip_Container()
 
     let Annotating_Data_Row_Type = Object.entries(Dataset_of_Scatter) as [Scatter_Columns_Names, number | string][];
 
-    let Testing =  Annotating_Data_Row_Type.map(
+    let Tooltip_Info = Annotating_Data_Row_Type.map(
         ([Column_Name, Value_of_Column]) =>
         {
             let Info_for_Text = { Column_Name, Value_of_Column };
@@ -37,14 +33,14 @@ export function Tooltip_Container()
                                                 <Non_Keccak256 />
                                             </Hover_Info.Provider>
 
-            let Testing = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Keccak256_Component : Non_Keccak256_Component;
+            let Condition_for_Keccac256 = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Keccak256_Component : Non_Keccak256_Component;
             
-            return Testing;
+            return Condition_for_Keccac256;
 
         });
     return  (
             <div id="tooltip-container" style={ CSS_Style }>
-                { Testing }
+                { Tooltip_Info }
             </div>
             )
 };
