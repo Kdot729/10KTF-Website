@@ -18,33 +18,31 @@ export function Testing_Span()
 
     let Formatted_Text = `${Column_Name}:`;
 
-    let Value_Style: CSSProperties = { 
-                                                color: "#020FC5",
-                                                display: "flex",
-                                                alignItems: "center",
-                                                // marginLeft: "10px",
-                                                textDecoration: 'none',
-                                                gridColumn: `2 / span 1`,
-                                                justifyContent: "center"
-                                                // gridAutoRows: `1 / span 1`,
-                                            };
-    let Column_Style: CSSProperties = { 
-        color: "#020FC5",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        textDecoration: 'none',
-        gridColumn: `1 / span 1`,
-        boxSizing: "border-box",
-        // gridAutoRows: `1 / span 1`,
-    };
+    let Base_CSS_of_Span =    {
+                                    display: "flex",
+                                    textDecoration: 'none',
+                                    color: "#020FC5",
+                                    alignItems: "center",
+                                    justifyContent: "center"
+                                };
+
+    let CSS_of_Column_Span =    {
+                                    gridColumn: `1 / span 1`,
+                                    ...Base_CSS_of_Span
+                                } as CSSProperties;
+
+    let CSS_of_Value_Span =    {
+                                    gridColumn: `2 / span 1`,
+                                    ...Base_CSS_of_Span
+                                } as CSSProperties;
 
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
     return  (
                 <>
-                <span style={ Column_Style }>{ Formatted_Text }</span>
+                <span style={ CSS_of_Column_Span }>{ Formatted_Text }</span>
+
                 <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
-                key={ Formatted_Text } style={ Value_Style }>{ Value_of_Column }</span>
+                key={ Formatted_Text } style={ CSS_of_Value_Span }>{ Value_of_Column }</span>
                 </>
             );
 };
