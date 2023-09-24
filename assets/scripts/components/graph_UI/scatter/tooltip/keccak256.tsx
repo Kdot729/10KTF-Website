@@ -14,7 +14,6 @@ export function Keccak256()
     };
 
     let { Column_Name } = Get_Hover_Context();
-    console.log("🚀 ~ file: keccak256.tsx:17 ~ Column_Name:", Column_Name);
 
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
 
