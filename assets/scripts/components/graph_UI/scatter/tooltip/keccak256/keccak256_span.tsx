@@ -21,9 +21,7 @@ export function Keccak256_Span()
     let Base_CSS_of_Span =  {
                                 display: "flex",
                                 textDecoration: 'none',
-                                color: "#020FC5",
-                                alignItems: "start",
-                                justifyContent: "start"
+                                color: "#020FC5"
                             };
 
     let CSS_of_Column_Span =    {
