@@ -32,7 +32,7 @@ export function Testing_Span()
         color: "#020FC5",
         display: "flex",
         alignItems: "center",
-        marginLeft: "10px",
+        justifyContent: "center",
         textDecoration: 'none',
         gridColumn: `1 / span 1`,
         boxSizing: "border-box",
