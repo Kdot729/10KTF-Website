@@ -25,7 +25,7 @@ export function Span_of_Text(): JSX.Element
             break;
     }
 
-    let Formatted_Text = `${Column_Name}:`;
+    let Column_Name_with_Colon = `${Column_Name}:`;
 
     let Base_CSS_of_Span =  {
                                 display: "flex",
@@ -46,10 +46,10 @@ export function Span_of_Text(): JSX.Element
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
     return  (
                 <>
-                <span style={ CSS_of_Column_Span }>{ Formatted_Text }</span>
+                <span style={ CSS_of_Column_Span }>{ Column_Name_with_Colon }</span>
 
                 <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
-                key={ Formatted_Text } style={ CSS_of_Value_Span }>{ Value_of_Column }</span>
+                key={ Column_Name } style={ CSS_of_Value_Span }>{ Value_of_Column }</span>
                 </>
             );
 };
