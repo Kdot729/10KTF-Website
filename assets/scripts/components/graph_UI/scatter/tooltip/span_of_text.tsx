@@ -13,8 +13,8 @@ export function Span_of_Text(): JSX.Element
             //Note Need to assert type or substring will give us a error
             Value_of_Column = Value_of_Column as string;
 
-            let Beginning_of_Keccak256  = Value_of_Column.substring(0, 5);
-            let Ending_of_Keccak256 = Value_of_Column.substring(Value_of_Column.length - 5, Value_of_Column.length);
+            let Beginning_of_Keccak256  = Value_of_Column.substring(0, 9);
+            let Ending_of_Keccak256 = Value_of_Column.substring(Value_of_Column.length - 9, Value_of_Column.length);
             
             Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`;
             break;
