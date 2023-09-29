@@ -29,12 +29,14 @@ export function Keccak256()
     Column_Name = Column_Name as string
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
+    let CSS_of_Font_Awesome = {width: "30px", height: "30px"};
+
     return  (
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        { Column_Name == "Seller" || Column_Name == "Buyer" ? <FontAwesomeIcon icon={faCaretRight} /> : null}
+                        { Column_Name == "Seller" || Column_Name == "Buyer" ? <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome }/> : null}
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
