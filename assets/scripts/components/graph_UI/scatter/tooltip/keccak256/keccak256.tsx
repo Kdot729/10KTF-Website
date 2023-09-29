@@ -4,14 +4,15 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../span_of_text";
 import { Icon_Container } from "../icon_container";
-
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
 export function Keccak256()
 {
     let Grid_Attributes =   {
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
                                 gridColumn: "1 / span 1",
-                                gridTemplateColumns: "55px 215px"
+                                gridTemplateColumns: "55px 185px 30px"
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
@@ -33,7 +34,7 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        { Column_Name == "Seller" ? <Icon_Container /> : null}
+                        { Column_Name == "Seller" || Column_Name == "Buyer" ? <FontAwesomeIcon icon={faCaretRight} /> : null}
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
