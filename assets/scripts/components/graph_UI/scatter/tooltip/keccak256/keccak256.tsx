@@ -6,8 +6,10 @@ import { Span_of_Text } from "../span_of_text";
 import { Icon_Container } from "../icon_container";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
+import { useRef } from "react";
 export function Keccak256()
 {
+    let Reference_of_Icon = useRef(null);
     let Grid_Attributes =   {
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
@@ -31,12 +33,19 @@ export function Keccak256()
 
     let CSS_of_Font_Awesome = {width: "30px", height: "30px"};
 
+    let Testing = () => 
+    {
+        console.log(Reference_of_Icon.current.getBoundingClientRect())
+    }
     return  (
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        { Column_Name == "Seller" || Column_Name == "Buyer" ? <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome }/> : null}
+                        { Column_Name == "Seller" || Column_Name == "Buyer" ? 
+                        <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
+                            ref={ Reference_of_Icon } onMouseEnter={Testing}/> : 
+                        null}
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
