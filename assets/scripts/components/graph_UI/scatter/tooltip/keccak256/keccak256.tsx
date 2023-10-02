@@ -4,9 +4,10 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../span_of_text";
 import { Icon_Container } from "../icon_container";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { FontAwesomeIcon, FontAwesomeIconProps } from '@fortawesome/react-fontawesome'
 import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
-import { useRef } from "react";
+import { useRef, forwardRef } from "react";
+import { FontawesomeObject } from "@fortawesome/fontawesome-svg-core";
 export function Keccak256()
 {
 
@@ -37,7 +38,7 @@ export function Keccak256()
 
     let Testing = (Reference: any) => 
     {
-        console.log(Reference.current.getBoundingClientRect())
+        return Reference.current.getBoundingClientRect()
 
     }
     return  (
@@ -45,17 +46,15 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        {/*TODO Can probably component the Seller and Buyer component into one */}
-                        { Column_Name == "Seller" ? 
-                        <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
-                            ref={ Reference_of_Seller } onMouseEnter={() => Testing(Reference_of_Seller)}/> : 
-                        null}
-                        {Column_Name == "Buyer" ? 
-                        <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
-                            ref={ Reference_of_Buyer } onMouseEnter={() => Testing(Reference_of_Buyer)}/> : 
-                        null}
+                        {Column_Name == "Seller" ? <Hover_Icon ref={Reference_of_Seller} /> : null}
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
             );
 };
+
+const Hover_Icon = forwardRef<any>((props, ref) => 
+(
+    <FontAwesomeIcon icon={faCaretRight} ref={ref} {...props} />
+))
+;
