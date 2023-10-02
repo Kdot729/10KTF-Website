@@ -45,6 +45,7 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
+                        {/*TODO Can probably component the Seller and Buyer component into one */}
                         { Column_Name == "Seller" ? 
                         <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
                             ref={ Reference_of_Seller } onMouseEnter={() => Testing(Reference_of_Seller)}/> : 
