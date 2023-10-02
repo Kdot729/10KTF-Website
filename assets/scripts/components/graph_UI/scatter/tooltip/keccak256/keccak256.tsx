@@ -9,7 +9,9 @@ import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
 import { useRef } from "react";
 export function Keccak256()
 {
-    let Reference_of_Icon = useRef(null);
+
+    let Reference_of_Seller: any = useRef();
+    let Reference_of_Buyer: any = useRef();
     let Grid_Attributes =   {
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
@@ -33,18 +35,23 @@ export function Keccak256()
 
     let CSS_of_Font_Awesome = {width: "30px", height: "30px"};
 
-    let Testing = () => 
+    let Testing = (Reference: any) => 
     {
-        console.log(Reference_of_Icon.current.getBoundingClientRect())
+        console.log(Reference.current.getBoundingClientRect())
+
     }
     return  (
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        { Column_Name == "Seller" || Column_Name == "Buyer" ? 
+                        { Column_Name == "Seller" ? 
                         <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
-                            ref={ Reference_of_Icon } onMouseEnter={Testing}/> : 
+                            ref={ Reference_of_Seller } onMouseEnter={() => Testing(Reference_of_Seller)}/> : 
+                        null}
+                        {Column_Name == "Buyer" ? 
+                        <FontAwesomeIcon icon={faCaretRight} style={ CSS_of_Font_Awesome } 
+                            ref={ Reference_of_Buyer } onMouseEnter={() => Testing(Reference_of_Buyer)}/> : 
                         null}
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
