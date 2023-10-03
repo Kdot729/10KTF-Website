@@ -13,7 +13,8 @@ export function Tooltip_Container()
                                         gridRow: "1 / span 5",
                                         gridTemplateColumns: "270px",
                                         gridTemplateRows: "repeat(5, 30px)",
-                                        backgroundColor: "orange"
+                                        backgroundColor: "orange",
+                                        overflow: "visible"
                                     };
 
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
