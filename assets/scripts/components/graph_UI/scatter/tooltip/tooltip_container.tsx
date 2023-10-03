@@ -4,6 +4,7 @@ import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
 import { Non_Keccak256 } from "./non_keccak256/non_keccak256";
+import { Hash } from "./keccak256/hash";
 
 export function Tooltip_Container()
 {
@@ -29,12 +30,15 @@ export function Tooltip_Container()
             let Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                             <Keccak256 />
                                         </Hover_Info.Provider>
+            let Hash_Component = <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+                                    <Hash />
+                                </Hover_Info.Provider>
 
             let Non_Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                                 <Non_Keccak256 />
                                             </Hover_Info.Provider>
 
-            let Condition_for_Keccac256 = Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? Keccak256_Component : Non_Keccak256_Component;
+            let Condition_for_Keccac256 = Column_Name == "Seller" || Column_Name == "Buyer" ? Keccak256_Component : Column_Name == "Hash" ? Hash_Component : Non_Keccak256_Component;
             
             return Condition_for_Keccac256;
 
