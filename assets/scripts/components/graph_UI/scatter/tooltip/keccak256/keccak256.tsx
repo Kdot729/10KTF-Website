@@ -43,8 +43,7 @@ export function Keccak256()
                         <Span_of_Text />
                         <FontAwesomeIcon icon={faCaretRight} /> 
 
-                        {Column_Name == "Seller" ? <Icon_Container /> : null }
-                        {/* <External_Website_Icons /> */}
+                        {Column_Name == "Seller" || Column_Name == "Buyer" ? <Icon_Container /> : null }
                     </Render_Children>
             </div>
             );
