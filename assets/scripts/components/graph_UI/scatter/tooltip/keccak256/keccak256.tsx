@@ -43,7 +43,7 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        <FontAwesomeIcon icon={faCaretRight} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }/> 
+                        <FontAwesomeIcon icon={faCaretRight} onMouseEnter={ Display_Grid }/> 
 
                         {Boolean_of_Display ? <Icon_Container /> : null}
                     </Render_Children>
