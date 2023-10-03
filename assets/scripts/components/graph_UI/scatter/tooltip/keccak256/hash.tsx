@@ -9,7 +9,7 @@ import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
 import { useRef, forwardRef, useState } from "react";
 import { FontawesomeObject } from "@fortawesome/fontawesome-svg-core";
 
-export function Keccak256()
+export function Hash()
 {
 
     let Grid_Attributes =   {
