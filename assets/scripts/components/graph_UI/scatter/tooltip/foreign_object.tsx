@@ -18,9 +18,10 @@ export function Foreign_Object(): JSX.Element
 
     let Width_of_Hover_Info = 270;
 
+    let CSS_of_Foregin_Object = { overflow: "visible" }
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
-                    width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object}>
+                    width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object} style={CSS_of_Foregin_Object}>
                             <Tooltip_Container />
                             {/* <Div_of_Each_Hover_Info_Text /> */}
             </foreignObject>
