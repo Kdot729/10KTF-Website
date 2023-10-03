@@ -1,11 +1,14 @@
 import { CSSProperties } from "react"
+import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
 export function Icon_Container(properties: any)
 {
+
+    let { Column_Name } = Get_Hover_Context();
     console.table(properties.position)
     // console.log()
 
     let CSS_of_Div =    {
-                            transform: `translate(0px, -50px)`,
+                            // transform: `translate(0px, -30px)`,
                             display: "grid",
                             gridColumn: "1 / span 1",
                             gridTemplateColumns: "repeat(4, 30px)",
@@ -20,6 +23,15 @@ export function Icon_Container(properties: any)
                             overflow: "visible"
                         } as CSSProperties;
 
+    switch (Column_Name)
+    {
+        case "Seller":
+            CSS_of_Div.transform = `translate(0px, -30px)`;
+            break;
+        case "Buyer":
+            CSS_of_Div.transform = `translate(0px, 0px)`;
+            break;
+    }
 
     // let Grid_CSS = {
     //     display: "grid",
