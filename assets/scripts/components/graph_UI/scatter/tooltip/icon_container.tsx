@@ -1,13 +1,6 @@
-import { forwardRef } from "react";
-
-const Icon_Container= forwardRef<any>(
-    (props, ref) => 
-(
-    <></>
-))
-;
-
-// export function Icon_Container()
-// {
-//     return <span></span>
-// }
+export function Icon_Container(properties: any)
+{
+    console.table(properties.position)
+    console.log(properties.position.x)
+    return <></>
+}
