@@ -41,8 +41,6 @@ export function Hash()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        <FontAwesomeIcon icon={faCaretRight} /> 
-
                         <External_Website_Icons />
                     </Render_Children>
             </div>
