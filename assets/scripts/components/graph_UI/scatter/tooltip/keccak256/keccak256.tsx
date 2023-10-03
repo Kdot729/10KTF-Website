@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
+import { useBackground_Color, useGrid } from "../../../../../custom_hooks/hover_effects";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../span_of_text";
@@ -12,6 +12,8 @@ import { FontawesomeObject } from "@fortawesome/fontawesome-svg-core";
 export function Keccak256()
 {
 
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    
     let Grid_Attributes =   {
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
@@ -41,9 +43,9 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        <FontAwesomeIcon icon={faCaretRight} /> 
+                        <FontAwesomeIcon icon={faCaretRight} onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }/> 
 
-                        <Icon_Container />
+                        {Boolean_of_Display ? <Icon_Container /> : null}
                     </Render_Children>
             </div>
             );
