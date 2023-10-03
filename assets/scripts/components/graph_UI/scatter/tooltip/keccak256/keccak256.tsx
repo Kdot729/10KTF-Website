@@ -13,8 +13,8 @@ export function Keccak256()
 
     let [Position_of_Font_Awesome, Set_Position_of_Font_Awesome] = useState({});
 
-    let Reference_of_Seller = useRef<HTMLDivElement | null>(null);
-    let Reference_of_Buyer = useRef<HTMLDivElement | null>(null);
+    let Reference_of_Seller = useRef<any | null>(null);
+    let Reference_of_Buyer = useRef<any | null>(null);
     let Grid_Attributes =   {
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
@@ -50,26 +50,25 @@ export function Keccak256()
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        {/* {Column_Name == "Seller" ?  
-                        <FontAwesomeIcon icon={faCaretRight} ref={Reference_of_Seller} onMouseEnter={() => Testing(Reference_of_Seller)}/> : null} */}
+                        <FontAwesomeIcon icon={faCaretRight} ref={Reference_of_Seller} onMouseEnter={() => Testing(Reference_of_Seller)}/> 
 
-                        {Column_Name == "Seller" && Reference_of_Seller ? <Hover_Icon ref={Reference_of_Seller} /> : null }
+                        {Column_Name == "Seller" && Reference_of_Seller.current ? <Icon_Container position={Reference_of_Seller.current.getBoundingClientRect()} /> : null }
                         {/* <External_Website_Icons /> */}
                     </Render_Children>
             </div>
             );
 };
 
-let Testing = (Reference: any) => 
-{
-    //TODO Set this as a state then pass it down to the component
-    console.log(Reference.current.getBoundingClientRect())
+// let Testing = (Reference: any) => 
+// {
+//     //TODO Set this as a state then pass it down to the component
+//     console.log(Reference.current.getBoundingClientRect())
 
-}
+// }
 
-const Hover_Icon = forwardRef<HTMLDivElement>((props, ref) => 
-{
-    console.log(ref.current.getBoundingClientRect())
-    return <div ref={ref} {...props} onMouseEnter={() => Testing(ref)}/>
-})
-;
+// const Hover_Icon = forwardRef<HTMLDivElement>((props, ref) => 
+// {
+//     console.log(ref.current.getBoundingClientRect())
+//     return <div ref={ref} {...props} onMouseEnter={() => Testing(ref)}/>
+// })
+// ;
