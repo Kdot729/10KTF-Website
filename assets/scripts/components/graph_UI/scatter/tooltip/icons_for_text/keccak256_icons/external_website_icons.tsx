@@ -45,6 +45,11 @@ function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_
 {
     let Annotating_Website_Names_and_URLs_Type = Object.entries(Website_Names_and_URLs) as [Available_NFT_Websites, All_Available_URL_of_NFT_Websites][];
 
+    let Dimensions_of_Icon: Logo_Dimensions =   { 
+        height: "30px", 
+        width: "30px"
+    };
+
     //Note NFT_Website is key which is type of Available_NFT_Websites
     //Note NFT_URL is value which is type of All_Available_URL_of_NFT_Websites
     return Annotating_Website_Names_and_URLs_Type.map(
@@ -52,7 +57,7 @@ function Create_Logo_Buttons(Website_Names_and_URLs: Format_of_Hash | Format_of_
         {
             let Image_of_SVG_Element = Render_Website_Logo(NFT_Website);
             return  (
-                    <button key={ NFT_Website }>
+                    <button style={Dimensions_of_Icon} key={ NFT_Website }>
                         <Link to={ NFT_URL } target="_blank" rel="noopener noreferrer">
                             { Image_of_SVG_Element }
                         </Link>
