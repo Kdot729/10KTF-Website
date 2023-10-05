@@ -13,6 +13,7 @@ export function Keccak256()
 {
 
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
     
     let Grid_Attributes =   {
                                 display: "grid",
@@ -23,8 +24,6 @@ export function Keccak256()
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
-
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
 
     let Background_Color_and_Grid_Attributes: CSSProperties =   {   
                                                                     ...Background_Color,  
