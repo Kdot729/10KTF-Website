@@ -40,23 +40,20 @@ export function Keccak256()
 
     let CSS_SVG_Style = { overflow: "visible"}
     return  (
-            <>
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
                 onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
                     <Render_Children>
                         <Span_of_Text />
-                        <FontAwesomeIcon icon={faCaretRight} onMouseEnter={ Display_Grid }/> 
+
                         
-                    {/*Note 265, -15 are the x and y, respectively in the transform*/}
-                    <svg width="20px" height="20px" viewBox="0 0 0.375 0.375" version="1.1" id="triangle" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" transform="matrix(6.123233995736766e-17,1,-1,6.123233995736766e-17, 265, -15)">
-                        <path id="path21090-9" d="M0.188 0.05c-0.007 0 -0.012 0.004 -0.015 0.01l-0.146 0.238C0.025 0.3 0.025 0.304 0.025 0.308c0 0.013 0.01 0.017 0.017 0.017h0.29c0.01 0 0.017 -0.004 0.017 -0.017 0 -0.004 0 -0.006 -0.002 -0.01l-0.144 -0.238C0.201 0.054 0.195 0.05 0.188 0.05z"/>
-                    </svg>
+                        {/*Note 265, -15 are the x and y, respectively in the transform*/}
+                        <svg width="20px" height="20px" viewBox="0 0 0.375 0.375" version="1.1" id="triangle" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" transform="matrix(6.123233995736766e-17,1,-1,6.123233995736766e-17, 265, -15)">
+                            <path id="path21090-9" d="M0.188 0.05c-0.007 0 -0.012 0.004 -0.015 0.01l-0.146 0.238C0.025 0.3 0.025 0.304 0.025 0.308c0 0.013 0.01 0.017 0.017 0.017h0.29c0.01 0 0.017 -0.004 0.017 -0.017 0 -0.004 0 -0.006 -0.002 -0.01l-0.144 -0.238C0.201 0.054 0.195 0.05 0.188 0.05z"/>
+                        </svg>
 
                         {/* {Boolean_of_Display ? <Icon_Container /> : null} */}
                     </Render_Children>
             </div>
-
-            </>
             );
 };
 
