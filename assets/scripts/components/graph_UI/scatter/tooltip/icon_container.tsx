@@ -15,7 +15,7 @@ export function Icon_Container()
                             gridRow: "1 / span 1",
                             gridTemplateRows: "repeat(2, 30px)",
                             position: "absolute",
-                            left: "269px",
+                            left: "270px",
                             top: "90px",
                             width: "120px",
                             height: "60px",
