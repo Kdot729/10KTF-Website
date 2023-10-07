@@ -4,10 +4,6 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../span_of_text";
 import { External_Website_Icons } from "../icons_for_text/keccak256_icons/external_website_icons";
-import { FontAwesomeIcon, FontAwesomeIconProps } from '@fortawesome/react-fontawesome'
-import { faCaretRight } from '@fortawesome/free-solid-svg-icons'
-import { useRef, forwardRef, useState } from "react";
-import { FontawesomeObject } from "@fortawesome/fontawesome-svg-core";
 
 export function Hash()
 {
@@ -27,14 +23,11 @@ export function Hash()
     let Background_Color_and_Grid_Attributes: CSSProperties =   {   
                                                                     ...Background_Color,  
                                                                     ...Grid_Attributes, 
-                                                                    // ...Column_Grid_Attributes,
                                                                     border: "2px solid #20036D"
                                                                 };
 
     Column_Name = Column_Name as string
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
-
-    let CSS_of_Font_Awesome = {width: "30px", height: "30px"};
 
     return  (
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
