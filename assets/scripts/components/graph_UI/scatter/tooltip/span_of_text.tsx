@@ -1,8 +1,10 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
+import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
 
 export function Span_of_Text(): JSX.Element
 {
+    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
 
     switch (Column_Name)
@@ -49,7 +51,8 @@ export function Span_of_Text(): JSX.Element
                 <span style={ CSS_of_Column_Span }>{ Column_Name_with_Colon }</span>
 
                 <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
-                key={ Column_Name } style={ CSS_of_Value_Span }>{ Value_of_Column }</span>
+                    key={ Column_Name } style={ CSS_of_Value_Span }
+                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Value_of_Column }</span>
                 </>
             );
 };
