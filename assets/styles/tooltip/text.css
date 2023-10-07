@@ -3,4 +3,14 @@
     display: flex;
     text-decoration: none;
     color: #020FC5
-}
+};
+
+.column-text
+{
+    grid-column: 1 / span 1;
+};
+
+.value-text
+{
+    grid-column: 2 / span 1;
+};
