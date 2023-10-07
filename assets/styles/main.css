@@ -1,5 +1,5 @@
 @import "./sidebar/import-sidebar.css";
-
+@import "./tooltip/import-tooltip.css";
 *
 {
   padding: 0px;
