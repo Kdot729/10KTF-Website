@@ -42,7 +42,8 @@ export function Span_of_Text(): JSX.Element
 
     let CSS_of_Value_Span =    {
                                     gridColumn: `2 / span 1`,
-                                    ...Base_CSS_of_Span
+                                    ...Base_CSS_of_Span,
+                                    ...Background_Color
                                 } as CSSProperties;
 
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
