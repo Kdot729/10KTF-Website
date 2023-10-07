@@ -49,9 +49,9 @@ export function Span_of_Text(): JSX.Element
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
     return  (
                 <>
-                <span style={ CSS_of_Column_Span }>{ Column_Name_with_Colon }</span>
+                <span className="tooltip-text" style={ CSS_of_Column_Span }>{ Column_Name_with_Colon }</span>
 
-                <span onClick={() => Copy_to_Clipboard(Value_of_Column)}
+                <span className="tooltip-text" onClick={() => Copy_to_Clipboard(Value_of_Column)}
                     key={ Column_Name } style={ CSS_of_Value_Span }
                     onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Value_of_Column }</span>
                 </>
