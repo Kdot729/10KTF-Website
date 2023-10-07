@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
-import { Get_Hover_Context } from "../../../../custom_hooks/hover_info_context";
-import { useBackground_Color } from "../../../../custom_hooks/hover_effects";
+import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
+import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
 
 export function Span_of_Text(): JSX.Element
 {

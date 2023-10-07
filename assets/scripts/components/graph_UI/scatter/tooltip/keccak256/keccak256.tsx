@@ -2,7 +2,7 @@ import { CSSProperties } from "react";
 import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { Render_Children } from "../children";
-import { Span_of_Text } from "../span_of_text";
+import { Span_of_Text } from "../text/span_of_text";
 import { Icon_Container } from "../icon_container";
 
 export function Keccak256()
