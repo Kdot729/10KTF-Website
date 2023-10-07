@@ -27,8 +27,7 @@ export function Non_Keccak256()
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (
-            <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes } 
-                onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>
+            <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes }>
                     <Render_Children>
                         <Span_of_Text />
                     </Render_Children>
