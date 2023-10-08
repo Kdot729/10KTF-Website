@@ -12,9 +12,7 @@ export function Foreign_Object(): JSX.Element
     let Individual_Row_Height = 30;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject
-    //Note Need add 17. 5 rows times 3. Then plus 2 for the border
-    //TODO Not sure if the math adds up. Need to recaculate
-    let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height) + 17;
+    let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height);
 
     let Width_of_Hover_Info = 270;
 
@@ -23,7 +21,6 @@ export function Foreign_Object(): JSX.Element
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object} style={CSS_of_Foregin_Object}>
                             <Tooltip_Container />
-                            {/* <Div_of_Each_Hover_Info_Text /> */}
             </foreignObject>
             );
 };
