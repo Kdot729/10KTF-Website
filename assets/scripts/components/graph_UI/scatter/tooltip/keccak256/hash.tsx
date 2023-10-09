@@ -12,8 +12,7 @@ export function Hash()
                                 display: "grid",
                                 gridAutoRows: "1 / span 1",
                                 gridColumn: "1 / span 1",
-                                gridTemplateColumns: "55px 185px 30px",
-                                overflow: "visible"
+                                gridTemplateColumns: "55px 185px 30px"
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
