@@ -24,7 +24,6 @@ export function Keccak256()
                                                                     border: "2px solid #20036D"
                                                                 };
 
-    Column_Name = Column_Name as string
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (

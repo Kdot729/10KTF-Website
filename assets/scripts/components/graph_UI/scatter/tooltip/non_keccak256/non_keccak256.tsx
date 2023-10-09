@@ -23,7 +23,6 @@ export function Non_Keccak256()
                                                     border: "2px solid #20036D",
                                                 } as CSSProperties;
 
-    Column_Name = Column_Name as string
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (
