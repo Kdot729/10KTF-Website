@@ -63,7 +63,7 @@ export function Icon_Container()
                 <path onMouseEnter={ On_Mouse_Enter } id="path21090-9" d="M0.188 0.05c-0.007 0 -0.012 0.004 -0.015 0.01l-0.146 0.238C0.025 0.3 0.025 0.304 0.025 0.308c0 0.013 0.01 0.017 0.017 0.017h0.29c0.01 0 0.017 -0.004 0.017 -0.017 0 -0.004 0 -0.006 -0.002 -0.01l-0.144 -0.238C0.201 0.054 0.195 0.05 0.188 0.05z"/>
             </svg> : null 
             } */}
-            { Boolean_of_Display ?  <div style={CSS_of_Div} onMouseEnter={ Display_Grid  } >
+            { Boolean_of_Display ?  <div style={CSS_of_Div} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }>
                                                     <External_Website_Icons />
                                                 </div> : null}
             </>   
