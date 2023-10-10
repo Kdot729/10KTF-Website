@@ -34,7 +34,7 @@ export function Icon_Container()
                             top: "90px",
                             width: "120px",
                             height: "60px",
-                            backgroundColor: "blue",
+                            backgroundColor: "#E6E4EC",
                             overflow: "visible"
                         } as CSSProperties;
 
