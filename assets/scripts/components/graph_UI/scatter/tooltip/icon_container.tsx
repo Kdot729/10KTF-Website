@@ -8,7 +8,6 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 export function Icon_Container()
 {
-    let [ SVG_Display, Set_SVG_Display ] = useState(true)
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let { Column_Name } = Get_Hover_Context();
 
@@ -41,13 +40,9 @@ export function Icon_Container()
 
     return  (
             <>
-            {   
-                SVG_Display ?
-                <FontAwesomeIcon className="svg-of-arrow" icon={faArrowRight} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }/> : 
-                null  
-            }               
+            <FontAwesomeIcon className="svg-of-arrow" icon={faArrowRight} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }/>              
             { 
-                Boolean_of_Display ?  
+                Boolean_of_Display ? 
                 <div style={CSS_of_Div} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }>
                                 <External_Website_Icons />
                 </div> : null
