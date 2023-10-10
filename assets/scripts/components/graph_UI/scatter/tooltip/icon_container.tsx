@@ -12,6 +12,7 @@ export function Icon_Container()
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let { Column_Name } = Get_Hover_Context();
 
+
     let CSS_of_Div =    {
                             // transform: `translate(0px, -30px)`,
                             display: "grid",
@@ -20,21 +21,21 @@ export function Icon_Container()
                             gridRow: "1 / span 1",
                             gridTemplateRows: "repeat(2, 30px)",
                             position: "absolute",
-                            left: "270px",
-                            top: "90px",
+                            // left: "270px",
+                            // top: "90px",
                             width: "120px",
                             height: "60px",
-                            backgroundColor: "#E6E4EC",
-                            overflow: "visible"
+                            backgroundColor: "red",
+                            // overflow: "visible",
                         } as CSSProperties;
 
     switch (Column_Name)
     {
         case "Seller":
-            CSS_of_Div.transform = `translate(0px, -30px)`;
+            CSS_of_Div.transform = `translate(267px, -30px)`;
             break;
         case "Buyer":
-            CSS_of_Div.transform = `translate(0px, 0px)`;
+            CSS_of_Div.transform = `translate(267px, 0px)`;
             break;
     };
 
@@ -51,6 +52,9 @@ export function Icon_Container()
                                 <External_Website_Icons />
                 </div> : null
             }
+            {/* <div style={CSS_of_Div} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }>
+                                <External_Website_Icons />
+                </div> */}
             </>   
             );
 };
