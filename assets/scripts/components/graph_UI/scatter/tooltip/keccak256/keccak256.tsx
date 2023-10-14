@@ -21,7 +21,7 @@ export function Keccak256()
     let Background_Color_and_Grid_Attributes: CSSProperties =   {   
                                                                     ...Background_Color,  
                                                                     ...Grid_Attributes, 
-                                                                    border: "2px solid #20036D"
+                                                                    outline: "solid"
                                                                 };
 
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
