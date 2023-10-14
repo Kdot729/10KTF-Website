@@ -4,6 +4,7 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Render_Children } from "../children";
 import { Span_of_Text } from "../text/span_of_text";
 import { Icon_Container } from "../icon_container";
+import { External_Website_Icons } from "../icons_for_text/keccak256_icons/external_website_icons";
 
 export function Keccak256()
 {
@@ -30,7 +31,7 @@ export function Keccak256()
             <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes }>
                     <Render_Children>
                         <Span_of_Text />
-                        <Icon_Container />
+                        { Column_Name == "Hash" ? <External_Website_Icons /> : <Icon_Container /> }
                     </Render_Children>
             </div>
             );
