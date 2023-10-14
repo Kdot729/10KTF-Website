@@ -1,8 +1,11 @@
 .tooltip-text
 {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
     text-decoration: none;
-    color: #020FC5
+    color: #020FC5;
 };
 
 .column-text
