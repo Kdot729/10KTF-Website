@@ -30,17 +30,17 @@ export function Tooltip_Container()
             let Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                             <Keccak256 />
                                         </Hover_Info.Provider>
-            let Hash_Component = <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                                    <Hash />
-                                </Hover_Info.Provider>
 
             let Non_Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
                                                 <Non_Keccak256 />
                                             </Hover_Info.Provider>
 
-            let Condition_for_Keccac256 = Column_Name == "Seller" || Column_Name == "Buyer" ? Keccak256_Component : Column_Name == "Hash" ? Hash_Component : Non_Keccak256_Component;
             
-            return Condition_for_Keccac256;
+            return  ( 
+                    Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? 
+                    Keccak256_Component : 
+                    Non_Keccak256_Component
+                    );
 
         });
     return  (
