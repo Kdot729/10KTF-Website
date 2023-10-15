@@ -6,15 +6,6 @@ import { Text_Container } from "./text/text_container";
 
 export function Tooltip_Container()
 {
-    let CSS_Style: CSSProperties =  {
-                                        display: "grid",
-                                        gridColumn: "1 / span 1",
-                                        gridRow: "1 / span 5",
-                                        gridTemplateColumns: "270px",
-                                        gridTemplateRows: "repeat(5, 30px)",
-                                        backgroundColor: "orange",
-                                        overflow: "visible"
-                                    };
 
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
 
@@ -33,7 +24,7 @@ export function Tooltip_Container()
         });
 
     return  (
-            <div id="tooltip-container" style={ CSS_Style }>
+            <div id="tooltip-container" className="tooltip">
                 { Tooltip_Info }
             </div>
             )
