@@ -11,3 +11,13 @@
     outline: solid;
     background-color: #EDF1F6;
 }
+
+.tooltip
+{
+    display: grid;
+    grid-column: 1 / span 1;
+    grid-row: 1 / span 5;
+    grid-template-columns: 270px;
+    grid-template-rows: repeat(5, 30px);
+    overflow: visible
+}
