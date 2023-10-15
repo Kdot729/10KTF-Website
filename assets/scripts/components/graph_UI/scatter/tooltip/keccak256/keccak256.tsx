@@ -5,7 +5,7 @@ import { Span_of_Text } from "../text/span_of_text";
 import { Icon_Container } from "../icon_container";
 import { External_Website_Icons } from "../icons_for_text/keccak256_icons/external_website_icons";
 
-export function Keccak256(): JSX.Element
+export function Text_Container(): JSX.Element
 {
 
     let Template_Columns = {} as CSSProperties;
