@@ -30,6 +30,7 @@ export function Text_Container(): JSX.Element
     return  (
             <div id={ Div_ID } className="row-grid" style={ Template_Columns }>
                     <Render_Children>
+                        {/*Note If it's "Date" or "ETH", it will render null */}
                         <Span_of_Text />
                         {
                             Column_Name == "Hash" ? <External_Website_Icons /> : 
