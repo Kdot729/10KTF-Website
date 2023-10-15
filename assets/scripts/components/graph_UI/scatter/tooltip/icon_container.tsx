@@ -1,4 +1,3 @@
-import { CSSProperties } from "react"
 import { External_Website_Icons } from "./icons_for_text/external_website_icons";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,9 +16,6 @@ export function Icon_Container()
                                 <External_Website_Icons />
                 </div> : null
             }
-            {/* <div style={CSS_of_Div} onMouseEnter={ Display_Grid  } onMouseLeave={ Hide_Grid }>
-                                <External_Website_Icons />
-                </div> */}
             </>   
             );
 };
