@@ -1,5 +1,4 @@
 import { CSSProperties } from "react"
-import { Keccak256 } from "./keccak256/keccak256";
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
@@ -25,23 +24,14 @@ export function Tooltip_Container()
         ([Column_Name, Value_of_Column]) =>
         {
             let Info_for_Text = { Column_Name, Value_of_Column };
-            
-            let Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                                            <Keccak256 />
-                                        </Hover_Info.Provider>
-
-            let Non_Keccak256_Component =   <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
-                                                <Non_Keccak256 />
-                                            </Hover_Info.Provider>
-
-            
+                
             return  ( 
-                    Column_Name == "Seller" || Column_Name == "Buyer" || Column_Name == "Hash" ? 
-                    Keccak256_Component : 
-                    Non_Keccak256_Component
+                    <Hover_Info.Provider key={ Column_Name } value={ Info_for_Text }>
+                        <Non_Keccak256 />
+                    </Hover_Info.Provider>
                     );
-
         });
+
     return  (
             <div id="tooltip-container" style={ CSS_Style }>
                 { Tooltip_Info }
