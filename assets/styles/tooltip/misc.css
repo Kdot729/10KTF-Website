@@ -9,4 +9,5 @@
     display: grid;
     grid-column: 1 / span 1;
     outline: solid;
+    background-color: #EDF1F6;
 }
