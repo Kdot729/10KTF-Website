@@ -2,7 +2,7 @@ import { CSSProperties } from "react"
 import { Hover_Info } from "../../../../custom_hooks/hover_info_context";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Scatter_Columns_Names } from "../../../../type_annotations/graph/scatter";
-import { Text_Container } from "./keccak256/keccak256";
+import { Text_Container } from "./text/text_container";
 
 export function Tooltip_Container()
 {
