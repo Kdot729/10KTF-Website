@@ -6,14 +6,11 @@ import { Span_of_Text } from "../text/span_of_text";
 import { Icon_Container } from "../icon_container";
 import { External_Website_Icons } from "../icons_for_text/keccak256_icons/external_website_icons";
 
-export function Keccak256()
+export function Keccak256(): JSX.Element
 {
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
     
     let Grid_Attributes =   {
-                                display: "grid",
-                                gridAutoRows: "1 / span 1",
-                                gridColumn: "1 / span 1",
                                 gridTemplateColumns: "55px 185px 30px"
                             } as CSSProperties;
 
@@ -22,13 +19,12 @@ export function Keccak256()
     let Background_Color_and_Grid_Attributes: CSSProperties =   {   
                                                                     ...Background_Color,  
                                                                     ...Grid_Attributes, 
-                                                                    outline: "solid"
                                                                 };
 
     let Div_ID = `${Column_Name.toLowerCase()}-row`;
 
     return  (
-            <div id={ Div_ID } style={ Background_Color_and_Grid_Attributes }>
+            <div id={ Div_ID } className="row-grid" style={ Background_Color_and_Grid_Attributes }>
                     <Render_Children>
                         <Span_of_Text />
                         { Column_Name == "Hash" ? <External_Website_Icons /> : <Icon_Container /> }
