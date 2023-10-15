@@ -8,16 +8,14 @@ import { External_Website_Icons } from "../icons_for_text/keccak256_icons/extern
 
 export function Keccak256(): JSX.Element
 {
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
-    
+
     let Grid_Attributes =   {
                                 gridTemplateColumns: "55px 185px 30px"
                             } as CSSProperties;
 
     let { Column_Name } = Get_Hover_Context();
 
-    let Background_Color_and_Grid_Attributes: CSSProperties =   {   
-                                                                    ...Background_Color,  
+    let Background_Color_and_Grid_Attributes: CSSProperties =   {
                                                                     ...Grid_Attributes, 
                                                                 };
 
