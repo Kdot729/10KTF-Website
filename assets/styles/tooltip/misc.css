@@ -21,3 +21,18 @@
     grid-template-rows: repeat(5, 30px);
     overflow: visible
 }
+
+.icon-container
+{
+    /*Note The x coordinate is sum of the columns minus 3 */
+    transform: translate(267px, 0px);
+    display: grid;
+    grid-column: 1 / span 1;
+    grid-template-columns: repeat(4, 30px);
+    grid-row: 1 / span 1;
+    grid-template-rows: repeat(2, 30px);
+    position: absolute;
+    width: 120px;
+    height: 60px;
+    background-color: #EDF1F6
+}
