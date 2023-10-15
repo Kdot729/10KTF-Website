@@ -3,3 +3,10 @@
     width: 30px;
     height: 30px;
 }
+
+.row-grid
+{
+    display: grid;
+    grid-column: 1 / span 1;
+    outline: solid;
+}
