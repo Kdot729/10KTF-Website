@@ -1,5 +1,5 @@
 import { CSSProperties } from "react"
-import { External_Website_Icons } from "./icons_for_text/keccak256_icons/external_website_icons";
+import { External_Website_Icons } from "./icons_for_text/external_website_icons";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'

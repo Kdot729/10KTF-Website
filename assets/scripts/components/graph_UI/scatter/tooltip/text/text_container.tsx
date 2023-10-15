@@ -3,7 +3,7 @@ import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_contex
 import { Render_Children } from "../children";
 import { Span_of_Text } from "./span_of_text";
 import { Icon_Container } from "../icon_container";
-import { External_Website_Icons } from "../icons_for_text/keccak256_icons/external_website_icons";
+import { External_Website_Icons } from "../icons_for_text/external_website_icons";
 
 export function Text_Container(): JSX.Element
 {
