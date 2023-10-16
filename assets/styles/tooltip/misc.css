@@ -40,14 +40,20 @@
 .testing
 {
     /*Note The x coordinate is sum of the columns minus 3 */
-    transform: translate(133.5px, 0px);
+    transform: translate(133.5px, -25px);
     display: grid;
-    /* grid-column: 1 / span 1;
-    grid-template-columns: repeat(4, 30px);
+    grid-column: 1 / span 1;
+    grid-template-columns: repeat(1, 100px);
     grid-row: 1 / span 1;
-    grid-template-rows: repeat(2, 30px); */
+    grid-template-rows: repeat(1, 30px);
     position: absolute;
-    width: 100px;
-    height: 25px;
+    /* width: 100px;
+    height: 25px; */
     background-color: red
+}
+
+.copy-indicator
+{
+    display: flex;
+    justify-content: center;
 }
