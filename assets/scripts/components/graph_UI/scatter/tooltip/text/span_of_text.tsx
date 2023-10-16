@@ -53,6 +53,8 @@ async function Copy_to_Clipboard(Text_Being_Copied: any): Promise<any>
 function Indicator_for_Copying_Text(): JSX.Element
 {
     return  (
-                <div className="testing"></div>
+                <div className="testing">
+                    <span className="copy-indicator">Copied</span>
+                </div>
             )
 }
