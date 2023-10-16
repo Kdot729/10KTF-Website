@@ -1,9 +1,12 @@
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
+import { useState } from "react";
 
 export function Span_of_Text(): JSX.Element
 {
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
+    let [ Is_Being_Copied, Set_is_Being_Copied ] = useState(false);
+    
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
     var Rendered_Value_of_Column;
     
@@ -32,7 +35,8 @@ export function Span_of_Text(): JSX.Element
     let Column_Name_with_Colon = `${Column_Name}:`;
 
     let Copying = () => {
-                            Copy_to_Clipboard(Value_of_Column)
+                            Copy_to_Clipboard(Value_of_Column);
+                            Set_is_Being_Copied(true);
                         };
 
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
@@ -43,6 +47,7 @@ export function Span_of_Text(): JSX.Element
                 <span className="tooltip-text value-text" onClick={ Copying }
                     key={ Column_Name } style={ Background_Color }
                     onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
+                    { Is_Being_Copied ? <Indicator_for_Copying_Text /> : null }
                 </>
 
             );
