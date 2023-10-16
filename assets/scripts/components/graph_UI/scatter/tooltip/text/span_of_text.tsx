@@ -1,12 +1,20 @@
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
 import { useBackground_Color } from "../../../../../custom_hooks/hover_effects";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Span_of_Text(): JSX.Element
 {
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
     let [ Is_Being_Copied, Set_is_Being_Copied ] = useState(false);
     
+    useEffect(() => 
+    {
+        setTimeout(() => 
+        {
+            Set_is_Being_Copied(false);
+        }, 1000);
+    }, [Is_Being_Copied]); 
+
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
     var Rendered_Value_of_Column;
     
@@ -49,7 +57,6 @@ export function Span_of_Text(): JSX.Element
                     onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
                     { Is_Being_Copied ? <Indicator_for_Copying_Text /> : null }
                 </>
-
             );
 };
 
@@ -67,4 +74,4 @@ function Indicator_for_Copying_Text(): JSX.Element
                     <span className="copy-indicator">Copied</span>
                 </div>
             )
-}
+};
