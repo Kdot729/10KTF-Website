@@ -25,6 +25,7 @@ export function Span_of_Text(): JSX.Element
             Rendered_Value_of_Column = Value_of_Column.replace("T", " ").concat(" UTC");
             break;
         default:
+            Rendered_Value_of_Column = Value_of_Column;
             break;
     }
 
@@ -38,7 +39,6 @@ export function Span_of_Text(): JSX.Element
                 <span className="tooltip-text value-text" onClick={() => Copy_to_Clipboard(Value_of_Column)}
                     key={ Column_Name } style={ Background_Color }
                     onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
-                <Indicator_for_Copying_Text />
                 </>
 
             );
@@ -47,6 +47,7 @@ export function Span_of_Text(): JSX.Element
 async function Copy_to_Clipboard(Text_Being_Copied: any): Promise<any>
 {
     await navigator.clipboard.writeText(Text_Being_Copied)
+    // return <Indicator_for_Copying_Text />
 };
 
 
