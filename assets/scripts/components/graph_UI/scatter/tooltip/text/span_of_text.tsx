@@ -12,7 +12,7 @@ export function Span_of_Text(): JSX.Element
         setTimeout(() => 
         {
             Set_is_Being_Copied(false);
-        }, 1000);
+        }, 500);
     }, [Is_Being_Copied]); 
 
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
