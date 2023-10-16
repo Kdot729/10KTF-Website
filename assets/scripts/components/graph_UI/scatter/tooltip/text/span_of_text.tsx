@@ -31,12 +31,16 @@ export function Span_of_Text(): JSX.Element
 
     let Column_Name_with_Colon = `${Column_Name}:`;
 
+    let Copying = () => {
+                            Copy_to_Clipboard(Value_of_Column)
+                        };
+
     //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
     return  (
                 <>
                 <span className="tooltip-text column-text">{ Column_Name_with_Colon }</span>
 
-                <span className="tooltip-text value-text" onClick={() => Copy_to_Clipboard(Value_of_Column)}
+                <span className="tooltip-text value-text" onClick={ Copying }
                     key={ Column_Name } style={ Background_Color }
                     onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
                 </>
@@ -44,13 +48,13 @@ export function Span_of_Text(): JSX.Element
             );
 };
 
-async function Copy_to_Clipboard(Text_Being_Copied: any): Promise<any>
+async function Copy_to_Clipboard(Text_Being_Copied: any): Promise<void>
 {
     await navigator.clipboard.writeText(Text_Being_Copied)
-    // return <Indicator_for_Copying_Text />
 };
 
 
+//TODO Implement a state for when the span is click. When it's true trigger this component?
 function Indicator_for_Copying_Text(): JSX.Element
 {
     return  (
