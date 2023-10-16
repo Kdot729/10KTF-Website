@@ -47,7 +47,7 @@ export function Span_of_Text(): JSX.Element
                             Set_is_Being_Copied(true);
                         };
 
-    //TODO Probably need to make a component for Copy_to_Clipboard which tells you whether you copied the text or not
+    //TODO Do I need to add a hover effect so when you hover over the button it tells you can copy it.
     return  (
                 <>
                 <span className="tooltip-text column-text">{ Column_Name_with_Colon }</span>
@@ -66,7 +66,6 @@ async function Copy_to_Clipboard(Text_Being_Copied: any): Promise<void>
 };
 
 
-//TODO Implement a state for when the span is click. When it's true trigger this component?
 function Indicator_for_Copying_Text(): JSX.Element
 {
     return  (
