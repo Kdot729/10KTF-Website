@@ -5,7 +5,8 @@ export function Span_of_Text(): JSX.Element
 {
     let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color("#EDF1F6", "#0456A6");
     let { Column_Name, Value_of_Column } = Get_Hover_Context();
-
+    var Rendered_Value_of_Column;
+    
     switch (Column_Name)
     {
         case "Hash":
@@ -17,11 +18,11 @@ export function Span_of_Text(): JSX.Element
             let Beginning_of_Keccak256  = Value_of_Column.substring(0, 9);
             let Ending_of_Keccak256 = Value_of_Column.substring(Value_of_Column.length - 9, Value_of_Column.length);
             
-            Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`;
+            Rendered_Value_of_Column = `${Beginning_of_Keccak256}...${Ending_of_Keccak256}`;
             break;
         case "Date":
             Value_of_Column = Value_of_Column as string;
-            Value_of_Column = Value_of_Column.replace("T", " ").concat(" UTC");
+            Rendered_Value_of_Column = Value_of_Column.replace("T", " ").concat(" UTC");
         default:
             break;
     }
@@ -35,12 +36,11 @@ export function Span_of_Text(): JSX.Element
 
                 <span className="tooltip-text value-text" onClick={() => Copy_to_Clipboard(Value_of_Column)}
                     key={ Column_Name } style={ Background_Color }
-                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Value_of_Column }</span>
+                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
                 </>
             );
 };
 
-//TODO Need to fix the copy because it's not copying the full address. It's copying part of the address with "..."
 async function Copy_to_Clipboard(Text_Being_Copied: any)
 {
     await navigator.clipboard.writeText(Text_Being_Copied)
