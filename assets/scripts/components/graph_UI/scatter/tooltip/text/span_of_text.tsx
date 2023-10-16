@@ -23,6 +23,7 @@ export function Span_of_Text(): JSX.Element
         case "Date":
             Value_of_Column = Value_of_Column as string;
             Rendered_Value_of_Column = Value_of_Column.replace("T", " ").concat(" UTC");
+            break;
         default:
             break;
     }
