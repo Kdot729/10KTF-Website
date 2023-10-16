@@ -52,9 +52,9 @@ export function Span_of_Text(): JSX.Element
                 <>
                 <span className="tooltip-text column-text">{ Column_Name_with_Colon }</span>
 
-                <span className="tooltip-text value-text" onClick={ Copying }
+                <button className="tooltip-text value-text" onClick={ Copying }
                     key={ Column_Name } style={ Background_Color }
-                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</span>
+                    onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }>{ Rendered_Value_of_Column }</button>
                     { Is_Being_Copied ? <Indicator_for_Copying_Text /> : null }
                 </>
             );
