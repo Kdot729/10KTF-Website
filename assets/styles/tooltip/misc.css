@@ -39,7 +39,7 @@
 .testing
 {
     /*Note The x coordinate is sum of the columns minus 3 */
-    transform: translate(110px, -30px);
+    transform: translate(95px, -30px);
     display: grid;
     grid-column: 1 / span 1;
     grid-template-columns: repeat(1, 100px);
