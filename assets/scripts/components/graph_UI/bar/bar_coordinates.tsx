@@ -54,11 +54,11 @@ export function Create_Stacked_Bar(): JSX.Element
                 let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
 
                 let Data_to_Pass_to_Provider =  {
-                                                    "Month Year":Inner_Row_of_Data.data["Month Year"], 
-                                                    "Day of Week": Day_of_Week,
-                                                    "Day of Week Value": Inner_Row_of_Data.data[Day_of_Week]
+                                                    "Month_Year":Inner_Row_of_Data.data["Month Year"], 
+                                                    "Day_of_Week": Day_of_Week,
+                                                    "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week]
                                                 };
-                console.log(Data_to_Pass_to_Provider)
+                // console.log(Data_to_Pass_to_Provider)
 
                 //TODO Figure how get text inside the bar. Add that text later
                 let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
