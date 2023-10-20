@@ -6,6 +6,7 @@ import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./ge
 import { Determine_X_Axis_Variable} from "./generate_x_axis";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/graph/bar";
+import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 
 export function Create_Stacked_Bar(): JSX.Element
 {
@@ -60,9 +61,12 @@ export function Create_Stacked_Bar(): JSX.Element
 
                 //TODO Figure how get text inside the bar. Add that text later
                 let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
+                                            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+                                            <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
                                             <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                                 width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
                                             </rect>
+                                            </Tooltip_Info.Provider>
                                             {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                                         </g>
                                         
