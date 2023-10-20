@@ -7,6 +7,7 @@ import { Determine_X_Axis_Variable} from "./generate_x_axis";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/graph/bar";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Tooltip_Container } from "./tooltip/tooltip_container";
 
 export function Create_Stacked_Bar(): JSX.Element
 {
@@ -66,6 +67,7 @@ export function Create_Stacked_Bar(): JSX.Element
                                             <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
                                                 width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
                                             </rect>
+                                            <Tooltip_Container />
                                             </Tooltip_Info.Provider>
                                             {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                                         </g>
