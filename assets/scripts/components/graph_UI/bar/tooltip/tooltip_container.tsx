@@ -1,5 +1,5 @@
 
-export function Tooltip_Container()
+export function Tooltip_Container(): JSX.Element
 {
-
+    return <></>
 }
