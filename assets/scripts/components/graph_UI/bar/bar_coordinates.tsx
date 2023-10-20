@@ -30,7 +30,7 @@ export function Create_Stacked_Bar(): JSX.Element
         data: Data_Format_of_Monthly_Volume| Data_Format_of_Transactions_Bar;
     };
 
-    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color,  Day_of_Week: string): JSX.Element => 
+    let Inner_Loop_for_Rectangle_Elements = (Outer_Row_of_Data: any, Assigned_Hex_Color: Hex_Color, Day_of_Week: string): JSX.Element => 
     {
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
@@ -50,6 +50,13 @@ export function Create_Stacked_Bar(): JSX.Element
                 let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
 
                 let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
+
+                let Data_to_Pass_to_Provider =  {
+                                                    "Month Year":Inner_Row_of_Data.data["Month Year"], 
+                                                    "Day of Week": Day_of_Week,
+                                                    "Day of Week Value": Inner_Row_of_Data.data[Day_of_Week]
+                                                };
+                console.log(Data_to_Pass_to_Provider)
 
                 //TODO Figure how get text inside the bar. Add that text later
                 let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
