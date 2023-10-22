@@ -8,11 +8,12 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functio
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/graph/bar";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Foreign_Object } from "./foreign_object";
+import { useGrid } from "../../../custom_hooks/hover_effects";
 
 export function Create_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
-
+    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [Stacked_Bar_Data] = useFetch_Data();
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
 
@@ -63,11 +64,12 @@ export function Create_Stacked_Bar(): JSX.Element
                 // console.log(Data_to_Pass_to_Provider)
 
                 //TODO Figure how get text inside the bar. Add that text later
-                let Rectangle_Element = <g key={ Key_for_Rectangle_Element }>
+                let Rectangle_Element = <g key={ Key_for_Rectangle_Element } onMouseLeave={ Hide_Grid }>
                                             {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
                                             <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar }>
+                                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar } 
+                                                onMouseEnter={ Display_Grid }>
                                             </rect>
                                             <Foreign_Object />
                                             </Tooltip_Info.Provider>
