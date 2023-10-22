@@ -36,7 +36,7 @@
     background-color: #EDF1F6
 }
 
-.testing
+.div-of-copy-indicator
 {
     /*Note The x coordinate is sum of the columns, 100 minus 3. Also minus 2 because of the border, I think? */
     transform: translate(95px, -30px);
