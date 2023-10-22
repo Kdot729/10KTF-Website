@@ -38,7 +38,7 @@
 
 .testing
 {
-    /*Note The x coordinate is sum of the columns minus 3 */
+    /*Note The x coordinate is sum of the columns, 100 minus 3. Also minus 2 because of the border, I think? */
     transform: translate(95px, -30px);
     display: grid;
     grid-column: 1 / span 1;
