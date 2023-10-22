@@ -4,7 +4,7 @@ import { Tooltip_Container } from "./tooltip/tooltip_container";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Foreign_Object(): JSX.Element
 {    
-    let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
+    let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
 
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
     let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`;
@@ -12,7 +12,7 @@ export function Foreign_Object(): JSX.Element
     let Individual_Row_Height = 30;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject
-    let Height_of_Foreign_Object = (Amount_of_Rows_for_Tooltip * Individual_Row_Height);
+    let Height_of_Foreign_Object = (3 * Individual_Row_Height);
 
     let Width_of_Hover_Info = 270;
 
