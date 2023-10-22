@@ -56,7 +56,9 @@ export function Create_Stacked_Bar(): JSX.Element
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year":Inner_Row_of_Data.data["Month Year"], 
                                                     "Day_of_Week": Day_of_Week,
-                                                    "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week]
+                                                    "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week],
+                                                    X_Coordinate: Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth(),
+                                                    Y_Coordinate: Y_Position
                                                 };
                 // console.log(Data_to_Pass_to_Provider)
 
