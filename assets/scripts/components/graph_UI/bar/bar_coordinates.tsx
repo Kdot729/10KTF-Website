@@ -7,13 +7,11 @@ import { Determine_X_Axis_Variable} from "./generate_x_axis";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/graph/bar";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Foreign_Object } from "./foreign_object";
-import { useGrid } from "../../../custom_hooks/hover_effects";
+import { Plot_Coordinates } from "./plot_coordinates";
 
 export function Create_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let [Stacked_Bar_Data] = useFetch_Data();
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
 
@@ -38,6 +36,7 @@ export function Create_Stacked_Bar(): JSX.Element
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
             {
+
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
@@ -59,21 +58,18 @@ export function Create_Stacked_Bar(): JSX.Element
                                                     "Day_of_Week": Day_of_Week,
                                                     "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week],
                                                     X_Coordinate: Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth(),
-                                                    Y_Coordinate: Y_Position
+                                                    Y_Coordinate: Y_Position,
+                                                    Width: Function_of_X_Axis.bandwidth(),
+                                                    Height: Height_of_Bar
                                                 };
                 // console.log(Data_to_Pass_to_Provider)
 
                 //TODO Figure how get text inside the bar. Add that text later
                 return  (
-                        <g id="wtf" key={ Key_for_Rectangle_Element } onMouseLeave={ Hide_Grid }>
+                        <g id="wtf" key={ Key_for_Rectangle_Element }>
                             {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
-                            <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar } 
-                                onMouseEnter={ Display_Grid }>
-                            </rect>
-                            {/* <Foreign_Object /> */}
-                            {Boolean_of_Display ? <Foreign_Object /> : null}
+                            <Plot_Coordinates></Plot_Coordinates>
                             </Tooltip_Info.Provider>
                             {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                         </g>
@@ -85,7 +81,7 @@ export function Create_Stacked_Bar(): JSX.Element
     //Important Not sure Series<{[key: string]: number;}, string> means for the type of "Outer_Row_of_Data"
     let Stacked_Bars = Stacked_Data.map((Outer_Row_of_Data): JSX.Element => 
                             {
-                                // console.log(Outer_Row_of_Data)
+
                                 let Assigned_Hex_Color = Color_Palette(Outer_Row_of_Data.key) as Hex_Color;
                                 let Key_for_Group_Element = `${Outer_Row_of_Data.key}-${Assigned_Hex_Color}`;
 
