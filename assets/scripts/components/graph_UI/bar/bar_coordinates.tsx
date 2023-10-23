@@ -64,21 +64,21 @@ export function Create_Stacked_Bar(): JSX.Element
                 // console.log(Data_to_Pass_to_Provider)
 
                 //TODO Figure how get text inside the bar. Add that text later
-                let Rectangle_Element = <g key={ Key_for_Rectangle_Element } onMouseLeave={ Hide_Grid }>
-                                            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-                                            <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
-                                            <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
-                                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar } 
-                                                onMouseEnter={ Display_Grid }>
-                                            </rect>
-                                            <Foreign_Object />
-                                            {/* {Boolean_of_Display ? <Foreign_Object /> : null} */}
-                                            </Tooltip_Info.Provider>
-                                            {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
-                                        </g>
+                return  (
+                        <g id="wtf" key={ Key_for_Rectangle_Element } onMouseLeave={ Hide_Grid }>
+                            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+                            <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
+                            <rect x={ Function_of_X_Axis(X_Tick_Value) } y={ Y_Position }
+                                width={ Function_of_X_Axis.bandwidth() } height={ Height_of_Bar } 
+                                onMouseEnter={ Display_Grid }>
+                            </rect>
+                            {/* <Foreign_Object /> */}
+                            {Boolean_of_Display ? <Foreign_Object /> : null}
+                            </Tooltip_Info.Provider>
+                            {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
+                        </g>
+                        )
                                         
-
-                return Rectangle_Element;
             });
     };
 
