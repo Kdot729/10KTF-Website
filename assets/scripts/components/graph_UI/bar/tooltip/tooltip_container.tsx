@@ -1,9 +1,16 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
+import { CSSProperties } from "react";
 
 export function Tooltip_Container(): JSX.Element
 {
     let { Month_Year, Day_of_Week, Day_of_Week_Value} = Get_Tooltip_Info() as any;
     console.log("🚀 ~ file: tooltip_container.tsx:6 ~ Month_Year:", Month_Year, Day_of_Week, Day_of_Week_Value);
+
+    let Background_Color = { backgroundColor: "black" } as CSSProperties;
     
-    return <div></div>
+    return  (
+            <div className="tooltip" style={ Background_Color }>
+                <span>werwrwe</span>
+            </div>
+            )
 }
