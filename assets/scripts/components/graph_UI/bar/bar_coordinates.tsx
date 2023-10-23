@@ -72,6 +72,7 @@ export function Create_Stacked_Bar(): JSX.Element
                                                 onMouseEnter={ Display_Grid }>
                                             </rect>
                                             <Foreign_Object />
+                                            {/* {Boolean_of_Display ? <Foreign_Object /> : null} */}
                                             </Tooltip_Info.Provider>
                                             {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                                         </g>
