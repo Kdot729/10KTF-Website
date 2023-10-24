@@ -32,8 +32,7 @@ export function Setup_Coordinates(): JSX.Element
                 return  (
                         <g key={Key_of_Coordinates}>
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
-                            { index == 1 ? <Plot_Coordinates /> : null}
-                            {/* <Plot_Coordinates /> */}
+                            <Plot_Coordinates />
                             </Tooltip_Info.Provider>
                         </g>
                         );  
