@@ -40,6 +40,7 @@ export function Create_Stacked_Bar(): JSX.Element
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
+                //Note If value is "falsy" then use 0
                 let Starting_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[0]);
                 let Ending_Y_Coordinate = Function_of_Y_Axis(Inner_Row_of_Data[1]);
                 
@@ -47,11 +48,6 @@ export function Create_Stacked_Bar(): JSX.Element
                 let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
                 
                 let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
-
-                //Note If value is "falsy" then use 0
-                let X_Parameter_for_Translating = (Function_of_X_Axis(X_Tick_Value) + (Function_of_X_Axis.bandwidth() / 2)) || 0;
-
-                let Transforming_and_Translating = `translate(${X_Parameter_for_Translating}, ${Y_Position + 10})`;
 
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year":Inner_Row_of_Data.data["Month Year"], 
@@ -71,7 +67,6 @@ export function Create_Stacked_Bar(): JSX.Element
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
                             <Plot_Coordinates></Plot_Coordinates>
                             </Tooltip_Info.Provider>
-                            {/* <text transform={Transforming_and_Translating} color={"black"}>{ Day_of_Week }</text>  */}
                         </g>
                         )
                                         
