@@ -16,7 +16,7 @@ export function Tooltip_Container(): JSX.Element
     
 
     return  (
-            <div className="tooltip" style={ Background_Color }>
+            <div style={ Background_Color }>
                 <span>werwrwe</span>
             </div>
             )
