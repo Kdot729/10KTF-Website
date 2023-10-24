@@ -9,12 +9,12 @@ export function Foreign_Object(): JSX.Element
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
     let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`;
 
-    let Individual_Row_Height = 30;
+    let Individual_Row_Height = 25;
 
     //Note boxSizing: "border-box" doesn't work on the foreginObject
     let Height_of_Foreign_Object = (3 * Individual_Row_Height);
 
-    let Width_of_Hover_Info = 270;
+    let Width_of_Hover_Info = 75;
 
     let CSS_of_Foregin_Object = { overflow: "visible" }
     return  (
