@@ -36,7 +36,7 @@ export function Create_Stacked_Bar(): JSX.Element
         return Outer_Row_of_Data.map(
             (Inner_Row_of_Data: Inner_Row_of_Data): JSX.Element => 
             {
-
+                console.log(Inner_Row_of_Data)
                 let X_Tick_Value = (Inner_Row_of_Data.data[X_Axis_Variable]).toString();
                 
                 //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
@@ -49,11 +49,12 @@ export function Create_Stacked_Bar(): JSX.Element
                 
                 let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
 
+                console.log("x coordinate:", Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth())
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year":Inner_Row_of_Data.data["Month Year"], 
                                                     "Day_of_Week": Day_of_Week,
                                                     "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week],
-                                                    X_Coordinate: (Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth()) || 0,
+                                                    X_Coordinate: Function_of_X_Axis(X_Tick_Value) || 0,
                                                     Y_Coordinate: Y_Position,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Height_of_Bar
