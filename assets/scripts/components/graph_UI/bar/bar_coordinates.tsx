@@ -53,7 +53,7 @@ export function Create_Stacked_Bar(): JSX.Element
                                                     "Month_Year":Inner_Row_of_Data.data["Month Year"], 
                                                     "Day_of_Week": Day_of_Week,
                                                     "Day_of_Week Value": Inner_Row_of_Data.data[Day_of_Week],
-                                                    X_Coordinate: Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth(),
+                                                    X_Coordinate: (Function_of_X_Axis(X_Tick_Value) + Function_of_X_Axis.bandwidth()) || 0,
                                                     Y_Coordinate: Y_Position,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Height_of_Bar
