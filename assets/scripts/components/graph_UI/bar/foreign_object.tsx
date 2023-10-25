@@ -4,10 +4,10 @@ import { Tooltip_Container } from "./tooltip/tooltip_container";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Foreign_Object(): JSX.Element
 {    
-    let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
+    let { X_Coordinate, Y_Coordinate, Width } = Get_Tooltip_Info() as any;
 
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
-    let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`;
+    let Translating_Rectangle_Element = `translate(${X_Coordinate + Width + 5}, ${Y_Coordinate})`;
 
     let Individual_Row_Height = 25;
 
