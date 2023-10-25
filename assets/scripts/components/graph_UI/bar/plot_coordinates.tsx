@@ -9,7 +9,7 @@ export function Plot_Coordinates(): JSX.Element
 
     let { X_Coordinate, Y_Coordinate, Width, Height } = Get_Tooltip_Info() as any;
     return  (
-            <g onMouseLeave={ Hide_Grid }>
+            <g>
             <rect x={ X_Coordinate } y={ Y_Coordinate }
                 width={ Width } height={ Height } 
                 onMouseEnter={ Display_Grid }>
