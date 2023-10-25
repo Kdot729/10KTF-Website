@@ -61,7 +61,6 @@ export function Create_Stacked_Bar(): JSX.Element
                                                 };
                 // console.log(Data_to_Pass_to_Provider)
 
-                //TODO Figure how get text inside the bar. Add that text later
                 return  (
                         <g id="wtf" key={ Key_for_Rectangle_Element }>
                             {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
