@@ -44,8 +44,20 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
+
+
+
         Columns_to_Sort = ["Month Year"]
-        
+
+        #! Testing in between------------------------------------------
+        Copy_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort).copy(deep=True)
+
+        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+        print(Copy_Dataframe[Column_Names_to_Sum].cumsum(axis="columns"))
+        #! Testing in between------------------------------------------
+
+        print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort))
+
         return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort).to_dict(orient='records')
 
 
