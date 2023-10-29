@@ -35,9 +35,11 @@ class Monthly_Volume(Query):
 
         Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
 
+        # print(Monthy_Volume_Dataframe)
         #Note Removes "column name", "Weekday Name" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
+        print(Monthy_Volume_Dataframe["Month Year"].values.tolist())
         #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
         Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
 
@@ -46,13 +48,20 @@ class Monthly_Volume(Query):
 
         Columns_to_Sort = ["Month Year"]
 
-        #! Testing in between------------------------------------------
-        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
-        Monthy_Volume_Dataframe["Cumulative Sum"] = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
+        #! Testing Cumulative Sum in between------------------------------------------
+        # Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+        # Monthy_Volume_Dataframe["Cumulative Sum"] = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
 
-        print(Monthy_Volume_Dataframe)
-        #! Testing in between------------------------------------------
+        # print(Monthy_Volume_Dataframe["Cumulative Sum"])
 
+        #! Testing Cumulative Sum in between------------------------------------------
+
+
+        #! Testing Convert each row to list-------------------------------------------
+        List_of_Values_of_Each_Row = panda.Series(Monthy_Volume_Dataframe.iloc[:, 1:].values.tolist())
+        print(List_of_Values_of_Each_Row)
+
+        #! Testing Convert each row to list-------------------------------------------
         # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort))
 
         return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort).to_dict(orient='records')
