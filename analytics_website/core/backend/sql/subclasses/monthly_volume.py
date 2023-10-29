@@ -57,6 +57,7 @@ class Monthly_Volume(Query):
         #! Testing Cumulative Sum in between------------------------------------------
 
 
+        #TODO Name the rows ETH and Cumulative ETH when creating the dataframe. Columns will be the weekday. Group will be the month-year
         #! Testing Convert each row to list-------------------------------------------
         List_of_Values_of_Each_Row = panda.Series(Monthy_Volume_Dataframe.iloc[:, 1:].values.tolist())
         print(List_of_Values_of_Each_Row)
