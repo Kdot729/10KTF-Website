@@ -49,10 +49,10 @@ class Monthly_Volume(Query):
         Columns_to_Sort = ["Month Year"]
 
         #! Testing Cumulative Sum in between------------------------------------------
-        # Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
-        # Monthy_Volume_Dataframe["Cumulative Sum"] = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
+        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+        Cumulative_Sum_of_Each_Row = panda.Series(Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist())
 
-        # print(Monthy_Volume_Dataframe["Cumulative Sum"])
+        print(Cumulative_Sum_of_Each_Row)
 
         #! Testing Cumulative Sum in between------------------------------------------
 
@@ -61,6 +61,7 @@ class Monthly_Volume(Query):
         List_of_Values_of_Each_Row = panda.Series(Monthy_Volume_Dataframe.iloc[:, 1:].values.tolist())
         print(List_of_Values_of_Each_Row)
 
+        print(list(zip(List_of_Values_of_Each_Row, Cumulative_Sum_of_Each_Row)))
         #! Testing Convert each row to list-------------------------------------------
         # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort))
 
