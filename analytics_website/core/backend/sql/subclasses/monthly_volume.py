@@ -1,6 +1,7 @@
 from ..superclass import Query
 import pandas as panda
 import numpy as numpy
+import xarray as xarray
 class Monthly_Volume(Query):
     
     def __init__(self, NFT): 
@@ -39,7 +40,6 @@ class Monthly_Volume(Query):
         #Note Removes "column name", "Weekday Name" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
-        print(Monthy_Volume_Dataframe["Month Year"].values.tolist())
         #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
         Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
 
@@ -48,22 +48,28 @@ class Monthly_Volume(Query):
 
         Columns_to_Sort = ["Month Year"]
 
+        List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
         #TODO Name the rows ETH and Cumulative ETH when creating the dataframe. Columns will be the weekday. Group will be the month-year
         #! Testing Convert each row to list-------------------------------------------
         Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
-        print(Non_Cumulative_ETH)
+        # print(Non_Cumulative_ETH)
         #! Testing Convert each row to list-------------------------------------------
         #! Testing Cumulative Sum in between------------------------------------------
         Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
         Cumulative_ETH = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
-        print(Cumulative_ETH)
+        # print(Cumulative_ETH)
         #! Testing Cumulative Sum in between------------------------------------------
 
-        All_Values = list(zip(Non_Cumulative_ETH, Cumulative_ETH))
+        ETH_Columns = ["Non Cumulative","Cumulative"]
+        
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
-        print(Unstack)
+        print(xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+                                coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe())
+        # print(Unstack.to_dataframe())
+
+        # df = panda.DataFrame(Unstack)
         # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort))
 
         return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort).to_dict(orient='records')
