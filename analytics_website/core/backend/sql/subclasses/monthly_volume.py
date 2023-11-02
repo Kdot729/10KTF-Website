@@ -2,6 +2,12 @@ from ..superclass import Query
 import pandas as panda
 import numpy as numpy
 import xarray as xarray
+
+panda.set_option('display.max_rows', None)
+panda.set_option('display.max_columns', None)
+panda.set_option('display.width', None)
+panda.set_option('display.max_colwidth', None)
+
 class Monthly_Volume(Query):
     
     def __init__(self, NFT): 
@@ -46,7 +52,7 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        Columns_to_Sort = ["Month Year"]
+        Column_Name_to_Sort = ["Month Year"]
 
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
@@ -70,9 +76,9 @@ class Monthly_Volume(Query):
         # print(Unstack.to_dataframe())
 
         # df = panda.DataFrame(Unstack)
-        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort))
+        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Column_Name_to_Sort))
 
-        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Columns_to_Sort).to_dict(orient='records')
+        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Column_Name_to_Sort).to_dict(orient='records')
 
 
 
