@@ -71,14 +71,12 @@ class Monthly_Volume(Query):
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
-        print(xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe())
-        # print(Unstack.to_dataframe())
+        Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+                                coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe()
+        
+        print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
 
-        # df = panda.DataFrame(Unstack)
-        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Column_Name_to_Sort))
-
-        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, Column_Name_to_Sort).to_dict(orient='records')
+        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
 
 
 
