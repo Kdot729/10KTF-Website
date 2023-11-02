@@ -17,10 +17,10 @@ class Monthly_Volume(Query):
 
         self.Hold_Query = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "Month Year",
-                    To_Char(date, 'Day') AS "Weekday Name",
+                    To_Char(date, 'ID') AS "Weekday Nnumber",
                     ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
                     FROM {self.NFT}
-                    GROUP BY "Month Year", "Weekday Name"
+                    GROUP BY "Month Year", "Weekday Nnumber"
                     ;""")
         
 
@@ -28,22 +28,21 @@ class Monthly_Volume(Query):
 
         Database_Connection = self.Alchemy_Engine.connect()
         Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
-
+        print(Monthy_Volume_Dataframe)
         Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
                                                     index=["Month Year"],
-                                                    columns=["Weekday Name"], 
+                                                    columns=["Weekday Nnumber"], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
-        
         #Note "droplevel()" removes "Day of Week Sum of Month"
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
 
         Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
 
         # print(Monthy_Volume_Dataframe)
-        #Note Removes "column name", "Weekday Name" and sets it to none
+        #Note Removes "column name", "Weekday Nnumber" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
         #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
@@ -52,29 +51,28 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        Column_Name_to_Sort = ["Month Year"]
-
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
         #TODO Name the rows ETH and Cumulative ETH when creating the dataframe. Columns will be the weekday. Group will be the month-year
+        #TODO Need to sort the columns to be Mon to Sun
         #! Testing Convert each row to list-------------------------------------------
-        Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        # Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
         # print(Non_Cumulative_ETH)
         #! Testing Convert each row to list-------------------------------------------
         #! Testing Cumulative Sum in between------------------------------------------
-        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
-        Cumulative_ETH = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
-        # print(Cumulative_ETH)
+        # Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+        # Cumulative_ETH = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
+
         #! Testing Cumulative Sum in between------------------------------------------
 
         ETH_Columns = ["Non Cumulative","Cumulative"]
         
-        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+        # Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
-        Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe()
+        # Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+        #                         coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe()
         
-        print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
+        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
 
         return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
 
