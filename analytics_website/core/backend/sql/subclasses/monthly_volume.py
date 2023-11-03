@@ -2,6 +2,7 @@ from ..superclass import Query
 import pandas as panda
 import numpy as numpy
 import xarray as xarray
+import datetime as dt
 
 panda.set_option('display.max_rows', None)
 panda.set_option('display.max_columns', None)
@@ -28,7 +29,7 @@ class Monthly_Volume(Query):
 
         Database_Connection = self.Alchemy_Engine.connect()
         Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
-        print(Monthy_Volume_Dataframe)
+
         Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
                                                     index=["Month Year"],
@@ -41,7 +42,7 @@ class Monthly_Volume(Query):
 
         Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
 
-        # print(Monthy_Volume_Dataframe)
+
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
@@ -59,8 +60,11 @@ class Monthly_Volume(Query):
         # Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
         # print(Non_Cumulative_ETH)
         #! Testing Convert each row to list-------------------------------------------
+
         #! Testing Cumulative Sum in between------------------------------------------
-        # Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+
+        Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
         # Cumulative_ETH = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
 
         #! Testing Cumulative Sum in between------------------------------------------
@@ -74,6 +78,16 @@ class Monthly_Volume(Query):
         
         # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
 
+
+        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
+
+        Testing = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
+        # columns=dict(zip(Testing.columns[1:7], Column_Names_to_Sum))
+
+        Testing.rename(columns=dict(zip(Testing.columns[1:8], Names_of_Weekday)) ,inplace=True)
+        print(Testing)
+        
+        # print(Testing)
         return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
 
 
