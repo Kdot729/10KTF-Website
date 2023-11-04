@@ -76,10 +76,6 @@ class Monthly_Volume(Query):
         # Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
         #                         coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe()
         
-        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
-
-
-        # print(self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]))
 
         Testing = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
         # columns=dict(zip(Testing.columns[1:7], Column_Names_to_Sum))
