@@ -54,37 +54,37 @@ class Monthly_Volume(Query):
 
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
-        #TODO Name the rows ETH and Cumulative ETH when creating the dataframe. Columns will be the weekday. Group will be the month-year
-        #TODO Need to sort the columns to be Mon to Sun
+
         #! Testing Convert each row to list-------------------------------------------
-        # Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
         # print(Non_Cumulative_ETH)
         #! Testing Convert each row to list-------------------------------------------
 
         #! Testing Cumulative Sum in between------------------------------------------
-        Column_Names_to_Sum = ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]
+
+
+        Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
 
         Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-        # Cumulative_ETH = Monthy_Volume_Dataframe[Column_Names_to_Sum].cumsum(axis="columns").values.tolist()
+
+        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:8], Names_of_Weekday))
+        Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
+
+        print(Monthy_Volume_Dataframe)
+        Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
         #! Testing Cumulative Sum in between------------------------------------------
 
         ETH_Columns = ["Non Cumulative","Cumulative"]
         
-        # Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
-        # Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-        #                         coords=[List_of_Months, Column_Names_to_Sum, ETH_Columns]).to_dataframe()
+        Xarray_Dataframe = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+                                coords=[List_of_Months, Names_of_Weekday, ETH_Columns]).to_dataframe()
         
-
-        Testing = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
-        # columns=dict(zip(Testing.columns[1:7], Column_Names_to_Sum))
-
-        Testing.rename(columns=dict(zip(Testing.columns[1:8], Names_of_Weekday)) ,inplace=True)
-        print(Testing)
+        print(Xarray_Dataframe)
         
-        # print(Testing)
-        return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
+        # return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
 
 
 
