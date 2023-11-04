@@ -70,7 +70,7 @@ class Monthly_Volume(Query):
         Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:8], Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
-        print(Monthy_Volume_Dataframe)
+        
         Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
         #! Testing Cumulative Sum in between------------------------------------------
@@ -86,7 +86,8 @@ class Monthly_Volume(Query):
         
         Xarry_Dictionary = Converted_X_Array.to_dict()
         
-        # return self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"]).to_dict(orient='records')
+        print(Monthy_Volume_Dataframe.columns)
+        return Monthy_Volume_Dataframe.to_dict(orient='records')
 
 
 
