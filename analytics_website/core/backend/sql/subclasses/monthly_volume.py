@@ -56,8 +56,7 @@ class Monthly_Volume(Query):
 
 
         #! Testing Convert each row to list-------------------------------------------
-        Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
-        # print(Non_Cumulative_ETH)
+
         #! Testing Convert each row to list-------------------------------------------
 
         #! Testing Cumulative Sum in between------------------------------------------
@@ -70,23 +69,26 @@ class Monthly_Volume(Query):
         Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:8], Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
-        
+        Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        print(Non_Cumulative_ETH)
+        print("")
         Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
-
+        print(Cumulative_ETH)
         #! Testing Cumulative Sum in between------------------------------------------
 
         ETH_Columns = ["Non Cumulative","Cumulative"]
         
-        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+        # Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+        # print(Unstack)
+        # Converted_X_Array = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+        #                         coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
-        Converted_X_Array = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
-
-        Xarray_Dataframe = Converted_X_Array.to_dataframe()
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe()
         
-        Xarry_Dictionary = Converted_X_Array.to_dict()
+        # Xarry_Dictionary = Converted_X_Array.to_dict()
         
-        print(Monthy_Volume_Dataframe.columns)
+        # print(Xarray_Dataframe[:2])
+        # print(Monthy_Volume_Dataframe[:2])
         return Monthy_Volume_Dataframe.to_dict(orient='records')
 
 
