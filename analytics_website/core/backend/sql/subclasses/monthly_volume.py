@@ -74,14 +74,18 @@ class Monthly_Volume(Query):
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
         # print(Unstack)
+
+        #TODO Maybe use a DataSet instead of DataArray
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
         #Note Probably want the data formatted like this to be sent to the frontend
-        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient='index')
+        #TODO Keys can't be a tuple, apparently
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient='index')
         
         Xarray_Dictionary = Converted_X_Array.to_dict()
         
+        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
         print(Xarray_Dataframe)
         # print(Converted_X_Array.isel(Weekdays="Monday"))
         # print(Converted_X_Array[0,0])
