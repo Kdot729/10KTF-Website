@@ -81,19 +81,14 @@ class Monthly_Volume(Query):
 
         #Note Probably want the data formatted like this to be sent to the frontend
         #TODO Keys can't be a tuple, apparently
-        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient='index')
+        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict("split")
         
-        Xarray_Dictionary = Converted_X_Array.to_dict()
+        Xarray_Dictionary = Converted_X_Array.compute().to_dict(data="array", encoding=True)
         
-        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
-        print(Xarray_Dataframe)
-        # print(Converted_X_Array.isel(Weekdays="Monday"))
-        # print(Converted_X_Array[0,0])
-        # print(Converted_X_Array[:2])
-        # print(Converted_X_Array.sel(Weekdays="Monday"))
-        # print(Xarray_Dataframe[:16])
-        # print(Monthy_Volume_Dataframe[:2])
-        return Monthy_Volume_Dataframe.to_dict(orient='records')
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
+        print(type(Xarray_Dataframe))
+
+        return Xarray_Dataframe
 
 
 
