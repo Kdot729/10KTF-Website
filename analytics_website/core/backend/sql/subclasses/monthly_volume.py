@@ -69,7 +69,6 @@ class Monthly_Volume(Query):
         # print("")
         Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
         # print(Cumulative_ETH)
-        #! Testing ------------------------------------------
 
         ETH_Columns = ["Non Cumulative","Cumulative"]
         
@@ -78,12 +77,18 @@ class Monthly_Volume(Query):
         Converted_X_Array = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
-        Xarray_Dataframe = Converted_X_Array.to_dataframe()
+        #Note Probably want the data formatted like this to be sent to the frontend
+        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient='index')
         
-        Xarry_Dictionary = Converted_X_Array.to_dict()
+        Xarray_Dictionary = Converted_X_Array.to_dict()
         
-        print(Xarray_Dataframe[:16])
-        print(Monthy_Volume_Dataframe[:2])
+        print(Xarray_Dataframe)
+        # print(Converted_X_Array.isel(Weekdays="Monday"))
+        # print(Converted_X_Array[0,0])
+        # print(Converted_X_Array[:2])
+        # print(Converted_X_Array.sel(Weekdays="Monday"))
+        # print(Xarray_Dataframe[:16])
+        # print(Monthy_Volume_Dataframe[:2])
         return Monthy_Volume_Dataframe.to_dict(orient='records')
 
 
