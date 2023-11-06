@@ -74,7 +74,7 @@ class Monthly_Volume(Query):
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
         # print(Unstack)
-        Converted_X_Array = xarray.DataArray(Unstack, name="Values", dims=["Month-Year", "Weekdays", "ETH Columns"], 
+        Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
         #Note Probably want the data formatted like this to be sent to the frontend
