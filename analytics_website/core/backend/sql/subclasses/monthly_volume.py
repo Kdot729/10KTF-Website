@@ -1,9 +1,9 @@
 from ..superclass import Query
 import pandas as panda
-import numpy as numpy
-import xarray as xarray
+import numpy
+import xarray
 import datetime as dt
-
+import json
 panda.set_option('display.max_rows', None)
 panda.set_option('display.max_columns', None)
 panda.set_option('display.width', None)
@@ -81,14 +81,24 @@ class Monthly_Volume(Query):
 
         #Note Probably want the data formatted like this to be sent to the frontend
         #TODO Keys can't be a tuple, apparently
-        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict("split")
+        Xarray_Dataframe = Converted_X_Array.to_dataframe()
         
-        Xarray_Dictionary = Converted_X_Array.compute().to_dict(data="array", encoding=True)
-        
-        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
-        print(type(Xarray_Dataframe))
 
-        return Xarray_Dataframe
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe()
+
+        # print(Xarray_Dataframe)
+
+        result = {"name": "Simple Example",
+                "data": Xarray_Dataframe, }
+        jstr = json.dumps(result, default=lambda Xarray_Dataframe: json.loads(Xarray_Dataframe.to_json()))
+        newresult = json.loads(jstr)
+        print(newresult)
+        # print(Converted_X_Array.to_dataset().to_dict())
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
+        # print(type(Xarray_Dataframe))
+
+        return [newresult]
+        # return Monthy_Volume_Dataframe.to_dict(orient="records")
 
 
 
