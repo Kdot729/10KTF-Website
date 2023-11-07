@@ -94,19 +94,9 @@ class Monthly_Volume(Query):
         Testing_New_Dict = dict(zip(Storing_New_Keys, list(Xarray_Dataframe.values())))
 
         print(Testing_New_Dict)
-        # print(Xarray_Dataframe)
-
-        # result = {"name": "Simple Example",
-        #         "data": Xarray_Dataframe, }
-        # jstr = json.dumps(result, default=lambda Xarray_Dataframe: json.loads(Xarray_Dataframe.to_json()))
-        # newresult = json.loads(jstr)
-        # print(newresult)
-        # print(Converted_X_Array.to_dataset().to_dict())
-        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
-        # print(type(Xarray_Dataframe))
 
         return [Testing_New_Dict]
-        return Monthy_Volume_Dataframe.to_dict(orient="records")
+        # return Monthy_Volume_Dataframe.to_dict(orient="records")
 
 
 
