@@ -81,24 +81,33 @@ class Monthly_Volume(Query):
 
         #Note Probably want the data formatted like this to be sent to the frontend
         #TODO Keys can't be a tuple, apparently
-        Xarray_Dataframe = Converted_X_Array.to_dataframe()
-        
+        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient="index")
 
-        # Xarray_Dataframe = Converted_X_Array.to_dataframe()
 
         # print(Xarray_Dataframe)
 
-        result = {"name": "Simple Example",
-                "data": Xarray_Dataframe, }
-        jstr = json.dumps(result, default=lambda Xarray_Dataframe: json.loads(Xarray_Dataframe.to_json()))
-        newresult = json.loads(jstr)
-        print(newresult)
+        Storing_New_Keys = []
+        for Tuple_Key in Xarray_Dataframe.keys():
+            New_Key = f"{Tuple_Key[0]} {Tuple_Key[1]} {Tuple_Key[2]}"
+            Storing_New_Keys.append(New_Key)
+
+        Testing_New_Dict = dict(zip(Storing_New_Keys, list(Xarray_Dataframe.values())))
+
+        print(Testing_New_Dict)
+        # print(Xarray_Dataframe)
+
+        # result = {"name": "Simple Example",
+        #         "data": Xarray_Dataframe, }
+        # jstr = json.dumps(result, default=lambda Xarray_Dataframe: json.loads(Xarray_Dataframe.to_json()))
+        # newresult = json.loads(jstr)
+        # print(newresult)
         # print(Converted_X_Array.to_dataset().to_dict())
         # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict()
         # print(type(Xarray_Dataframe))
 
-        return [newresult]
-        # return Monthy_Volume_Dataframe.to_dict(orient="records")
+        return [Testing_New_Dict]
+        return Monthy_Volume_Dataframe.to_dict(orient="records")
+
 
 
 
