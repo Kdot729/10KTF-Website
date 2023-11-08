@@ -81,22 +81,39 @@ class Monthly_Volume(Query):
 
         #Note Probably want the data formatted like this to be sent to the frontend
         #TODO Keys can't be a tuple, apparently
-        Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient="index")
+        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient="index")
+        # print(Converted_X_Array)
+
+        Custom_Dict = {}
+        Month_Incrementer = 0
+        for Month_Year in Converted_X_Array:
+            Current_Month = List_of_Months[Month_Incrementer]
+            Month_Incrementer += 1
+            Current_Weekday = 0
+            for Weekday in Month_Year:
+                print(f"Month: {Current_Month} Weekday: {Names_of_Weekday[Current_Weekday]} {Weekday.values}")
+                Current_Weekday += 1
 
 
+        
         # print(Xarray_Dataframe)
 
-        Storing_New_Keys = []
-        for Tuple_Key in Xarray_Dataframe.keys():
-            New_Key = f"{Tuple_Key[0]} {Tuple_Key[1]} {Tuple_Key[2]}"
-            Storing_New_Keys.append(New_Key)
 
-        Testing_New_Dict = dict(zip(Storing_New_Keys, list(Xarray_Dataframe.values())))
 
-        print(Testing_New_Dict)
 
-        return [Testing_New_Dict]
-        # return Monthy_Volume_Dataframe.to_dict(orient="records")
+
+
+        #! Could Work -----------------
+        # Storing_New_Keys = []
+        # for Tuple_Key in Xarray_Dataframe.keys():
+        #     New_Key = f"{Tuple_Key[0]} {Tuple_Key[1]} {Tuple_Key[2]}"
+        #     Storing_New_Keys.append(New_Key)
+
+        # Testing_New_Dict = dict(zip(Storing_New_Keys, list(Xarray_Dataframe.values())))
+        # print(Testing_New_Dict)
+        # return [Testing_New_Dict]
+        #! Could Work -----------------
+        return Monthy_Volume_Dataframe.to_dict(orient="records")
 
 
 
