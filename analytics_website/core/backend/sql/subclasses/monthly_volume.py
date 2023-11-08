@@ -85,17 +85,26 @@ class Monthly_Volume(Query):
         # print(Converted_X_Array)
 
         Custom_Dict = {}
+
         Month_Incrementer = 0
         for Month_Year in Converted_X_Array:
             Current_Month = List_of_Months[Month_Incrementer]
             Month_Incrementer += 1
-            Current_Weekday = 0
+            Weekday_Incrementer = 0
             for Weekday in Month_Year:
-                print(f"Month: {Current_Month} Weekday: {Names_of_Weekday[Current_Weekday]} {Weekday.values}")
-                Current_Weekday += 1
+                Current_Weekday = Names_of_Weekday[Weekday_Incrementer]
+                Custom_Dict[Current_Month] =    {
+                                                    Current_Weekday: 
+                                                    {
+                                                        "Non Cumulative ETH": Weekday.values[0],
+                                                        "Cumulative ETH": Weekday.values[1]
+                                                    }
+                                                }
+                # print(f"Month: {Current_Month} Weekday: {Current_Weekday} {Weekday.values}")
+                Weekday_Incrementer += 1
 
 
-        
+        print(Custom_Dict)
         # print(Xarray_Dataframe)
 
 
