@@ -65,14 +65,14 @@ class Monthly_Volume(Query):
 
         Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
-        ETH_Columns = ["Non Cumulative","Cumulative"]
+        ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
-        Custom_Dict = {}
+        Monthly_Volume_Dictionary = {}
         Month_Incrementer = 0
 
         for Month_Year in Converted_X_Array:
@@ -81,21 +81,22 @@ class Monthly_Volume(Query):
             Month_Incrementer += 1
             Weekday_Incrementer = 0
 
-            Custom_Dict.update({Current_Month: {}})
+            Monthly_Volume_Dictionary.update({Current_Month: {}})
 
             for Weekday in Month_Year:
 
                 Current_Weekday = Names_of_Weekday[Weekday_Incrementer]
-                Custom_Dict[Current_Month].update(  {
+
+                Monthly_Volume_Dictionary[Current_Month].update(  {
                                                         Current_Weekday: 
                                                         {
-                                                            "Non Cumulative ETH": Weekday.values[0],
-                                                            "Cumulative ETH": Weekday.values[1]
+                                                            ETH_Columns[0]: Weekday.values[0],
+                                                            ETH_Columns[1]: Weekday.values[1]
                                                         }
                                                     })                                              
                 Weekday_Incrementer += 1
 
-        return Custom_Dict
+        return Monthly_Volume_Dictionary
         # return Monthy_Volume_Dataframe.to_dict(orient="records")
 
 
