@@ -52,9 +52,6 @@ class Monthly_Volume(Query):
         #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
         Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
 
-        #! Testing ------------------------------------------
-
-
         Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
 
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
@@ -65,24 +62,15 @@ class Monthly_Volume(Query):
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
         Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
-        # print(Non_Cumulative_ETH)
-        # print("")
+
         Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
-        # print(Cumulative_ETH)
 
         ETH_Columns = ["Non Cumulative","Cumulative"]
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
-        # print(Unstack)
 
-        #TODO Maybe use a DataSet instead of DataArray
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
-
-        #Note Probably want the data formatted like this to be sent to the frontend
-        #TODO Keys can't be a tuple, apparently
-        # Xarray_Dataframe = Converted_X_Array.to_dataframe().to_dict(orient="index")
-        # print(Converted_X_Array)
 
         Custom_Dict = {}
         Month_Incrementer = 0
@@ -107,26 +95,8 @@ class Monthly_Volume(Query):
                                                     })                                              
                 Weekday_Incrementer += 1
 
-
-        print(Custom_Dict)
-        # print(Xarray_Dataframe)
-
-
-
-
-
-
-        #! Could Work -----------------
-        # Storing_New_Keys = []
-        # for Tuple_Key in Xarray_Dataframe.keys():
-        #     New_Key = f"{Tuple_Key[0]} {Tuple_Key[1]} {Tuple_Key[2]}"
-        #     Storing_New_Keys.append(New_Key)
-
-        # Testing_New_Dict = dict(zip(Storing_New_Keys, list(Xarray_Dataframe.values())))
-        # print(Testing_New_Dict)
-        # return [Testing_New_Dict]
-        #! Could Work -----------------
-        return Monthy_Volume_Dataframe.to_dict(orient="records")
+        return Custom_Dict
+        # return Monthy_Volume_Dataframe.to_dict(orient="records")
 
 
 
