@@ -24,3 +24,31 @@ export interface Data_Format_of_Transactions_Bar
     "Bought": number;
     "Total Transactions": number;
 };
+
+var getMonths = function(startDate: Date | string, endDate: Date)
+{
+    var resultList = [];
+    var date = new Date(startDate);
+    var endDate = new Date(endDate);
+    var monthNameList = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    while (date <= endDate)
+    {
+        var stringDate = monthNameList[date.getMonth()] + " " + date.getFullYear();
+        
+        //get first and last day of month
+        var firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
+        var lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+        
+        resultList.push({
+            str:stringDate,
+            first:firstDay,
+            last:lastDay,
+        });
+        date.setMonth(date.getMonth() + 1);
+    }
+    
+    return resultList;
+};
+
+var mos = getMonths('3-1-2015','8-1-2016');
