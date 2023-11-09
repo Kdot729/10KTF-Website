@@ -51,4 +51,5 @@ var getMonths = function(startDate: Date | string, endDate: Date)
     return resultList;
 };
 
-var mos = getMonths('3-1-2015','8-1-2016');
+//Note 10-08-2021 is the first day tools started trading, I think
+var mos = getMonths('10-08-2021','8-1-2016');
