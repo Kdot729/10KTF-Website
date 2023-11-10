@@ -24,3 +24,5 @@ export interface Data_Format_of_Transactions_Bar
     "Bought": number;
     "Total Transactions": number;
 };
+
+let Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const
