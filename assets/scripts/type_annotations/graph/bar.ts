@@ -38,6 +38,11 @@ type Month_Year = `${Month}-${Year}`;
 type Cumulative_ETH = "Cumulative ETH"
 type Non_Cumulative_ETH = `Non ${Cumulative_ETH}`
 
+let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const
+
+type Weekdays = typeof Weekdays[number]
+
+
 type Monthly_Volume =   {
                             [key in Month_Year]: string
                         }
