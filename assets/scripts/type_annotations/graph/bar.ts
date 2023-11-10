@@ -35,6 +35,6 @@ type Year = typeof Years_Since_Trading[number]
 
 type Month_Year = `${Month}-${Year}`;
 
-// type Monthly_Volume = {
-//     [key in Month]: string
-//   }
+type Monthly_Volume =   {
+                            [key in Month_Year]: string
+                        }
