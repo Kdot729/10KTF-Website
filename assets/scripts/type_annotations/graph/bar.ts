@@ -35,6 +35,9 @@ type Year = typeof Years_Since_Trading[number]
 
 type Month_Year = `${Month}-${Year}`;
 
+type Cumulative_ETH = "Cumulative ETH"
+type Non_Cumulative_ETH = `Non ${Cumulative_ETH}`
+
 type Monthly_Volume =   {
                             [key in Month_Year]: string
                         }
