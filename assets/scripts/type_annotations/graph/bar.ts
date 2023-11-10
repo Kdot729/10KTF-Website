@@ -32,3 +32,9 @@ type Month = typeof Abbreviated_Months[number]
 let Years_Since_Trading = [2021, 2022, 2023] as const
 
 type Year = typeof Years_Since_Trading[number]
+
+type Month_Year = `${Month}-${Year}`;
+
+// type Monthly_Volume = {
+//     [key in Month]: string
+//   }
