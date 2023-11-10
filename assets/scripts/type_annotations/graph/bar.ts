@@ -27,13 +27,13 @@ export interface Data_Format_of_Transactions_Bar
 
 let Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const
 
-type Month = typeof Abbreviated_Months[number]
+type Abbreviated_Months = typeof Abbreviated_Months[number]
 
 let Years_Since_Trading = [2021, 2022, 2023] as const
 
-type Year = typeof Years_Since_Trading[number]
+type Years_Since_Trading = typeof Years_Since_Trading[number]
 
-type Month_Year = `${Month}-${Year}`;
+type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
 type Cumulative_ETH = "Cumulative ETH"
 type Non_Cumulative_ETH = `Non ${Cumulative_ETH}`
