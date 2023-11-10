@@ -26,3 +26,9 @@ export interface Data_Format_of_Transactions_Bar
 };
 
 let Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const
+
+type Month = typeof Abbreviated_Months[number]
+
+let Years_Since_Trading = [2021, 2022, 2023] as const
+
+type Year = typeof Years_Since_Trading[number]
