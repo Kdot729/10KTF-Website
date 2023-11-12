@@ -49,8 +49,6 @@ type Weekdays_Format =  {
                             [key in Weekdays]: Weekday_Values
                         };
 
-// TODO Look up nested type signature. See if you can create a nested type signature for Monthly Volume
-
 type Monthly_Volume_Format =    {
                                     [key in Month_Year]: Weekdays_Format
                                 };
