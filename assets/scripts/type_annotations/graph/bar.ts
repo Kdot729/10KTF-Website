@@ -49,6 +49,6 @@ type Weekdays_Format =  {
                             [key in Weekdays]: Weekday_Values
                         };
 
-type Monthly_Volume_Format =    {
-                                    [key in Month_Year]: Weekdays_Format
-                                };
+export type Monthly_Volume_Format =     {
+                                            [key in Month_Year]: Weekdays_Format
+                                        };
