@@ -1,9 +1,7 @@
 from ..superclass import Query
 import pandas as panda
-import numpy
-import xarray
-import datetime as dt
-import json
+import numpy, xarray
+
 panda.set_option('display.max_rows', None)
 panda.set_option('display.max_columns', None)
 panda.set_option('display.width', None)
@@ -97,10 +95,6 @@ class Monthly_Volume(Query):
                 Weekday_Incrementer += 1
 
         return Monthly_Volume_Dictionary
-        # return Monthy_Volume_Dataframe.to_dict(orient="records")
-
-
-
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
