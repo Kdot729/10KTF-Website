@@ -40,16 +40,17 @@ let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturda
 
 type Weekdays = typeof Weekdays[number]
 
-type Weekday_ETH =  {
-                    [key in Weekdays]: Monthly_Volume_Values
-                    }
+type Weekday_Values =   {
+                            "Cumulative ETH": number, 
+                            "Non_Cumulative_ETH": number
+                        }
 
-type Monthly_Volume_Values =    {
-                                    "Cumulative ETH": number, 
-                                    "Non_Cumulative_ETH": number
-                                }
+type Weekdays_Format =  {
+                            [key in Weekdays]: Weekday_Values
+                        }
+
 // TODO Look up nested type signature. See if you can create a nested type signature for Monthly Volume
 
-type Monthly_Volume =   {
-                            [key in Month_Year]: Weekday_ETH
-                        }
+type Monthly_Volume_Format =    {
+                                    [key in Month_Year]: Weekdays_Format
+                                }
