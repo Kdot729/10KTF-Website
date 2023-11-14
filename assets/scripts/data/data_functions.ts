@@ -12,6 +12,7 @@ export async function Extract_Upper_Bound_from_Data(scatter_data: any, Variable_
 {
   
   let ETH_Array = await Loop_Through_Data(await scatter_data, Variable_to_Index_Column);
+  
 
   return max(ETH_Array);
 
@@ -29,15 +30,21 @@ export async function Extract_Lower_Bound_of_Data(scatter_data: any, Variable_to
 
 export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: string)
 {
+  let Testing = []
   for (const key in data){
     // console.log(key);
     for (const inner in data[key]){
+      //TODO Do I append the Cumulative ETH to an array and then get the min/max
+      console.log(`Cumulative ETH ${JSON.stringify(data[key][inner]["Cumulative ETH"], null, 1)}`);
       // console.log(`${inner}`);
-      for (const inner2 in data[key][inner]){
-        console.log(`${JSON.stringify(data[key][inner], null, 1)}`);
-      }
+      // for (const inner2 in data[key][inner]){
+        // console.log(`${JSON.stringify(data[key][inner]["Cumulative ETH"], null, 1)}`);
+        // console.log(`${JSON.stringify(data[key][inner], null, 1)}`);
+        
+      // }
     }
   }
+
   // const value = Object.fromEntries(Object.entries(el).map(([k, v]) => [k, Object.values(v)[0]]))
 
   // let promises = Object.values(data)
