@@ -32,8 +32,10 @@ export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: st
   for (const key in data){
     // console.log(key);
     for (const inner in data[key]){
-      console.log(`${inner}`);
-
+      // console.log(`${inner}`);
+      for (const inner2 in data[key][inner]){
+        console.log(`${JSON.stringify(data[key][inner], null, 1)}`);
+      }
     }
   }
   // const value = Object.fromEntries(Object.entries(el).map(([k, v]) => [k, Object.values(v)[0]]))
