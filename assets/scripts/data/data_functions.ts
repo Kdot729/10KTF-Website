@@ -27,15 +27,21 @@ export async function Extract_Lower_Bound_of_Data(scatter_data: any, Variable_to
 
 }
 
-export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: string): Promise<any[]> 
+export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: string)
 {
-  const value = data.map(el=>
-  Object.fromEntries(Object.entries(el).map(([k, v]) => [k, Object.values(v)[0]]))
-);
+  for (const key in data){
+    // console.log(key);
+    for (const inner in data[key]){
+      console.log(`${inner}`);
+
+    }
+  }
+  // const value = Object.fromEntries(Object.entries(el).map(([k, v]) => [k, Object.values(v)[0]]))
+
   // let promises = Object.values(data)
   // let Promise2 = Object.values(promises)
-  console.log(Promise.all(value))
-  return Promise.all(value)
+  // console.log(Promise.all(value))
+  // return Promise.all(value)
   // (
 
     // data.map((Data_Row: any) => 
