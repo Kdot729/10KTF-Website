@@ -29,35 +29,37 @@ function Determine_Y_Parameter_to_Translate(Type: string): number
 export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
 
-  let { Type, Function_of_X_Axis }= Get_Graph_Context();
+    let { Type, Function_of_X_Axis }= Get_Graph_Context();
+    console.log("🚀 ~ file: new_stacked_bar_x_axis.tsx:33 ~ Type:", Type);
 
-  let Height_of_Grid_Line = innerHeight - 85;
 
-  let Rendered_X_Axis = 
-  Function_of_X_Axis
-  .domain()
-  .map((X_Tick_Value: string): JSX.Element  => 
-  {
-    let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
-    let Center_the_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+//   let Height_of_Grid_Line = innerHeight - 85;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Translate(Type)})`;
+//   let Rendered_X_Axis = 
+//   Function_of_X_Axis
+//   .domain()
+//   .map((X_Tick_Value: string): JSX.Element  => 
+//   {
+//     let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
+//     let Center_the_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
+//     let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Translate(Type)})`;
 
-        return (
-          <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
-            <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-            { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Height_of_Grid_Line)}
+//     let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
 
-          </g>
-          );
-  });
+//         return (
+//           <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Translate_X_Group_Element }>
+//             <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+//             { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Height_of_Grid_Line)}
+
+//           </g>
+//           );
+//   });
 
   return(
           //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
           <g id="x-tick-container">
-            { Rendered_X_Axis } 
+            {/* { Rendered_X_Axis }  */}
           </g>
         );
 };
