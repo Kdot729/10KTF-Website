@@ -73,6 +73,12 @@ class Monthly_Volume(Query):
         Monthly_Volume_Dictionary = {}
         Month_Incrementer = 0
 
+        X_Axis = {"X Axis": List_of_Months}
+
+        # print(X_Axis)
+        # print(Converted_X_Array.min(dim=["Month-Year", "Weekdays", "ETH Columns"]))
+        Minimum_Volume = Converted_X_Array.min()
+        Maximum_Volume = Converted_X_Array.max()
         for Month_Year in Converted_X_Array:
 
             Current_Month = List_of_Months[Month_Incrementer]
@@ -93,6 +99,7 @@ class Monthly_Volume(Query):
                                                         }
                                                     })                                              
                 Weekday_Incrementer += 1
+
 
         return Monthly_Volume_Dictionary
 
