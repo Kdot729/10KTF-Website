@@ -1,6 +1,7 @@
 from ..superclass import Query
 import pandas as panda
-import numpy, xarray
+import numpy, xarray, math
+
 
 panda.set_option('display.max_rows', None)
 panda.set_option('display.max_columns', None)
@@ -77,8 +78,8 @@ class Monthly_Volume(Query):
 
         # print(X_Axis)
         # print(Converted_X_Array.min(dim=["Month-Year", "Weekdays", "ETH Columns"]))
-        Minimum_Volume = Converted_X_Array.min()
-        Maximum_Volume = Converted_X_Array.max()
+
+        self.Create_Axis_Values(Converted_X_Array)
         for Month_Year in Converted_X_Array:
 
             Current_Month = List_of_Months[Month_Incrementer]
@@ -105,3 +106,15 @@ class Monthly_Volume(Query):
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
+
+
+    def Create_Axis_Values(self, Converted_X_Array):
+        Minimum_Volume = Converted_X_Array.min()
+        Maximum_Volume = Converted_X_Array.max()
+
+    
+        print(Maximum_Volume)
+        Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+        print(Minimum_Volume, Maximum_Volume)
+        numpy.arange(Minimum_Volume, Maximum_Volume, 50).tolist()
+
