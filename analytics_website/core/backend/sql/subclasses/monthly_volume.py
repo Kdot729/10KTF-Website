@@ -72,10 +72,12 @@ class Monthly_Volume(Query):
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
         Monthly_Volume_Dictionary = {
-                                    "X Axis": List_of_Months,
-                                    "Y_Axis": self.Create_Axis_Values(Converted_X_Array)}
+                                        "X Axis": List_of_Months,
+                                        "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
+                                    }
         Month_Incrementer = 0
 
+        Coordinates_Data = {}
 
         # print(X_Axis)
         # print(Converted_X_Array.min(dim=["Month-Year", "Weekdays", "ETH Columns"]))
@@ -86,13 +88,14 @@ class Monthly_Volume(Query):
             Month_Incrementer += 1
             Weekday_Incrementer = 0
 
-            Monthly_Volume_Dictionary.update({Current_Month: {}})
+            Coordinates_Data.update({Current_Month: {}})
 
             for Weekday in Month_Year:
 
                 Current_Weekday = Names_of_Weekday[Weekday_Incrementer]
 
-                Monthly_Volume_Dictionary[Current_Month].update(  {
+                Coordinates_Data[Current_Month].update(  
+                                                    {
                                                         Current_Weekday: 
                                                         {
                                                             ETH_Columns[0]: Weekday.values[0],
@@ -102,6 +105,7 @@ class Monthly_Volume(Query):
                 Weekday_Incrementer += 1
 
 
+        Monthly_Volume_Dictionary["Coordinates_Data"] = Coordinates_Data
         return Monthly_Volume_Dictionary
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
