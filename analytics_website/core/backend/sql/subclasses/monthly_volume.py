@@ -71,16 +71,13 @@ class Monthly_Volume(Query):
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
-        Monthly_Volume_Data_to_Create_Graph = {
-                                        "X Axis": List_of_Months,
-                                        "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
-                                    }
+        Monthly_Volume_Data_to_Create_Graph =   {
+                                                    "X Axis": List_of_Months,
+                                                    "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
+                                                }
         Month_Incrementer = 0
 
         Data_to_Create_Coordinates = {}
-
-        # print(X_Axis)
-        # print(Converted_X_Array.min(dim=["Month-Year", "Weekdays", "ETH Columns"]))
 
         for Month_Year in Converted_X_Array:
 
@@ -113,13 +110,12 @@ class Monthly_Volume(Query):
 
 
     def Create_Axis_Values(self, Converted_X_Array):
+        
         Minimum_Volume = Converted_X_Array.min()
         Maximum_Volume = Converted_X_Array.max()
 
-    
-        # print(Maximum_Volume)
         Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
-        # print("Min & Max",Minimum_Volume, Maximum_Volume)
+
         Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
 
         return Y_Axis
