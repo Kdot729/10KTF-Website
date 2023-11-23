@@ -71,13 +71,13 @@ class Monthly_Volume(Query):
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
                                 coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
 
-        Monthly_Volume_Dictionary = {
+        Monthly_Volume_Data_to_Create_Graph = {
                                         "X Axis": List_of_Months,
                                         "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
                                     }
         Month_Incrementer = 0
 
-        Coordinates_Data = {}
+        Data_to_Create_Coordinates = {}
 
         # print(X_Axis)
         # print(Converted_X_Array.min(dim=["Month-Year", "Weekdays", "ETH Columns"]))
@@ -88,13 +88,13 @@ class Monthly_Volume(Query):
             Month_Incrementer += 1
             Weekday_Incrementer = 0
 
-            Coordinates_Data.update({Current_Month: {}})
+            Data_to_Create_Coordinates.update({Current_Month: {}})
 
             for Weekday in Month_Year:
 
                 Current_Weekday = Names_of_Weekday[Weekday_Incrementer]
 
-                Coordinates_Data[Current_Month].update(  
+                Data_to_Create_Coordinates[Current_Month].update(  
                                                     {
                                                         Current_Weekday: 
                                                         {
@@ -105,8 +105,8 @@ class Monthly_Volume(Query):
                 Weekday_Incrementer += 1
 
 
-        Monthly_Volume_Dictionary["Coordinates_Data"] = Coordinates_Data
-        return Monthly_Volume_Dictionary
+        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = Data_to_Create_Coordinates
+        return Monthly_Volume_Data_to_Create_Graph
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
