@@ -68,15 +68,17 @@ class Monthly_Volume(Query):
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
+        Dimension_Names = [List_of_Months, Names_of_Weekday, ETH_Columns]
+
         Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                coords=[List_of_Months, Names_of_Weekday, ETH_Columns])
+                                coords=Dimension_Names)
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": List_of_Months,
                                                     "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array, List_of_Months, Names_of_Weekday, ETH_Columns)
+        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array, Dimension_Names)
         return Monthly_Volume_Data_to_Create_Graph
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
@@ -94,7 +96,10 @@ class Monthly_Volume(Query):
 
         return Y_Axis
     
-    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array, List_of_Months, Names_of_Weekday, ETH_Columns):
+    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array, Dimension_Names):
+
+        #Note Array Deconstructor
+        List_of_Months, Names_of_Weekday, ETH_Columns = Dimension_Names
 
         Month_Incrementer = 0
         Data_to_Create_Coordinates = {}
