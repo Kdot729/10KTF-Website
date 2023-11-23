@@ -51,9 +51,7 @@ class Monthly_Volume(Query):
 
         Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-        print(Monthy_Volume_Dataframe.columns[1: len(Names_of_Weekday) + 1])
-
-        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:8], Names_of_Weekday))
+        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:len(Names_of_Weekday) + 1], Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
         Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
