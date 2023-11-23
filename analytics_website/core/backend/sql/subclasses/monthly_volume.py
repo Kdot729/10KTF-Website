@@ -45,17 +45,13 @@ class Monthly_Volume(Query):
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
 
-        #Note Skip the first columns which is "Month Year". Then sum the "Week Days" for the new column 
-        Monthy_Volume_Dataframe["Total Month Sum"] = Monthy_Volume_Dataframe.iloc[:, 1:].sum(axis="columns")
-
-        #Note Remove the trailing and ending spaces in the column names. Spaces inbetween words aren't affected
-        Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.str.strip()
-
         Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
 
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
         Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+        print(Monthy_Volume_Dataframe.columns[1: len(Names_of_Weekday) + 1])
 
         Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:8], Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
@@ -70,8 +66,12 @@ class Monthly_Volume(Query):
 
         Dimension_Names = [List_of_Months, Names_of_Weekday, ETH_Columns]
 
-        Converted_X_Array = xarray.DataArray(Unstack, name="ETH Value", dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                coords=Dimension_Names)
+        Converted_X_Array = xarray.DataArray(
+                                                Unstack, 
+                                                name="ETH Value", 
+                                                dims=["Month-Year", "Weekdays", "ETH Columns"], 
+                                                coords=Dimension_Names
+                                            )
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": List_of_Months,
