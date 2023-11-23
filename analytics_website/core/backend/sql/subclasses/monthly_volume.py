@@ -75,8 +75,28 @@ class Monthly_Volume(Query):
                                                     "X Axis": List_of_Months,
                                                     "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
                                                 }
-        Month_Incrementer = 0
 
+        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array, List_of_Months, Names_of_Weekday, ETH_Columns)
+        return Monthly_Volume_Data_to_Create_Graph
+
+    def Convert_Query_Result_as_Array_of_Dictionaries(self):
+        self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
+
+
+    def Create_Axis_Values(self, Converted_X_Array):
+
+        Minimum_Volume = Converted_X_Array.min()
+        Maximum_Volume = Converted_X_Array.max()
+
+        Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+
+        Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
+
+        return Y_Axis
+    
+    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array, List_of_Months, Names_of_Weekday, ETH_Columns):
+
+        Month_Incrementer = 0
         Data_to_Create_Coordinates = {}
 
         for Month_Year in Converted_X_Array:
@@ -101,23 +121,5 @@ class Monthly_Volume(Query):
                                                     })                                              
                 Weekday_Incrementer += 1
 
-
-        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = Data_to_Create_Coordinates
-        return Monthly_Volume_Data_to_Create_Graph
-
-    def Convert_Query_Result_as_Array_of_Dictionaries(self):
-        self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
-
-
-    def Create_Axis_Values(self, Converted_X_Array):
-        
-        Minimum_Volume = Converted_X_Array.min()
-        Maximum_Volume = Converted_X_Array.max()
-
-        Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
-
-        Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
-
-        return Y_Axis
-
+        return Data_to_Create_Coordinates
 
