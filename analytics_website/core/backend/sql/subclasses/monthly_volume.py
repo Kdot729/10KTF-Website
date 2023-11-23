@@ -113,8 +113,9 @@ class Monthly_Volume(Query):
         Maximum_Volume = Converted_X_Array.max()
 
     
-        print(Maximum_Volume)
+        # print(Maximum_Volume)
         Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
-        print(Minimum_Volume, Maximum_Volume)
-        numpy.arange(Minimum_Volume, Maximum_Volume, 50).tolist()
+        # print("Min & Max",Minimum_Volume, Maximum_Volume)
+        Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
+        print("Y Axis",Y_Axis)
 
