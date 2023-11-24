@@ -19,10 +19,10 @@ class Monthly_Volume(Query):
 
         self.Hold_Query = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "Month Year",
-                    To_Char(date, 'ID') AS "Weekday Nnumber",
+                    To_Char(date, 'ID') AS "Weekday Number",
                     ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
                     FROM {self.NFT}
-                    GROUP BY "Month Year", "Weekday Nnumber"
+                    GROUP BY "Month Year", "Weekday Number"
                     ;""")
     
     #TODO Split the function. A function to pivot the table. A function to rename the columns
@@ -45,7 +45,7 @@ class Monthly_Volume(Query):
                                                     "Y Axis": self.Create_Axis_Values(self.Converted_X_Array)
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
+        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
         return Monthly_Volume_Data_to_Create_Graph
 
     def Pivot_Table(self):
