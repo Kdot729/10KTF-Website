@@ -22,25 +22,15 @@ class Monthly_Volume(Query):
                     FROM {self.NFT}
                     GROUP BY "Month Year", "Weekday Nnumber"
                     ;""")
-        
-
+    
+    #TODO Split the function. A function to pivot the table. A function to rename the columns
+    #TODO Nest the dictionary with the Axis title. Example, X_Axis: {Month_Year: Data}
     def Monthly_Volume_Query(self):
 
         Database_Connection = self.Alchemy_Engine.connect()
         Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
-        Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
-                                                    values=["Day of Week Sum of Month"],                          
-                                                    index=["Month Year"],
-                                                    columns=["Weekday Nnumber"], 
-
-                                                    #Note If a weekday didn't have any volumne use a zero
-                                                    fill_value=0)
-        #Note "droplevel()" removes "Day of Week Sum of Month"
-        Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
-
-        Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
-
+        Monthy_Volume_Dataframe = self.Pivot_Table(Monthy_Volume_Dataframe)
 
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         Monthy_Volume_Dataframe.columns.name = None
@@ -78,6 +68,23 @@ class Monthly_Volume(Query):
 
         Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array, Dimension_Names)
         return Monthly_Volume_Data_to_Create_Graph
+
+    def Pivot_Table(self, Monthy_Volume_Dataframe):
+
+        Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
+                                                    values=["Day of Week Sum of Month"],                          
+                                                    index=["Month Year"],
+                                                    columns=["Weekday Nnumber"], 
+
+                                                    #Note If a weekday didn't have any volumne use a zero
+                                                    fill_value=0)
+        
+        #Note "droplevel()" removes "Day of Week Sum of Month"
+        Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
+
+        Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
+
+        return Monthy_Volume_Dataframe
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
