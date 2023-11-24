@@ -28,23 +28,23 @@ class Monthly_Volume(Query):
     def Monthly_Volume_Query(self):
 
         Database_Connection = self.Alchemy_Engine.connect()
-        Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
+        self.Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
-        Monthy_Volume_Dataframe = self.Pivot_Table(Monthy_Volume_Dataframe)
+        self.Monthy_Volume_Dataframe = self.Pivot_Table()
 
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
-        Monthy_Volume_Dataframe.columns.name = None
+        self.Monthy_Volume_Dataframe.columns.name = None
 
-        Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
+        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, ["Month Year"])
 
-        self.List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
+        self.List_of_Months = self.Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
-        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
-        Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
+        Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
+        self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
-        self.Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        self.Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
 
-        self.Cumulative_ETH = Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+        self.Cumulative_ETH = self.Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
         self.ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
         
@@ -53,7 +53,7 @@ class Monthly_Volume(Query):
         Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
                                                 name="ETH Value", 
-                                                dims=["Month-Year", "Weekdays", "ETH Columns"], 
+                                                dims=["Month Year", "Weekdays", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
 
@@ -65,9 +65,9 @@ class Monthly_Volume(Query):
         Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array)
         return Monthly_Volume_Data_to_Create_Graph
 
-    def Pivot_Table(self, Monthy_Volume_Dataframe):
+    def Pivot_Table(self):
 
-        Monthy_Volume_Dataframe = panda.pivot_table(Monthy_Volume_Dataframe,
+        self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
                                                     index=["Month Year"],
                                                     columns=["Weekday Nnumber"], 
@@ -76,11 +76,11 @@ class Monthly_Volume(Query):
                                                     fill_value=0)
         
         #Note "droplevel()" removes "Day of Week Sum of Month"
-        Monthy_Volume_Dataframe.columns = Monthy_Volume_Dataframe.columns.droplevel(0)
+        self.Monthy_Volume_Dataframe.columns = self.Monthy_Volume_Dataframe.columns.droplevel(0)
 
-        Monthy_Volume_Dataframe = Monthy_Volume_Dataframe.reset_index()
+        self.Monthy_Volume_Dataframe = self.Monthy_Volume_Dataframe.reset_index()
 
-        return Monthy_Volume_Dataframe
+        return self.Monthy_Volume_Dataframe
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
