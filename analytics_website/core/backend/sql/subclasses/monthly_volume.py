@@ -39,20 +39,18 @@ class Monthly_Volume(Query):
 
         List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
-        Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-
-        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:len(Names_of_Weekday) + 1], Names_of_Weekday))
+        Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
         Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
 
-        Cumulative_ETH = Monthy_Volume_Dataframe[Names_of_Weekday].cumsum(axis="columns").values.tolist()
+        Cumulative_ETH = Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
         ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
         
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
-        Dimension_Names = [List_of_Months, Names_of_Weekday, ETH_Columns]
+        Dimension_Names = [List_of_Months, self.Names_of_Weekday, ETH_Columns]
 
         Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
