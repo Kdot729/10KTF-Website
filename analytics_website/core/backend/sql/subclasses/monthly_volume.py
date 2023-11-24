@@ -38,7 +38,7 @@ class Monthly_Volume(Query):
 
         self.ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
 
-        self.Convert_Data_into_Xarray()
+        self.Use_Xarray_for_Coordinates_Data()
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": self.List_of_Months,
@@ -92,7 +92,7 @@ class Monthly_Volume(Query):
         Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
     
-    def Convert_Data_into_Xarray(self):
+    def Use_Xarray_for_Coordinates_Data(self):
 
         Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
 
