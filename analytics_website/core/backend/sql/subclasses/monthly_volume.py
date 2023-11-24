@@ -34,15 +34,7 @@ class Monthly_Volume(Query):
 
         self.Monthy_Volume_Dataframe = self.Pivot_Table()
 
-        #Note Removes "column name", "Weekday Nnumber" and sets it to none
-        self.Monthy_Volume_Dataframe.columns.name = None
-
-        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_Column_Name])
-
-        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_Column_Name].values.tolist()
-
-        Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
-        self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
+        self.Change_Columns_Name()
 
         self.Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
 
@@ -98,6 +90,18 @@ class Monthly_Volume(Query):
         Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
 
         return Y_Axis
+    
+    def Change_Columns_Name(self):
+
+        #Note Removes "column name", "Weekday Nnumber" and sets it to none
+        self.Monthy_Volume_Dataframe.columns.name = None
+
+        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_Column_Name])
+
+        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_Column_Name].values.tolist()
+
+        Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
+        self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
     
     def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array):
 
