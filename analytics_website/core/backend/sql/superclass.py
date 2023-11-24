@@ -9,11 +9,13 @@ load_dotenv()
 class Query(ABC):
 
     def __init__(self, NFT):
-        Database_URL = URL.create("postgresql+psycopg2", 
-                                  username=os.getenv("user"), 
-                                  password=os.getenv("password"), 
-                                  host=os.getenv("host"), port=os.getenv("port"), 
-                                  database=os.getenv("Database_Name"))
+        Database_URL = URL.create(
+                                    "postgresql+psycopg2", 
+                                    username=os.getenv("user"), 
+                                    password=os.getenv("password"), 
+                                    host=os.getenv("host"), port=os.getenv("port"), 
+                                    database=os.getenv("Database_Name")
+                                )
 
         self.Alchemy_Engine = create_engine(Database_URL)
         self.NFT = NFT
