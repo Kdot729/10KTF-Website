@@ -36,27 +36,16 @@ class Monthly_Volume(Query):
 
         self.Change_Columns_Name()
 
-        self.Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
-
-        self.Cumulative_ETH = self.Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
-
         self.ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
-        
-        Unstack = numpy.dstack((self.Non_Cumulative_ETH, self.Cumulative_ETH))
 
-        Converted_X_Array = xarray.DataArray(
-                                                Unstack, 
-                                                name="ETH Value", 
-                                                dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
-                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
-                                            )
+        self.Convert_Data_into_Xarray()
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": self.List_of_Months,
-                                                    "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
+                                                    "Y_Axis": self.Create_Axis_Values(self.Converted_X_Array)
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array)
+        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
         return Monthly_Volume_Data_to_Create_Graph
 
     def Pivot_Table(self):
@@ -103,6 +92,20 @@ class Monthly_Volume(Query):
         Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
     
+    def Convert_Data_into_Xarray(self):
+
+        Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+
+        Cumulative_ETH = self.Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+
+        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+
+        self.Converted_X_Array = xarray.DataArray(
+                                                Unstack, 
+                                                name="ETH Value", 
+                                                dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
+                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
+                                            )
     def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array):
 
         Month_Incrementer = 0
