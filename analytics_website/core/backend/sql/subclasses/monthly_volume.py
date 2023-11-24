@@ -10,6 +10,8 @@ panda.set_option('display.max_colwidth', None)
 
 class Monthly_Volume(Query):
     
+    Month_Year_Column_Name = "Month Year"
+
     def __init__(self, NFT): 
         super().__init__(NFT)
 
@@ -35,9 +37,9 @@ class Monthly_Volume(Query):
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         self.Monthy_Volume_Dataframe.columns.name = None
 
-        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, ["Month Year"])
+        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_Column_Name])
 
-        self.List_of_Months = self.Monthy_Volume_Dataframe["Month Year"].values.tolist()
+        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_Column_Name].values.tolist()
 
         Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
@@ -53,7 +55,7 @@ class Monthly_Volume(Query):
         Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
                                                 name="ETH Value", 
-                                                dims=["Month Year", "Weekdays", "ETH Columns"], 
+                                                dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
 
