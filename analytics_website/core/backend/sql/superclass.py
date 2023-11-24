@@ -8,6 +8,8 @@ from sqlalchemy.engine import URL
 load_dotenv()
 class Query(ABC):
 
+    Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
     def __init__(self, NFT):
         Database_URL = URL.create(
                                     "postgresql+psycopg2", 
