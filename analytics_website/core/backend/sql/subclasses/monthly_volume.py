@@ -53,7 +53,7 @@ class Monthly_Volume(Query):
         self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
                                                     index=["Month Year"],
-                                                    columns=["Weekday Nnumber"], 
+                                                    columns=["Weekday Number"], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
