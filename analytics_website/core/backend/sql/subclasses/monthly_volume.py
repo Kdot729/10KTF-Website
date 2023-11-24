@@ -42,7 +42,7 @@ class Monthly_Volume(Query):
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": self.List_of_Months,
-                                                    "Y_Axis": self.Create_Axis_Values(self.Converted_X_Array)
+                                                    "Y Axis": self.Create_Axis_Values(self.Converted_X_Array)
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
