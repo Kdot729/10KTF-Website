@@ -37,34 +37,32 @@ class Monthly_Volume(Query):
 
         Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Monthy_Volume_Dataframe, ["Month Year"])
 
-        List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
+        self.List_of_Months = Monthy_Volume_Dataframe["Month Year"].values.tolist()
 
         Rename_Columns = dict(zip(Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
 
-        Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        self.Non_Cumulative_ETH = Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
 
-        Cumulative_ETH = Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+        self.Cumulative_ETH = Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
-        ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
+        self.ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
         
-        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
-
-        Dimension_Names = [List_of_Months, self.Names_of_Weekday, ETH_Columns]
+        Unstack = numpy.dstack((self.Non_Cumulative_ETH, self.Cumulative_ETH))
 
         Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
                                                 name="ETH Value", 
                                                 dims=["Month-Year", "Weekdays", "ETH Columns"], 
-                                                coords=Dimension_Names
+                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": List_of_Months,
+                                                    "X Axis": self.List_of_Months,
                                                     "Y_Axis": self.Create_Axis_Values(Converted_X_Array)
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array, Dimension_Names)
+        Monthly_Volume_Data_to_Create_Graph["Data_to_Create_Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(Converted_X_Array)
         return Monthly_Volume_Data_to_Create_Graph
 
     def Pivot_Table(self, Monthy_Volume_Dataframe):
@@ -99,17 +97,14 @@ class Monthly_Volume(Query):
 
         return Y_Axis
     
-    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array, Dimension_Names):
-
-        #Note Array Deconstructor
-        List_of_Months, Names_of_Weekday, ETH_Columns = Dimension_Names
+    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array):
 
         Month_Incrementer = 0
         Data_to_Create_Coordinates = {}
 
         for Month_Year in Converted_X_Array:
 
-            Current_Month = List_of_Months[Month_Incrementer]
+            Current_Month = self.List_of_Months[Month_Incrementer]
             Month_Incrementer += 1
             Weekday_Incrementer = 0
 
@@ -117,14 +112,14 @@ class Monthly_Volume(Query):
 
             for Weekday in Month_Year:
 
-                Current_Weekday = Names_of_Weekday[Weekday_Incrementer]
+                Current_Weekday = self.Names_of_Weekday[Weekday_Incrementer]
 
                 Data_to_Create_Coordinates[Current_Month].update(  
                                                     {
                                                         Current_Weekday: 
                                                         {
-                                                            ETH_Columns[0]: Weekday.values[0],
-                                                            ETH_Columns[1]: Weekday.values[1]
+                                                            self.ETH_Columns[0]: Weekday.values[0],
+                                                            self.ETH_Columns[1]: Weekday.values[1]
                                                         }
                                                     })                                              
                 Weekday_Incrementer += 1
