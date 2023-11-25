@@ -40,13 +40,13 @@ class Monthly_Volume(Query):
 
         self.Use_Xarray_for_Coordinates_Data()
 
-        Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
-                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values()}
-                                                }
+        # Monthly_Volume_Data_to_Create_Graph =   {
+        #                                             "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
+        #                                             "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values()}
+        #                                         }
 
-        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
-        return Monthly_Volume_Data_to_Create_Graph
+        # Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
+        return self.Creating_Data_for_Graph()
 
     def Pivot_Table(self):
 
@@ -134,4 +134,15 @@ class Monthly_Volume(Query):
                 Weekday_Incrementer += 1
 
         return Data_to_Create_Coordinates
+    
+    def Creating_Data_for_Graph(self):
+        
+        Monthly_Volume_Data_to_Create_Graph =   {
+                                                    "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
+                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values()}
+                                                }
+
+        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
+
+        return Monthly_Volume_Data_to_Create_Graph
 
