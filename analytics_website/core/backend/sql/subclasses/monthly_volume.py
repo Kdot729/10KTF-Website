@@ -80,7 +80,8 @@ class Monthly_Volume(Query):
 
         self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_String].values.tolist()
 
-        Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
+        Combined_Arrays = zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
+        Rename_Columns = dict(Combined_Arrays)
         self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
     
     def Use_Xarray_for_Coordinates_Data(self):
