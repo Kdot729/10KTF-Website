@@ -34,7 +34,7 @@ class Monthly_Volume(Query):
         Database_Connection = self.Alchemy_Engine.connect()
         self.Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
-        self.Monthy_Volume_Dataframe = self.Pivot_Table()
+        self.Pivot_Table()
 
         self.Change_Columns_Name()
 
@@ -56,8 +56,6 @@ class Monthly_Volume(Query):
         self.Monthy_Volume_Dataframe.columns = self.Monthy_Volume_Dataframe.columns.droplevel(0)
 
         self.Monthy_Volume_Dataframe = self.Monthy_Volume_Dataframe.reset_index()
-
-        return self.Monthy_Volume_Dataframe
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
