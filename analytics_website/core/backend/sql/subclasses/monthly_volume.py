@@ -10,8 +10,8 @@ panda.set_option('display.max_colwidth', None)
 
 class Monthly_Volume(Query):
     
-    Month_Year_Column_Name = "Month Year"
-    ETH_Column_Name = "ETH"
+    Month_Year_String = "Month Year"
+    ETH_String = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
     Weekday_Number_String = "Weekday Number"
 
@@ -21,11 +21,11 @@ class Monthly_Volume(Query):
     def Specific_Query(self):
 
         self.Hold_Query = (f"""SELECT
-                    To_Char(date, 'Mon-YY') as "{self.Month_Year_Column_Name}",
+                    To_Char(date, 'Mon-YY') as "{self.Month_Year_String}",
                     To_Char(date, 'ID') AS "{self.Weekday_Number_String}",
-                    ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_Column_Name}"
+                    ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_String}"
                     FROM {self.NFT}
-                    GROUP BY "{self.Month_Year_Column_Name}", "{self.Weekday_Number_String}"
+                    GROUP BY "{self.Month_Year_String}", "{self.Weekday_Number_String}"
                     ;""")
     
     def Monthly_Volume_Query(self):
@@ -44,8 +44,8 @@ class Monthly_Volume(Query):
     def Pivot_Table(self):
 
         self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
-                                                    values=[self.ETH_Column_Name],                          
-                                                    index=[self.Month_Year_Column_Name],
+                                                    values=[self.ETH_String],                          
+                                                    index=[self.Month_Year_String],
                                                     columns=[self.Weekday_Number_String], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
@@ -77,9 +77,9 @@ class Monthly_Volume(Query):
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         self.Monthy_Volume_Dataframe.columns.name = None
 
-        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_Column_Name])
+        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_String])
 
-        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_Column_Name].values.tolist()
+        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_String].values.tolist()
 
         Rename_Columns = dict(zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday))
         self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
@@ -94,8 +94,8 @@ class Monthly_Volume(Query):
 
         self.Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
-                                                name=self.ETH_Column_Name, 
-                                                dims=[self.Month_Year_Column_Name, "Weekday", "ETH Columns"], 
+                                                name=self.ETH_String, 
+                                                dims=[self.Month_Year_String, "Weekday", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
     def Format_Data_into_Dictionary_for_Coordinates(self):
@@ -130,8 +130,8 @@ class Monthly_Volume(Query):
     def Creating_Data_for_Graph(self):
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
-                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Y_Axis_Values()}
+                                                    "X Axis": {self.Month_Year_String: self.List_of_Months},
+                                                    "Y Axis": {self.ETH_String: self.Create_Y_Axis_Values()}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
