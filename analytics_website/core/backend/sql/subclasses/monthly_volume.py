@@ -27,8 +27,6 @@ class Monthly_Volume(Query):
                     GROUP BY "Month Year", "Weekday Number"
                     ;""")
     
-    #TODO Split the function. A function to pivot the table. A function to rename the columns
-    #TODO Nest the dictionary with the Axis title. Example, X_Axis: {Month_Year: Data}
     def Monthly_Volume_Query(self):
 
         Database_Connection = self.Alchemy_Engine.connect()
@@ -46,7 +44,7 @@ class Monthly_Volume(Query):
 
         self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
                                                     values=["Day of Week Sum of Month"],                          
-                                                    index=["Month Year"],
+                                                    index=[self.Month_Year_Column_Name],
                                                     columns=["Weekday Number"], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
