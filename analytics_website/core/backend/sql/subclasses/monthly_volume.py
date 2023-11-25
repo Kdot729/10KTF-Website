@@ -11,6 +11,7 @@ panda.set_option('display.max_colwidth', None)
 class Monthly_Volume(Query):
     
     Month_Year_Column_Name = "Month Year"
+    ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
 
     def __init__(self, NFT): 
         super().__init__(NFT)
@@ -35,8 +36,6 @@ class Monthly_Volume(Query):
         self.Monthy_Volume_Dataframe = self.Pivot_Table()
 
         self.Change_Columns_Name()
-
-        self.ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
 
         self.Use_Xarray_for_Coordinates_Data()
 
