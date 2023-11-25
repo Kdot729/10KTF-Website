@@ -13,6 +13,7 @@ class Monthly_Volume(Query):
     Month_Year_Column_Name = "Month Year"
     ETH_Column_Name = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
+    Weekday_Number_String = "Weekday Number"
 
     def __init__(self, NFT): 
         super().__init__(NFT)
@@ -21,10 +22,10 @@ class Monthly_Volume(Query):
 
         self.Hold_Query = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "{self.Month_Year_Column_Name}",
-                    To_Char(date, 'ID') AS "Weekday Number",
+                    To_Char(date, 'ID') AS "{self.Weekday_Number_String}",
                     ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_Column_Name}"
                     FROM {self.NFT}
-                    GROUP BY "Month Year", "Weekday Number"
+                    GROUP BY "{self.Month_Year_Column_Name}", "{self.Weekday_Number_String}"
                     ;""")
     
     def Monthly_Volume_Query(self):
@@ -45,7 +46,7 @@ class Monthly_Volume(Query):
         self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
                                                     values=[self.ETH_Column_Name],                          
                                                     index=[self.Month_Year_Column_Name],
-                                                    columns=["Weekday Number"], 
+                                                    columns=[self.Weekday_Number_String], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
@@ -94,7 +95,7 @@ class Monthly_Volume(Query):
         self.Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
                                                 name=self.ETH_Column_Name, 
-                                                dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
+                                                dims=[self.Month_Year_Column_Name, "Weekday", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
     def Format_Data_into_Dictionary_for_Coordinates(self):
