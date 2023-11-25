@@ -9,6 +9,8 @@ load_dotenv()
 class Query(ABC):
 
     Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    X_Axis_Key = "X Axis"
+    Y_Axis_Key = "Y Axis"
 
     def __init__(self, NFT):
         Database_URL = URL.create(
