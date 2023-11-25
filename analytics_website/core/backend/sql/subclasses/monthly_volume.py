@@ -20,9 +20,9 @@ class Monthly_Volume(Query):
     def Specific_Query(self):
 
         self.Hold_Query = (f"""SELECT
-                    To_Char(date, 'Mon-YY') as "Month Year",
+                    To_Char(date, 'Mon-YY') as "{self.Month_Year_Column_Name}",
                     To_Char(date, 'ID') AS "Weekday Number",
-                    ROUND(SUM(ETH)::numeric, 2) as "Day of Week Sum of Month"
+                    ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_Column_Name}"
                     FROM {self.NFT}
                     GROUP BY "Month Year", "Weekday Number"
                     ;""")
@@ -43,13 +43,14 @@ class Monthly_Volume(Query):
     def Pivot_Table(self):
 
         self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
-                                                    values=["Day of Week Sum of Month"],                          
+                                                    values=[self.ETH_Column_Name],                          
                                                     index=[self.Month_Year_Column_Name],
                                                     columns=["Weekday Number"], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
         
+        print(self.Monthy_Volume_Dataframe)
         #Note "droplevel()" removes "Day of Week Sum of Month"
         self.Monthy_Volume_Dataframe.columns = self.Monthy_Volume_Dataframe.columns.droplevel(0)
 
