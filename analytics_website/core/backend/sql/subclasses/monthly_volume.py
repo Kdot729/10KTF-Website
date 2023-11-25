@@ -41,8 +41,8 @@ class Monthly_Volume(Query):
         self.Use_Xarray_for_Coordinates_Data()
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": self.List_of_Months,
-                                                    "Y Axis": self.Create_Axis_Values(self.Converted_X_Array)
+                                                    "X Axis": { "Month Year": self.List_of_Months},
+                                                    "Y Axis": {"ETH": self.Create_Axis_Values(self.Converted_X_Array)}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
