@@ -51,7 +51,6 @@ class Monthly_Volume(Query):
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
         
-        print(self.Monthy_Volume_Dataframe)
         #Note "droplevel()" removes "Day of Week Sum of Month"
         self.Monthy_Volume_Dataframe.columns = self.Monthy_Volume_Dataframe.columns.droplevel(0)
 
@@ -130,8 +129,8 @@ class Monthly_Volume(Query):
     def Creating_Data_for_Graph(self):
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": {self.Month_Year_String: self.List_of_Months},
-                                                    "Y Axis": {self.ETH_String: self.Create_Y_Axis_Values()}
+                                                    self.X_Axis_Key: {self.Month_Year_String: self.List_of_Months},
+                                                    self.X_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
