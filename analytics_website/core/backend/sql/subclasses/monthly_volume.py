@@ -63,7 +63,7 @@ class Monthly_Volume(Query):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
 
 
-    def Create_Axis_Values(self):
+    def Create_Y_Axis_Values(self):
 
         Minimum_Volume = self.Converted_X_Array.min()
         Maximum_Volume = self.Converted_X_Array.max()
@@ -133,7 +133,7 @@ class Monthly_Volume(Query):
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
-                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values()}
+                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Y_Axis_Values()}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
