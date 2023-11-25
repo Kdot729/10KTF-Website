@@ -42,10 +42,10 @@ class Monthly_Volume(Query):
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
-                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values(self.Converted_X_Array)}
+                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values()}
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
+        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
         return Monthly_Volume_Data_to_Create_Graph
 
     def Pivot_Table(self):
@@ -69,10 +69,10 @@ class Monthly_Volume(Query):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
 
 
-    def Create_Axis_Values(self, Converted_X_Array):
+    def Create_Axis_Values(self):
 
-        Minimum_Volume = Converted_X_Array.min()
-        Maximum_Volume = Converted_X_Array.max()
+        Minimum_Volume = self.Converted_X_Array.min()
+        Maximum_Volume = self.Converted_X_Array.max()
 
         Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
 
@@ -106,12 +106,12 @@ class Monthly_Volume(Query):
                                                 dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
-    def Format_Data_into_Dictionary_for_Coordinates(self, Converted_X_Array):
+    def Format_Data_into_Dictionary_for_Coordinates(self):
 
         Month_Incrementer = 0
         Data_to_Create_Coordinates = {}
 
-        for Month_Year in Converted_X_Array:
+        for Month_Year in self.Converted_X_Array:
 
             Current_Month = self.List_of_Months[Month_Incrementer]
             Month_Incrementer += 1
