@@ -11,6 +11,7 @@ panda.set_option('display.max_colwidth', None)
 class Monthly_Volume(Query):
     
     Month_Year_Column_Name = "Month Year"
+    ETH_Column_Name = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
 
     def __init__(self, NFT): 
@@ -40,8 +41,8 @@ class Monthly_Volume(Query):
         self.Use_Xarray_for_Coordinates_Data()
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    "X Axis": { "Month Year": self.List_of_Months},
-                                                    "Y Axis": {"ETH": self.Create_Axis_Values(self.Converted_X_Array)}
+                                                    "X Axis": {self.Month_Year_Column_Name: self.List_of_Months},
+                                                    "Y Axis": {self.ETH_Column_Name: self.Create_Axis_Values(self.Converted_X_Array)}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates(self.Converted_X_Array)
@@ -101,7 +102,7 @@ class Monthly_Volume(Query):
 
         self.Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
-                                                name="ETH Value", 
+                                                name=self.ETH_Column_Name, 
                                                 dims=[self.Month_Year_Column_Name, "Weekdays", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
