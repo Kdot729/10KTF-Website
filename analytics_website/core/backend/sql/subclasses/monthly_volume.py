@@ -31,12 +31,10 @@ class Monthly_Volume(Query):
     def Monthly_Volume_Query(self):
 
         Database_Connection = self.Alchemy_Engine.connect()
+
         self.Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
-
         self.Pivot_Table()
-
         self.Change_Columns_Name()
-
         self.Use_Xarray_for_Coordinates_Data()
 
         return self.Creating_Data_for_Graph()
@@ -131,7 +129,7 @@ class Monthly_Volume(Query):
 
         Monthly_Volume_Data_to_Create_Graph =   {
                                                     self.X_Axis_Key: {self.Month_Year_String: self.List_of_Months},
-                                                    self.X_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()}
+                                                    self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()}
                                                 }
 
         Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
