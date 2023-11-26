@@ -62,9 +62,10 @@ export function Loop_Through_Data(data: Array<any>, Variable_to_Index_Column: st
 
 export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
 {
-    let Length_of_Data = Array_of_Values.length;
 
-    //Note More than 50 and the graph will like very clutter, so that's why we're slicing when there's more than 50 bars
+    let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
+
+    //Note More than 50 is clutter, so that's why we're slicing when there's more than 50 bars
     if (Length_of_Data > 50)
     {
       return Array_of_Values.slice(0, 50)
