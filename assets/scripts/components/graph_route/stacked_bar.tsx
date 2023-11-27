@@ -21,9 +21,9 @@ export function Stacked_Bar()
                 <Create_Titles_for_Graph />
                 <Graph_Info.Provider value={ Graph_Context }>
 
-                    {/*Note Below is old implemenation of the stacked bar */}
-                    {/* <Create_X_Axis_for_Stacked_Bar />
-                    <Create_Y_Axis_for_Stacked_Bar /> */}
+                    {/* Note Below is old implemenation of the stacked bar */}
+                    <Create_X_Axis_for_Stacked_Bar />
+                    <Create_Y_Axis_for_Stacked_Bar />
                     {/* <Create_Stacked_Bar /> */}
                 </Graph_Info.Provider>
             </>)
