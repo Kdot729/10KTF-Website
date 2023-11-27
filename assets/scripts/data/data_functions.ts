@@ -8,26 +8,6 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: string, NFT: stri
     return await response.json();
 }
 
-export async function Extract_Upper_Bound_from_Data(scatter_data: any, Variable_to_Index_Column: string): Promise<number>
-{
-  
-  let ETH_Array = await Loop_Through_Data(await scatter_data, Variable_to_Index_Column);
-  
-
-  return max(ETH_Array);
-
-}
-
-export async function Extract_Lower_Bound_of_Data(scatter_data: any, Variable_to_Index_Column: string): Promise<number>
-{
-
-  let ETH_Array = await Loop_Through_Data(await scatter_data, Variable_to_Index_Column);
-  let Lower_Bound = min(ETH_Array);
-
-  return Lower_Bound
-
-}
-
 export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
 {
 
