@@ -1,6 +1,7 @@
-import { useFetch_Upper_Bound } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
 import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 
 function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
 {
@@ -8,19 +9,12 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
     
     if (Type == "volume")
     {
-        return {
-                    Y_Axis_Variable: "Total Month Sum",
-                    Upper_Bound_of_Range: innerHeight - 95
-                };
+        return { Upper_Bound_of_Range: innerHeight - 95 };
     }
     else if (Type == "transactions")
     {
-        return {
-            Y_Axis_Variable: "Total Transactions",
-            Upper_Bound_of_Range: innerHeight - 125
-        };
+        return { Upper_Bound_of_Range: innerHeight - 125 };
     };
-
 };
 
 export function Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type: string): number
@@ -39,9 +33,14 @@ export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, numbe
 {
 
     let Y_Axis_Info = Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound();
-    let [max] = useFetch_Upper_Bound(Y_Axis_Info.Y_Axis_Variable);
+
+    let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
+    Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
+
     let Y_Axis_Generator = scaleLinear()
-            .domain([0, max])
+
+            //Note Added an array with 0 for when we're still waiting for the data
+            .domain(Array_of_Values ?? [0])
             .range([Y_Axis_Info.Upper_Bound_of_Range, 0])
             .nice();
 
