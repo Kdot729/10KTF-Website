@@ -12,6 +12,16 @@ import { Plot_Coordinates } from "./plot_coordinates";
 export function Create_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+
+    //Note The highest tick is the 0th index because we reverse the array in python
+    let Highest_Y_Tick = Function_of_Y_Axis.ticks()[0] 
+
+
+}
+//! Testing above ------------
+export function Old_Create_Stacked_Bar(): JSX.Element
+{
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
     let [Stacked_Bar_Data] = useFetch_Data();
     let Color_Palette = Determine_Color_Palette(Stacked_Bar_Data);
 
