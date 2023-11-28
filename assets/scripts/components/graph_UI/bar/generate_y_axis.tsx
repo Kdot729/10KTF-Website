@@ -9,7 +9,7 @@ function Get_Upper_Bound_of_Y_Axis()
     
     if (Type == "volume")
     {
-        return 144;
+        return 123.5;
     }
     else if (Type == "transactions")
     {
