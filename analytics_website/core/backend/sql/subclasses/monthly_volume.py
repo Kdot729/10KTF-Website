@@ -132,7 +132,7 @@ class Monthly_Volume(Query):
 
                                                     #Note Reversing array because d3 renders top to bottom
                                                     #Note The last element in the array will be at the top of the y axis
-                                                    #Note Thefirst element in the array will be at the bottom of the y axis
+                                                    #Note The first element in the array will be at the bottom of the y axis
                                                     self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()[::-1]}
                                                 }
 
