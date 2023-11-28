@@ -13,7 +13,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         .map((Y_Tick_Value: any) => 
         {
             //TODO Need to fix Y_Parameter_for_Translating & Translate_Y_Group_Element which is causing the bad rendering
-            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
+            let Y_Parameter_for_Translating = (Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type)) || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
