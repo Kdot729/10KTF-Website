@@ -9,9 +9,12 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 
     let Rendered_Y_Axis = 
         Function_of_Y_Axis
-        .domain()
+
+        //Note Use "ticks()" because we're using "nice()" for the y axis
+        .ticks()
         .map((Y_Tick_Value: any) => 
         {
+            console.log("Function",Y_Tick_Value ,Function_of_Y_Axis(Y_Tick_Value))
             //TODO Need to fix Y_Parameter_for_Translating & Translate_Y_Group_Element which is causing the bad rendering
             let Y_Parameter_for_Translating = (Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type)) || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
