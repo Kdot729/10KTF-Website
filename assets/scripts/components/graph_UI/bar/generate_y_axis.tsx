@@ -9,11 +9,11 @@ function Determine_Variable_to_Index_for_Y_Axis_and_Get_Upper_Bound()
     
     if (Type == "volume")
     {
-        return { Upper_Bound_of_Range: innerHeight - 95 };
+        return 144;
     }
     else if (Type == "transactions")
     {
-        return { Upper_Bound_of_Range: innerHeight - 125 };
+        return 125;
     };
 };
 
@@ -36,13 +36,12 @@ export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, numbe
 
     let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
-    console.log("🚀 ~ file: generate_y_axis.tsx:38 ~ Array_of_Values:", Array_of_Values);
 
     return scaleLinear()
 
             //Note Added an array with 0 for when we're still waiting for the data
             .domain(Array_of_Values ?? [0])
-            .range([Y_Axis_Info.Upper_Bound_of_Range, 0])
+            .range([0, Y_Axis_Info])
             .nice();
 
 
