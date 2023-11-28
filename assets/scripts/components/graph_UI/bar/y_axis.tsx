@@ -4,8 +4,6 @@ import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_Y_Axis } = Get_Graph_Context();
-    // console.log("🚀 ~ file: y_axis.tsx:7 ~ Function_of_Y_Axis Domain:", Function_of_Y_Axis.domain());
-    // console.log("🚀 ~ file: y_axis.tsx:7 ~ Function_of_Y_Axis Ticks:", Function_of_Y_Axis.ticks());
 
     let Rendered_Y_Axis = 
         Function_of_Y_Axis
@@ -14,9 +12,9 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         .ticks()
         .map((Y_Tick_Value: any) => 
         {
-            console.log("Function",Y_Tick_Value ,Function_of_Y_Axis(Y_Tick_Value))
-            //TODO Need to fix Y_Parameter_for_Translating & Translate_Y_Group_Element which is causing the bad rendering
-            let Y_Parameter_for_Translating = (Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type)) || 0;
+
+            let Y_Coordinate = (Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type))
+            let Y_Parameter_for_Translating = Y_Coordinate || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
