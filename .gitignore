@@ -153,6 +153,6 @@ cython_debug/
 
 # Ignore bundling files
 analytics_website/core/static
-
+bar_coordinates2.tsx
 .vscode
 node_modules
