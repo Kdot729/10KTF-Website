@@ -8,13 +8,13 @@ export function Plot_Coordinates(): JSX.Element
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
     let { X_Coordinate, Y_Coordinate, Width, Height } = Get_Tooltip_Info() as any;
-    return  (
-            <g>
-            <rect x={ X_Coordinate } y={ Y_Coordinate }
+    return  (<rect x={ X_Coordinate } y={ Y_Coordinate }
                 width={ Width } height={ Height } 
+                fill="blue"
                 onMouseEnter={ Display_Grid }>
-            </rect>
-            {Boolean_of_Display ? <Foreign_Object /> : null}
-            </g>
+            </rect> 
+            /* {Boolean_of_Display ? <Foreign_Object /> : null} */
             )
+
+            
 }
