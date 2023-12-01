@@ -28,14 +28,15 @@ export function Create_Stacked_Bar(): JSX.Element
 
         // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
         // //Note If value is "falsy" then use 0
-        let Starting_Y_Coordinate = Function_of_Y_Axis(Non_Cumulative_ETH);
+        let Starting_Y_Coordinate = Function_of_Y_Axis(Non_Cumulative_ETH) || 0;
+        console.log(Weekday, Starting_Y_Coordinate);
 
         
-        let Ending_Y_Coordinate = Function_of_Y_Axis(Cumulative_ETH);
+        let Ending_Y_Coordinate = Function_of_Y_Axis(Cumulative_ETH) || 0;
         
-        let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
+        let Y_Position = Function_of_Y_Axis(Cumulative_ETH - Non_Cumulative_ETH) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-        
+        // console.log(`${Weekday} ${Height_of_Bar}`)
         let Data_to_Pass_to_Provider =  {
                                             "Month_Year": Month_Year, 
                                             "Day_of_Week": Weekday,
@@ -72,50 +73,3 @@ export function Create_Stacked_Bar(): JSX.Element
     return <g className="Stacked-Bars">{Month_Year_Bars}</g>
 
 }
-
-// let Weekday_Bars = {}
-// for (const Month_Year in Stacked_Bar_Data)
-// {
-//     for (const Weekday in Stacked_Bar_Data[Month_Year])
-//     {
-
-//         let Cumulative_ETH = Stacked_Bar_Data[Month_Year][Weekday]["Cumulative ETH"]
-        
-//         let Non_Cumulative_ETH = Stacked_Bar_Data[Month_Year][Weekday]["Non Cumulative ETH"]
-
-//         // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-//         // //Note If value is "falsy" then use 0
-//         let Starting_Y_Coordinate = Function_of_Y_Axis(Non_Cumulative_ETH);
-
-        
-//         let Ending_Y_Coordinate = Function_of_Y_Axis(Cumulative_ETH);
-        
-//         // console.log("🚀 ~ file: bar_coordinates.tsx", Starting_Y_Coordinate, Ending_Y_Coordinate);
-//         let Y_Position = Ending_Y_Coordinate - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
-//         let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
-        
-//         // // let Key_for_Rectangle_Element = `${X_Tick_Value}-${Assigned_Hex_Color}`;
-
-//         // console.log(Month_Year,"x coordinate:", Function_of_X_Axis(Month_Year) + Function_of_X_Axis.bandwidth())
-//         let Data_to_Pass_to_Provider =  {
-//                                             "Month_Year": Month_Year, 
-//                                             "Day_of_Week": Weekday,
-//                                             "Day_of_Week Value": Non_Cumulative_ETH,
-//                                             X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
-//                                             Y_Coordinate: Y_Position,
-//                                             Width: Function_of_X_Axis.bandwidth(),
-//                                             Height: Height_of_Bar
-//                                         };
-                                        
-//         // console.table(Data_to_Pass_to_Provider)
-//         Weekday_Bars[Month_Year] = <g key={Weekday} id={Weekday}>
-//                                         {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-//                                         <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
-//                                         <Plot_Coordinates></Plot_Coordinates>
-//                                         </Tooltip_Info.Provider>
-//                                     </g>
-
-
-//     }
-// }
-// console.log(Weekday_Bars)
