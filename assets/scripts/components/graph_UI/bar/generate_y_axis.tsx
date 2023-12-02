@@ -5,11 +5,16 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functio
 
 function Get_Upper_Bound_of_Y_Axis()
 {
+    console.log(innerHeight)
     let Type = Returning_Graph_Type_From_useParams();
     
     if (Type == "volume")
     {
+        //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
+        //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
+        //TODO Need to make a formula to dynamically resize the y-axis
         return 123.5;
+        // return 192;
     }
     else if (Type == "transactions")
     {
