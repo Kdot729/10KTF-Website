@@ -23,19 +23,26 @@ export function Create_Stacked_Bar(): JSX.Element
         let Weekday_Bars = []
         for (const Weekday in Data)
         {
-            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
-            let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
+            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
+            var Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
+
+            // if (Weekday == "Monday")
+            //     {
+            //         Non_Cumulative_ETH = 0
+            //     }
         // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
         // //Note If value is "falsy" then use 0
         let Starting_Y_Coordinate = Function_of_Y_Axis(Non_Cumulative_ETH) || 0;
-        console.log(Weekday, Starting_Y_Coordinate);
 
-        
         let Ending_Y_Coordinate = Function_of_Y_Axis(Cumulative_ETH) || 0;
-        
+
+        let Difference = Starting_Y_Coordinate - Ending_Y_Coordinate
+        // console.log("0",Function_of_Y_Axis(0))
+        // console.log(Cumulative_ETH,Starting_Y_Coordinate, Ending_Y_Coordinate);
+
         let Y_Position = Function_of_Y_Axis(Cumulative_ETH - Non_Cumulative_ETH) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type);
-        let Height_of_Bar = Starting_Y_Coordinate - Ending_Y_Coordinate || 0;
+        let Height_of_Bar = Difference || 0;
         // console.log(`${Weekday} ${Height_of_Bar}`)
         let Data_to_Pass_to_Provider =  {
                                             "Month_Year": Month_Year, 
@@ -48,7 +55,7 @@ export function Create_Stacked_Bar(): JSX.Element
                                         };
                                         
     {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-            Weekday_Bars.push(<Tooltip_Info.Provider value={ Data_to_Pass_to_Provider as any }>
+            Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
                                                     <Plot_Coordinates></Plot_Coordinates>
                                                     </Tooltip_Info.Provider>)
 
