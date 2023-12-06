@@ -23,7 +23,6 @@ export function Create_Stacked_Bar(): JSX.Element
     {
 
         let Current_Y_Position = Function_of_Y_Axis(0)
-        let Current_Height = Function_of_Y_Axis(0)
         let Weekday_Bars = []
         let counter = 1
         let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -48,10 +47,6 @@ export function Create_Stacked_Bar(): JSX.Element
                 let Next_Starting_Y_Coordinate = Function_of_Y_Axis(Next_Cumulative_ETH) || 0;
                 let Next_Ending_Y_Coordinate = Function_of_Y_Axis(Next_Non_Cumulative_ETH) || 0;
 
-                console.log(Starting_Y_Coordinate - Next_Starting_Y_Coordinate)
-
-                // Current_Height -= Function_of_Y_Axis(Non_Cumulative_ETH)
-
                 Current_Y_Position -= Non_Cumulative_ETH;
 
                 let Data_to_Pass_to_Provider =  {
@@ -65,12 +60,11 @@ export function Create_Stacked_Bar(): JSX.Element
                                                 };
                 counter += 1
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-                    Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
-                                                            <Plot_Coordinates></Plot_Coordinates>
-                                                            </Tooltip_Info.Provider>)
+                Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
+                                                        <Plot_Coordinates></Plot_Coordinates>
+                                                        </Tooltip_Info.Provider>)
 
-                    // Weekday_Bars.push(<rect key={Weekday} id={Weekday}></rect>)
-                    // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
+                // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
             }
     }
 
