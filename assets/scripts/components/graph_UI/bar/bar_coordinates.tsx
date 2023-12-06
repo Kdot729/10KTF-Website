@@ -12,7 +12,52 @@ import { Plot_Coordinates } from "./plot_coordinates";
 export function Create_Stacked_Bar(): JSX.Element
 {
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+
     let Month_Year_Bars = []
+
+    let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
+    {
+
+        //Note The lowest tick value is the last element because the array is descending
+        //Note If value is "falsy" which is when we're still requesting the data then use 0
+        let Minimum_Y_Tick_Value = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
+    
+        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
+        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0
+        let Weekday_Bars = []
+    
+        for (const Weekday in Data)
+        {
+    
+            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
+            let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
+    
+            //TODO This looks like the correct formula. Make sure though
+            let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
+            Current_Y_Coordinate -= Bar_Height;
+    
+            let Data_to_Pass_to_Provider =  {
+                                                "Month_Year": Month_Year, 
+                                                "Day_of_Week": Weekday,
+                                                "Day_of_Week Value": Non_Cumulative_ETH,
+                                                X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
+                                                Y_Coordinate: Current_Y_Coordinate,
+                                                Width: Function_of_X_Axis.bandwidth(),
+                                                Height: Bar_Height
+                                            };
+    
+            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+            Weekday_Bars.push(
+                                <Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
+                                    <Plot_Coordinates></Plot_Coordinates>
+                                </Tooltip_Info.Provider>
+                            )
+            // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
+        }
+    
+        return Weekday_Bars
+    };
 
     for (const Month_Year in Stacked_Bar_Data)
     {
@@ -25,48 +70,3 @@ export function Create_Stacked_Bar(): JSX.Element
 
     return <g className="Stacked-Bars">{Month_Year_Bars}</g>
 }
-
-let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
-{
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
-
-    //Note The lowest tick value is the last element because the array is descending
-    //Note If value is "falsy" which is when we're still requesting the data then use 0
-    let Minimum_Y_Tick_Value = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
-
-    //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-    let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0
-    let Weekday_Bars = []
-
-    for (const Weekday in Data)
-    {
-
-        let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
-        let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
-
-        //TODO This looks like the correct formula. Make sure though
-        let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
-        Current_Y_Coordinate -= Bar_Height;
-
-        let Data_to_Pass_to_Provider =  {
-                                            "Month_Year": Month_Year, 
-                                            "Day_of_Week": Weekday,
-                                            "Day_of_Week Value": Non_Cumulative_ETH,
-                                            X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
-                                            Y_Coordinate: Current_Y_Coordinate,
-                                            Width: Function_of_X_Axis.bandwidth(),
-                                            Height: Bar_Height
-                                        };
-
-        {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-        Weekday_Bars.push(
-                            <Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
-                                <Plot_Coordinates></Plot_Coordinates>
-                            </Tooltip_Info.Provider>
-                        )
-        // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
-    }
-
-    return Weekday_Bars
-};
-
