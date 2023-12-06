@@ -16,10 +16,18 @@ function Get_Upper_Bound_of_Y_Axis()
             //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
             //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
             //TODO Need to make the screen resize dynamically
-            case 1441:
-                return 192;
-            case 960:
-                return 123.5;
+            // case 1441:
+            //     return 192;
+            // case 960:
+            //     return 123.5;
+
+            //TODO This formula seems to work, but need to look more in depth
+            //Note Got formula by 192-123.5 = 68.5
+            //Note Got formula by 1441-960 = 481
+            //Note Got formula by 68.5/481 = 0.1424
+            //Note Substracting 13.1984 to move the bars up. Found out by testing
+            default:
+                return (innerHeight * 0.1424) - 13.1984
         }
 
     }
