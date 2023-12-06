@@ -16,8 +16,7 @@ export function Create_Stacked_Bar(): JSX.Element
 
     //Note The highest tick is the 0th index because we reverse the array in python
     let Highest_Y_Tick = Function_of_Y_Axis.ticks()[0] 
-
-
+    // console.log(Function_of_Y_Axis.range())
 
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
     {
@@ -28,26 +27,29 @@ export function Create_Stacked_Bar(): JSX.Element
         let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
         let Index = Weekdays[counter]
-        console.log(Data[Index]["Cumulative ETH"])
+
         let Next_Cumulative_ETH = Data[Index]["Cumulative ETH"] || 0
         var Next_Non_Cumulative_ETH = Data[Index]["Non Cumulative ETH"] || 0
 
+        let Testing = Data["Monday"]["Cumulative ETH"] || 0
+        let Testing2 = Data["Tuesday"]["Non Cumulative ETH"] || 0
+        console.log(Current_Y_Position - Function_of_Y_Axis(Testing))
+
         for (const Weekday in Data)
         {
-            if(Weekday == "Monday" || Weekday == "Tuesday")
+            if(Weekday)
             {            
+
                 let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
                 var Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
+                // console.log(Function_of_Y_Axis(-Non_Cumulative_ETH))
                 // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                 // //Note If value is "falsy" then use 0
-                let Starting_Y_Coordinate = Function_of_Y_Axis(Non_Cumulative_ETH) || 0;
-                let Ending_Y_Coordinate = Function_of_Y_Axis(Cumulative_ETH) || 0;
 
-                let Next_Starting_Y_Coordinate = Function_of_Y_Axis(Next_Cumulative_ETH) || 0;
-                let Next_Ending_Y_Coordinate = Function_of_Y_Axis(Next_Non_Cumulative_ETH) || 0;
-
-                Current_Y_Position -= Non_Cumulative_ETH;
+                //TODO This looks like the correct formula. Make sure though
+                Testing = Function_of_Y_Axis(0) - Function_of_Y_Axis(Non_Cumulative_ETH)
+                Current_Y_Position -= Testing;
 
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year": Month_Year, 
@@ -56,7 +58,9 @@ export function Create_Stacked_Bar(): JSX.Element
                                                     X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
                                                     Y_Coordinate: Current_Y_Position || 0,
                                                     Width: Function_of_X_Axis.bandwidth(),
-                                                    Height: Non_Cumulative_ETH 
+
+                                                    //TODO need to find a way to configure the height using Function_of_Y_Axis()
+                                                    Height: Testing
                                                 };
                 counter += 1
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
