@@ -15,6 +15,7 @@ export function Create_Stacked_Bar(): JSX.Element
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
 
     //Note The lowest tick value is the last element because the array is descending
+    //Note If value is "falsy" which is when we're still requesting the data then use 0
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
     
     // console.log(Function_of_Y_Axis.range())
@@ -33,7 +34,6 @@ export function Create_Stacked_Bar(): JSX.Element
             let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
             //TODO This looks like the correct formula. Make sure though
-            //Note If value is "falsy" which is when we're still requesting the data then use 0
             let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
             Current_Y_Coordinate -= Bar_Height;
 
