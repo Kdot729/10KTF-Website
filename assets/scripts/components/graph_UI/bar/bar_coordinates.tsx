@@ -22,6 +22,7 @@ export function Create_Stacked_Bar(): JSX.Element
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
     {
 
+        let Current_Y_Position = Function_of_Y_Axis(0)
         let Current_Height = Function_of_Y_Axis(0)
         let Weekday_Bars = []
         let counter = 1
@@ -34,8 +35,8 @@ export function Create_Stacked_Bar(): JSX.Element
 
         for (const Weekday in Data)
         {
-            if( Weekday == "Monday")
-            {            // let Current_Height = Function_of_Y_Axis(0)
+            if(Weekday == "Monday" || Weekday == "Tuesday")
+            {            
                 let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
                 var Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
@@ -51,14 +52,14 @@ export function Create_Stacked_Bar(): JSX.Element
 
                 // Current_Height -= Function_of_Y_Axis(Non_Cumulative_ETH)
 
-                let Y_Position = Function_of_Y_Axis(0) - Non_Cumulative_ETH ;
+                Current_Y_Position -= Non_Cumulative_ETH;
 
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year": Month_Year, 
                                                     "Day_of_Week": Weekday,
                                                     "Day_of_Week Value": Non_Cumulative_ETH,
                                                     X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
-                                                    Y_Coordinate: Y_Position || 0,
+                                                    Y_Coordinate: Current_Y_Position || 0,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Non_Cumulative_ETH 
                                                 };
