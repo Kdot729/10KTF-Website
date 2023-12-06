@@ -10,11 +10,18 @@ function Get_Upper_Bound_of_Y_Axis()
     
     if (Type == "volume")
     {
-        //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
-        //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
-        //TODO Need to make a formula to dynamically resize the y-axis
-        return 123.5;
-        // return 192;
+        switch (innerHeight)
+        {
+            //Note This only applies to your monitor
+            //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
+            //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
+            //TODO Need to make the screen resize dynamically
+            case 1441:
+                return 192;
+            case 960:
+                return 123.5;
+        }
+
     }
     else if (Type == "transactions")
     {
