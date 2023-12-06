@@ -15,47 +15,46 @@ export function Create_Stacked_Bar(): JSX.Element
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
 
     //Note The highest tick is the 0th index because we reverse the array in python
-    let Highest_Y_Tick = Function_of_Y_Axis.ticks()[0] 
+    let Bottom_of_Y_Axis = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
+    console.log("🚀 ~ file: bar_coordinates.tsx:19 ~ Bottom_of_Y_Axis:", Bottom_of_Y_Axis);
+    
     // console.log(Function_of_Y_Axis.range())
 
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
     {
 
-        let Current_Y_Position = Function_of_Y_Axis(0)
+        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Bottom_of_Y_Axis"
+        let Current_Y_Position = Function_of_Y_Axis(Bottom_of_Y_Axis)
         let Weekday_Bars = []
 
         for (const Weekday in Data)
         {
-            if(Weekday)
-            {            
 
-                let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
-                let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
+            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
+            let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
-                // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
-                // //Note If value is "falsy" then use 0
+            //TODO This looks like the correct formula. Make sure though
+            //Note If value is "falsy" which is when we're still requesting the data then use 0
+            let Bar_Height = (Function_of_Y_Axis(Bottom_of_Y_Axis) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
+            Current_Y_Position -= Bar_Height;
 
-                //TODO This looks like the correct formula. Make sure though
-                let Bar_Height = (Function_of_Y_Axis(0) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
-                Current_Y_Position -= Bar_Height;
+            let Data_to_Pass_to_Provider =  {
+                                                "Month_Year": Month_Year, 
+                                                "Day_of_Week": Weekday,
+                                                "Day_of_Week Value": Non_Cumulative_ETH,
+                                                X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
+                                                Y_Coordinate: Current_Y_Position || 0,
+                                                Width: Function_of_X_Axis.bandwidth(),
+                                                Height: Bar_Height
+                                            };
 
-                let Data_to_Pass_to_Provider =  {
-                                                    "Month_Year": Month_Year, 
-                                                    "Day_of_Week": Weekday,
-                                                    "Day_of_Week Value": Non_Cumulative_ETH,
-                                                    X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
-                                                    Y_Coordinate: Current_Y_Position || 0,
-                                                    Width: Function_of_X_Axis.bandwidth(),
-                                                    Height: Bar_Height
-                                                };
+            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+            Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
+                                                    <Plot_Coordinates></Plot_Coordinates>
+                                                    </Tooltip_Info.Provider>)
 
-                {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-                Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
-                                                        <Plot_Coordinates></Plot_Coordinates>
-                                                        </Tooltip_Info.Provider>)
-
-                // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
-            }
+            // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
+            
     }
 
         return Weekday_Bars
