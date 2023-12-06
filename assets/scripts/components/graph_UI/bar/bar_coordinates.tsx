@@ -59,9 +59,11 @@ let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] =>
                                         };
 
         {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
-        Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
-                                                <Plot_Coordinates></Plot_Coordinates>
-                                                </Tooltip_Info.Provider>)
+        Weekday_Bars.push(
+                            <Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
+                                <Plot_Coordinates></Plot_Coordinates>
+                            </Tooltip_Info.Provider>
+                        )
         // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
     }
 
