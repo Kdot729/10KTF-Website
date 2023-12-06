@@ -23,17 +23,6 @@ export function Create_Stacked_Bar(): JSX.Element
 
         let Current_Y_Position = Function_of_Y_Axis(0)
         let Weekday_Bars = []
-        let counter = 1
-        let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-
-        let Index = Weekdays[counter]
-
-        let Next_Cumulative_ETH = Data[Index]["Cumulative ETH"] || 0
-        var Next_Non_Cumulative_ETH = Data[Index]["Non Cumulative ETH"] || 0
-
-        let Testing = Data["Monday"]["Cumulative ETH"] || 0
-        let Testing2 = Data["Tuesday"]["Non Cumulative ETH"] || 0
-        console.log(Current_Y_Position - Function_of_Y_Axis(Testing))
 
         for (const Weekday in Data)
         {
@@ -41,15 +30,14 @@ export function Create_Stacked_Bar(): JSX.Element
             {            
 
                 let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
-                var Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
+                let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
 
-                // console.log(Function_of_Y_Axis(-Non_Cumulative_ETH))
                 // //Important D3 Render top-down. So the "starting" coordinate will be higher than the "ending" coordinate
                 // //Note If value is "falsy" then use 0
 
                 //TODO This looks like the correct formula. Make sure though
-                Testing = Function_of_Y_Axis(0) - Function_of_Y_Axis(Non_Cumulative_ETH)
-                Current_Y_Position -= Testing;
+                let Bar_Height = (Function_of_Y_Axis(0) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
+                Current_Y_Position -= Bar_Height;
 
                 let Data_to_Pass_to_Provider =  {
                                                     "Month_Year": Month_Year, 
@@ -58,11 +46,9 @@ export function Create_Stacked_Bar(): JSX.Element
                                                     X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
                                                     Y_Coordinate: Current_Y_Position || 0,
                                                     Width: Function_of_X_Axis.bandwidth(),
-
-                                                    //TODO need to find a way to configure the height using Function_of_Y_Axis()
-                                                    Height: Testing
+                                                    Height: Bar_Height
                                                 };
-                counter += 1
+
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                 Weekday_Bars.push(<Tooltip_Info.Provider key={Weekday} value={ Data_to_Pass_to_Provider as any }>
                                                         <Plot_Coordinates></Plot_Coordinates>
