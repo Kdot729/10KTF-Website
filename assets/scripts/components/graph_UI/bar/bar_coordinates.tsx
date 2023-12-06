@@ -23,7 +23,7 @@ export function Create_Stacked_Bar(): JSX.Element
     {
 
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value)
+        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0
         let Weekday_Bars = []
 
         for (const Weekday in Data)
