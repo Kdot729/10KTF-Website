@@ -14,17 +14,16 @@ export function Create_Stacked_Bar(): JSX.Element
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
 
-    //Note The highest tick is the 0th index because we reverse the array in python
-    let Bottom_of_Y_Axis = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
-    console.log("🚀 ~ file: bar_coordinates.tsx:19 ~ Bottom_of_Y_Axis:", Bottom_of_Y_Axis);
+    //Note The lowest tick value is the last element because the array is descending
+    let Minimum_Y_Tick_Value = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
     
     // console.log(Function_of_Y_Axis.range())
 
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
     {
 
-        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Bottom_of_Y_Axis"
-        let Current_Y_Position = Function_of_Y_Axis(Bottom_of_Y_Axis)
+        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
+        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value)
         let Weekday_Bars = []
 
         for (const Weekday in Data)
@@ -35,15 +34,15 @@ export function Create_Stacked_Bar(): JSX.Element
 
             //TODO This looks like the correct formula. Make sure though
             //Note If value is "falsy" which is when we're still requesting the data then use 0
-            let Bar_Height = (Function_of_Y_Axis(Bottom_of_Y_Axis) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
-            Current_Y_Position -= Bar_Height;
+            let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
+            Current_Y_Coordinate -= Bar_Height;
 
             let Data_to_Pass_to_Provider =  {
                                                 "Month_Year": Month_Year, 
                                                 "Day_of_Week": Weekday,
                                                 "Day_of_Week Value": Non_Cumulative_ETH,
                                                 X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
-                                                Y_Coordinate: Current_Y_Position || 0,
+                                                Y_Coordinate: Current_Y_Coordinate,
                                                 Width: Function_of_X_Axis.bandwidth(),
                                                 Height: Bar_Height
                                             };
