@@ -18,6 +18,7 @@ export function Plot_Coordinates(): JSX.Element
     return  (<>
             <rect x={ X_Coordinate } y={ Y_Coordinate }
                 width={ Width } height={ Height } 
+                className={Day_of_Week}
                 fill={Testing(Day_of_Week)}
                 onMouseEnter={ Display_Grid }
                 onMouseLeave={Hide_Grid}>
