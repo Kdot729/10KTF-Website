@@ -68,5 +68,9 @@ export function Create_Stacked_Bar(): JSX.Element
                             )
     }
 
-    return <g className="Stacked-Bars">{Month_Year_Bars}</g>
+    //Important Reversing the arry because we want to change the rendering ordering of the bars because svg doesn't have a "z-index"
+    //Note This allow us to have the hover effect to the right of the bar
+    //Note Monday bar gets rendered first, meaning it gets overlapped by everything
+    //Note Sunday bar gets rendered last, meaning it will overlap everything
+    return <g className="Stacked-Bars">{Month_Year_Bars.reverse()}</g>
 }
