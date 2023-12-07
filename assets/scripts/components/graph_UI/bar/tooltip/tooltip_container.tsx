@@ -16,7 +16,7 @@ export function Tooltip_Container(): JSX.Element
 
     return  (
             <div style={ Background_Color }>
-                <span>werwrwe</span>
+                <span>{Day_of_Week_Value}</span>
             </div>
             )
 }
