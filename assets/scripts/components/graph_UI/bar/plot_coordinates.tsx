@@ -15,12 +15,17 @@ export function Plot_Coordinates(): JSX.Element
     .range(Color_Scale);
 
     let { X_Coordinate, Y_Coordinate, Width, Height, Day_of_Week } = Get_Tooltip_Info() as any;
-    return  (<rect x={ X_Coordinate } y={ Y_Coordinate }
+    return  (<>
+            <rect x={ X_Coordinate } y={ Y_Coordinate }
                 width={ Width } height={ Height } 
                 fill={Testing(Day_of_Week)}
-                onMouseEnter={ Display_Grid }>
+                onMouseEnter={ Display_Grid }
+                onMouseLeave={Hide_Grid}>
             </rect> 
-            /* {Boolean_of_Display ? <Foreign_Object /> : null} */
+            {/* <Foreign_Object /> */}
+            {Boolean_of_Display ? <Foreign_Object /> : null}
+            </>
+
             )
 
             
