@@ -5,7 +5,6 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functio
 
 function Get_Upper_Bound_of_Y_Axis()
 {
-    console.log(innerHeight)
     let Type = Returning_Graph_Type_From_useParams();
     
     if (Type == "volume")
