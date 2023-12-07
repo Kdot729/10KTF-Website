@@ -4,20 +4,31 @@ import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import "../styles/main.css"
 import { SVG_Component } from "./components/graph_route/svg"
+import { useState, useEffect } from "react"
 export default function App()
 {
 
-    let Cover_Leftover_Sidebar_Space_Style = {
-                    backgroundColor: "#E4ECE8",
-                    //Note 50 because each image is 50px. 5 because there's 5 NFT categories
-                    height: `${innerHeight - (50 * 5)}px`,
-                    width: "50px",
-                    zIndex: "-999",
-                    // overflow: "hidden"
-                };
+    const [dimensions, setDimensions] = useState({Height: innerHeight, Width: innerWidth})
 
-       return(
-       <>
+    useEffect(() => {
+                    function handleResize() 
+                    {
+                        setDimensions({Height: innerHeight, Width: innerWidth})
+                    };  
+                        window.addEventListener('resize', handleResize)
+                    });
+
+    
+    let Cover_Leftover_Sidebar_Space_Style =    {
+                                                    backgroundColor: "#E4ECE8",
+                                                    height: `${innerHeight}px`,
+                                                    width: "50px",
+                                                    zIndex: "-999",
+                                                    // overflow: "hidden"
+                                                };
+
+    return(
+        <>
             <BrowserRouter>
                 <Provider store={store}>
                 <Sidebar_Container />
@@ -31,7 +42,5 @@ export default function App()
                 </Provider>
             </BrowserRouter>
         </>
-
-    )
-
-}
+        )
+};
