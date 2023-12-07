@@ -40,7 +40,7 @@ export function Create_Stacked_Bar(): JSX.Element
             let Data_to_Pass_to_Provider =  {
                                                 "Month_Year": Month_Year, 
                                                 "Day_of_Week": Weekday,
-                                                "Day_of_Week Value": Non_Cumulative_ETH,
+                                                "Day_of_Week_Value": Non_Cumulative_ETH,
                                                 X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
                                                 Y_Coordinate: Current_Y_Coordinate,
                                                 Width: Function_of_X_Axis.bandwidth(),
