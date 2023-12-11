@@ -17,11 +17,11 @@ export function Create_X_Axis(): JSX.Element
 
   let Height_of_Grid_Line = innerHeight - 85;
 
-  let Length_of_Ticks = X_Axis_Generator.ticks().length;
+  let Length_of_Ticks = X_Axis_Generator.domain().length;
 
   let Rendered_X_Axis = 
   X_Axis_Generator
-  .ticks()
+  .domain()
   .map((X_Tick_Value: Date, index: number): JSX.Element => 
   {
     let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);

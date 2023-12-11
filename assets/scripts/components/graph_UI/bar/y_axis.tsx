@@ -9,7 +9,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         Function_of_Y_Axis
 
         //Note Use "ticks()" because we're using "nice()" for the y axis
-        .ticks()
+        .domain()
         .map((Y_Tick_Value: any) => 
         {
 

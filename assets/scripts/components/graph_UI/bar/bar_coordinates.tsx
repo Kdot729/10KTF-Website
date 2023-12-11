@@ -21,7 +21,7 @@ export function Create_Stacked_Bar(): JSX.Element
 
         //Note The lowest tick value is the last element because the array is descending
         //Note If value is "falsy" which is when we're still requesting the data then use 0
-        let Minimum_Y_Tick_Value = Function_of_Y_Axis.ticks().slice(-1)[0] || 0
+        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0
     
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0

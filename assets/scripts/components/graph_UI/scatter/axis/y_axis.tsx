@@ -18,7 +18,7 @@ export function Create_Y_Axis(): JSX.Element
 
     let Rendered_Y_Axis = 
         Y_Axis_Generator
-        .ticks()
+        .domain()
         .map(Y_Tick_Value => 
         {
             let Transforming_and_Translating = `translate(0,${Y_Axis_Generator(Y_Tick_Value)})`;
