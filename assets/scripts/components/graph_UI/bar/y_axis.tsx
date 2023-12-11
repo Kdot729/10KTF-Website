@@ -7,7 +7,8 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 
     // y = mx + b
     console.log(innerHeight)
-    //Note y = -2.47x + 865.5168 when innerHeight is 960 (zoom level 150%)
+    //Note y = -2.47x + 865.5168 when innerHeight is 960 (zoom level 150%), max range is 123.5056
+    //Note y = -3.84 + 1344 when innerHeight is 1441 (zoom level 100%), max range is 192
     //Note The equation will differentiate when the innerHeights changes
     console.log(`350: ${Function_of_Y_Axis(350)}`)
     console.log(`200: ${Function_of_Y_Axis(200)}`)
