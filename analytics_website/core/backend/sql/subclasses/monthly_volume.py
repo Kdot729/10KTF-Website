@@ -60,24 +60,26 @@ class Monthly_Volume(Query):
 
     def Create_Y_Axis_Values(self):
 
+        Exact_Number_of_Ticks = 8
         #TODO Seems like we need a size of 8 for all graphs to make it work
-        Minimum_Volume = self.Converted_X_Array.min()
         Maximum_Volume = self.Converted_X_Array.max()
-
         Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
 
-        Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
+        #Note Y axis needs to have exactly 8 ticks
+        #Note Divide by 8 to get a number then round it to nearest 50th or something
+        #Note Then multiply the rounded number by 8 for the new Maximum_Volume
+        Divisble = Maximum_Volume / Exact_Number_of_Ticks
+        Increment = int(round(float(Divisble) / 50) * 50)
+        Maximum_Volume = Increment * Exact_Number_of_Ticks
+
+        #! The graph only works when 0 is minimum and max is 350
+        #TODO Need to look at the range for the y axis
+        #Note Minimum will always be 0
+        Y_Axis = numpy.arange(0, Maximum_Volume, Increment).tolist()
 
         print(Maximum_Volume, self.NFT, Y_Axis)
 
-        #Important Array needs to be of size 8. We created the y axis based on array size being 8
-        #TODO Need to add a condition to check if the length is less than 8 or greater than 8
-        #TODO Or find a way to create an array with exactly 8 elements
-        if (len(Y_Axis) == 8):
-            return Y_Axis
-        else: 
-            Y_Axis.append(Maximum_Volume + 50)
-            return Y_Axis
+        return Y_Axis
     
     def Change_Columns_Name(self):
 
