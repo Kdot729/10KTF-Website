@@ -12,13 +12,11 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
     let Rendered_Y_Axis = 
         Function_of_Y_Axis
 
-        //Note Use "ticks()" because we're using "nice()" for the y axis
         .domain()
         .map((Y_Tick_Value: any) => 
         {
 
-            let Y_Coordinate = (Function_of_Y_Axis(Y_Tick_Value))
-            let Y_Parameter_for_Translating = Y_Coordinate || 0;
+            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
             let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
