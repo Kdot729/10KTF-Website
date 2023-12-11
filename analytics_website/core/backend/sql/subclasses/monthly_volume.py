@@ -71,6 +71,8 @@ class Monthly_Volume(Query):
         print(Maximum_Volume, self.NFT, Y_Axis)
 
         #Important Array needs to be of size 8. We created the y axis based on array size being 8
+        #TODO Need to add a condition to check if the length is less than 8 or greater than 8
+        #TODO Or find a way to create an array with exactly 8 elements
         if (len(Y_Axis) == 8):
             return Y_Axis
         else: 
