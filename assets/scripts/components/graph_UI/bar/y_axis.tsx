@@ -6,7 +6,9 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
     let { Type, Function_of_Y_Axis } = Get_Graph_Context();
 
     // y = mx + b
-    //Note y = -2.47x + 865.5168
+    console.log(innerHeight)
+    //Note y = -2.47x + 865.5168 when innerHeight is 960 (zoom level 150%)
+    //Note The equation will differentiate when the innerHeights changes
     console.log(`350: ${Function_of_Y_Axis(350)}`)
     console.log(`200: ${Function_of_Y_Axis(200)}`)
     let Rendered_Y_Axis = 
