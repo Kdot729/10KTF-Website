@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
-import { Extract_Upper_Bound_from_Data, Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
-import { Loop_Through_Data } from "../data/data_functions";
+import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 
 export function useFetch_Data()
 {
@@ -21,26 +20,6 @@ export function useFetch_Data()
   }, []);
 
   return [Data_Used_to_Build_Graph];
-};
-
-
-export function useFetch_Upper_Bound(String_to_Index: string)
-{
-  let [Upper_Bound, Set_Upper_Bound] = useState(null);
-  let { Type, NFT } = useParams()
-
-  useEffect(() => 
-  {
-    let Async_Function_to_Retrieve_Upper_Bound = 
-    async () => 
-    {
-      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
-      Set_Upper_Bound(await Extract_Upper_Bound_from_Data(await Data_Used_to_Build_Graph, String_to_Index));
-    };
-    Async_Function_to_Retrieve_Upper_Bound();
-  }, []);
-
-  return [Upper_Bound];
 };
 
 export function useFetch_Array_of_Values(Index_Dictionary: string)
