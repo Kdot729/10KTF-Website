@@ -1,4 +1,3 @@
-import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 
 export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element

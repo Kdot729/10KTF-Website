@@ -2,7 +2,6 @@ import { useFetch_Array_of_Values, useFetch_Data } from "../../../custom_hooks/c
 import { scaleOrdinal, stack, ScaleOrdinal, interpolatePuBu } from "d3";
 import { Hex_Color } from "../../../type_annotations/override_css/color";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
-import { Determine_Number_to_Subtract_from_Y_Parameter_of_Translate } from "./generate_y_axis";
 import { Determine_X_Axis_Variable} from "./generate_x_axis";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Data_Format_of_Monthly_Volume, Data_Format_of_Transactions_Bar } from "../../../type_annotations/graph/bar";
