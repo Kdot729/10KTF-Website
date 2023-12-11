@@ -60,6 +60,7 @@ class Monthly_Volume(Query):
 
     def Create_Y_Axis_Values(self):
 
+        #TODO Seems like we need a size of 8 for all graphs to make it work
         Minimum_Volume = self.Converted_X_Array.min()
         Maximum_Volume = self.Converted_X_Array.max()
 
@@ -67,7 +68,14 @@ class Monthly_Volume(Query):
 
         Y_Axis = numpy.arange(Minimum_Volume, Maximum_Volume + 50, 50).tolist()
 
-        return Y_Axis
+        print(Maximum_Volume, self.NFT, Y_Axis)
+
+        #Important Array needs to be of size 8. We created the y axis based on array size being 8
+        if (len(Y_Axis) == 8):
+            return Y_Axis
+        else: 
+            Y_Axis.append(Maximum_Volume + 50)
+            return Y_Axis
     
     def Change_Columns_Name(self):
 
