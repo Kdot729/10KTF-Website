@@ -1,11 +1,10 @@
 import { scaleLinear, ScaleLinear } from "d3";
-import { useFetch_Upper_Bound } from "../../../../custom_hooks/custom_hook";
+
 
 export function Generate_Y_Axis(): ScaleLinear<number, number, never>
 {
-    let [max] = useFetch_Upper_Bound("ETH");
     let Y_Axis_Generator = scaleLinear()
-            .domain([0, max])
+            .domain([0, 1000])
             .range([innerHeight - 95, 0])
             .nice();
 
