@@ -36,22 +36,11 @@ function Get_Upper_Bound_of_Y_Axis()
     };
 };
 
-export function Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type: string): number
-{
-    switch (Type)
-    {
-        case "volume":
-            return 0;
-        case "transactions":
-            return 5;
-    };
-
-};
-
 export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
 {
 
     let Upper_Bound = Get_Upper_Bound_of_Y_Axis();
+    console.log("🚀 ~ file: generate_y_axis.ts:55 ~ Upper_Bound:", Upper_Bound);
 
     let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
