@@ -79,7 +79,14 @@ class Monthly_Volume(Query):
 
         print(Maximum_Volume, self.NFT, Y_Axis)
 
-        return Y_Axis
+        # return Y_Axis
+
+        #TODO Delete this return statement
+        #Note Why does numpy.arange(0, 800, 100).tolist() and numpy.arange(0, 1600, 200).tolist() work but no other inputs work
+        #Note numpy.arange(0, 3200, 400).tolist() also works
+        #Note If you keep multipling by 2 it seems to work. 50*2 = 100, 100*2 = 200, 200*2 = 400
+        #Note numpy.arange(0, 1200, 150).tolist() doesn't work. Can rule out multiples of 50 working
+        return numpy.arange(0, 1200, 150).tolist()
     
     def Change_Columns_Name(self):
 
