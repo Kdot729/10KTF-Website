@@ -19,11 +19,11 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
-            let Key_Attribute_of_Y_Tick = `${Y_Tick_Value}-y-tick`;
-
-            let Y_Axis_with_Whole_Numbers = <g className="y-tick" key={ Key_Attribute_of_Y_Tick } transform={ Translate_Y_Group_Element }>  
+            let Y_Axis_with_Whole_Numbers = <g className="y-tick" key={ Y_Tick_Value } 
+                                                    transform={ Translate_Y_Group_Element }>  
                                                 <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                                                <text style={ { textAnchor: 'end' } } x={-5} dy=".32em">{ Y_Tick_Value }</text>         
+                                                <text style={ { textAnchor: 'end' } } 
+                                                    x={-5} dy=".32em">{ Y_Tick_Value }</text>         
                                             </g>;
                                             
             return Y_Axis_with_Whole_Numbers
