@@ -49,8 +49,5 @@ export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, numbe
 
             //Note Added an array with 0 for when we're still waiting for the data
             .domain(Array_of_Values ?? [0])
-            .range([0, Upper_Bound])
-            .nice();
-
-
+            .range([0, Upper_Bound]);
 };
