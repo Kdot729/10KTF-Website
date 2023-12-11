@@ -5,6 +5,10 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 {
     let { Type, Function_of_Y_Axis } = Get_Graph_Context();
 
+    // y = mx + b
+    //Note y = -2.47x + 865.5168
+    console.log(`350: ${Function_of_Y_Axis(350)}`)
+    console.log(`200: ${Function_of_Y_Axis(200)}`)
     let Rendered_Y_Axis = 
         Function_of_Y_Axis
 
@@ -13,7 +17,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         .map((Y_Tick_Value: any) => 
         {
 
-            let Y_Coordinate = (Function_of_Y_Axis(Y_Tick_Value) - Determine_Number_to_Subtract_from_Y_Parameter_of_Translate(Type))
+            let Y_Coordinate = (Function_of_Y_Axis(Y_Tick_Value))
             let Y_Parameter_for_Translating = Y_Coordinate || 0;
             let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
             
