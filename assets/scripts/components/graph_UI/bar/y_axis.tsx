@@ -7,22 +7,19 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
     let Rendered_Y_Axis = 
         Function_of_Y_Axis
         .domain()
-        .map((Y_Tick_Value: any) => 
+        .map((Y_Tick_Value: number) => 
         {
-
-            let Y_Parameter_for_Translating = Function_of_Y_Axis(Y_Tick_Value) || 0;
-            let Translate_Y_Group_Element = `translate(0,${Y_Parameter_for_Translating})`;
+            let Y_Coordinate_to_Translate = Function_of_Y_Axis(Y_Tick_Value) || 0;
+            let Translate_Group_Element = `translate(0,${Y_Coordinate_to_Translate})`;
             
-            let Y_Axis_with_Whole_Numbers = <g className="y-tick" key={ Y_Tick_Value } 
-                                                    transform={ Translate_Y_Group_Element }>  
-                                                <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                                                <text style={ { textAnchor: 'end' } } 
-                                                    x={-5} dy=".32em">{ Y_Tick_Value }</text>         
-                                            </g>;
-                                            
-            return Y_Axis_with_Whole_Numbers
-                    
-                    
+            return  (
+                    <g className="y-tick" key={ Y_Tick_Value } 
+                            transform={ Translate_Group_Element }>  
+                        <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+                        <text style={ { textAnchor: 'end' } } 
+                            x={-5} dy=".32em">{ Y_Tick_Value }</text>         
+                    </g>
+                    );
         });
 
     return(
