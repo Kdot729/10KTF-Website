@@ -6,6 +6,7 @@ export function Foreign_Object(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Width } = Get_Tooltip_Info() as any;
 
+    //TODO The tooltip doen't work for the rightmost bar because it's off screen
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
     let Translating_Rectangle_Element = `translate(${X_Coordinate + Width + 5}, ${Y_Coordinate - 30})`;
 
