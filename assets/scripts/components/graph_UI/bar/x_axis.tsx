@@ -29,14 +29,12 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
   .map((X_Tick_Value: string): JSX.Element  => 
   {
     let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
-    let Center_the_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+    let Center_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
-
-
+    let Translate_Group_Element = `translate(${Center_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
 
     return  (
-            <g className="x-tick" key={ X_Tick_Value } transform={ Translate_X_Group_Element }>
+            <g className="x-tick" key={ X_Tick_Value } transform={ Translate_Group_Element }>
               <line y1= { Starting_Tick_Position } y2={ Ending_Tick_Position } 
                   stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
               { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Ending_Tick_Position)}
