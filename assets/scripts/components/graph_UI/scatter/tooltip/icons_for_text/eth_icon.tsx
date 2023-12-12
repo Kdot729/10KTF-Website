@@ -1,7 +1,13 @@
-//TODO Render this component when the text is "ETH"
-export let ETH_Logo = (X_Coordinate_to_Translate: number, Y_Coordinate_to_Translate: number): JSX.Element =>
+interface Coordinates 
 {
-    let Translate_SVG = `translate(-5, -10)`;
+    X_Coordinate_to_Translate: number;
+    Y_Coordinate_to_Translate: number;
+}
+
+export let ETH_Logo = ({X_Coordinate_to_Translate, Y_Coordinate_to_Translate}: Coordinates): JSX.Element =>
+{
+    let Translate_SVG = `translate(${X_Coordinate_to_Translate}, ${Y_Coordinate_to_Translate})`;
+
     return  (
             <g transform={Translate_SVG}>
                 <path d="M12.03 2.10837V2.11822C12.0398 2.16748 12.0398 2.22659 12.0398 2.28571V9.38916C12.03 9.42857 12.0004 9.43842 11.9709 9.45812C11.764 9.55664 11.5669 9.64531 11.36 9.73398C11.0743 9.86206 10.7788 9.99999 10.493 10.1281L9.45856 10.601C9.17285 10.7291 8.88713 10.8571 8.61127 10.9852C8.2763 11.1429 7.93147 11.2906 7.59649 11.4483C7.31078 11.5763 7.02506 11.7143 6.7295 11.8424C6.49304 11.9507 6.25659 12.0493 6.02999 12.1576C6.01029 12.1675 5.99058 12.1773 5.97088 12.1773C5.96102 12.1773 5.96102 12.1773 5.95117 12.1675L6.21718 11.7241C6.7295 10.8768 7.23196 10.0394 7.74428 9.19211C8.28615 8.28571 8.83787 7.3793 9.37974 6.4729C9.88221 5.63546 10.3945 4.79802 10.897 3.96059C11.2615 3.34975 11.6359 2.73891 12.0004 2.12807C12.0103 2.10837 12.0201 2.09852 12.0201 2.07881H12.03C12.0201 2.08866 12.03 2.09852 12.03 2.10837Z" fill="#8A92B2"/>
