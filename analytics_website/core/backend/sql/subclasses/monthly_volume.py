@@ -74,11 +74,8 @@ class Monthly_Volume(Query):
         Increment = int(round(float(Divisble) / 50) * 50)
         Maximum_Volume = Increment * Exact_Number_of_Ticks
 
-        #TODO Need to look at the range for the y axis
         #Note Minimum will always be 0
         Y_Axis = numpy.arange(0, Maximum_Volume, Increment).tolist()
-
-        print(Maximum_Volume, self.NFT, Y_Axis)
 
         return Y_Axis
     
