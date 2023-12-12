@@ -5,42 +5,29 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functio
 
 function Get_Upper_Bound_of_Y_Axis()
 {
-    let Type = Returning_Graph_Type_From_useParams();
-    
-    if (Type == "volume")
-    {
-        switch (innerHeight)
-        {
-            //Note This only applies to your monitor
-            //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
-            //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
-            //TODO Need to make the screen resize dynamically
-            // case 1441:
-            //     return 192;
-            // case 960:
-            //     return 123.5;
+    //Note This only applies to your monitor
+    //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
+    //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
+    //TODO Need to make the screen resize dynamically
+    // case 1441:
+    //     return 192;
+    // case 960:
+    //     return 123.5;
 
-            //TODO This formula seems to work, but need to look more in depth
-            //Note Got formula by 192-123.5 = 68.5
-            //Note Got formula by 1441-960 = 481
-            //Note Got formula by 68.5/481 = 0.1424
-            //Note Substracting 13.1984 to move the bars up. Found out by testing
-            default:
-                return (innerHeight * 0.1424) - 13.1984
-        }
+    //TODO This formula seems to work, but need to look more in depth
+    //Note Got formula by 192-123.5 = 68.5
+    //Note Got formula by 1441-960 = 481
+    //Note Got formula by 68.5/481 = 0.1424
+    //Note Substracting 13.1984 to move the bars up. Found out by testing
 
-    }
-    else if (Type == "transactions")
-    {
-        return 125;
-    };
+    return (innerHeight * 0.1424) - 13.1984
 };
 
 export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
 {
 
     let Upper_Bound = Get_Upper_Bound_of_Y_Axis();
-    console.log("🚀 ~ file: generate_y_axis.ts:55 ~ Upper_Bound:", Upper_Bound);
+    console.log(innerHeight, (innerHeight * 0.1424) - 13.1984);
 
     let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
