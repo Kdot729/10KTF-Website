@@ -61,6 +61,7 @@ class Monthly_Volume(Query):
     def Create_Y_Axis_Values(self):
 
         #Important Exact_Number_of_Ticks needs to be exactly 8
+        #TODO Need to find a way to render graph correcly with a different number of ticks
         Exact_Number_of_Ticks = 8
 
         Maximum_Volume = self.Converted_X_Array.max()
@@ -73,7 +74,6 @@ class Monthly_Volume(Query):
         Increment = int(round(float(Divisble) / 50) * 50)
         Maximum_Volume = Increment * Exact_Number_of_Ticks
 
-        #! The graph only works when 0 is minimum and max is 350
         #TODO Need to look at the range for the y axis
         #Note Minimum will always be 0
         Y_Axis = numpy.arange(0, Maximum_Volume, Increment).tolist()
