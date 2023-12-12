@@ -81,18 +81,6 @@ class Monthly_Volume(Query):
         print(Maximum_Volume, self.NFT, Y_Axis)
 
         return Y_Axis
-
-        #TODO Delete this return statement
-        #Note Why does numpy.arange(0, 800, 100).tolist() and numpy.arange(0, 1600, 200).tolist() work but no other inputs work
-        #Note numpy.arange(0, 3200, 400).tolist() also works
-        #Note If you keep multipling by 2 it seems to work. 50*2 = 100, 100*2 = 200, 200*2 = 400
-        #Note numpy.arange(0, 1200, 150).tolist() doesn't work. Can rule out multiples of 50 working
-        #Note So if the max number is divisble by the increment and it's a whole number it works
-        #Example numpy.arange(0, 3200, 400).tolist() has a max of 2800. 2800 / 400 is 7, which is a whole number
-        #Example This doesn't work numpy.arange(0, 1200, 150).tolist() has a max of 1100. 1100 / 150 is 7.33, which is a whole number
-        # print(numpy.arange(0, 1200, 150).tolist())
-        #TODO Delete notes. Seems lilke the nice() function was fucking with the axis
-        # return numpy.arange(0, 600, 75).tolist()
     
     def Change_Columns_Name(self):
 
