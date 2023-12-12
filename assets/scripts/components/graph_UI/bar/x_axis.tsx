@@ -31,8 +31,9 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 
   let { Type, Function_of_X_Axis }= Get_Graph_Context();
 
-  let Height_of_Grid_Line = innerHeight - 85;
-
+  let Ending_Tick_Position = innerHeight - 85;
+  let Starting_Tick_Position = Ending_Tick_Position - 10;
+  
   let Rendered_X_Axis = 
   Function_of_X_Axis
   .domain()
@@ -43,10 +44,13 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 
     let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Translate(Type)})`;
 
+
+
     return  (
             <g className="x-tick" key={ X_Tick_Value } transform={ Translate_X_Group_Element }>
-              <line y1= {Height_of_Grid_Line - 10} y2={ Height_of_Grid_Line } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-              { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Height_of_Grid_Line)}
+              <line y1= { Starting_Tick_Position } y2={ Ending_Tick_Position } 
+                  stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+              { Translate_and_Rotate_X_Tick_Text(Type, X_Tick_Value, Ending_Tick_Position)}
             </g>
             );
   });
