@@ -60,8 +60,9 @@ class Monthly_Volume(Query):
 
     def Create_Y_Axis_Values(self):
 
+        #Important Exact_Number_of_Ticks needs to be exactly 8
         Exact_Number_of_Ticks = 8
-        #TODO Seems like we need a size of 8 for all graphs to make it work
+
         Maximum_Volume = self.Converted_X_Array.max()
         Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
 
@@ -79,14 +80,19 @@ class Monthly_Volume(Query):
 
         print(Maximum_Volume, self.NFT, Y_Axis)
 
-        # return Y_Axis
+        return Y_Axis
 
         #TODO Delete this return statement
         #Note Why does numpy.arange(0, 800, 100).tolist() and numpy.arange(0, 1600, 200).tolist() work but no other inputs work
         #Note numpy.arange(0, 3200, 400).tolist() also works
         #Note If you keep multipling by 2 it seems to work. 50*2 = 100, 100*2 = 200, 200*2 = 400
         #Note numpy.arange(0, 1200, 150).tolist() doesn't work. Can rule out multiples of 50 working
-        return numpy.arange(0, 1200, 150).tolist()
+        #Note So if the max number is divisble by the increment and it's a whole number it works
+        #Example numpy.arange(0, 3200, 400).tolist() has a max of 2800. 2800 / 400 is 7, which is a whole number
+        #Example This doesn't work numpy.arange(0, 1200, 150).tolist() has a max of 1100. 1100 / 150 is 7.33, which is a whole number
+        # print(numpy.arange(0, 1200, 150).tolist())
+        #TODO Delete notes. Seems lilke the nice() function was fucking with the axis
+        # return numpy.arange(0, 600, 75).tolist()
     
     def Change_Columns_Name(self):
 
