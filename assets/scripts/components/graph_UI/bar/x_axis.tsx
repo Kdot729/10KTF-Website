@@ -15,17 +15,6 @@ function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, He
   };
 };
 
-function Determine_Y_Parameter_to_Translate(Type: string): number
-{
-  switch (Type)
-  {
-      case "volume":
-          return 0;
-      case "transactions":
-          return -35;
-  };
-};
-
 export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
 
@@ -33,7 +22,7 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 
   let Ending_Tick_Position = innerHeight - 85;
   let Starting_Tick_Position = Ending_Tick_Position - 10;
-  
+
   let Rendered_X_Axis = 
   Function_of_X_Axis
   .domain()
@@ -42,7 +31,7 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
     let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
     let Center_the_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, ${ Determine_Y_Parameter_to_Translate(Type)})`;
+    let Translate_X_Group_Element = `translate(${Center_the_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
 
 
 
