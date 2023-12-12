@@ -1,4 +1,5 @@
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
+import { ETH_Logo } from "../scatter/tooltip/icons_for_text/eth_icon";
 
 export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 {
@@ -13,11 +14,12 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             let Translate_Group_Element = `translate(0,${Y_Coordinate_to_Translate})`;
             
             return  (
-                    <g className="y-tick" key={ Y_Tick_Value } 
-                            transform={ Translate_Group_Element }>  
-                        <line x2={ innerWidth } stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
-                        <text style={ { textAnchor: 'end' } } 
-                            x={-5} dy=".32em">{ Y_Tick_Value }</text>         
+                    <g className="y-tick" key={Y_Tick_Value} 
+                            transform={Translate_Group_Element}>  
+                        <line x1={5} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                        <ETH_Logo X_Coordinate_to_Translate={-10} Y_Coordinate_to_Translate={-13} />
+                        <text style={{textAnchor: 'end'}} 
+                            x={-5} dy=".32em">{Y_Tick_Value}</text>
                     </g>
                     );
         });
