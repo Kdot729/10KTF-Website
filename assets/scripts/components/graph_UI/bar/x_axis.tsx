@@ -57,3 +57,13 @@ export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
 };
 
 
+// function Determine_Y_Parameter_to_Translate(Type: string): number
+// {
+//   switch (Type)
+//   {
+//       case "volume":
+//           return 0;
+//       case "transactions":
+//           return -35;
+//   };
+// };
