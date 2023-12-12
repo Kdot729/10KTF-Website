@@ -17,7 +17,6 @@ function Translate_and_Rotate_X_Tick_Text(Type: string, X_Tick_Value: string, He
 
 export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
 {
-
   let { Type, Function_of_X_Axis }= Get_Graph_Context();
 
   let Ending_Tick_Position = innerHeight - 85;
@@ -28,7 +27,7 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
   .domain()
   .map((X_Tick_Value: string): JSX.Element  => 
   {
-    let Half_of_the_Width_of_the_Rectangle = (Function_of_X_Axis.bandwidth() / 2);
+    let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
     let Center_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
     let Translate_Group_Element = `translate(${Center_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
