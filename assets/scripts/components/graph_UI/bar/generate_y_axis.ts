@@ -1,6 +1,5 @@
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
-import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 
 function Get_Upper_Bound_of_Y_Axis()
@@ -26,8 +25,7 @@ function Get_Upper_Bound_of_Y_Axis()
 export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
 {
 
-    let Upper_Bound = Get_Upper_Bound_of_Y_Axis();
-    console.log(innerHeight, (innerHeight * 0.1424) - 13.1984);
+    let Upper_Bound = (innerHeight * 0.1424) - 13.1984;
 
     let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
