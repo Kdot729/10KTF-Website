@@ -21,14 +21,14 @@ let X_Tick = ({Type, X_Tick_Value, Ending_Tick_Position}: Deconstruct_X_Tick_Par
   };
 };
 
-export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
+export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
 {
   let { Type, Function_of_X_Axis }= Get_Graph_Context();
 
   let Ending_Tick_Position = innerHeight - 85;
   let Starting_Tick_Position = Ending_Tick_Position - 10;
 
-  let Rendered_X_Axis = 
+  let Render_X_Axis = 
   Function_of_X_Axis
   .domain()
   .map((X_Tick_Value: string): JSX.Element  => 
@@ -39,9 +39,9 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
     let Translate_Group_Element = `translate(${Center_Tick_in_the_Middle_of_the_Rectangle}, 0)`;
 
     return  (
-            <g className="x-tick" key={ X_Tick_Value } transform={ Translate_Group_Element }>
-              <line y1= { Starting_Tick_Position } y2={ Ending_Tick_Position } 
-                  stroke={ "#4A4A4A" } strokeWidth={ "1" }/>
+            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
+              <line y1= {Starting_Tick_Position} y2={Ending_Tick_Position} 
+                  stroke={"#4A4A4A"} strokeWidth={"1"}/>
               <X_Tick Type={Type} X_Tick_Value={X_Tick_Value} 
                   Ending_Tick_Position={Ending_Tick_Position} />
             </g>
@@ -51,7 +51,7 @@ export function Create_X_Axis_for_Stacked_Bar(): JSX.Element
   return(
           //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
           <g id="x-tick-container">
-            { Rendered_X_Axis } 
+            { Render_X_Axis } 
           </g>
         );
 };
