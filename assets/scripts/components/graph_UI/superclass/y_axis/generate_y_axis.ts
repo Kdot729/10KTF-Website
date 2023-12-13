@@ -1,6 +1,6 @@
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
-import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 
 // function Get_Upper_Bound_of_Y_Axis()
 // {
