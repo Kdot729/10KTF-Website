@@ -16,7 +16,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
             return  (
                     <g className="y-tick" key={Y_Tick_Value} 
                             transform={Translate_Group_Element}>  
-                        <line x1={5} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                        <line x1={15} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                         <ETH_Logo X_Coordinate_to_Translate={-10} Y_Coordinate_to_Translate={-13} />
                         <text style={{textAnchor: 'end'}} 
                             x={-5} dy=".32em">{Y_Tick_Value}</text>
