@@ -2,7 +2,7 @@ import { scaleTime, ScaleTime, ScaleBand, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
-import { X_Tick } from "../../superclass/x_tick";
+import { X_Tick } from "../../superclass/x_axis/x_tick";
 
 export function Generate_X_Axis(): ScaleBand<string>
 {

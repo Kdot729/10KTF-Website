@@ -1,5 +1,5 @@
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
-import { X_Tick } from "../superclass/x_tick";
+import { X_Tick } from "../superclass/x_axis/x_tick";
 
 
 export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
