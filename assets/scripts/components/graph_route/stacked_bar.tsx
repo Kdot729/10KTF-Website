@@ -6,7 +6,7 @@ import { Generate_Function_of_Y_Axis_for_Bar } from "../graph_UI/bar/generate_y_
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Graph_Info } from "../../custom_hooks/graph_context";
 
-export function Stacked_Bar()
+export function Stacked_Bar(): JSX.Element
 {
 
     let Type = Returning_Graph_Type_From_useParams();
@@ -16,13 +16,13 @@ export function Stacked_Bar()
 
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
 
-    return(<>
+    return  (
+            <>
                 <Graph_Info.Provider value={ Graph_Context }>
                     <Create_X_Axis_for_Stacked_Bar />
                     <Create_Y_Axis_for_Stacked_Bar />
                     <Create_Stacked_Bar />
                 </Graph_Info.Provider>
-            </>)
-
-
-}
+            </>
+            );
+};
