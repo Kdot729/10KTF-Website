@@ -10,7 +10,7 @@ export function Stacked_Bar(): JSX.Element
 {
     let Type = Returning_Graph_Type_From_useParams();
 
-    let Function_of_X_Axis = Generate_X_Axis()
+    let Function_of_X_Axis = Generate_X_Axis(Type)
                             .paddingInner(0.03)
                             .align(0.5);
     let Function_of_Y_Axis = Generate_Y_Axis();
