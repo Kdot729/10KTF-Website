@@ -23,9 +23,9 @@ let X_Tick = ({Type, X_Tick_Value, Ending_Tick_Position}: Deconstruct_X_Tick_Par
 
 export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
 {
-  let { Type, Function_of_X_Axis }= Get_Graph_Context();
+  let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
-  let Ending_Tick_Position = innerHeight - 85;
+  let Ending_Tick_Position = innerHeight - 105;
   let Starting_Tick_Position = Ending_Tick_Position - 10;
 
   let Render_X_Axis = 
