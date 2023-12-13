@@ -1,5 +1,5 @@
 import { Create_X_Axis_for_Stacked_Bar } from "../graph_UI/superclass/x_axis/x_axis";
-import { Create_Y_Axis_for_Stacked_Bar } from "../graph_UI/bar/y_axis";
+import { Create_Y_Axis_for_Stacked_Bar } from "../graph_UI/superclass/y_axis/y_axis";
 import { Create_Stacked_Bar } from "../graph_UI/bar/bar_coordinates";
 import { Generate_X_Axis } from "../graph_UI/superclass/x_axis/generate_x_axis";
 import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
