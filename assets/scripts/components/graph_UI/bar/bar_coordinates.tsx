@@ -13,7 +13,7 @@ export function Create_Stacked_Bar(): JSX.Element
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
-    let Month_Year_Bars = []
+    let Month_Year_Bars = [];
 
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
     {
@@ -40,7 +40,9 @@ export function Create_Stacked_Bar(): JSX.Element
                                                 "Month_Year": Month_Year, 
                                                 "Day_of_Week": Weekday,
                                                 "Day_of_Week_Value": Non_Cumulative_ETH,
-                                                X_Coordinate: Function_of_X_Axis(Month_Year) || 0,
+
+                                                //Note Go 50 by subtracting innerWidth - 50 (sidebar width) - starting x coordinate of bar
+                                                X_Coordinate: Function_of_X_Axis(Month_Year)  + 50|| 0,
                                                 Y_Coordinate: Current_Y_Coordinate,
                                                 Width: Function_of_X_Axis.bandwidth(),
                                                 Height: Bar_Height
