@@ -18,8 +18,8 @@ export let Create_X_Axis = (): JSX.Element =>
   .domain()
   .map((X_Tick_Value: string, Index_Number: number): JSX.Element  => 
   {
-    let Center_Tick_in_the_Middle_of_the_Rectangle = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value);
-    let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right;
+    let X_Coordinate = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value);
+    let Translate_X_Coordinate = X_Coordinate + Shift_Right;
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     //TODO Index is placeholder for key because it's causing problems for scatter. Some transactions occurred at the same time, meaning the key will be the same
