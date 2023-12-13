@@ -33,10 +33,9 @@ export function Create_X_Axis(): JSX.Element
     let Translate_Group_Element = `translate(${X_Axis_Generator(X_Tick_Value) + 50}, 70)`;
 
     return  (
-            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
               <X_Tick X_Tick_Value={X_Tick_Value} 
-                  Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position} />
-            </g>
+                  Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position} 
+                  Translate_Group_Element={Translate_Group_Element}/>
             );
   });
 
