@@ -19,7 +19,7 @@ export function Create_Stacked_Bar(): JSX.Element
 
     let Month_Year_Bars = [];
 
-    let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
+    let Create_Bars_for_Weekdays = ({Data, Month_Year}): JSX.Element[] => 
     {
 
         //Note The lowest tick value is the last element because the array is descending
@@ -67,7 +67,7 @@ export function Create_Stacked_Bar(): JSX.Element
     {
         Month_Year_Bars.push(
                             <g key={Month_Year} id={Month_Year}>
-                                { Create_Bars_for_Weekdays(Stacked_Bar_Data[Month_Year], Month_Year) }
+                                <Create_Bars_for_Weekdays Data={Stacked_Bar_Data[Month_Year]} Month_Year={Month_Year} />
                             </g>
                             );
     };
