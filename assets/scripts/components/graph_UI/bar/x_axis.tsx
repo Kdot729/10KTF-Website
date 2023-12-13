@@ -25,10 +25,9 @@ export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     return  (
-            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
               <X_Tick X_Tick_Value={X_Tick_Value} 
-                  Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position} />
-            </g>
+                  Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position} 
+                  Translate_Group_Element={Translate_Group_Element}/>
             );
   });
 
