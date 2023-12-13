@@ -2,7 +2,7 @@ import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "./x_tick";
 import { Calculate_X_Coordinate } from "./calculate_x_coordinate";
 
-export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
+export let Create_X_Axis = (): JSX.Element =>
 {
   let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
