@@ -1,18 +1,20 @@
 import { scaleTime, timeFormat, ScaleTime } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 
 export function Generate_X_Axis(): ScaleTime<number, number, never>
 {
   let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
-
-  let [Array_of_Values] = useFetch_Array_of_Values("X Axis");
+  let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
   
+  let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
+  X_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(X_Axis_Values[Key_of_X_Axis]);
+
   return scaleTime()          
-          .domain([new Date("2021-10-08T00:00"), new Date()])          
-          .range([0, Upper_Bound_of_Range])
-          .nice();
-}
+          .domain(X_Axis_Values ?? [0])          
+          .range([0, Upper_Bound_of_Range]);
+};
 
 export function Create_X_Axis(): JSX.Element
 {
