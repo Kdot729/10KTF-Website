@@ -4,6 +4,8 @@ import numpy, xarray, math
 from datetime import datetime, timedelta, date
 class Default_Scatter(Query):
 
+    ETH_String = "ETH"
+
     def __init__(self, NFT): 
         super().__init__(NFT)
 
@@ -38,8 +40,9 @@ class Default_Scatter(Query):
 
         Maximum_ETH = math.ceil(self.Scatter_Dataframe["ETH"].max())
 
+        #Note Y axis needs to have exactly 8 ticks
         Extend_Y_Axis = (Maximum_ETH // 2)
-        Maximum_for_Y_Axis = Maximum_ETH + Extend_Y_Axis
+        Maximum_for_Y_Axis = Maximum_ETH + Extend_Y_Axis + 1
         Y_Axis = numpy.arange(0, Maximum_for_Y_Axis, 1).tolist()
 
         return Y_Axis
