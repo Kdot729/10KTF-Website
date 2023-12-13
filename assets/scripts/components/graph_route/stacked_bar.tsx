@@ -1,7 +1,6 @@
 import { Create_X_Axis_for_Stacked_Bar } from "../graph_UI/bar/x_axis";
 import { Create_Y_Axis_for_Stacked_Bar } from "../graph_UI/bar/y_axis";
 import { Create_Stacked_Bar } from "../graph_UI/bar/bar_coordinates";
-import { Create_Titles_for_Graph } from "../graph_UI/title/titles";
 import { Generate_Function_of_X_Axis_for_Bar } from "../graph_UI/bar/generate_x_axis";
 import { Generate_Function_of_Y_Axis_for_Bar } from "../graph_UI/bar/generate_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
@@ -18,7 +17,6 @@ export function Stacked_Bar()
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
 
     return(<>
-                <Create_Titles_for_Graph />
                 <Graph_Info.Provider value={ Graph_Context }>
                     <Create_X_Axis_for_Stacked_Bar />
                     <Create_Y_Axis_for_Stacked_Bar />
