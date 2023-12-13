@@ -22,7 +22,7 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_func
 //     return (innerHeight * 0.1424) - 13.1984
 // };
 
-export function Generate_Function_of_Y_Axis(): ScaleLinear<number, number, never>
+export function Generate_Y_Axis(): ScaleLinear<number, number, never>
 {
 
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
