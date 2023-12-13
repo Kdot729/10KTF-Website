@@ -20,18 +20,18 @@ export function Create_X_Axis(): JSX.Element
 {
   let X_Axis_Generator = Generate_X_Axis();
 
-  let Height_of_Grid_Line = innerHeight - 85;
+  let Height_of_Grid_Line = innerHeight - 105;
 
-  let Rendered_X_Axis = 
+  let Render_X_Axis = 
   X_Axis_Generator
   .domain()
-  .map((X_Tick_Value: string, index: number): JSX.Element => 
+  .map((X_Tick_Value: string): JSX.Element => 
   {
 
-    let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
+    let Translate_Group_Element = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
 
     return  (
-            <g className="x-tick" key={X_Tick_Value} transform={Transforming_and_Translating}>
+            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
               <line y2={Height_of_Grid_Line } stroke={"#4A4A4A"} strokeWidth={"1"}/>
               <text style={{textAnchor: 'middle'}} dy=".71em" y={Height_of_Grid_Line}>{X_Tick_Value}</text>
             </g>
@@ -41,7 +41,7 @@ export function Create_X_Axis(): JSX.Element
   return  (
           //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
           <g id="x-tick-container">
-            { Rendered_X_Axis } 
+            { Render_X_Axis } 
           </g>
           );
 };
