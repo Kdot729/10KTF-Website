@@ -8,7 +8,6 @@ import { Graph_Info } from "../../custom_hooks/graph_context";
 
 export function Stacked_Bar(): JSX.Element
 {
-
     let Type = Returning_Graph_Type_From_useParams();
 
     let Function_of_X_Axis = Generate_X_Axis()
@@ -19,12 +18,10 @@ export function Stacked_Bar(): JSX.Element
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
 
     return  (
-            <>
                 <Graph_Info.Provider value={ Graph_Context }>
                     <Create_X_Axis_for_Stacked_Bar />
                     <Create_Y_Axis_for_Stacked_Bar />
                     <Create_Stacked_Bar />
                 </Graph_Info.Provider>
-            </>
             );
 };
