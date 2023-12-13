@@ -18,9 +18,8 @@ export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
   .domain()
   .map((X_Tick_Value: string): JSX.Element  => 
   {
-
-    let Center_Tick_in_the_Middle_of_the_Rectangle = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value)
-    let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right
+    let Center_Tick_in_the_Middle_of_the_Rectangle = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value);
+    let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right;
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     return  (
