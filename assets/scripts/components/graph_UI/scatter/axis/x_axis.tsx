@@ -28,7 +28,7 @@ export function Create_X_Axis(): JSX.Element
   .map((X_Tick_Value: string): JSX.Element => 
   {
 
-    let Translate_Group_Element = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
+    let Translate_Group_Element = `translate(${X_Axis_Generator(X_Tick_Value) + 50}, 70)`;
 
     return  (
             <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
