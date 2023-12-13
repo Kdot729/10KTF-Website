@@ -16,7 +16,7 @@ export let Create_X_Axis = (): JSX.Element =>
   let Render_X_Axis = 
   Function_of_X_Axis
   .domain()
-  .map((X_Tick_Value: string, Index_Number: stromg): JSX.Element  => 
+  .map((X_Tick_Value: string, Index_Number: number): JSX.Element  => 
   {
     let Center_Tick_in_the_Middle_of_the_Rectangle = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value);
     let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right;
