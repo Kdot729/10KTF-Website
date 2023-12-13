@@ -11,7 +11,7 @@ export let Create_X_Axis = (): JSX.Element =>
   let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
 
   let Ending_Tick_Position = innerHeight - 105;
-  let Starting_Tick_Position = Ending_Tick_Position - 10;
+  let Starting_Tick_Position = Ending_Tick_Position - 11;
 
   let Render_X_Axis = 
   Function_of_X_Axis
@@ -23,9 +23,11 @@ export let Create_X_Axis = (): JSX.Element =>
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     return  (
-              <X_Tick X_Tick_Value={X_Tick_Value} 
-                  Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position} 
-                  Translate_Group_Element={Translate_Group_Element}/>
+            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
+              <line y1= {Starting_Tick_Position} y2={Ending_Tick_Position} 
+                  stroke={"#4A4A4A"} strokeWidth={"1"}/>
+              <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Ending_Tick_Position }>{ X_Tick_Value }</text>
+            </g>
             );
   });
 
