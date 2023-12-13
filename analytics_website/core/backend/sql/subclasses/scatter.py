@@ -1,6 +1,7 @@
 from ..superclass import Query
 import pandas as panda
 import numpy, xarray, math
+from datetime import datetime, timedelta, date
 class Default_Scatter(Query):
 
     def __init__(self, NFT): 
