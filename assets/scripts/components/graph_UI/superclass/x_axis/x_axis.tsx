@@ -16,14 +16,15 @@ export let Create_X_Axis = (): JSX.Element =>
   let Render_X_Axis = 
   Function_of_X_Axis
   .domain()
-  .map((X_Tick_Value: string): JSX.Element  => 
+  .map((X_Tick_Value: string, Index_Number: stromg): JSX.Element  => 
   {
     let Center_Tick_in_the_Middle_of_the_Rectangle = Calculate_X_Coordinate(Type, Function_of_X_Axis, X_Tick_Value);
     let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right;
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
+    //TODO Index is placeholder for key because it's causing problems for scatter. Some transactions occurred at the same time, meaning the key will be the same
     return  (
-            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
+            <g className="x-tick" key={Index_Number} transform={Translate_Group_Element}>
               <line y1= {Starting_Tick_Position} y2={Ending_Tick_Position} 
                   stroke={"#4A4A4A"} strokeWidth={"1"}/>
               <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Ending_Tick_Position }>{ X_Tick_Value }</text>
