@@ -22,7 +22,7 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_func
 //     return (innerHeight * 0.1424) - 13.1984
 // };
 
-export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
+export function Generate_Function_of_Y_Axis(): ScaleLinear<number, number, never>
 {
 
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
@@ -31,7 +31,7 @@ export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, numbe
 
     let Key_of_X_Axis = Object.keys(Y_Axis_Values)[0];
     Y_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Y_Axis_Values[Key_of_X_Axis]);
-    
+
     return scaleLinear()
 
             //Note Added an array with 0 for when we're still waiting for the data
