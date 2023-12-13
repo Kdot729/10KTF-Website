@@ -1,5 +1,5 @@
-import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
-import { ETH_Logo } from "../scatter/tooltip/icons_for_text/eth_icon";
+import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
+import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
 
 export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
 {
