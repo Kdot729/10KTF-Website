@@ -1,15 +1,26 @@
-import { Create_X_Axis } from "../graph_UI/scatter/axis/x_axis";
-import { Create_Y_Axis } from "../graph_UI/scatter/axis/y_axis"; 
+import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
+import { Graph_Info } from "../../custom_hooks/graph_context";
+import { Create_Y_Axis } from "../graph_UI/superclass/y_axis/y_axis";
 import { Setup_Coordinates } from "../graph_UI/scatter/coordinates/setup_coordinates";
+import { Generate_X_Axis } from "../graph_UI/superclass/x_axis/generate_x_axis";
+import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
+import { Create_X_Axis } from "../graph_UI/superclass/x_axis/x_axis";
 
 export function Default_Scatter_Component(): JSX.Element
 {
-  return (
-          <>
+  let Type = Returning_Graph_Type_From_useParams();
+
+  let Function_of_X_Axis = Generate_X_Axis();
+  let Function_of_Y_Axis = Generate_Y_Axis();
+
+  let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
+
+  return  (
+            <Graph_Info.Provider value={ Graph_Context }>
             <Create_X_Axis />
             <Create_Y_Axis />
-            <Setup_Coordinates />
-          </>
-          )
+            {/* <Setup_Coordinates /> */}
+            </Graph_Info.Provider>
+          );
 };
 
