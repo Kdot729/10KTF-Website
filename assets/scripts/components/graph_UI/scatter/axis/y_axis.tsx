@@ -1,21 +1,10 @@
-import { scaleLinear, ScaleLinear } from "d3";
-
-
-export function Generate_Y_Axis(): ScaleLinear<number, number, never>
-{
-    let Y_Axis_Generator = scaleLinear()
-            .domain([0, 1000])
-            .range([innerHeight - 95, 0])
-            .nice();
-
-    return Y_Axis_Generator;
-};
+import { Generate_Function_of_Y_Axis } from "../../superclass/y_axis/generate_y_axis";
 
 export function Create_Y_Axis(): JSX.Element
 {
-    let Y_Axis_Generator = Generate_Y_Axis();
+    let Y_Axis_Generator = Generate_Function_of_Y_Axis();
 
-    let Rendered_Y_Axis = 
+    let Render_Y_Axis = 
         Y_Axis_Generator
         .domain()
         .map(Y_Tick_Value => 
@@ -34,7 +23,7 @@ export function Create_Y_Axis(): JSX.Element
     return(
             //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <g id="y-tick-container">
-            { Rendered_Y_Axis }
+            { Render_Y_Axis }
             </g>
             );
 };
