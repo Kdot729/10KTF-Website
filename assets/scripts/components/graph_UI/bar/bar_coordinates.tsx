@@ -13,6 +13,10 @@ export function Create_Stacked_Bar(): JSX.Element
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
+    let First_X_Tick = Function_of_X_Axis.domain()[0];
+    //Note Minus 50 because of the sidebar
+    let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
+
     let Month_Year_Bars = [];
 
     let Create_Bars_for_Weekdays = (Data, Month_Year): JSX.Element[] => 
@@ -20,20 +24,20 @@ export function Create_Stacked_Bar(): JSX.Element
 
         //Note The lowest tick value is the last element because the array is descending
         //Note If value is "falsy" which is when we're still requesting the data then use 0
-        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0
+        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0
-        let Weekday_Bars = []
+        let Current_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+        let Weekday_Bars = [];
     
         for (const Weekday in Data)
         {
     
-            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"]
-            let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"]
+            let Cumulative_ETH = Data[Weekday]["Cumulative ETH"];
+            let Non_Cumulative_ETH = Data[Weekday]["Non Cumulative ETH"];
     
             //TODO This looks like the correct formula. Make sure though
-            let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0
+            let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0;
             Current_Y_Coordinate -= Bar_Height;
     
             let Data_to_Pass_to_Provider =  {
@@ -42,7 +46,7 @@ export function Create_Stacked_Bar(): JSX.Element
                                                 "Day_of_Week_Value": Non_Cumulative_ETH,
 
                                                 //Note Go 50 by subtracting innerWidth - 50 (sidebar width) - starting x coordinate of bar
-                                                X_Coordinate: Function_of_X_Axis(Month_Year)  + 50|| 0,
+                                                X_Coordinate: Function_of_X_Axis(Month_Year) + Shift_Right || 0,
                                                 Y_Coordinate: Current_Y_Coordinate,
                                                 Width: Function_of_X_Axis.bandwidth(),
                                                 Height: Bar_Height
@@ -57,7 +61,7 @@ export function Create_Stacked_Bar(): JSX.Element
             // console.log(`${JSON.stringify(Data[Weekday], null, 1)}`);
         }
     
-        return Weekday_Bars
+        return Weekday_Bars;
     };
 
     for (const Month_Year in Stacked_Bar_Data)
@@ -66,12 +70,11 @@ export function Create_Stacked_Bar(): JSX.Element
                             <g key={Month_Year} id={Month_Year}>
                                 { Create_Bars_for_Weekdays(Stacked_Bar_Data[Month_Year], Month_Year) }
                             </g>
-                            )
-    }
-
+                            );
+    };
     //Important Reversing the arry because we want to change the rendering ordering of the bars because svg doesn't have a "z-index"
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    return <g className="Stacked-Bars">{Month_Year_Bars.reverse()}</g>
-}
+    return <g className="Stacked-Bars">{Month_Year_Bars.reverse()}</g>;
+};
