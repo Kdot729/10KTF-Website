@@ -28,7 +28,8 @@ class Default_Scatter(Query):
         Range_of_Dates = numpy.arange(datetime(2021, 10, 8), date.today(), timedelta(days=1), dtype="datetime64[D]")
 
         Number_of_Dates = len(Range_of_Dates)
-        Amount_of_Values_to_Grab = 4
+        #TODO Amount need to change the value of "Amount_of_Values_to_Grab"
+        Amount_of_Values_to_Grab = 9
         Divisible_Length = Amount_of_Values_to_Grab * (Number_of_Dates // Amount_of_Values_to_Grab)
 
         Slicing = int(Divisible_Length / Amount_of_Values_to_Grab)
