@@ -19,18 +19,17 @@ export function Generate_X_Axis(): ScaleBand<string>
 
 export function Create_X_Axis(): JSX.Element
 {
-  let X_Axis_Generator = Generate_X_Axis();
+  let Function_of_X_Axis = Generate_X_Axis();
 
   let Ending_Tick_Position = innerHeight - 105;
   let Starting_Tick_Position = Ending_Tick_Position - 10;
 
   let Render_X_Axis = 
-  X_Axis_Generator
+  Function_of_X_Axis
   .domain()
   .map((X_Tick_Value: string): JSX.Element => 
   {
-
-    let Translate_Group_Element = `translate(${X_Axis_Generator(X_Tick_Value) + 50}, 70)`;
+    let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + 50}, 70)`;
 
     return  (
               <X_Tick X_Tick_Value={X_Tick_Value} 
