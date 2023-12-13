@@ -11,7 +11,7 @@ export function Create_Y_Axis_for_Stacked_Bar(): JSX.Element
         .map((Y_Tick_Value: number): JSX.Element => 
         {
             let Y_Coordinate_to_Translate = Function_of_Y_Axis(Y_Tick_Value) || 0;
-            let Translate_Group_Element = `translate(0,${Y_Coordinate_to_Translate})`;
+            let Translate_Group_Element = `translate(35, ${Y_Coordinate_to_Translate})`;
             
             return  (
                     <g className="y-tick" key={Y_Tick_Value} 
