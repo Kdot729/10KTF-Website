@@ -25,7 +25,7 @@ import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functio
 export function Generate_Function_of_Y_Axis_for_Bar(): ScaleLinear<number, number, never>
 {
 
-    let Upper_Bound = (innerHeight * 0.1424) - 3.1984;
+    let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
 
     let [Array_of_Values] = useFetch_Array_of_Values("Y Axis");
     Array_of_Values = Determine_if_Data_Needs_to_be_Sliced(Array_of_Values["ETH"]);
