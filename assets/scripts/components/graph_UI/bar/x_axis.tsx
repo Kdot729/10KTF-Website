@@ -25,6 +25,10 @@ export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
 {
   let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
+  let First_X_Tick = Function_of_X_Axis.domain()[0];
+  //Note Minus 50 because of the sidebar
+  let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
+
   let Ending_Tick_Position = innerHeight - 105;
   let Starting_Tick_Position = Ending_Tick_Position - 10;
 
@@ -36,8 +40,8 @@ export let Create_X_Axis_for_Stacked_Bar = (): JSX.Element =>
     let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
     let Center_Tick_in_the_Middle_of_the_Rectangle = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
 
-    //Note Go 50 by subtracting innerWidth - 50 (sidebar width) - starting x coordinate of bar
-    let Translate_Group_Element = `translate(${Center_Tick_in_the_Middle_of_the_Rectangle + 50}, 70)`;
+    let Translate_X_Coordinate = Center_Tick_in_the_Middle_of_the_Rectangle + Shift_Right
+    let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     return  (
             <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
