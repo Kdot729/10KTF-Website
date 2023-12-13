@@ -33,11 +33,13 @@ export function Create_X_Axis(): JSX.Element
     
     let Transforming_and_Translating = `translate(${X_Axis_Generator(X_Tick_Value)}, 0)`;
 
-    let X_Tick =  <g className="x-tick" key={X_Tick_Value} transform={Transforming_and_Translating}>
-                    <line y2={Height_of_Grid_Line } stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    <text style={{textAnchor: 'middle'}} dy=".71em" y={Height_of_Grid_Line}>{Month_and_Year_Date}</text>
-                  </g>;
-    return index != (Length_of_Ticks -1 ) ? X_Tick : null
+    return  (
+            <g className="x-tick" key={X_Tick_Value} transform={Transforming_and_Translating}>
+              <line y2={Height_of_Grid_Line } stroke={"#4A4A4A"} strokeWidth={"1"}/>
+              <text style={{textAnchor: 'middle'}} dy=".71em" y={Height_of_Grid_Line}>{Month_and_Year_Date}</text>
+            </g>
+            );
+
   });
 
   return  (
