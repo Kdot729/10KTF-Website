@@ -10,7 +10,7 @@ export function Default_Scatter_Component(): JSX.Element
 {
   let Type = Returning_Graph_Type_From_useParams();
 
-  let Function_of_X_Axis = Generate_X_Axis();
+  let Function_of_X_Axis = Generate_X_Axis(Type);
   let Function_of_Y_Axis = Generate_Y_Axis();
 
   let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
