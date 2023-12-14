@@ -1,14 +1,17 @@
-import { Generate_X_Axis } from "../axis/x_axis";
-import { Generate_Y_Axis } from "../axis/y_axis";
+import { Generate_X_Axis } from "../../superclass/x_axis/generate_x_axis";
+import { Generate_Y_Axis } from "../../superclass/y_axis/generate_y_axis";
 import { useFetch_Data } from "../../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Plot_Coordinates } from "./plot_coordinates";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
+import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
 
 export function Setup_Coordinates(): JSX.Element
 {
     
-    let X_Axis_Generator = Generate_X_Axis();
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+
+    let X_Axis_Generator = Generate_X_Axis(Type);
     let Y_Axis_Generator = Generate_Y_Axis();
 
     let [Scatter_Data] = useFetch_Data();
