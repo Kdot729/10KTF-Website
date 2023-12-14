@@ -19,11 +19,10 @@ export let Generate_X_Axis = (Type: string): any=>
             Scale = scaleBand().domain(X_Axis_Values ?? [0]);
             break;
         case "basic":
-            let Testing = X_Axis_Values ? X_Axis_Values.map((X) => new Date(X)) : [new Date("2021-10-08T00:00"), new Date()]
-            // console.log("🚀 ~ file: generate_x_axis.ts:23 ~ Testing:", Testing);
-            
-            // console.log(X_Axis_Values ? new Date(X_Axis_Values[0]) :"2021-10-08T00:00")
-            return scaleLinear().domain(Testing).range([0, Upper_Bound_of_Range]);
+            //Important Can pass in new values because it passes a huge x coordinate when we transalte
+            // let New_Values = X_Axis_Values ? X_Axis_Values.map((X) => new Date(X)) : [new Date("2021-10-08T00:00"), new Date()]
+
+            Scale = scaleTime().domain([new Date("2021-10-08T00:00"), new Date()])
             break;
     };
     
