@@ -22,13 +22,15 @@ export let Create_X_Axis = (): JSX.Element =>
     let Render_X_Axis = 
     Function_of_X_Axis
     .ticks()
-    .map((X_Tick_Value: string, Index_Number: number): JSX.Element  => 
+    .map((X_Tick_Value: string): JSX.Element  => 
     {
 
+    //Note X_Tick_Value needs to be a string instead of date object
+    let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
     let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value)}, 70)`;
 
     return  (
-                <X_Tick X_Tick_Value={X_Tick_Value}
+                <X_Tick X_Tick_Value={Month_and_Year_Date}
                     Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position}
                     Translate_Group_Element={Translate_Group_Element}/>
             );
