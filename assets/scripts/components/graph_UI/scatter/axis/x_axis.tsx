@@ -24,18 +24,13 @@ export let Create_X_Axis = (): JSX.Element =>
     .ticks()
     .map((X_Tick_Value: string, Index_Number: number): JSX.Element  => 
     {
-    //Note X_Tick_Value needs to be a string instead of date object
-    let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value)
 
     let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value)}, 70)`;
 
-    //TODO Index is placeholder for key because it's causing problems for scatter. Some transactions occurred at the same time, meaning the key will be the same
     return  (
-            <g className="x-tick" key={Index_Number} transform={Translate_Group_Element}>
-                <line y1= {Starting_Tick_Position} y2={Ending_Tick_Position} 
-                    stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Ending_Tick_Position }>{ Month_and_Year_Date }</text>
-            </g>
+                <X_Tick X_Tick_Value={X_Tick_Value}
+                    Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position}
+                    Translate_Group_Element={Translate_Group_Element}/>
             );
     });
 
