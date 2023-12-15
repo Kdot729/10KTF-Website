@@ -12,7 +12,6 @@ export function Setup_Coordinates(): JSX.Element
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
     let [Scatter_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
-    console.log("🚀 ~ file: setup_coordinates.tsx:20 ~ Scatter_Data:", Scatter_Data);
     
     let Scatter_Coordinates = Scatter_Data.map(
         (Dataset_of_Scatter: Data_Format_of_Basic_Scatter, index: number): JSX.Element => 
