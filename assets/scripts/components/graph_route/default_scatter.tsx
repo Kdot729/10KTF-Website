@@ -19,7 +19,7 @@ export function Default_Scatter_Component(): JSX.Element
             <Graph_Info.Provider value={ Graph_Context }>
             <Create_X_Axis />
             <Create_Y_Axis />
-            {/* <Setup_Coordinates /> */}
+            <Setup_Coordinates />
             </Graph_Info.Provider>
           );
 };
