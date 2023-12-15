@@ -1,18 +1,15 @@
-import { Create_X_Axis } from "../graph_UI/superclass/x_axis/x_axis";
+import { Generate_X_Axis, Create_X_Axis } from "../graph_UI/bar/axis/x_axis";
 import { Create_Y_Axis } from "../graph_UI/superclass/y_axis/y_axis";
 import { Create_Stacked_Bar } from "../graph_UI/bar/bar_coordinates";
-import { Generate_X_Axis } from "../graph_UI/superclass/x_axis/generate_x_axis";
-import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Graph_Info } from "../../custom_hooks/graph_context";
+import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 
 export function Stacked_Bar(): JSX.Element
 {
     let Type = Returning_Graph_Type_From_useParams();
 
-    let Function_of_X_Axis = Generate_X_Axis(Type)
-                            .paddingInner(0.03)
-                            .align(0.5);
+    let Function_of_X_Axis = Generate_X_Axis();
     let Function_of_Y_Axis = Generate_Y_Axis();
 
     let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
