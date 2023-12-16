@@ -46,9 +46,7 @@ class Default_Scatter(Query):
 
         self.Incrementor =  math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
         self.Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
-        # Y_Axis = numpy.arange(0, Max_Y_Value, Incrementor).tolist()
 
-        # return Y_Axis
     
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient="records")
