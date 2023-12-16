@@ -1,13 +1,13 @@
 interface Deconstruct_X_Tick_Parameters 
 {
     X_Tick_Value: string;
-    Starting_Tick_Position: number;
-    Ending_Tick_Position: number;
     Translate_Group_Element: string;
 };
 
-export let X_Tick = ({X_Tick_Value, Starting_Tick_Position, Ending_Tick_Position, Translate_Group_Element}: Deconstruct_X_Tick_Parameters): JSX.Element =>
+export let X_Tick = ({X_Tick_Value, Translate_Group_Element}: Deconstruct_X_Tick_Parameters): JSX.Element =>
 {
+    let Ending_Tick_Position = innerHeight - 105;
+    let Starting_Tick_Position = Ending_Tick_Position - 11;
     // if (Type == "transactions")
     // {
     //     let Translate_and_Rotate_X_Tick_Text = `translate(0, ${Ending_Tick_Position}) rotate(-45)`;
