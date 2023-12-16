@@ -40,10 +40,7 @@ class Default_Scatter(Query):
 
     def Create_Y_Axis_Values(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe["ETH"].max())
-
         self.Incrementor =  math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
-        self.Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
 
-    
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient="records")
