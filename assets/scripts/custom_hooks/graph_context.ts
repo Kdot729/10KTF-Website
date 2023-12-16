@@ -3,7 +3,7 @@ import { useContext, createContext, Context } from "react";
 import { ScaleBand, ScaleLinear, ScaleTime } from "d3"; 
 
 
-interface Context
+interface Graph_Context
 {
     Type: "volume" | "transactions" | "basic";
     Function_of_X_Axis: ScaleBand<string> | ScaleTime<number, number, never>;
@@ -13,7 +13,7 @@ interface Context
 export let Graph_Info = createContext(undefined);
 
 
-export function Get_Graph_Context(): Context
+export function Get_Graph_Context(): Graph_Context
 {
     return useContext(Graph_Info);
 };
