@@ -18,10 +18,10 @@ export let Generate_X_Axis = (): any=>
             .range([0, Upper_Bound_of_Range])
             .paddingInner(0.03)
             .align(0.5);
-};    
+    };    
 
-export let Create_X_Axis = (): JSX.Element =>
-{
+    export let Create_X_Axis = (): JSX.Element =>
+    {
     let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
     let First_X_Tick = Function_of_X_Axis.domain()[0];
@@ -42,7 +42,6 @@ export let Create_X_Axis = (): JSX.Element =>
     let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_Right;
 
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
-    console.log(X_Tick_Value)
 
     return  (
                 <X_Tick X_Tick_Value={X_Tick_Value}

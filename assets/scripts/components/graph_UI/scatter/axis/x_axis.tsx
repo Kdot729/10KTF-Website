@@ -26,7 +26,7 @@ export let Create_X_Axis = (): JSX.Element =>
 
     //Note X_Tick_Value needs to be a string instead of date object
     let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
-    
+
     //Note Plus 51 because sidebar is 50 and 1 is to align the x axis with y axis
     let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + 51}, 70)`;
 
