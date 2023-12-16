@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-import pandas as panda, os
+import pandas as panda, os, numpy, math
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
@@ -77,12 +77,26 @@ class Query(ABC):
                                     #Note Reversing array because d3 renders top to bottom
                                     #Note The last element in the array will be at the top of the y axis
                                     #Note The first element in the array will be at the bottom of the y axis
-                                    "Y Axis": {self.Y_Axis_Key: self.Create_Y_Axis_Values()[::-1]}
+                                    "Y Axis": {self.Y_Axis_Key: self.Finalize_List_for_Y_Axis()[::-1]}
                                 }
 
         Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
 
         return Data_to_Create_Graph
+    
+    def Finalize_List_for_Y_Axis(self):
+
+        # Exact_Number_of_Ticks = 8
+        self.Create_Y_Axis_Values()
+        # self.Incrementor =  math.ceil(self.Maximum_ETH / Exact_Number_of_Ticks)
+        # self.Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
+        # self.Y_Axis = numpy.arange(0, self.Max_Y_Value, self.Incrementor).tolist()
+
+        return numpy.arange(0, self.Max_Y_Value, self.Incrementor).tolist()
+    
+    def Create_Linear_Y_Axis_Values():
+        pass
+    
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
             #Note Convert "Month Year" column to "datetime"
