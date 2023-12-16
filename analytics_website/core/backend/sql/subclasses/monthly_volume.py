@@ -45,7 +45,7 @@ class Monthly_Volume(Query):
         #Note Divide by 8 to get a number then round it to nearest 50th or something
         #Note Then multiply the rounded number by 8 for the new Maximum_Volume
         Divisble = Maximum_Volume_to_Nearest_50 / Exact_Number_of_Ticks
-        self.Incrementor = int(round(float(Divisble) / 50) * 50)
+        return int(round(float(Divisble) / 50) * 50)
 
     def Format_Data_for_Coordinates(self):
 

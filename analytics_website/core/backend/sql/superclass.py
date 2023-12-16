@@ -88,12 +88,11 @@ class Query(ABC):
 
         #Note Linear Y axis needs to have exactly 8 ticks
         Exact_Number_of_Ticks = 8
-        self.Create_Y_Axis_Values(8)
-
-        Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
+        Incrementor = self.Create_Y_Axis_Values(8)
+        Max_Y_Value = Incrementor * Exact_Number_of_Ticks
 
         #Note Minimum will always be 0
-        return numpy.arange(0, Max_Y_Value, self.Incrementor).tolist()
+        return numpy.arange(0, Max_Y_Value, Incrementor).tolist()
     
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
