@@ -39,7 +39,7 @@ class Default_Scatter(Query):
 
     def Create_Y_Axis_Values(self):
 
-        Maximum_ETH = math.ceil(self.Scatter_Dataframe["ETH"].max())
+        Maximum_ETH = math.ceil(self.Dataframe["ETH"].max())
 
         #Note Y axis needs to have exactly 8 ticks
         Extend_Y_Axis = (Maximum_ETH // 2)
@@ -50,10 +50,6 @@ class Default_Scatter(Query):
 
     
     def Creating_Data_for_Graph(self):
-
-        Database_Connection = self.Alchemy_Engine.connect()
-
-        self.Scatter_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
         self.Create_X_Axis_Values()
         self.Create_Y_Axis_Values()
@@ -67,6 +63,6 @@ class Default_Scatter(Query):
                                                     self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()[::-1]}
                                                 }
 
-        Scatter_Data_to_Create_Graph["Data to Create Coordinates"] = self.Scatter_Dataframe.to_dict(orient="records")
+        Scatter_Data_to_Create_Graph["Data to Create Coordinates"] = self.Dataframe.to_dict(orient="records")
 
         return Scatter_Data_to_Create_Graph
