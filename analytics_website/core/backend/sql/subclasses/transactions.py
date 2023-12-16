@@ -1,7 +1,9 @@
 from ..superclass import Query
-
+import numpy, math
 class Transactions(Query):
     
+    X_Axis_Key = "Address"
+    Y_Axis_Key = "Total Transactions"
     def __init__(self, NFT): 
         super().__init__(NFT)
 
@@ -19,3 +21,19 @@ class Transactions(Query):
                         (SELECT Buyer, COUNT(Buyer)::smallint as "Bought" FROM {self.NFT} GROUP by Buyer) Buys 
                     ON Sells.Seller = Buys.Buyer
                     ;""")
+        
+    def Format_Data_for_Frontend(self):
+
+        
+        self.Frontend_Data = self.Creating_Data_for_Graph() 
+
+    def Calculate_Incrementor(self, Exact_Number_of_Ticks):
+        Maximum_ETH = math.ceil(self.Dataframe["Total Transactions"].max())
+        print(Maximum_ETH)
+        return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
+    
+    def Create_X_Axis_Values(self):
+        pass
+
+    def Format_Data_for_Coordinates(self):
+        return self.Dataframe.to_dict(orient="records")
