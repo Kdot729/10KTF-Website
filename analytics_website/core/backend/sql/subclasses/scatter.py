@@ -40,12 +40,14 @@ class Default_Scatter(Query):
 
     def Create_Y_Axis_Values(self):
 
+        Exact_Number_of_Ticks = 8
+
         Maximum_ETH = math.ceil(self.Dataframe["ETH"].max())
 
-        #Note Y axis needs to have exactly 8 ticks
-        Extend_Y_Axis = (Maximum_ETH // 2)
-        Maximum_for_Y_Axis = Maximum_ETH + Extend_Y_Axis + 1
-        Y_Axis = numpy.arange(0, Maximum_for_Y_Axis, 1).tolist()
+        Divisble =  math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
+        Max_Y_Value = Divisble * Exact_Number_of_Ticks
+        
+        Y_Axis = numpy.arange(0, Max_Y_Value, Divisble).tolist()
 
         return Y_Axis
     
