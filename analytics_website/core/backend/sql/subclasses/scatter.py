@@ -38,10 +38,7 @@ class Default_Scatter(Query):
         return Range_of_Dates[::Slicing]
 
 
-    def Create_Y_Axis_Values(self):
-
-        Exact_Number_of_Ticks = 8
-
+    def Create_Y_Axis_Values(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe["ETH"].max())
 
         self.Incrementor =  math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
