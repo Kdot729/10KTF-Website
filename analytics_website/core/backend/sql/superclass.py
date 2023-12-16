@@ -60,12 +60,12 @@ class Query(ABC):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
             SQL_Query = text(self.Query_Statement)
             Query_Result = Connecting_to_Database.execute(SQL_Query)
-            self.Query_Result_as_Array_of_Dictionaries = Query_Result.mappings().all()  
+            self.Frontend_Data = Query_Result.mappings().all()  
         
 
     @property
     def Get_Query_Result_as_Array_of_Dictionaries(self):
-        return self.Query_Result_as_Array_of_Dictionaries  
+        return self.Frontend_Data  
     
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:

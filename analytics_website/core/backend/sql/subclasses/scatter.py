@@ -19,7 +19,7 @@ class Default_Scatter(Query):
                             FROM {self.NFT};""")
         
     def Format_Data_for_Frontend(self):
-        self.Query_Result_as_Array_of_Dictionaries = self.Creating_Data_for_Graph()
+        self.Frontend_Data = self.Creating_Data_for_Graph()
     
     def Create_X_Axis_Values(self):
 

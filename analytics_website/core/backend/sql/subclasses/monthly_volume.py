@@ -52,7 +52,7 @@ class Monthly_Volume(Query):
         self.Dataframe = self.Dataframe.reset_index()
 
     def Format_Data_for_Frontend(self):
-        self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
+        self.Frontend_Data = self.Monthly_Volume_Query()
 
 
     def Create_Y_Axis_Values(self):

@@ -49,5 +49,5 @@ class Heatmap(Query):
         return Heatmap_Dataframe.to_dict(orient='records')
 
     def Format_Data_for_Frontend(self):
-        self.Query_Result_as_Array_of_Dictionaries = self.Heatmap_Query()
+        self.Frontend_Data = self.Heatmap_Query()
 
