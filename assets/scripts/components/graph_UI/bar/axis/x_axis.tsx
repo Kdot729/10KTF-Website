@@ -28,9 +28,6 @@ export let Generate_X_Axis = (): any=>
     // //Note Minus 50 because of the sidebar
     let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
 
-    let Ending_Tick_Position = innerHeight - 105;
-    let Starting_Tick_Position = Ending_Tick_Position - 11;
-
     let Render_X_Axis = 
     Function_of_X_Axis
     .domain()
@@ -44,9 +41,7 @@ export let Generate_X_Axis = (): any=>
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
     return  (
-                <X_Tick X_Tick_Value={X_Tick_Value}
-                    Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position}
-                    Translate_Group_Element={Translate_Group_Element}/>
+                <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
             );
     });
 

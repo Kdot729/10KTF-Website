@@ -15,9 +15,6 @@ export let Create_X_Axis = (): JSX.Element =>
 {
     let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
-    let Ending_Tick_Position = innerHeight - 105;
-    let Starting_Tick_Position = Ending_Tick_Position - 11;
-
     let Render_X_Axis = 
     Function_of_X_Axis
     .ticks()
@@ -31,9 +28,7 @@ export let Create_X_Axis = (): JSX.Element =>
     let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + 51}, 70)`;
 
     return  (
-                <X_Tick X_Tick_Value={Month_and_Year_Date}
-                    Starting_Tick_Position={Starting_Tick_Position} Ending_Tick_Position={Ending_Tick_Position}
-                    Translate_Group_Element={Translate_Group_Element}/>
+                <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
             );
     });
 
