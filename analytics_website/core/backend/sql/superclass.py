@@ -57,6 +57,14 @@ class Query(ABC):
         pass
 
     @abstractmethod
+    def Create_X_Axis_Values(self):
+        pass
+
+    @abstractmethod
+    def Create_Y_Axis_Values(self):
+        pass
+
+    @abstractmethod
     def Format_Data_for_Frontend(self):
         pass
         
