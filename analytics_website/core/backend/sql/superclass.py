@@ -53,7 +53,7 @@ class Query(ABC):
     #             pass
 
     @abstractmethod
-    def Retrieve_Query(self):
+    def Retrieve_Query_Statement(self):
         pass
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
