@@ -44,19 +44,26 @@ class Monthly_Volume(Query):
         Exact_Number_of_Ticks = 8
 
         Maximum_Volume = self.Converted_X_Array.max()
-        Maximum_Volume = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+        # Divisble =  math.ceil(Maximum_Volume / Exact_Number_of_Ticks)
+        # print(math.ceil(Maximum_Volume), Divisble)
+        # Max_Y_Value = Divisble * Exact_Number_of_Ticks
+        
+        # Y_Axis = numpy.arange(0, Max_Y_Value, Divisble).tolist()
 
-        #Note Y axis needs to have exactly 8 ticks
+        #! Code below is working. Uncomment below
+        self.Maximum_ETH = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+
+        #Note Linear Y axis needs to have exactly 8 ticks
         #Note Divide by 8 to get a number then round it to nearest 50th or something
         #Note Then multiply the rounded number by 8 for the new Maximum_Volume
-        Divisble = Maximum_Volume / Exact_Number_of_Ticks
-        Increment = int(round(float(Divisble) / 50) * 50)
-        Maximum_Volume = Increment * Exact_Number_of_Ticks
+        Divisble = self.Maximum_ETH / Exact_Number_of_Ticks
+        self.Incrementor = int(round(float(Divisble) / 50) * 50)
+        self.Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
 
         #Note Minimum will always be 0
-        Y_Axis = numpy.arange(0, Maximum_Volume, Increment).tolist()
+        # Y_Axis = numpy.arange(0, Max_Y_Value, Incrementor).tolist()
 
-        return Y_Axis
+        # return Y_Axis
     
     def Format_Data_for_Coordinates(self):
 
