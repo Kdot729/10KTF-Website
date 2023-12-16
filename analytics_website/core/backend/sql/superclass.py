@@ -85,9 +85,10 @@ class Query(ABC):
         return Data_to_Create_Graph
 
     def Create_Linear_Y_Axis_Values(self):
-        self.Create_Y_Axis_Values()
 
         #Note Linear Y axis needs to have exactly 8 ticks
+        self.Create_Y_Axis_Values(8)
+
         #Note Minimum will always be 0
         return numpy.arange(0, self.Max_Y_Value, self.Incrementor).tolist()
     
