@@ -7,7 +7,7 @@ class Heatmap(Query):
     def __init__(self, NFT): 
         super().__init__(NFT)
 
-    def Specific_Query(self):
+    def Retrieve_Query(self):
 
         self.Hold_Query = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",

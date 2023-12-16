@@ -18,7 +18,7 @@ class Monthly_Volume(Query):
     def __init__(self, NFT): 
         super().__init__(NFT)
 
-    def Specific_Query(self):
+    def Retrieve_Query(self):
 
         self.Hold_Query = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "{self.Month_Year_String}",

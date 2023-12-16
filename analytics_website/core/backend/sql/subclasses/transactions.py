@@ -5,7 +5,7 @@ class Transactions(Query):
     def __init__(self, NFT): 
         super().__init__(NFT)
 
-    def Specific_Query(self):
+    def Retrieve_Query(self):
 
         self.Hold_Query = (f"""
                     SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
