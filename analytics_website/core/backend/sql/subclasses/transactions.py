@@ -10,10 +10,10 @@ class Transactions(Query):
     def Retrieve_Query_Statement(self):
 
         self.Query_Statement = (f"""
-                    SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
+                    SELECT COALESCE(Sells.Seller, Buys.Buyer) as "{self.X_Axis_Key}", 
                     COALESCE(Sells."Sold", 0) as "Sold", 
                     COALESCE(Buys."Bought", 0) as "Bought",
-                    COALESCE(Sells."Sold", 0) +  COALESCE(Buys."Bought", 0) as "Total Transactions"
+                    COALESCE(Sells."Sold", 0) +  COALESCE(Buys."Bought", 0) as "{self.Y_Axis_Key}"
                     FROM
                         (SELECT Seller, COUNT(Seller)::smallint as "Sold" 
                         FROM {self.NFT} GROUP by Seller) Sells 
@@ -28,7 +28,7 @@ class Transactions(Query):
         self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Calculate_Incrementor(self, Exact_Number_of_Ticks):
-        Maximum_ETH = math.ceil(self.Dataframe["Total Transactions"].max())
+        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
         print(Maximum_ETH)
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
     
