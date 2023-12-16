@@ -1,6 +1,5 @@
 from ..superclass import Query
-import pandas as panda
-import numpy, xarray, math
+import numpy, math
 from datetime import datetime, timedelta, date
 class Default_Scatter(Query):
 
