@@ -103,7 +103,7 @@ class Monthly_Volume(Query):
                                                 dims=[self.Month_Year_String, "Weekday", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
-    def Format_Data_into_Dictionary_for_Coordinates(self):
+    def Format_Data_for_Coordinates(self):
 
         Month_Incrementer = 0
         Data_to_Create_Coordinates = {}
@@ -143,7 +143,7 @@ class Monthly_Volume(Query):
                                                     self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()[::-1]}
                                                 }
 
-        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_into_Dictionary_for_Coordinates()
+        Monthly_Volume_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
 
         return Monthly_Volume_Data_to_Create_Graph
 
