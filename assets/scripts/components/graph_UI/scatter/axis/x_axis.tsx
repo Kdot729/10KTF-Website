@@ -18,7 +18,7 @@ export let Create_X_Axis = (): JSX.Element =>
     let Render_X_Axis = 
     Function_of_X_Axis
     .ticks()
-    .map((X_Tick_Value: Date): JSX.Element  => 
+    .map((X_Tick_Value: Date): JSX.Element => 
     {
 
     //Note X_Tick_Value needs to be a string instead of date object
@@ -28,6 +28,7 @@ export let Create_X_Axis = (): JSX.Element =>
     let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + 51}, 70)`;
 
     return <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
+    
     });
 
     return(
