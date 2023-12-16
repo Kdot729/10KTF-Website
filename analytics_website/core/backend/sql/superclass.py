@@ -13,6 +13,9 @@ class Query(ABC):
     Y_Axis_Key = "Y Axis"
 
     def __init__(self, NFT):
+        self.NFT = NFT
+
+    def Connect_to_Database(self):
         Database_URL = URL.create(
                                     "postgresql+psycopg2", 
                                     username=os.getenv("user"), 
@@ -22,7 +25,9 @@ class Query(ABC):
                                 )
 
         self.Alchemy_Engine = create_engine(Database_URL)
-        self.NFT = NFT
+        Database_Connection = self.Alchemy_Engine.connect()
+
+        self.Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
