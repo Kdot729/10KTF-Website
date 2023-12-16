@@ -72,6 +72,19 @@ class Query(ABC):
     def Get_Frontend_Data(self):
         return self.Frontend_Data  
     
+    def Creating_Data_for_Graph(self):
+        Data_to_Create_Graph =   {
+                                                    self.X_Axis_Key: {"Date": self.Create_X_Axis_Values()},
+
+                                                    #Note Reversing array because d3 renders top to bottom
+                                                    #Note The last element in the array will be at the top of the y axis
+                                                    #Note The first element in the array will be at the bottom of the y axis
+                                                    self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()[::-1]}
+                                                }
+
+        Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
+
+        return Data_to_Create_Graph
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
             #Note Convert "Month Year" column to "datetime"
