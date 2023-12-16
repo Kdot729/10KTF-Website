@@ -27,7 +27,7 @@ class Query(ABC):
         self.Alchemy_Engine = create_engine(Database_URL)
         Database_Connection = self.Alchemy_Engine.connect()
 
-        self.Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
+        self.Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
@@ -58,7 +58,7 @@ class Query(ABC):
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
-            SQL_Query = text(self.Hold_Query)
+            SQL_Query = text(self.Query_Statement)
             Query_Result = Connecting_to_Database.execute(SQL_Query)
             self.Query_Result_as_Array_of_Dictionaries = Query_Result.mappings().all()  
         

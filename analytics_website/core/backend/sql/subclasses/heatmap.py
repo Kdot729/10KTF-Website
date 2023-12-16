@@ -9,7 +9,7 @@ class Heatmap(Query):
 
     def Retrieve_Query(self):
 
-        self.Hold_Query = (f"""SELECT
+        self.Query_Statement = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
                 To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Weekday Name",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
@@ -36,7 +36,7 @@ class Heatmap(Query):
 
     def Heatmap_Query(self):
         Database_Connection = self.Alchemy_Engine.connect()
-        Heatmap_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
+        Heatmap_Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
 
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         Heatmap_Dataframe["Weekday Name"] = Heatmap_Dataframe["Weekday Name"].str.strip()

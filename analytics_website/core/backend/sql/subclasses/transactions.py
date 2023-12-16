@@ -7,7 +7,7 @@ class Transactions(Query):
 
     def Retrieve_Query(self):
 
-        self.Hold_Query = (f"""
+        self.Query_Statement = (f"""
                     SELECT COALESCE(Sells.Seller, Buys.Buyer) as "Address", 
                     COALESCE(Sells."Sold", 0) as "Sold", 
                     COALESCE(Buys."Bought", 0) as "Bought",

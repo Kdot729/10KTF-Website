@@ -20,7 +20,7 @@ class Monthly_Volume(Query):
 
     def Retrieve_Query(self):
 
-        self.Hold_Query = (f"""SELECT
+        self.Query_Statement = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "{self.Month_Year_String}",
                     To_Char(date, 'ID') AS "{self.Weekday_Number_String}",
                     ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_String}"

@@ -10,7 +10,7 @@ class Default_Scatter(Query):
         super().__init__(NFT)
 
     def Retrieve_Query(self):
-        self.Hold_Query = (f"""SELECT 
+        self.Query_Statement = (f"""SELECT 
                             date as "Date",
                             hash as "Hash",
                             eth as "ETH",
