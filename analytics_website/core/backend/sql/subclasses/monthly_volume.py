@@ -55,6 +55,9 @@ class Monthly_Volume(Query):
         self.Frontend_Data = self.Monthly_Volume_Query()
 
 
+    def Create_X_Axis_Values(self):
+        return self.List_of_Months
+    
     def Create_Y_Axis_Values(self):
 
         #Important Exact_Number_of_Ticks needs to be exactly 8
@@ -135,7 +138,7 @@ class Monthly_Volume(Query):
     def Creating_Data_for_Graph(self):
 
         Monthly_Volume_Data_to_Create_Graph =   {
-                                                    self.X_Axis_Key: {self.Month_Year_String: self.List_of_Months},
+                                                    self.X_Axis_Key: {self.Month_Year_String: self.Create_X_Axis_Values()},
 
                                                     #Note Reversing array because d3 renders top to bottom
                                                     #Note The last element in the array will be at the top of the y axis
