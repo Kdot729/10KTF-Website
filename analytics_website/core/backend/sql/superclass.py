@@ -56,7 +56,7 @@ class Query(ABC):
     def Retrieve_Query_Statement(self):
         pass
 
-    def Convert_Query_Result_as_Array_of_Dictionaries(self):
+    def Format_Data_for_Frontend(self):
         with self.Alchemy_Engine.begin() as Connecting_to_Database:
             SQL_Query = text(self.Query_Statement)
             Query_Result = Connecting_to_Database.execute(SQL_Query)

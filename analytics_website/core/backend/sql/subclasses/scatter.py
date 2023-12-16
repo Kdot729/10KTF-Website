@@ -18,7 +18,7 @@ class Default_Scatter(Query):
                             buyer as "Buyer"
                             FROM {self.NFT};""")
         
-    def Convert_Query_Result_as_Array_of_Dictionaries(self):
+    def Format_Data_for_Frontend(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Creating_Data_for_Graph()
     
     def Create_X_Axis_Values(self):

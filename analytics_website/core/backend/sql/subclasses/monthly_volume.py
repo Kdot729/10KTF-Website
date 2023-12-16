@@ -51,7 +51,7 @@ class Monthly_Volume(Query):
 
         self.Dataframe = self.Dataframe.reset_index()
 
-    def Convert_Query_Result_as_Array_of_Dictionaries(self):
+    def Format_Data_for_Frontend(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
 
 
