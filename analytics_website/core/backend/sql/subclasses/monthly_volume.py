@@ -32,22 +32,7 @@ class Monthly_Volume(Query):
         self.Pivot_Table()
         self.Change_Columns_Name()
         self.Use_Xarray_for_Coordinates_Data()
-        self.Frontend_Data = self.Creating_Data_for_Graph()
-
-    def Pivot_Table(self):
-
-        self.Dataframe = panda.pivot_table(self.Dataframe,
-                                                    values=[self.Y_Axis_Key],                          
-                                                    index=[self.X_Axis_Key],
-                                                    columns=[self.Weekday_Number_String], 
-
-                                                    #Note If a weekday didn't have any volumne use a zero
-                                                    fill_value=0)
-        
-        #Note "droplevel()" removes "Day of Week Sum of Month"
-        self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
-
-        self.Dataframe = self.Dataframe.reset_index()
+        self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Create_X_Axis_Values(self):
         return self.List_of_Months
@@ -73,33 +58,6 @@ class Monthly_Volume(Query):
 
         return Y_Axis
     
-    def Change_Columns_Name(self):
-
-        #Note Removes "column name", "Weekday Nnumber" and sets it to none
-        self.Dataframe.columns.name = None
-
-        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
-
-        self.List_of_Months = self.Dataframe[self.X_Axis_Key].values.tolist()
-
-        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
-        Rename_Columns = dict(Combined_Arrays)
-        self.Dataframe.rename(columns=Rename_Columns, inplace=True)
-    
-    def Use_Xarray_for_Coordinates_Data(self):
-
-        Non_Cumulative_ETH = self.Dataframe.iloc[:, 1:8].values.tolist()
-
-        Cumulative_ETH = self.Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
-
-        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
-
-        self.Converted_X_Array = xarray.DataArray(
-                                                Unstack, 
-                                                name=self.Y_Axis_Key, 
-                                                dims=[self.X_Axis_Key, "Weekday", "ETH Columns"], 
-                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
-                                            )
     def Format_Data_for_Coordinates(self):
 
         Month_Incrementer = 0
@@ -128,5 +86,48 @@ class Monthly_Volume(Query):
                 Weekday_Incrementer += 1
 
         return Data_to_Create_Coordinates
+
+    def Pivot_Table(self):
+
+        self.Dataframe = panda.pivot_table(self.Dataframe,
+                                                    values=[self.Y_Axis_Key],                          
+                                                    index=[self.X_Axis_Key],
+                                                    columns=[self.Weekday_Number_String], 
+
+                                                    #Note If a weekday didn't have any volumne use a zero
+                                                    fill_value=0)
+        
+        #Note "droplevel()" removes "Day of Week Sum of Month"
+        self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
+
+        self.Dataframe = self.Dataframe.reset_index()
+    
+    def Change_Columns_Name(self):
+
+        #Note Removes "column name", "Weekday Nnumber" and sets it to none
+        self.Dataframe.columns.name = None
+
+        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
+
+        self.List_of_Months = self.Dataframe[self.X_Axis_Key].values.tolist()
+
+        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
+        Rename_Columns = dict(Combined_Arrays)
+        self.Dataframe.rename(columns=Rename_Columns, inplace=True)
+    
+    def Use_Xarray_for_Coordinates_Data(self):
+
+        Non_Cumulative_ETH = self.Dataframe.iloc[:, 1:8].values.tolist()
+
+        Cumulative_ETH = self.Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+
+        Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
+
+        self.Converted_X_Array = xarray.DataArray(
+                                                Unstack, 
+                                                name=self.Y_Axis_Key, 
+                                                dims=[self.X_Axis_Key, "Weekday", "ETH Columns"], 
+                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
+                                            )
     
 
