@@ -13,7 +13,7 @@ interface Graph_Context
 export let Graph_Info = createContext(undefined);
 
 
-export function Get_Graph_Context(): Graph_Context
+export function Get_Graph_Context()
 {
     return useContext(Graph_Info);
 };
