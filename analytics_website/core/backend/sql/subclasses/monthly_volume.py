@@ -37,20 +37,14 @@ class Monthly_Volume(Query):
     def Create_X_Axis_Values(self):
         return self.List_of_Months
     
-    def Create_Y_Axis_Values(self):
-
-        #Important Exact_Number_of_Ticks needs to be exactly 8
-        #TODO Need to find a way to render graph correcly with a different number of ticks
-        Exact_Number_of_Ticks = 8
+    def Create_Y_Axis_Values(self, Exact_Number_of_Ticks):
 
         Maximum_Volume = self.Converted_X_Array.max()
-
-        #! Code below is working. Uncomment below
-        Maximum_ETH = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+        Maximum_Volume_to_Nearest_50 = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
 
         #Note Divide by 8 to get a number then round it to nearest 50th or something
         #Note Then multiply the rounded number by 8 for the new Maximum_Volume
-        Divisble = Maximum_ETH / Exact_Number_of_Ticks
+        Divisble = Maximum_Volume_to_Nearest_50 / Exact_Number_of_Ticks
         self.Incrementor = int(round(float(Divisble) / 50) * 50)
         self.Max_Y_Value = self.Incrementor * Exact_Number_of_Ticks
 
