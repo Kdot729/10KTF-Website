@@ -84,6 +84,8 @@ class Query(ABC):
 
         return Data_to_Create_Graph
 
+    #TODO Create a class for when y axis is scaleLinear and scaleBand thats inherits Query?
+    #Note Currently this class only works if the y axis is linear
     def Create_Linear_Y_Axis_Values(self):
 
         #Note Linear Y axis needs to have exactly 8 ticks
