@@ -4,7 +4,8 @@ import numpy, xarray, math
 from datetime import datetime, timedelta, date
 class Default_Scatter(Query):
 
-    ETH_String = "ETH"
+    X_Axis_Key = "Date"
+    Y_Axis_Key = "ETH"
 
     def __init__(self, NFT): 
         super().__init__(NFT)

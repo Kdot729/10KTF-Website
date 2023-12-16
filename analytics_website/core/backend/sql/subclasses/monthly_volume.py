@@ -10,8 +10,8 @@ panda.set_option('display.max_colwidth', None)
 
 class Monthly_Volume(Query):
     
-    Month_Year_String = "Month Year"
-    ETH_String = "ETH"
+    X_Axis_Key = "Month Year"
+    Y_Axis_Key = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
     Weekday_Number_String = "Weekday Number"
 
@@ -21,11 +21,11 @@ class Monthly_Volume(Query):
     def Retrieve_Query_Statement(self):
 
         self.Query_Statement = (f"""SELECT
-                    To_Char(date, 'Mon-YY') as "{self.Month_Year_String}",
+                    To_Char(date, 'Mon-YY') as "{self.X_Axis_Key}",
                     To_Char(date, 'ID') AS "{self.Weekday_Number_String}",
-                    ROUND(SUM(ETH)::numeric, 2) as "{self.ETH_String}"
+                    ROUND(SUM(ETH)::numeric, 2) as "{self.Y_Axis_Key}"
                     FROM {self.NFT}
-                    GROUP BY "{self.Month_Year_String}", "{self.Weekday_Number_String}"
+                    GROUP BY "{self.X_Axis_Key}", "{self.Weekday_Number_String}"
                     ;""")
     
     def Monthly_Volume_Query(self):
@@ -39,8 +39,8 @@ class Monthly_Volume(Query):
     def Pivot_Table(self):
 
         self.Dataframe = panda.pivot_table(self.Dataframe,
-                                                    values=[self.ETH_String],                          
-                                                    index=[self.Month_Year_String],
+                                                    values=[self.Y_Axis_Key],                          
+                                                    index=[self.X_Axis_Key],
                                                     columns=[self.Weekday_Number_String], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
@@ -84,9 +84,9 @@ class Monthly_Volume(Query):
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
         self.Dataframe.columns.name = None
 
-        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.Month_Year_String])
+        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
 
-        self.List_of_Months = self.Dataframe[self.Month_Year_String].values.tolist()
+        self.List_of_Months = self.Dataframe[self.X_Axis_Key].values.tolist()
 
         Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
         Rename_Columns = dict(Combined_Arrays)
@@ -102,8 +102,8 @@ class Monthly_Volume(Query):
 
         self.Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
-                                                name=self.ETH_String, 
-                                                dims=[self.Month_Year_String, "Weekday", "ETH Columns"], 
+                                                name=self.Y_Axis_Key, 
+                                                dims=[self.X_Axis_Key, "Weekday", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
                                             )
     def Format_Data_for_Coordinates(self):
