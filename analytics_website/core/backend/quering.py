@@ -7,5 +7,5 @@ def Querying(Graph_Specificity, NFT):
     Picked_Graph.Retrieve_Query_Statement()
     Picked_Graph.Connect_to_Database()
     Picked_Graph.Format_Data_for_Frontend()
-    return Picked_Graph.Get_Query_Result_as_Array_of_Dictionaries
+    return Picked_Graph.Get_Frontend_Data
 

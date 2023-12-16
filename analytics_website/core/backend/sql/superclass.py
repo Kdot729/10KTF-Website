@@ -61,7 +61,7 @@ class Query(ABC):
         pass
         
     @property
-    def Get_Query_Result_as_Array_of_Dictionaries(self):
+    def Get_Frontend_Data(self):
         return self.Frontend_Data  
     
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
