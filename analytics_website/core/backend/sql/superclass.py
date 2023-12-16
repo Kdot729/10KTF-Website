@@ -59,7 +59,7 @@ class Query(ABC):
         pass
 
     @abstractmethod
-    def Create_Y_Axis_Values(self):
+    def Calculate_Incrementor(self):
         pass
 
     @abstractmethod
@@ -88,7 +88,7 @@ class Query(ABC):
 
         #Note Linear Y axis needs to have exactly 8 ticks
         Exact_Number_of_Ticks = 8
-        Incrementor = self.Create_Y_Axis_Values(8)
+        Incrementor = self.Calculate_Incrementor(8)
         Max_Y_Value = Incrementor * Exact_Number_of_Ticks
 
         #Note Minimum will always be 0
