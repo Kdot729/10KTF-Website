@@ -9,20 +9,20 @@ class Transactions(Query):
 
     def Retrieve_Query_Statement(self):
 
-        #Note Declaring the strings make us less likely to erase the right query because we're using them in the f-string
-        Sold, Sells = "Sold", "Sells"
-        Bought, Buys = "Bought", "Buys"
+        #Note Using variables because we're less likely to mistype the query
+        Sold, Sells, Seller = "Sold", "Sells", "Seller"
+        Bought, Buys, Buyer = "Bought", "Buys", "Buyer"
         self.Query_Statement = (f"""
-                    SELECT COALESCE({Sells}.Seller, {Buys}.Buyer) as "{self.X_Axis_Key}", 
+                    SELECT COALESCE({Sells}.{Seller}, {Buys}.{Buyer}) as "{self.X_Axis_Key}", 
                     COALESCE({Sells}."{Sold}", 0) as "{Sold}", 
                     COALESCE({Buys}."{Bought}", 0) as "{Bought}",
                     COALESCE({Sells}."{Sold}", 0) +  COALESCE({Buys}."{Bought}", 0) as "{self.Y_Axis_Key}"
                     FROM
-                        (SELECT Seller, COUNT(Seller)::smallint as "{Sold}" 
-                        FROM {self.NFT} GROUP by Seller) {Sells} 
+                        (SELECT {Seller}, COUNT({Seller})::smallint as "{Sold}" 
+                        FROM {self.NFT} GROUP by {Seller}) {Sells} 
                         FULL OUTER JOIN
-                        (SELECT Buyer, COUNT(Buyer)::smallint as "{Bought}" FROM {self.NFT} GROUP by Buyer) {Buys} 
-                    ON {Sells}.Seller = {Buys}.Buyer
+                        (SELECT {Buyer}, COUNT({Buyer})::smallint as "{Bought}" FROM {self.NFT} GROUP by {Buyer}) {Buys} 
+                    ON {Sells}.{Seller} = {Buys}.{Buyer}
                     ;""")
         
     def Format_Data_for_Frontend(self):
