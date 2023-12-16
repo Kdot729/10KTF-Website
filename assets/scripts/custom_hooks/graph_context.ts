@@ -1,19 +1,19 @@
 
 import { useContext, createContext, Context } from "react";
-import { ScaleBand, ScaleLinear } from "d3"; 
+import { ScaleBand, ScaleLinear, ScaleTime } from "d3"; 
 
 
-interface Bar_Graph_Context
+interface Context
 {
-    Type: "volume" | "transactions";
-    Function_of_X_Axis: ScaleBand<string>;
+    Type: "volume" | "transactions" | "basic";
+    Function_of_X_Axis: ScaleBand<string> | ScaleTime<number, number, never>;
     Function_of_Y_Axis: ScaleLinear<number, number, never>;
 };
 
 export let Graph_Info = createContext(undefined);
 
 
-export function Get_Graph_Context(): Bar_Graph_Context
+export function Get_Graph_Context(): Context
 {
     return useContext(Graph_Info);
 };
