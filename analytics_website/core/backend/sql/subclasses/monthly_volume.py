@@ -30,9 +30,6 @@ class Monthly_Volume(Query):
     
     def Monthly_Volume_Query(self):
 
-        Database_Connection = self.Alchemy_Engine.connect()
-
-        self.Monthy_Volume_Dataframe = panda.read_sql(self.Hold_Query, Database_Connection)
         self.Pivot_Table()
         self.Change_Columns_Name()
         self.Use_Xarray_for_Coordinates_Data()
@@ -41,7 +38,7 @@ class Monthly_Volume(Query):
 
     def Pivot_Table(self):
 
-        self.Monthy_Volume_Dataframe = panda.pivot_table(self.Monthy_Volume_Dataframe,
+        self.Dataframe = panda.pivot_table(self.Dataframe,
                                                     values=[self.ETH_String],                          
                                                     index=[self.Month_Year_String],
                                                     columns=[self.Weekday_Number_String], 
@@ -50,9 +47,9 @@ class Monthly_Volume(Query):
                                                     fill_value=0)
         
         #Note "droplevel()" removes "Day of Week Sum of Month"
-        self.Monthy_Volume_Dataframe.columns = self.Monthy_Volume_Dataframe.columns.droplevel(0)
+        self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
 
-        self.Monthy_Volume_Dataframe = self.Monthy_Volume_Dataframe.reset_index()
+        self.Dataframe = self.Dataframe.reset_index()
 
     def Convert_Query_Result_as_Array_of_Dictionaries(self):
         self.Query_Result_as_Array_of_Dictionaries = self.Monthly_Volume_Query()
@@ -82,21 +79,21 @@ class Monthly_Volume(Query):
     def Change_Columns_Name(self):
 
         #Note Removes "column name", "Weekday Nnumber" and sets it to none
-        self.Monthy_Volume_Dataframe.columns.name = None
+        self.Dataframe.columns.name = None
 
-        self.Monthy_Volume_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Monthy_Volume_Dataframe, [self.Month_Year_String])
+        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.Month_Year_String])
 
-        self.List_of_Months = self.Monthy_Volume_Dataframe[self.Month_Year_String].values.tolist()
+        self.List_of_Months = self.Dataframe[self.Month_Year_String].values.tolist()
 
-        Combined_Arrays = zip(self.Monthy_Volume_Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
+        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
         Rename_Columns = dict(Combined_Arrays)
-        self.Monthy_Volume_Dataframe.rename(columns=Rename_Columns, inplace=True)
+        self.Dataframe.rename(columns=Rename_Columns, inplace=True)
     
     def Use_Xarray_for_Coordinates_Data(self):
 
-        Non_Cumulative_ETH = self.Monthy_Volume_Dataframe.iloc[:, 1:8].values.tolist()
+        Non_Cumulative_ETH = self.Dataframe.iloc[:, 1:8].values.tolist()
 
-        Cumulative_ETH = self.Monthy_Volume_Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+        Cumulative_ETH = self.Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
 
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
