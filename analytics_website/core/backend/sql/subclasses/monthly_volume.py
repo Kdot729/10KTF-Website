@@ -28,13 +28,11 @@ class Monthly_Volume(Query):
                     GROUP BY "{self.X_Axis_Key}", "{self.Weekday_Number_String}"
                     ;""")
     
-    def Monthly_Volume_Query(self):
-
+    def Format_Data_for_Frontend(self):
         self.Pivot_Table()
         self.Change_Columns_Name()
         self.Use_Xarray_for_Coordinates_Data()
-
-        return self.Creating_Data_for_Graph()
+        self.Frontend_Data = self.Creating_Data_for_Graph()
 
     def Pivot_Table(self):
 
@@ -50,10 +48,6 @@ class Monthly_Volume(Query):
         self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
 
         self.Dataframe = self.Dataframe.reset_index()
-
-    def Format_Data_for_Frontend(self):
-        self.Frontend_Data = self.Monthly_Volume_Query()
-
 
     def Create_X_Axis_Values(self):
         return self.List_of_Months
