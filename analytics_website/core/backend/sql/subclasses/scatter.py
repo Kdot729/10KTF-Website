@@ -50,10 +50,6 @@ class Default_Scatter(Query):
 
     
     def Creating_Data_for_Graph(self):
-
-        self.Create_X_Axis_Values()
-        self.Create_Y_Axis_Values()
-
         Scatter_Data_to_Create_Graph =   {
                                                     self.X_Axis_Key: {"Date": self.Create_X_Axis_Values()},
 
