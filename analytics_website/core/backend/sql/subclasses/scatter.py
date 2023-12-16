@@ -47,8 +47,10 @@ class Default_Scatter(Query):
         Y_Axis = numpy.arange(0, Maximum_for_Y_Axis, 1).tolist()
 
         return Y_Axis
-
     
+    def Format_Data_for_Coordinates(self):
+        return self.Dataframe.to_dict(orient="records")
+
     def Creating_Data_for_Graph(self):
         Scatter_Data_to_Create_Graph =   {
                                                     self.X_Axis_Key: {"Date": self.Create_X_Axis_Values()},
@@ -59,6 +61,6 @@ class Default_Scatter(Query):
                                                     self.Y_Axis_Key: {self.ETH_String: self.Create_Y_Axis_Values()[::-1]}
                                                 }
 
-        Scatter_Data_to_Create_Graph["Data to Create Coordinates"] = self.Dataframe.to_dict(orient="records")
+        Scatter_Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
 
         return Scatter_Data_to_Create_Graph
