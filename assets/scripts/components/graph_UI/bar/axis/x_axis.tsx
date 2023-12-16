@@ -40,9 +40,7 @@ export let Generate_X_Axis = (): any=>
 
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
-    return  (
-                <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
-            );
+    return <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
     });
 
     return(
