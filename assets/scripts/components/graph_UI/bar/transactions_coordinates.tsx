@@ -14,7 +14,7 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
 
     let Address_Bars = [];
 
-    let Create_Bars_for_Weekdays = ({Data, Address}): JSX.Element[] => 
+    let Create_Bars_for_Address = ({Data, Address}): JSX.Element[] => 
     {
 
         //Note The lowest tick value is the last element because the array is descending
@@ -62,7 +62,7 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     {
         Address_Bars.push(
                             <g key={Address} id={Address}>
-                                <Create_Bars_for_Weekdays Data={Stacked_Bar_Data[Address]} Address={Address} />
+                                <Create_Bars_for_Address Data={Stacked_Bar_Data[Address]} Address={Address} />
                             </g>
                             );
     };
