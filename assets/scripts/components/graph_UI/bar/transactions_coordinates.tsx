@@ -70,5 +70,5 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    return <g className="Stacked-Bars">{Address_Bars.reverse()}</g>;
+    return <g className="Transactions-Bars">{Address_Bars.reverse()}</g>;
 };
