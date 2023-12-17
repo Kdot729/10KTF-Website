@@ -32,11 +32,11 @@ class Transactions(Query):
 
     def Calculate_Incrementor(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
-        print(Maximum_ETH)
+        # print(Maximum_ETH)
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
     
     def Create_X_Axis_Values(self):
-        pass
+        return self.Dataframe[self.X_Axis_Key].values.tolist()
 
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient="records")
