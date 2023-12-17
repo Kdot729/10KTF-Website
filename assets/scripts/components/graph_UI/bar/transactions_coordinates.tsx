@@ -1,0 +1,74 @@
+import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
+import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Plot_Coordinates } from "./plot_coordinates";
+
+export function Create_Transactions_Stacked_Bar(): JSX.Element
+{
+    let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+
+    let First_X_Tick = Function_of_X_Axis.domain()[0];
+    //Note Minus 50 because of the sidebar
+    let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
+
+    let Address_Bars = [];
+
+    let Create_Bars_for_Weekdays = ({Data, Address}): JSX.Element[] => 
+    {
+
+        //Note The lowest tick value is the last element because the array is descending
+        //Note If value is "falsy" which is when we're still requesting the data then use 0
+        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
+    
+        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
+        let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+        let Day_of_Week_Bars = [];
+    
+        for (const Day_of_Week in Data)
+        {
+    
+            let Cumulative_ETH = Data[Day_of_Week]["Cumulative ETH"];
+            let Non_Cumulative_ETH = Data[Day_of_Week]["Non Cumulative ETH"];
+    
+            let X_Coordinate = Function_of_X_Axis(Address) + Shift_Right || 0;
+
+            let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Non_Cumulative_ETH)) || 0;
+            Y_Coordinate -= Bar_Height;
+    
+            let Data_to_Pass_to_Provider =  {
+                                                Address, 
+                                                Day_of_Week,
+                                                "Day_of_Week_Value": Non_Cumulative_ETH,
+                                                X_Coordinate,
+                                                Y_Coordinate,
+                                                Width: Function_of_X_Axis.bandwidth(),
+                                                Height: Bar_Height
+                                            };
+    
+            {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+            Day_of_Week_Bars.push(
+                                <Tooltip_Info.Provider key={Day_of_Week} value={ Data_to_Pass_to_Provider as any }>
+                                    <Plot_Coordinates></Plot_Coordinates>
+                                </Tooltip_Info.Provider>
+                            )
+            // console.log(`${JSON.stringify(Data[Day_of_Week], null, 1)}`);
+        };
+    
+        return Day_of_Week_Bars;
+    };
+
+    for (const Address in Stacked_Bar_Data)
+    {
+        Address_Bars.push(
+                            <g key={Address} id={Address}>
+                                <Create_Bars_for_Weekdays Data={Stacked_Bar_Data[Address]} Address={Address} />
+                            </g>
+                            );
+    };
+    //Important Reversing the arry because we want to change the rendering ordering of the bars because svg doesn't have a "z-index"
+    //Note This allow us to have the hover effect to the right of the bar
+    //Note Monday bar gets rendered first, meaning it gets overlapped by everything
+    //Note Sunday bar gets rendered last, meaning it will overlap everything
+    return <g className="Stacked-Bars">{Address_Bars.reverse()}</g>;
+};
