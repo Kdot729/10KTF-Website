@@ -18,10 +18,10 @@ export let Generate_X_Axis = (): any=>
             .range([0, Upper_Bound_of_Range])
             .paddingInner(0.03)
             .align(0.5);
-    };    
+};    
 
-    export let Create_X_Axis = (): JSX.Element =>
-    {
+export let Create_X_Axis = (): JSX.Element =>
+{
     let { Type, Function_of_X_Axis } = Get_Graph_Context();
 
     let First_X_Tick = Function_of_X_Axis.domain()[0];
