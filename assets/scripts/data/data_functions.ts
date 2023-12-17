@@ -14,11 +14,11 @@ export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 
     //Note More than 50 is clutter, so that's why we're slicing when there's more than 50 bars
-    if (Length_of_Data > 50)
+    if (Length_of_Data > 20)
     {
-      return Array_of_Values.slice(0, 50)
+      return Array_of_Values.slice(0, 20)
     }
-    else if (Length_of_Data <= 50)
+    else if (Length_of_Data <= 20)
     {
       return Array_of_Values
     }
