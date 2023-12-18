@@ -31,7 +31,7 @@ export function Stacked_Bar(): JSX.Element
             <Graph_Info.Provider value={ Graph_Context }>
             <Create_X_Axis />
             <Create_Y_Axis />
-            {/* <Create_Transactions_Stacked_Bar /> */}
+            <Create_Transactions_Stacked_Bar />
             </Graph_Info.Provider>
             );
     }
