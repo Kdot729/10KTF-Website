@@ -39,4 +39,5 @@ class Transactions(Query):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
 
     def Format_Data_for_Coordinates(self):
-        return self.Dataframe.to_dict(orient="records")
+        Address_Index_Dataframe = self.Dataframe.set_index("Address")
+        return Address_Index_Dataframe.to_dict(orient="index")
