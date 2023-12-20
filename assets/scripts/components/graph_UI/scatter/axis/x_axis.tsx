@@ -24,12 +24,12 @@ export let Create_X_Axis = (): JSX.Element =>
     .map((X_Tick_Value: Date): JSX.Element => 
     {
 
-    //Note X_Tick_Value needs to be a string instead of date object
-    let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
+        //Note X_Tick_Value needs to be a string instead of date object
+        let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
 
-    let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right()}, 70)`;
+        let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right()}, 70)`;
 
-    return <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
+        return <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
     
     });
 
