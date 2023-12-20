@@ -8,7 +8,8 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     //Note Need to clean up .slice(0, 20)
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     
-    Stacked_Bar_Data = Object.fromEntries(Object.entries(Stacked_Bar_Data).slice(0, 20))
+    Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
+    // Stacked_Bar_Data = Object.fromEntries(Object.entries(Stacked_Bar_Data).slice(0, 20))
     // console.log(Stacked_Bar_Data)
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
 
@@ -21,8 +22,9 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     let Create_Bars_for_Address = ({Data, Address}): JSX.Element[] => 
     {
 
-        //Note The lowest tick value is the last element because the array is descending
-        //Note If value is "falsy" which is when we're still requesting the data then use 0
+        // console.log(Data)
+        // //Note The lowest tick value is the last element because the array is descending
+        // //Note If value is "falsy" which is when we're still requesting the data then use 0
         let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
@@ -31,8 +33,8 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     
         for (const Type in Data)
         {
-    
-            if (Type != "Total Transactions")
+            console.log(Type)
+            if ((Type != "Total Transactions") && (Type != "Address"))
             {
                 // console.log(Type, Data[Type]);
                 let X_Coordinate = Function_of_X_Axis(Address) + Shift_Right || 0;
@@ -63,11 +65,12 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
         return Type_Bars;
     };
 
-    for (const Address in Stacked_Bar_Data)
+    for (const index in Stacked_Bar_Data)
     {
+        // console.log(Stacked_Bar_Data[index]["Address"])
         Address_Bars.push(
-                            <g key={Address} id={Address}>
-                                <Create_Bars_for_Address Data={Stacked_Bar_Data[Address]} Address={Address} />
+                            <g key={index} id={Stacked_Bar_Data[index]["Address"]}>
+                                <Create_Bars_for_Address Data={Stacked_Bar_Data[index]} Address={Stacked_Bar_Data[index]["Address"]} />
                             </g>
                             );
     };
@@ -75,5 +78,5 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    return <g className="Transactions-Bars">{Address_Bars.reverse()}</g>;
+    return <g className="transactions-bars">{Address_Bars.reverse()}</g>;
 };
