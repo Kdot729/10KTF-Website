@@ -3,6 +3,8 @@ import { X_Tick } from "../../superclass/x_axis/x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
+export let Shift_to_the_Right = (): number => 51;
+
 export let Generate_X_Axis = (): ScaleTime<number, number, never> => 
 {
     return scaleTime()
@@ -25,7 +27,7 @@ export let Create_X_Axis = (): JSX.Element =>
     let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
 
     //Note Plus 51 because sidebar is 50 and 1 is to align the x axis with y axis
-    let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + 51}, 70)`;
+    let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right()}, 70)`;
 
     return <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
     
