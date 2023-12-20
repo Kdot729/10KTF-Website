@@ -21,7 +21,6 @@ export function Setup_Coordinates(): JSX.Element
                 let Arrow_Function_for_Y_Values = (Dataset_of_Scatter: Data_Format_of_Basic_Scatter) => Dataset_of_Scatter.ETH;
 
                 //Note If falsey, use 0 as default
-                //TODO Need to fix the positioning of X Coordinate. They don't line up
                 let X_Coordinate = Function_of_X_Axis(Arrow_Function_for_X_Values(Dataset_of_Scatter)) || 0;
                 let Y_Coordinate = Function_of_Y_Axis(Arrow_Function_for_Y_Values(Dataset_of_Scatter)) || 0;
 
