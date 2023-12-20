@@ -1,0 +1,78 @@
+import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
+import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
+import { Shift_to_the_Right } from "./axis/x_axis";
+import { Plot_Coordinates } from "./plot";
+export function Create_Stacked_Bar(): JSX.Element
+{
+    //Note Need to clean up .slice(0, 20)
+    let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
+    let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
+
+
+    let Skip_Key = ["Total Transactions", "Address", "Month Year"]
+    Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
+
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+
+    let Stacked_Bars = [];
+
+    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
+    {
+        // //Note The lowest tick value is the last element because the array is descending
+        // //Note If value is "falsy" which is when we're still requesting the data then use 0
+        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
+    
+        //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
+        let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+        let Individual_Bars = [];
+    
+        for (const Type in Data)
+        {
+            //Note Checking that's it's also not 0 because you don't want to render bars that are empty
+            if (!Skip_Key.includes(Type) && (Data[Type] != 0))
+            {
+                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right() || 0;
+
+                let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Type])) || 0;
+                Y_Coordinate -= Bar_Height;
+        
+                let Data_to_Pass_to_Provider =  {
+                                                    X_Axis_Key, 
+                                                    Type,
+                                                    "Type_Value": Data[Type],
+                                                    X_Coordinate,
+                                                    Y_Coordinate,
+                                                    Width: Function_of_X_Axis.bandwidth(),
+                                                    Height: Bar_Height
+                                                };
+        
+                {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+                Individual_Bars.push(
+                                    <Tooltip_Info.Provider key={Type} value={ Data_to_Pass_to_Provider as any }>
+                                        <Plot_Coordinates></Plot_Coordinates>
+                                    </Tooltip_Info.Provider>
+                                )
+            }
+            // console.log(`${JSON.stringify(Data[Type], null, 1)}`);
+        };
+    
+        return Individual_Bars;
+    };
+
+    for (const index in Stacked_Bar_Data)
+    {
+        Stacked_Bars.push(
+                            <g key={index} id={Stacked_Bar_Data[index][Key_of_X_Axis]}>
+                                <Bars_in_Stacked_Bar Data={Stacked_Bar_Data[index]} X_Axis_Key={Stacked_Bar_Data[index][Key_of_X_Axis]} />
+                            </g>
+                            );
+    };
+    //Important Reversing the arry because we want to change the rendering ordering of the bars because svg doesn't have a "z-index"
+    //Note This allow us to have the hover effect to the right of the bar
+    //Note Monday bar gets rendered first, meaning it gets overlapped by everything
+    //Note Sunday bar gets rendered last, meaning it will overlap everything
+    return <g className="stacked-bars">{Stacked_Bars.reverse()}</g>;
+};
