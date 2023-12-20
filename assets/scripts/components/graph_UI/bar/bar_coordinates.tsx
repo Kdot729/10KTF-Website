@@ -24,8 +24,9 @@ export function Create_Stacked_Bar(): JSX.Element
     
         for (const Day_of_Week in Data)
         {        
+            //Note Checking that's it's also not 0 because you don't want to render bars that are empty
             // console.log(Day_of_Week)
-            if (Day_of_Week != "Month Year")
+            if ((Day_of_Week != "Month Year") && (Data[Day_of_Week] != 0))
             {
                 // console.log(Day_of_Week, Data[Day_of_Week]);
                 let X_Coordinate = Function_of_X_Axis(Month_Year) + Shift_to_the_Right() || 0;
