@@ -1,16 +1,13 @@
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Shift_to_the_Right } from "./axis/x_axis";
 import { Plot_Coordinates } from "./plot_coordinates";
 
 export function Create_Stacked_Bar(): JSX.Element
 {
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
-
-    let First_X_Tick = Function_of_X_Axis.domain()[0];
-    //Note Minus 50 because of the sidebar
-    let Shift_Right = innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
 
     let Month_Year_Bars = [];
 
@@ -31,7 +28,7 @@ export function Create_Stacked_Bar(): JSX.Element
             if (Day_of_Week != "Month Year")
             {
                 // console.log(Day_of_Week, Data[Day_of_Week]);
-                let X_Coordinate = Function_of_X_Axis(Month_Year) + Shift_Right || 0;
+                let X_Coordinate = Function_of_X_Axis(Month_Year) + Shift_to_the_Right() || 0;
 
                 let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Day_of_Week])) || 0;
                 Y_Coordinate -= Bar_Height;
