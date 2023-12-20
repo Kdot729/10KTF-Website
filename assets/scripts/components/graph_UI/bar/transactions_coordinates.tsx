@@ -30,8 +30,8 @@ export function Create_Transactions_Stacked_Bar(): JSX.Element
     
         for (const Type in Data)
         {
-            console.log(Type)
-            if ((Type != "Total Transactions") && (Type != "Address"))
+            //Note Checking that's it's also not 0 because you don't want to render bars that are empty
+            if ((Type != "Total Transactions") && (Type != "Address") && (Data[Type] != 0))
             {
                 // console.log(Type, Data[Type]);
                 let X_Coordinate = Function_of_X_Axis(Address) + Shift_to_the_Right() || 0;
