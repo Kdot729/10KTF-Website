@@ -81,6 +81,8 @@ class Query(ABC):
                                 }
 
         Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
+        Data_to_Create_Graph["Ordinal_Domain"] = self.Ordinal_Domain
+        Data_to_Create_Graph["Ordinal_Range"] = self.Ordinal_Range
 
         return Data_to_Create_Graph
 
