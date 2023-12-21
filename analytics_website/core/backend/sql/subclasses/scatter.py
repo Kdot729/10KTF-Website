@@ -7,6 +7,7 @@ class Default_Scatter(Query):
     Y_Axis_Key = "ETH"
 
     #TODO Delete the placeholder values
+    #Note Can make it so each month is a different color
     Ordinal_Domain = ["Placeholder"]
     Ordinal_Range = ["Placeholder"]
 
