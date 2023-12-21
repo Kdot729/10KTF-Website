@@ -1,6 +1,6 @@
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Plot_Coordinates } from "./plot_coordinates";
+import { Plot_Coordinates } from "./plot_scatter";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
 import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
 import { Shift_to_the_Right } from "../axis/x_axis";
