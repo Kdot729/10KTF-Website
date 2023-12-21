@@ -48,7 +48,8 @@ export function Create_Stacked_Bars(): JSX.Element
                                                     X_Coordinate,
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
-                                                    Height: Bar_Height
+                                                    Height: Bar_Height,
+                                                    Type
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
