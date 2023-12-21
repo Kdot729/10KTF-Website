@@ -6,6 +6,10 @@ class Default_Scatter(Query):
     X_Axis_Key = "Date"
     Y_Axis_Key = "ETH"
 
+    #TODO Delete the placeholder values
+    Ordinal_Domain = ["Placeholder"]
+    Ordinal_Range = ["Placeholder"]
+
     def __init__(self, NFT): 
         super().__init__(NFT)
 
