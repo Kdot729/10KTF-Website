@@ -31,6 +31,7 @@ export function Create_Stacked_Bar(): JSX.Element
     
         for (const Type in Data)
         {
+            //NOte Could do the inverse. If the type is included in the array then render the bar
             //Note Checking that's it's also not 0 because you don't want to render bars that are empty
             if (!Skip_Key.includes(Type) && (Data[Type] != 0))
             {
