@@ -2,7 +2,7 @@ import { Foreign_Object } from "../tooltip/foreign_object";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 
-export function Plot_Coordinates()
+export let Plot_Scatter = (): JSX.Element =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 

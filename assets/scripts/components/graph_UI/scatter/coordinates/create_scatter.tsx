@@ -1,6 +1,6 @@
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
-import { Plot_Coordinates } from "./plot_scatter";
+import { Plot_Scatter } from "./plot_scatter";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
 import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
 import { Shift_to_the_Right } from "../axis/x_axis";
@@ -37,7 +37,7 @@ export let Create_Scatter = (): JSX.Element =>
                 return  (
                         <g key={Key_of_Coordinates}>
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
-                            <Plot_Coordinates />
+                            <Plot_Scatter />
                             </Tooltip_Info.Provider>
                         </g>
                         );  
