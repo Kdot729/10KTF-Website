@@ -1,7 +1,7 @@
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Graph_Info } from "../../custom_hooks/graph_context";
 import { Create_Y_Axis } from "../graph_UI/superclass/y_axis/y_axis";
-import { Setup_Coordinates } from "../graph_UI/scatter/coordinates/setup_coordinates";
+import { Create_Scatter } from "../graph_UI/scatter/coordinates/create_scatter";
 import { Generate_X_Axis } from "../graph_UI/scatter/axis/x_axis";
 import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 import { Create_X_Axis } from "../graph_UI/scatter/axis/x_axis";
@@ -19,7 +19,7 @@ export function Default_Scatter_Component(): JSX.Element
             <Graph_Info.Provider value={ Graph_Context }>
             <Create_X_Axis />
             <Create_Y_Axis />
-            <Setup_Coordinates />
+            <Create_Scatter />
             </Graph_Info.Provider>
           );
 };

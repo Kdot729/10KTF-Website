@@ -7,7 +7,7 @@ import { Shift_to_the_Right } from "../axis/x_axis";
 
 
 // console.log(Function_of_X_Axis(new Date("2022-10-14T20:19:35")))
-export function Setup_Coordinates(): JSX.Element
+export let Create_Scatter = (): JSX.Element =>
 {
     
     let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
