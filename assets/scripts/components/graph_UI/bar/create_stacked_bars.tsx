@@ -4,7 +4,8 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Shift_to_the_Right } from "./axis/x_axis";
 import { Plot_Coordinates } from "./plot";
-export function Create_Stacked_Bar(): JSX.Element
+
+export function Create_Stacked_Bars(): JSX.Element
 {
     //Note Need to clean up .slice(0, 20)
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");

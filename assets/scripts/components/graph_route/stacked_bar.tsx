@@ -3,7 +3,7 @@ import { Create_Y_Axis } from "../graph_UI/superclass/y_axis/y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Graph_Info } from "../../custom_hooks/graph_context";
 import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
-import { Create_Stacked_Bar } from "../graph_UI/bar/testing";
+import { Create_Stacked_Bars } from "../graph_UI/bar/create_stacked_bars";
 
 export function Stacked_Bar(): JSX.Element
 {
@@ -18,7 +18,7 @@ export function Stacked_Bar(): JSX.Element
                 <Graph_Info.Provider value={ Graph_Context }>
                     <Create_X_Axis />
                     <Create_Y_Axis />
-                    <Create_Stacked_Bar />
+                    <Create_Stacked_Bars />
                 </Graph_Info.Provider>
             );
 };
