@@ -30,21 +30,21 @@ export function Create_Stacked_Bars(): JSX.Element
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars = [];
     
-        for (const Type in Data)
+        for (const Dictionary_Key in Data)
         {
             //NOte Could do the inverse. If the type is included in the array then render the bar
             //Note Checking that's it's also not 0 because you don't want to render bars that are empty
-            if (!Skip_Key.includes(Type) && (Data[Type] != 0))
+            if (!Skip_Key.includes(Dictionary_Key) && (Data[Dictionary_Key] != 0))
             {
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right() || 0;
 
-                let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Type])) || 0;
+                let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
                 Y_Coordinate -= Bar_Height;
         
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, 
-                                                    Type,
-                                                    "Type_Value": Data[Type],
+                                                    Dictionary_Key,
+                                                    "Dictionary_Key_Value": Data[Dictionary_Key],
                                                     X_Coordinate,
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
@@ -53,7 +53,7 @@ export function Create_Stacked_Bars(): JSX.Element
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                 Individual_Bars.push(
-                                    <Tooltip_Info.Provider key={Type} value={ Data_to_Pass_to_Provider as any }>
+                                    <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
                                         <Plot_Coordinates></Plot_Coordinates>
                                     </Tooltip_Info.Provider>
                                 )
