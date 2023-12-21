@@ -3,7 +3,7 @@ import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Shift_to_the_Right } from "./axis/x_axis";
-import { Plot_Coordinates } from "./plot";
+import { Plot_Stacked_Bars } from "./plot_stacked_bars";
 
 export function Create_Stacked_Bars(): JSX.Element
 {
@@ -55,7 +55,7 @@ export function Create_Stacked_Bars(): JSX.Element
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                 Individual_Bars.push(
                                     <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
-                                        <Plot_Coordinates></Plot_Coordinates>
+                                        <Plot_Stacked_Bars></Plot_Stacked_Bars>
                                     </Tooltip_Info.Provider>
                                 )
             }
