@@ -6,7 +6,7 @@ export function Plot_Coordinates()
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
 
-    let { X_Coordinate, Y_Coordinate } = Get_Tooltip_Info();
+    let { X_Coordinate, Y_Coordinate  } = Get_Tooltip_Info();
 
     return  (   
                 <g onMouseLeave={ Hide_Grid }>
