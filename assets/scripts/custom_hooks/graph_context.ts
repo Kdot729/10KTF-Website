@@ -10,12 +10,12 @@ interface Graph_Context
     Function_of_Y_Axis: ScaleLinear<number, number, never>;
 };
 
-export let Graph_Info = createContext(undefined);
+export let Axis_Info = createContext(undefined);
 
 
 export function Get_Graph_Context()
 {
-    return useContext(Graph_Info);
+    return useContext(Axis_Info);
 };
 
 type Scatter_Specific = "Basic";
