@@ -22,12 +22,15 @@ export let Create_X_Axis = (): JSX.Element =>
     {
 
         //Note X_Tick_Value needs to be a string instead of date object
-        let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value);
+        let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value).toString();
 
         let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right}, 70)`;
 
-        return <X_Tick X_Tick_Value={Month_and_Year_Date} Translate_Group_Element={Translate_Group_Element}/>
-    
+        return  ( 
+                <g className="x-tick" key={Month_and_Year_Date} transform={Translate_Group_Element}>
+                    <X_Tick X_Tick_Value={Month_and_Year_Date} />
+                </g>
+                );
     });
 
     return(
