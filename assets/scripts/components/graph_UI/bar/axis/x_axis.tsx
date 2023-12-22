@@ -1,11 +1,11 @@
 import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "../../superclass/x_axis/x_tick";
-import { scaleBand} from "d3";
+import { ScaleBand, scaleBand } from "d3";
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
-export let Generate_X_Axis = (): any=>
+export let Generate_X_Axis = (): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
     let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
@@ -39,10 +39,10 @@ export let Create_X_Axis = (): JSX.Element =>
     return <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
     });
 
-    return(
-            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <g id="x-tick-container">
-            { Render_X_Axis } 
-            </g>
-        );
+    return  (
+                //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+                <g id="x-tick-container">
+                { Render_X_Axis } 
+                </g>
+            );
 };
