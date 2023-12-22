@@ -30,13 +30,13 @@ export let Create_X_Axis = (): JSX.Element =>
     .map((X_Tick_Value: string): JSX.Element  => 
     {
 
-    let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
-    let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
-    let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right;
+        let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
+        let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+        let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right;
 
-    let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
+        let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
-    return <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
+        return <X_Tick X_Tick_Value={X_Tick_Value}Translate_Group_Element={Translate_Group_Element}/>
     });
 
     return  (
