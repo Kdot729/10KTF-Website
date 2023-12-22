@@ -12,7 +12,12 @@ export function Stacked_Bar(): JSX.Element
     let Function_of_X_Axis = Generate_X_Axis();
     let Function_of_Y_Axis = Generate_Y_Axis();
 
-    let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
+    let First_X_Tick = Function_of_X_Axis.domain()[0];
+
+    //Note Minus 50 because of the sidebar
+    let Shift_to_the_Right =  innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
+
+    let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right }
 
     return  (
                 <Graph_Info.Provider value={ Graph_Context }>
