@@ -1,10 +1,9 @@
 interface Deconstruct_X_Tick_Parameters 
 {
     X_Tick_Value: string;
-    Translate_Group_Element: string;
 };
 
-export let X_Tick = ({X_Tick_Value, Translate_Group_Element}: Deconstruct_X_Tick_Parameters): JSX.Element =>
+export let X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Parameters): JSX.Element =>
 {
     let Ending_Tick_Position = innerHeight - 105;
     let Starting_Tick_Position = Ending_Tick_Position - 11;
@@ -20,11 +19,11 @@ export let X_Tick = ({X_Tick_Value, Translate_Group_Element}: Deconstruct_X_Tick
     X_Tick_Value = X_Tick_Value ? X_Tick_Value.substring(0, 8) : "";
 
     return  (
-            <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
+            <>
                 <line y1= {Starting_Tick_Position} y2={Ending_Tick_Position} 
                     stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                <text style={{ textAnchor: 'middle' }} dy=".71em" y={ Ending_Tick_Position }>{ X_Tick_Value }</text>
-            </g>
+                <text style={{ textAnchor: 'middle' }} dy=".71em" y={Ending_Tick_Position}>{ X_Tick_Value }</text>
+            </>
             );
 
 };
