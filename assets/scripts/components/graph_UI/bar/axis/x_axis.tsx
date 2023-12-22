@@ -40,7 +40,7 @@ export let Create_X_Axis = (): JSX.Element =>
         //Note For some reason putting the g tag in the "X Tick" component will cause a React error, so g tag is in the "Create X Axis" component
         //Note Error is "Each child in a list should have a unique "key" prop"
         return  ( 
-                <g id={X_Tick_Value} className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
+                <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
                     <X_Tick X_Tick_Value={X_Tick_Value} />
                 </g>
                 );
