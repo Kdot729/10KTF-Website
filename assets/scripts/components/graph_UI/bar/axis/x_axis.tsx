@@ -41,7 +41,7 @@ export let Create_X_Axis = (): JSX.Element =>
         //Note Error is "Each child in a list should have a unique "key" prop"
         return  ( 
                 <g id={X_Tick_Value} className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
-                    <X_Tick X_Tick_Value={X_Tick_Value} Translate_Group_Element={Translate_Group_Element}/>
+                    <X_Tick X_Tick_Value={X_Tick_Value} />
                 </g>
                 );
     });
