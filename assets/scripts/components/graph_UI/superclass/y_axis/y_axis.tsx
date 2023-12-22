@@ -1,9 +1,9 @@
-import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
+import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
 
 export function Create_Y_Axis(): JSX.Element
 {
-    let { Type, Function_of_Y_Axis } = Get_Graph_Context();
+    let { Type, Function_of_Y_Axis } = Get_Axis_Context();
 
     let Render_Y_Axis = 
         Function_of_Y_Axis

@@ -2,11 +2,11 @@ import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Plot_Scatter } from "./plot_scatter";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
-import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
+import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 
 export let Create_Scatter = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Graph_Context();
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let [Scatter_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     

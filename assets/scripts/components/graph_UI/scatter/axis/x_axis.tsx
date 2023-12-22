@@ -1,4 +1,4 @@
-import { Get_Graph_Context } from "../../../../custom_hooks/graph_context";
+import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "../../superclass/x_axis/x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
@@ -13,7 +13,7 @@ export let Generate_X_Axis = (): ScaleTime<number, number, never> =>
 
 export let Create_X_Axis = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Graph_Context();
+    let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Render_X_Axis = 
     Function_of_X_Axis
