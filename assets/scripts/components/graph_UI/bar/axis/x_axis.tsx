@@ -5,15 +5,6 @@ import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
-export let Shift_to_the_Right = (): number => 
-{
-    let { Function_of_X_Axis } = Get_Graph_Context();
-    let First_X_Tick = Function_of_X_Axis.domain()[0];
-
-    //Note Minus 50 because of the sidebar
-    return innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
-};
-
 export let Generate_X_Axis = (): any=>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
@@ -31,7 +22,7 @@ export let Generate_X_Axis = (): any=>
 
 export let Create_X_Axis = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis } = Get_Graph_Context();
+    let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Graph_Context();
 
     let Render_X_Axis = 
     Function_of_X_Axis
@@ -41,7 +32,7 @@ export let Create_X_Axis = (): JSX.Element =>
 
     let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
     let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
-    let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right();
+    let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right;
 
     let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
