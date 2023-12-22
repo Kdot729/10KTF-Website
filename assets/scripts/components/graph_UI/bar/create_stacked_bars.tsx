@@ -2,7 +2,6 @@ import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Graph_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { Shift_to_the_Right } from "./axis/x_axis";
 import { Plot_Stacked_Bars } from "./plot_stacked_bars";
 
 export function Create_Stacked_Bars(): JSX.Element
@@ -16,7 +15,7 @@ export function Create_Stacked_Bars(): JSX.Element
     let Skip_Key = ["Total Transactions", "Address", "Month Year"]
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis } = Get_Graph_Context();
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Graph_Context();
 
     let Stacked_Bars = [];
 
@@ -36,7 +35,7 @@ export function Create_Stacked_Bars(): JSX.Element
             //Note Checking that's it's also not 0 because you don't want to render bars that are empty
             if (!Skip_Key.includes(Dictionary_Key) && (Data[Dictionary_Key] != 0))
             {
-                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right() || 0;
+                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
                 Y_Coordinate -= Bar_Height;
