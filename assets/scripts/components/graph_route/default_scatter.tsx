@@ -13,7 +13,8 @@ export function Default_Scatter_Component(): JSX.Element
   let Function_of_X_Axis = Generate_X_Axis();
   let Function_of_Y_Axis = Generate_Y_Axis();
 
-  let Graph_Context = {Type, Function_of_X_Axis, Function_of_Y_Axis}
+  let Shift_to_the_Right = 51;
+  let Graph_Context = { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right }
 
   return  (
             <Graph_Info.Provider value={ Graph_Context }>
