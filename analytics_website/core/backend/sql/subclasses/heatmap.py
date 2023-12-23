@@ -23,27 +23,31 @@ class Heatmap(Query):
         #Note Using variables because we're less likely to mistype the query
         Calendar_Day = "Calendar Day"
         Monthly_Day_of_Week_Sum = "Monthly Day of Week Sum"
+        Daily_Sum = "Daily Sum"
+        Daily_Total_Sum = "Daily Total Sum"
+        Date = "Date"
+        All_Dates = "All Dates"
 
         self.Query_Statement = (f"""SELECT
-                To_Char("{Monthly_Day_of_Week_Sum}"."Date", 'Mon-YY') as "{self.X_Axis_Key}",
-                To_Char("{Monthly_Day_of_Week_Sum}"."Date", 'Dy') AS "{self.Y_Axis_Key}",
-                To_Char("{Monthly_Day_of_Week_Sum}"."Date", 'ID') AS "{self.Numbered_Day}",
-                COALESCE(SUM("{Monthly_Day_of_Week_Sum}"."Daily Total Sum"), 0)::float as "Weekday Total ETH"
+                To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'Mon-YY') as "{self.X_Axis_Key}",
+                To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'Dy') AS "{self.Y_Axis_Key}",
+                To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'ID') AS "{self.Numbered_Day}",
+                COALESCE(SUM("{Monthly_Day_of_Week_Sum}"."{Daily_Total_Sum}"), 0)::float as "Weekday Total ETH"
                     FROM
                         (
                         SELECT 
-                        COALESCE("All Dates"."{Calendar_Day}", "Daily Sum"."Date") as "Date",
-                        ROUND("All Dates"."Placeholder ETH" + "Daily Sum"."ETH"::numeric, 2) as "Daily Total Sum"
+                        COALESCE("{All_Dates}"."{Calendar_Day}", "{Daily_Sum}"."{Date}") as "{Date}",
+                        ROUND("{All_Dates}"."Placeholder ETH" + "{Daily_Sum}"."ETH"::numeric, 2) as "{Daily_Total_Sum}"
                         FROM
                         (SELECT 
-                            date::DATE as "Date",
+                            date::DATE as "{Date}",
                             SUM(eth) as "ETH"
                             FROM {self.NFT}
-                            GROUP BY "Date") as "Daily Sum"
+                            GROUP BY "{Date}") as "{Daily_Sum}"
                         FULL OUTER JOIN
                             (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "{Calendar_Day}", 
-                            0::int as "Placeholder ETH") as "All Dates"
-                        ON "Daily Sum"."Date" = "All Dates"."{Calendar_Day}"
+                            0::int as "Placeholder ETH") as "{All_Dates}"
+                        ON "{Daily_Sum}"."{Date}" = "{All_Dates}"."{Calendar_Day}"
                         ) as "{Monthly_Day_of_Week_Sum}"
                 GROUP BY "{self.X_Axis_Key}", "{self.Y_Axis_Key}", "{self.Numbered_Day}"
                 ORDER BY "{self.X_Axis_Key}" DESC
