@@ -1,7 +1,7 @@
 import { interpolatePuBu, scaleOrdinal } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Foreign_Object } from "./foreign_object";
+import { Foreign_Object } from "./setup_foreign_object";
 
 export let Plot_Stacked_Bars = (): JSX.Element =>
 {
