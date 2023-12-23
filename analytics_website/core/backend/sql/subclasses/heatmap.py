@@ -4,6 +4,13 @@ import pandas as panda
 
 class Heatmap(Query):
 
+    X_Axis_Key = "Month Year"
+    Y_Axis_Key = "Weekday"
+
+    #TODO Probably need to fix the ordinal values
+    Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    Ordinal_Range = ["#12F4E8", "#12E5F4", "#12C0F4", "#129DF4", "#127FF4", "#1269F4", "#1258F4"]
+    
     def __init__(self, NFT): 
         super().__init__(NFT)
 
