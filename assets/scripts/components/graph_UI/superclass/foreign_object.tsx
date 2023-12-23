@@ -1,7 +1,13 @@
 import { Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 
+interface Deconstruct_Foreign_Object
+{
+    Translating_Rectangle_Element: string;
+    Width_of_Hover_Info: number;
+    Height_of_Foreign_Object: number;
+};
 
-export let Foreign_Object = (Translating_Rectangle_Element: string, Width_of_Hover_Info: number, Height_of_Foreign_Object: number): JSX.Element =>
+export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object}: Deconstruct_Foreign_Object): JSX.Element =>
 {
     let CSS_of_Foregin_Object = { overflow: "visible" };
 
