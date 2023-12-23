@@ -1,15 +1,16 @@
 import { Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 
 
-export let Foreign_Object = (Translating_Rectangle_Element: number, Width_of_Hover_Info: number, Height_of_Foreign_Object: number): JSX.Element =>
+export let Foreign_Object = (Translating_Rectangle_Element: string, Width_of_Hover_Info: number, Height_of_Foreign_Object: number): JSX.Element =>
 {
     let CSS_of_Foregin_Object = { overflow: "visible" };
+
     return  (
-    <foreignObject id="tooltip-foreign-object" display={ "grid"} 
-            transform={Translating_Rectangle_Element}
-            width={Width_of_Hover_Info } height={Height_of_Foreign_Object} 
-            style={CSS_of_Foregin_Object}>
-                    <Tooltip_Container />
-    </foreignObject>
-    );
+            <foreignObject id="tooltip-foreign-object" display={ "grid"} 
+                    transform={Translating_Rectangle_Element}
+                    width={Width_of_Hover_Info } height={Height_of_Foreign_Object} 
+                    style={CSS_of_Foregin_Object}>
+                            <Tooltip_Container />
+            </foreignObject>
+            );
 };
