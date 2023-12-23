@@ -9,6 +9,7 @@ export function Tooltip_Container()
 
     let { Dataset_of_Scatter } = Get_Tooltip_Info();
 
+    //Note Falsey statement,while we're awaiting data
     let Annotating_Data_Row_Type = Object.entries(Dataset_of_Scatter || [0]) as [Scatter_Columns_Names, number | string][];
 
     let Tooltip_Info = Annotating_Data_Row_Type.map(
