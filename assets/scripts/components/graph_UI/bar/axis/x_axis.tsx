@@ -22,10 +22,8 @@ export let Generate_X_Axis = (): ScaleBand<string> =>
 
 export let Create_X_Axis = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
-    console.log(    Function_of_X_Axis
-        .domain())
     let Render_X_Axis = 
     Function_of_X_Axis
     .domain()
