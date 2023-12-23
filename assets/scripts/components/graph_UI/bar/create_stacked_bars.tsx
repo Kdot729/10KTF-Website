@@ -18,7 +18,7 @@ export function Create_Stacked_Bars(): JSX.Element
     let Skip_Key = ["Total Transactions", "Address", "Month Year"]
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Stacked_Bars = [];
 
@@ -51,7 +51,6 @@ export function Create_Stacked_Bars(): JSX.Element
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
-                                                    Type,
                                                     Ordinal_Domain,
                                                     Ordinal_Range
                                                 };
