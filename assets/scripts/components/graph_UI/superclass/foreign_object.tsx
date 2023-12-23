@@ -5,6 +5,7 @@ interface Deconstruct_Foreign_Object
     Translating_Rectangle_Element: string;
     Width_of_Hover_Info: number;
     Height_of_Foreign_Object: number;
+    Type: string;
 };
 
 export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object}: Deconstruct_Foreign_Object): JSX.Element =>
