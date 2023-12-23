@@ -8,6 +8,9 @@ export function Create_Stacked_Bars(): JSX.Element
 {
     //Note Need to clean up .slice(0, 20)
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal_Domain");
+    let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal_Range")
+
     let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
     let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
 
@@ -48,7 +51,9 @@ export function Create_Stacked_Bars(): JSX.Element
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
-                                                    Type
+                                                    Type,
+                                                    Ordinal_Domain,
+                                                    Ordinal_Range
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
