@@ -8,20 +8,20 @@ import { Create_X_Axis } from "../graph_UI/scatter/axis/x_axis";
 
 export function Default_Scatter_Component(): JSX.Element
 {
-  let Type = Returning_Graph_Type_From_useParams();
+    let Type = Returning_Graph_Type_From_useParams();
 
-  let Function_of_X_Axis = Generate_X_Axis();
-  let Function_of_Y_Axis = Generate_Y_Axis();
+    let Function_of_X_Axis = Generate_X_Axis();
+    let Function_of_Y_Axis = Generate_Y_Axis();
 
-  let Shift_to_the_Right = 51;
-  let Axis_Context = { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right }
+    let Shift_to_the_Right = 51;
+    let Axis_Context = { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right }
 
-  return  (
+    return  (
             <Axis_Info.Provider value={Axis_Context}>
             <Create_X_Axis />
             <Create_Y_Axis />
             <Create_Scatter />
             </Axis_Info.Provider>
-          );
+            );
 };
 
