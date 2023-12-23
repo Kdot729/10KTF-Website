@@ -1,19 +1,23 @@
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../sizing_graph";
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 
-export function Generate_Function_of_X_Axis_for_Heatmap(): ScaleBand<string>
+export let Generate_X_Axis = (): ScaleBand<string> =>
 {
-    let Upper_Bound_Accounting_for_Sidebar_Width = Determine_Width_Accounting_for_Sidebar();
-    let [Array_of_Values] = useFetch_Array_of_Values("Month Year");
+    let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
+    let [X_Axis_Values] = useFetch_Array_of_Values("Month Year");
+
+    let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
+    X_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(X_Axis_Values[Key_of_X_Axis]);
 
     return scaleBand()
-            .domain(Array_of_Values)
-            .range([0, Upper_Bound_Accounting_for_Sidebar_Width]);
+            .domain(X_Axis_Values ?? [0])
+            .range([0, Upper_Bound_of_Range]);
 };
 
 
-export function Create_X_Axis(): JSX.Element
+export let Create_X_Axis = (): JSX.Element =>
 {
     let X_Axis_Generator = Generate_Function_of_X_Axis_for_Heatmap();
     
