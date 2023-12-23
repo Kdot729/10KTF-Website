@@ -6,7 +6,8 @@ class Heatmap(Query):
 
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "Weekday Name"
-
+    Numbered_Day = "Numbered Day"
+    
     #TODO Probably need to fix the ordinal values
     Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     Ordinal_Range = ["#12F4E8", "#12E5F4", "#12C0F4", "#129DF4", "#127FF4", "#1269F4", "#1258F4"]
@@ -18,8 +19,8 @@ class Heatmap(Query):
 
         self.Query_Statement = (f"""SELECT
                 To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "{self.X_Axis_Key}",
-                To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Weekday Name",
-                To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
+                To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "{self.Y_Axis_Key}",
+                To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "{self.Numbered_Day}",
                 COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Weekday Total ETH"
                     FROM
                         (
@@ -37,7 +38,7 @@ class Heatmap(Query):
                             0::int as "Placeholder ETH") as "All Dates"
                         ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
                         ) as "Monthly Day of Week Sum"
-                GROUP BY "{self.X_Axis_Key}", "Weekday Name", "Numbered Day"
+                GROUP BY "{self.X_Axis_Key}", "{self.Y_Axis_Key}", "{self.Numbered_Day}"
                 ORDER BY "{self.X_Axis_Key}" DESC
                 ;""")
 
@@ -58,12 +59,12 @@ class Heatmap(Query):
 
     def Sort_Columns_Values(self):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
-        self.Dataframe["Weekday Name"] = self.Dataframe["Weekday Name"].str.strip()
+        self.Dataframe[self.Y_Axis_Key] = self.Dataframe[self.Y_Axis_Key].str.strip()
 
-        Columns_to_Sort = [self.X_Axis_Key, "Numbered Day"]
+        Columns_to_Sort = [self.X_Axis_Key, self.Numbered_Day]
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
 
-        self.Dataframe =  self.Dataframe.drop(["Numbered Day"], axis="columns")
+        self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
 
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient='records')
