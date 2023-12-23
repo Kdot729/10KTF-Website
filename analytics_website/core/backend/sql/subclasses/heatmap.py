@@ -5,7 +5,7 @@ import pandas as panda
 class Heatmap(Query):
 
     X_Axis_Key = "Month Year"
-    Y_Axis_Key = "Weekday"
+    Y_Axis_Key = "Weekday Name"
 
     #TODO Probably need to fix the ordinal values
     Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -42,6 +42,7 @@ class Heatmap(Query):
                 ;""")
 
     def Create_X_Axis_Values(self):
+        print(self.Dataframe[:4])
         return self.Dataframe[self.X_Axis_Key].drop_duplicates()
     
     #TODO Need to change function name
@@ -80,10 +81,11 @@ class Heatmap(Query):
         self.Dataframe["Weekday Name"] = self.Dataframe["Weekday Name"].str.strip()
 
         Columns_to_Sort = ["Month Year", "Numbered Day"]
-        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
+        Testing = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
 
         # print(self.Dataframe[:4])
-        self.Dataframe = self.Dataframe.drop(["Numbered Day"], axis="columns")
+        Testing = Testing.drop(["Numbered Day"], axis="columns")
         
-        return self.Dataframe.to_dict(orient='records')
+        print(Testing.to_dict(orient='records'))
+        return Testing.to_dict(orient='records')
 
