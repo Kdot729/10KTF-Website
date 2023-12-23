@@ -28,13 +28,10 @@ export let Create_X_Axis = (): JSX.Element =>
     .domain()
     .map((X_Tick_Value: string): JSX.Element => 
     {
-        // let Transforming_and_Translating = `translate(${Function_of_X_Axis(X_Tick_Value)}, 0)`;
-        // let Key_Attribute_of_X_Tick = `${X_Tick_Value}-x-tick`;
-
         let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
         let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
         let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right;
-        
+
         let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`; 
 
         return  ( 
@@ -42,25 +39,6 @@ export let Create_X_Axis = (): JSX.Element =>
                     <X_Tick X_Tick_Value={X_Tick_Value} />
                 </g>
                 );
-        // let Line_Indicating_X_Tick_Label = <line y1={Height_of_Grid_Line - 10 } y2={ Height_of_Grid_Line } 
-        //                                         stroke={ "#4A4A4A" } strokeWidth={ "1" } 
-        //                                         transform={ Translate_Group_Element }/>;
-
-        // let X_Tick_Label =  <text fontSize={"13px"} textAnchor={'middle'} 
-        //                         transform={ Translate_Group_Element } dy=".71em" 
-        //                         y={ Height_of_Grid_Line }> { X_Tick_Value }
-        //                     </text>;
-
-        // let X_Tick_Group =  <> 
-        //                     { Line_Indicating_X_Tick_Label }
-        //                     { X_Tick_Label }
-        //                     </>;
-        // return (
-        //         <g className="x-tick" key={ Key_Attribute_of_X_Tick } transform={ Transforming_and_Translating }>
-        //             <line y2={ Height_of_Grid_Line - 10} stroke={ "#000000" } strokeWidth={ "1" }/>
-        //             {index % 2 == 0 ? X_Tick_Group : null}
-        //         </g>
-        //         );
     });
 
     return (
