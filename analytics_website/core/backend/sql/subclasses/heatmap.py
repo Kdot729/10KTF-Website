@@ -17,7 +17,7 @@ class Heatmap(Query):
     def Retrieve_Query_Statement(self):
 
         self.Query_Statement = (f"""SELECT
-                To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "Month Year",
+                To_Char("Monthly Day of Week Sum"."Date", 'Mon-YY') as "{self.X_Axis_Key}",
                 To_Char("Monthly Day of Week Sum"."Date", 'Dy') AS "Weekday Name",
                 To_Char("Monthly Day of Week Sum"."Date", 'ID') AS "Numbered Day",
                 COALESCE(SUM("Monthly Day of Week Sum"."Daily Total Sum"), 0)::float as "Weekday Total ETH"
@@ -37,16 +37,16 @@ class Heatmap(Query):
                             0::int as "Placeholder ETH") as "All Dates"
                         ON "Daily Sum"."Date" = "All Dates"."Calendar Day"
                         ) as "Monthly Day of Week Sum"
-                GROUP BY "Month Year", "Weekday Name", "Numbered Day"
-                ORDER BY "Month Year" DESC
+                GROUP BY "{self.X_Axis_Key}", "Weekday Name", "Numbered Day"
+                ORDER BY "{self.X_Axis_Key}" DESC
                 ;""")
 
     def Create_X_Axis_Values(self):
-        return self.Dataframe["Month Year"].drop_duplicates()
+        return self.Dataframe[self.X_Axis_Key].drop_duplicates()
     
     #TODO Need to change function name
     def Create_Linear_Y_Axis_Values(self):
-        return self.Dataframe["Weekday Name"].drop_duplicates()
+        return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
     
     def Calculate_Incrementor(self):
         pass
@@ -60,7 +60,7 @@ class Heatmap(Query):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         self.Dataframe["Weekday Name"] = self.Dataframe["Weekday Name"].str.strip()
 
-        Columns_to_Sort = ["Month Year", "Numbered Day"]
+        Columns_to_Sort = [self.X_Axis_Key, "Numbered Day"]
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
 
         self.Dataframe =  self.Dataframe.drop(["Numbered Day"], axis="columns")
