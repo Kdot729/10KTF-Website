@@ -6,24 +6,11 @@ import { Foreign_Object } from "./foreign_object";
 export let Plot_Stacked_Bars = (): JSX.Element =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let { X_Coordinate, Y_Coordinate, Width, Height, Dictionary_Key, Type } = Get_Tooltip_Info() as any;
+    let { X_Coordinate, Y_Coordinate, Width, Height, Dictionary_Key, Ordinal_Domain, Ordinal_Range } = Get_Tooltip_Info() as any;
 
-    var Color_Scale;
-
-    switch (Type)
-    {
-        case "transactions":
-            Color_Scale = scaleOrdinal()
-                    .domain(["Sold", "Bought"])
-                    .range(["#F33434", "#16F480"]);
-        case "volume":
-            
-            let Colors_for_Days_of_the_Week = ["#12F4E8", "#12E5F4", "#12C0F4", "#129DF4", "#127FF4", "#1269F4", "#1258F4"];
-            // let Colors_for_Days_of_the_Week = [interpolatePuBu(0.1), interpolatePuBu(0.2), interpolatePuBu(0.3), interpolatePuBu(0.4), interpolatePuBu(0.5), interpolatePuBu(0.6), interpolatePuBu(0.7)];
-            Color_Scale = scaleOrdinal()
-                    .domain(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])
-                    .range(Colors_for_Days_of_the_Week);
-    };
+    let Color_Scale = scaleOrdinal()
+    .domain(Ordinal_Domain)
+    .range(Ordinal_Range);
 
     return  (
             <>
