@@ -27,7 +27,8 @@ export let Create_Scatter = (): JSX.Element =>
                 let Data_to_Pass_to_Provider =  {
                                                 X_Coordinate, 
                                                 Y_Coordinate, Dataset_of_Scatter, 
-                                                Amount_of_Rows_for_Tooltip
+                                                Amount_of_Rows_for_Tooltip,
+                                                Type
                                                 };
 
                 return  (
