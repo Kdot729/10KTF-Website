@@ -1,5 +1,5 @@
 import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
-
+import { Tooltip_Container } from "../bar/tooltip/tooltip_container";
 interface Deconstruct_Foreign_Object
 {
     Translating_Rectangle_Element: string;
@@ -8,7 +8,7 @@ interface Deconstruct_Foreign_Object
     Type: string;
 };
 
-export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object}: Deconstruct_Foreign_Object): JSX.Element =>
+export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object, Type}: Deconstruct_Foreign_Object): JSX.Element =>
 {
     let CSS_of_Foregin_Object = { overflow: "visible" };
 
@@ -17,7 +17,7 @@ export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info
                     transform={Translating_Rectangle_Element}
                     width={Width_of_Hover_Info } height={Height_of_Foreign_Object} 
                     style={CSS_of_Foregin_Object}>
-                            <Tooltip_Container />
+                            {Type == "basic" ? <Scatter_Tooltip_Container /> : <Tooltip_Container />}
             </foreignObject>
             );
 };
