@@ -1,7 +1,7 @@
 import { interpolatePuBu, scaleOrdinal } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Foreign_Object } from "./setup_foreign_object";
+import { Setup_Foreign_Object } from "./setup_foreign_object";
 
 export let Plot_Stacked_Bars = (): JSX.Element =>
 {
@@ -21,8 +21,8 @@ export let Plot_Stacked_Bars = (): JSX.Element =>
                 onMouseEnter={ Display_Grid }
                 onMouseLeave={Hide_Grid}>
             </rect> 
-            {/* <Foreign_Object /> */}
-            {Boolean_of_Display ? <Foreign_Object /> : null}
+            {/* <Setup_Foreign_Object /> */}
+            {Boolean_of_Display ? <Setup_Foreign_Object /> : null}
             </>
             );  
 };

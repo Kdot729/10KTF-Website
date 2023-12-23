@@ -1,4 +1,4 @@
-import { Foreign_Object } from "../tooltip/setup_foreign_object";
+import { Setup_Foreign_Object } from "../tooltip/setup_foreign_object";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 
@@ -14,7 +14,7 @@ export let Plot_Scatter = (): JSX.Element =>
                         x={ X_Coordinate} y={ Y_Coordinate }
                         width={ 5 } height={ 5 }
                         onMouseEnter={ Display_Grid }/>
-                        { Boolean_of_Display ? <Foreign_Object />: null}
+                        { Boolean_of_Display ? <Setup_Foreign_Object />: null}
                 </g>
             );  
 };

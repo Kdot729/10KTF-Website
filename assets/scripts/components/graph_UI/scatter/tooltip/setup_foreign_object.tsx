@@ -2,7 +2,7 @@ import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Tooltip_Container } from "./tooltip_container";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
-export function Foreign_Object(): JSX.Element
+export function Setup_Foreign_Object(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip } = Get_Tooltip_Info();
 
@@ -16,7 +16,7 @@ export function Foreign_Object(): JSX.Element
 
     let Width_of_Hover_Info = 270;
 
-    let CSS_of_Foregin_Object = { overflow: "visible" }
+    let CSS_of_Foregin_Object = { overflow: "visible" };
     return  (
             <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={ Translating_Rectangle_Element }
                     width={ Width_of_Hover_Info  } height={ Height_of_Foreign_Object} style={CSS_of_Foregin_Object}>
