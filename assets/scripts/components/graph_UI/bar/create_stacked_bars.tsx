@@ -6,7 +6,6 @@ import { Plot_Stacked_Bars } from "./plot_stacked_bars";
 
 export function Create_Stacked_Bars(): JSX.Element
 {
-    //Note Need to clean up .slice(0, 20)
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal_Domain");
     let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal_Range")
@@ -15,6 +14,7 @@ export function Create_Stacked_Bars(): JSX.Element
     let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
 
 
+    //TODO Should I put the "Skip_Key" in the REST API instead
     let Skip_Key = ["Total Transactions", "Address", "Month Year"]
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
