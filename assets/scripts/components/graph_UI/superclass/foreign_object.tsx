@@ -1,4 +1,4 @@
-import { Tooltip_Container } from "../scatter/tooltip/tooltip_container";
+import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 
 interface Deconstruct_Foreign_Object
 {
