@@ -41,6 +41,13 @@ class Heatmap(Query):
                 ORDER BY "Month Year" DESC
                 ;""")
 
+    def Create_X_Axis_Values(self):
+        return self.Dataframe[self.X_Axis_Key].drop_duplicates()
+    
+    def Calculate_Incrementor(self):
+        # print(self.Dataframe)
+        pass
+
     def Heatmap_Query(self):
         Database_Connection = self.Alchemy_Engine.connect()
         Heatmap_Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
@@ -50,11 +57,14 @@ class Heatmap(Query):
 
         Columns_to_Sort = ["Month Year", "Numbered Day"]
         Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, Columns_to_Sort)
-       
+
+        # print(Heatmap_Dataframe[:4])
         Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
         
         return Heatmap_Dataframe.to_dict(orient='records')
 
     def Format_Data_for_Frontend(self):
+        self.Create_X_Axis_Values()
+        # print(self.Heatmap_Query())
         self.Frontend_Data = self.Heatmap_Query()
 
