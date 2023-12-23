@@ -44,27 +44,46 @@ class Heatmap(Query):
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].drop_duplicates()
     
+    #TODO Need to change function name
+    def Create_Linear_Y_Axis_Values(self):
+        return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
+    
     def Calculate_Incrementor(self):
         # print(self.Dataframe)
         pass
 
-    def Heatmap_Query(self):
-        Database_Connection = self.Alchemy_Engine.connect()
-        Heatmap_Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
+    # def Heatmap_Query(self):
+    #     Database_Connection = self.Alchemy_Engine.connect()
+    #     Heatmap_Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
 
-        #Note Remove the spaces in the column because the SQL gives us spaces for some reason
-        Heatmap_Dataframe["Weekday Name"] = Heatmap_Dataframe["Weekday Name"].str.strip()
+    #     #Note Remove the spaces in the column because the SQL gives us spaces for some reason
+    #     Heatmap_Dataframe["Weekday Name"] = Heatmap_Dataframe["Weekday Name"].str.strip()
 
-        Columns_to_Sort = ["Month Year", "Numbered Day"]
-        Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, Columns_to_Sort)
+    #     Columns_to_Sort = ["Month Year", "Numbered Day"]
+    #     Heatmap_Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(Heatmap_Dataframe, Columns_to_Sort)
 
-        # print(Heatmap_Dataframe[:4])
-        Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
+    #     # print(Heatmap_Dataframe[:4])
+    #     Heatmap_Dataframe = Heatmap_Dataframe.drop(["Numbered Day"], axis="columns")
         
-        return Heatmap_Dataframe.to_dict(orient='records')
+    #     return Heatmap_Dataframe.to_dict(orient='records')
 
     def Format_Data_for_Frontend(self):
-        self.Create_X_Axis_Values()
+        # self.Create_X_Axis_Values()
         # print(self.Heatmap_Query())
-        self.Frontend_Data = self.Heatmap_Query()
+        self.Frontend_Data = self.Creating_Data_for_Graph() 
+
+    def Format_Data_for_Coordinates(self):
+        # Database_Connection = self.Alchemy_Engine.connect()
+        # Heatmap_Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
+
+        #Note Remove the spaces in the column because the SQL gives us spaces for some reason
+        self.Dataframe["Weekday Name"] = self.Dataframe["Weekday Name"].str.strip()
+
+        Columns_to_Sort = ["Month Year", "Numbered Day"]
+        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
+
+        # print(self.Dataframe[:4])
+        self.Dataframe = self.Dataframe.drop(["Numbered Day"], axis="columns")
+        
+        return self.Dataframe.to_dict(orient='records')
 
