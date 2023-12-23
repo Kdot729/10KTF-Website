@@ -1,7 +1,7 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { CSSProperties } from "react";
 
-export function Tooltip_Container(): JSX.Element
+export function Bar_Tooltip_Container(): JSX.Element
 {
     let { Month_Year, Day_of_Week, Day_of_Week_Value} = Get_Tooltip_Info() as any;
 
