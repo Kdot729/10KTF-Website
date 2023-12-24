@@ -8,7 +8,7 @@ export function Create_Stacked_Bars(): JSX.Element
 {
     let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
-    let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range")
+    let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range");
 
     let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
     let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
