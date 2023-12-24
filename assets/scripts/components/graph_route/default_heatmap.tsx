@@ -1,7 +1,6 @@
 
 import { Create_Heatmap } from "../graph_UI/heatmap/heatmap_coordinates";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
-// import { Create_X_Axis, Generate_X_Axis } from "../graph_UI/heatmap/x_axis";
 import { Axis_Info } from "../../custom_hooks/graph_context";
 import { Create_X_Axis, Generate_X_Axis } from "../graph_UI/bar/axis/x_axis";
 
