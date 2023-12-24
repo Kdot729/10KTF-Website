@@ -1,5 +1,5 @@
 from ..superclass import Query
-import pandas as panda
+import pandas as panda, numpy
 
 
 class Heatmap(Query):
@@ -58,7 +58,11 @@ class Heatmap(Query):
     
     #TODO Need to change function name
     def Create_Linear_Y_Axis_Values(self):
-        return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
+
+        #TODO Might need to pass 2 list for Y axis
+        #TODO One for the linear scale and one is used for the text
+        return numpy.arange(1, 8, 1)
+        # return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
     
     def Calculate_Incrementor(self):
         pass
