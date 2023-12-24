@@ -15,7 +15,7 @@ export function Create_Stacked_Bars(): JSX.Element
 
 
     //TODO Should I put the "Skip_Key" in the REST API instead
-    let Skip_Key = ["Total Transactions", "Address", "Month Year"]
+    let Skip_Key = ["Total Transactions", "Address", "Month Year"];
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
     let { Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
@@ -60,8 +60,8 @@ export function Create_Stacked_Bars(): JSX.Element
                                     <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
                                         <Plot_Stacked_Bars></Plot_Stacked_Bars>
                                     </Tooltip_Info.Provider>
-                                )
-            }
+                                );
+            };
             // console.log(`${JSON.stringify(Data[Type], null, 1)}`);
         };
     
