@@ -3,6 +3,7 @@ import { scaleSequential, interpolatePuBu, extent } from "d3";
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Generate_Function_of_X_Axis_for_Heatmap } from "./x_axis";
 import { Generate_Y_Axis_for_Heatmap } from "./y_axis";
+import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
@@ -12,42 +13,39 @@ interface Format_of_Heatmap_Data
 
 }
 
-export function Create_Heatmap()
+export function Create_Heatmap(): JSX.Element
 {
 
-    let [Heatmap_Data] = useFetch_Data();
+    let { Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } =  Get_Axis_Context();
+    let [Heatmap_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
 
-    let [ETH_Values] = useFetch_Array_of_Values("Weekday Total ETH");
-
-    //Note Minimum is first index. Maximum is second index
-    let Minimum_and_Maximum = extent(ETH_Values)
+    // //Note Minimum is first index. Maximum is second index
+    // let Minimum_and_Maximum = extent(ETH_Values)
 
     let Heatmap_Color = scaleSequential()
                         .interpolator(interpolatePuBu)
-                        .domain(Minimum_and_Maximum);
-
-    let X_Axis_Generating = Generate_Function_of_X_Axis_for_Heatmap();
-    let Y_Axis_Genereating = Generate_Y_Axis_for_Heatmap();
+                        .domain([0, 400]);
 
     let Heatmap = Heatmap_Data.map((row: Format_of_Heatmap_Data, index: number): JSX.Element => 
                             {
 
                                 //Note Translate parameter will be 0 while we're still fetching the data
-                                let X_Parameter_for_Translating = X_Axis_Generating(row["Month Year"]) || 0;
-                                let Y_Parameter_for_Translating = Y_Axis_Genereating(row["Weekday Name"]) || 0;
+                                let X_Parameter_for_Translating = Function_of_X_Axis(row["Month Year"]) || 0;
+                                let Y_Parameter_for_Translating = Function_of_Y_Axis(row["Weekday Name"]) || 0;
 
-                                let Rectangle_Width = X_Axis_Generating.bandwidth();
-                                let Rectangle_Height = Y_Axis_Genereating.bandwidth();
+                                let Rectangle_Width = Function_of_X_Axis.bandwidth();
+                                let Rectangle_Height = 50;
 
                                 let Box_Color = Heatmap_Color(row["Weekday Total ETH"]);
 
-                                let Translating_Rectangle = `translate(${ X_Parameter_for_Translating }, ${ Y_Parameter_for_Translating })`;
+                                let Translating_Rectangle = `translate(${X_Parameter_for_Translating + Shift_to_the_Right}, ${ Y_Parameter_for_Translating })`;
 
                                 let Rectangle_Element = <rect key={ index } transform={ Translating_Rectangle }
                                                             width={ Rectangle_Width }
                                                             height={ Rectangle_Height }
                                                             fill={ Box_Color } />
 
+                                // return <></>
                                 return Rectangle_Element                                 
                             });
         
