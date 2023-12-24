@@ -6,12 +6,8 @@ import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 export function Generate_Y_Axis(): any
 {
 
-    console.log(innerHeight)
-    //Note Plus 105 to innerHeight, when it's 1065. Not sure if this is correct
-    //Note Plus 84 to innerHeight, when it's 701. Not sure if this is correct
-    // let Upper_Bound = innerHeight + 105;
-
-    let Upper_Bound = (innerHeight * 0.165) - 6.1984
+    //Note This Upper_Bound is different from the one in the superclass because we're multiplying by 0.165 instead of 0.1424
+    let Upper_Bound = (innerHeight * 0.165) - 6.1984;
     let [Y_Axis_Values] = useFetch_Array_of_Values("Y Axis");
 
     let Key_of_X_Axis = Object.keys(Y_Axis_Values)[0];
