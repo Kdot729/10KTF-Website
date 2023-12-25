@@ -1,5 +1,5 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
-import { X_Tick } from "../../superclass/x_axis/x_tick";
+import { X_Tick } from "./x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
