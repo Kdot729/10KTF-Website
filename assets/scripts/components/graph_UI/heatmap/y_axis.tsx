@@ -7,7 +7,7 @@ export function Generate_Y_Axis(): any
 {
 
     //Note This Upper_Bound is different from the one in the superclass because we're multiplying by 0.165 instead of 0.1424
-    let Upper_Bound = (innerHeight * 0.165) - 6.1984;
+    let Upper_Bound = (innerHeight * 0.143) - 6.1984;
     let [Y_Axis_Values] = useFetch_Array_of_Values("Y Axis");
 
     let Key_of_X_Axis = Object.keys(Y_Axis_Values)[0];
