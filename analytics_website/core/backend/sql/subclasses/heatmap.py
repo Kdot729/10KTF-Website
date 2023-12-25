@@ -11,7 +11,8 @@ class Heatmap(Query):
 
     
     #TODO Probably need to fix the ordinal values
-    Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    Ordinal_Domain = [1, 2, 3, 4, 5, 6, 7]
+    # Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
     Ordinal_Range = ["#12F4E8", "#12E5F4", "#12C0F4", "#129DF4", "#127FF4", "#1269F4", "#1258F4"]
     
     def __init__(self, NFT): 
@@ -78,9 +79,23 @@ class Heatmap(Query):
 
         Columns_to_Sort = [self.X_Axis_Key, self.Numbered_Day]
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
-
-        self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
+        print(self.Dataframe)
+        #Note Need the "Numbered_Day" since we changed the y axis to be linear
+        # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
 
     def Format_Data_for_Coordinates(self):
-        return self.Dataframe.to_dict(orient='records')
+        Testing = panda.pivot_table(self.Dataframe,
+                                                    values=["Weekday Total ETH"],                          
+                                                    index=["Month Year"],
+                                                    columns=["Numbered Day"], 
+
+                                                    #Note If a weekday didn't have any volumne use a zero
+                                                    fill_value=0)
+        
+        #Note "droplevel()" removes "Day of Week Sum of Month"
+        Testing.columns = Testing.columns.droplevel(0)
+
+        Testing = Testing.reset_index()
+        # print(Testing)
+        return Testing.to_dict(orient='records')
 
