@@ -1,25 +1,4 @@
-import { scaleBand, ScaleBand, scaleLinear } from "d3";
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
-import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
-
-export function Generate_Y_Axis(): any
-{
-
-    //Note This Upper_Bound is different from the one in the superclass because we're multiplying by 0.165 instead of 0.1424
-    let Upper_Bound = (innerHeight * 0.143) - 6.1984;
-    let [Y_Axis_Values] = useFetch_Array_of_Values("Y Axis");
-
-    let Key_of_X_Axis = Object.keys(Y_Axis_Values)[0];
-    Y_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Y_Axis_Values[Key_of_X_Axis]);
-
-    //Note Using scaleLinear because the ticks are evenly spaced unlike scaleBand
-    return scaleLinear()
-
-            //Note Added an array with 0 for when we're still waiting for the data
-            .domain(Y_Axis_Values ?? [0])
-            .range([0, Upper_Bound]);
-};
 
 export function Create_Y_Axis(): JSX.Element
 {
