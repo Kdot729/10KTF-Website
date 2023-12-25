@@ -94,7 +94,7 @@ export function Create_Heatmap(): JSX.Element
             {
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
-                let Bar_Height = Function_of_Y_Axis(6) || 0;
+                let Bar_Height = Function_of_Y_Axis(7) || 0;
                 Y_Coordinate -= Bar_Height;
                 console.log(Y_Coordinate)
                 let Data_to_Pass_to_Provider =  {
