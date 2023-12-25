@@ -39,9 +39,7 @@ export function Create_Y_Axis(): JSX.Element
                     <g className="y-tick" key={Y_Tick_Value} 
                             transform={Translate_Group_Element}>  
                         <line x1={15} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
-                    {  Y_Tick_Value  != Last_Value ?
-                            <text style={{textAnchor: 'end'}} 
-                            x={-5} y={-55} dy=".32em">{Y_Tick_Value}</text> : null}
+                    {  Y_Tick_Value  != Last_Value ? <Y_Tick_Value_as_Day Y_Tick_Value={Y_Tick_Value} /> : null}
                     </g>
                     );
         });
@@ -52,4 +50,15 @@ export function Create_Y_Axis(): JSX.Element
             { Render_Y_Axis }
             </g>
             );
+};
+
+interface Deconstruct_Y_Tick
+{
+    Y_Tick_Value: number;
+};
+
+let Y_Tick_Value_as_Day = ({Y_Tick_Value}: Deconstruct_Y_Tick): JSX.Element =>
+{
+    let Names_of_Weekday = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"}
+    return <text style={{textAnchor: 'end'}} x={-5} y={-55} dy=".32em">{Names_of_Weekday[Y_Tick_Value]}</text>
 };
