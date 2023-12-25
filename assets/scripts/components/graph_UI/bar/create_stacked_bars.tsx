@@ -46,7 +46,7 @@ export function Create_Stacked_Bars(): JSX.Element
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, 
                                                     Dictionary_Key,
-                                                    "Dictionary_Key_Value": Data[Dictionary_Key],
+                                                    Dictionary_Key_Value: Data[Dictionary_Key],
                                                     X_Coordinate,
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
