@@ -28,9 +28,10 @@ export function Create_Heatmap(): JSX.Element
     let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
+    //Note Grabbing the second index because the first index will result in a height of 0
     let Number_for_Bar_Height = Function_of_Y_Axis.domain()[2] || 0;
     let Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-    
+
     let Heatmap = [];
 
     let Bars_in_Stacked_Heatmap = ({Data, X_Axis_Key}): JSX.Element[] => 
