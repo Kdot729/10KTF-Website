@@ -32,7 +32,6 @@ export function Create_Y_Axis(): JSX.Element
         .domain()
         .map((Y_Tick_Value: number): JSX.Element => 
         {
-            console.log(Y_Tick_Value)
             let Y_Coordinate_to_Translate = Function_of_Y_Axis(Y_Tick_Value) || 0;
             let Translate_Group_Element = `translate(35, ${Y_Coordinate_to_Translate})`;
             

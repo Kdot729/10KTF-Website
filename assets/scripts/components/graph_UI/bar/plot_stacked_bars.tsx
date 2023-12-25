@@ -21,7 +21,7 @@ export let Plot_Stacked_Bars = (): JSX.Element =>
             Key_for_Color_Palette = Dictionary_Key;
             break;
     }
-    console.log(Dictionary_Key)
+
     return  (
             <>
             <rect x={ X_Coordinate } y={ Y_Coordinate }
