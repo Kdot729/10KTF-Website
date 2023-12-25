@@ -78,24 +78,48 @@ class Heatmap(Query):
         self.Dataframe[self.Y_Axis_Key] = self.Dataframe[self.Y_Axis_Key].str.strip()
 
         Columns_to_Sort = [self.X_Axis_Key, self.Numbered_Day]
-        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, Columns_to_Sort)
-        print(self.Dataframe)
-        #Note Need the "Numbered_Day" since we changed the y axis to be linear
-        # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
-
-    def Format_Data_for_Coordinates(self):
-        Testing = panda.pivot_table(self.Dataframe,
+        self.Dataframe = panda.pivot_table(self.Dataframe,
                                                     values=["Weekday Total ETH"],                          
-                                                    index=["Month Year"],
-                                                    columns=["Numbered Day"], 
+                                                    index=[self.X_Axis_Key],
+                                                    columns=[self.Numbered_Day], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
         
         #Note "droplevel()" removes "Day of Week Sum of Month"
-        Testing.columns = Testing.columns.droplevel(0)
+        self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
 
-        Testing = Testing.reset_index()
-        # print(Testing)
-        return Testing.to_dict(orient='records')
+        self.Dataframe = self.Dataframe.reset_index()
+
+        # #Note Removes "column name", "Numbered Day" and sets it to none
+        self.Dataframe.columns.name = None
+        self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
+        print(self.Dataframe)
+        # print(self.Dataframe["Month Year"])
+        #Note Need the "Numbered_Day" since we changed the y axis to be linear
+        # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
+
+    def Format_Data_for_Coordinates(self):
+        # pass
+        # self.Dataframe = panda.pivot_table(self.Dataframe,
+        #                                             values=["Weekday Total ETH"],                          
+        #                                             index=[self.X_Axis_Key],
+        #                                             columns=[self.Numbered_Day], 
+
+        #                                             #Note If a weekday didn't have any volumne use a zero
+        #                                             fill_value=0)
+        
+        # #Note "droplevel()" removes "Day of Week Sum of Month"
+        # self.Dataframe.columns = self.Dataframe.columns.droplevel(0)
+
+        # self.Dataframe = self.Dataframe.reset_index()
+
+        # #Note Removes "column name", "Numbered Day" and sets it to none
+        # self.Dataframe.columns.name = None
+        # # print("Heatmap",self.Dataframe["Month Year"])
+
+        # #TODO BEcause we call sort acscending in Sort_Columns_Values, it causing a error here
+        # self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
+        # # print(self.Dataframe)
+        return self.Dataframe.to_dict(orient='records')
 
