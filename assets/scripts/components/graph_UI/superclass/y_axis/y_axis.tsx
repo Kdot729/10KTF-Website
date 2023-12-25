@@ -1,7 +1,7 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
 
-export function Create_Y_Axis(): JSX.Element
+export let Create_Y_Axis = (): JSX.Element =>
 {
     let { Type, Function_of_Y_Axis } = Get_Axis_Context();
 
@@ -24,10 +24,11 @@ export function Create_Y_Axis(): JSX.Element
                     );
         });
 
-    return(
-            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <g id="y-tick-container">
-            { Render_Y_Axis }
-            </g>
+    return  (
+                //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+                <g id="y-tick-container">
+                { Render_Y_Axis }
+                </g>
             );
 };
+
