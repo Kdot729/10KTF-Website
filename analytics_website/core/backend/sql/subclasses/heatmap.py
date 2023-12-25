@@ -62,7 +62,7 @@ class Heatmap(Query):
 
         #TODO Might need to pass 2 list for Y axis
         #TODO One for the linear scale and one is used for the text
-        return numpy.arange(1, 8, 1)
+        return numpy.arange(1, 9, 1)
         # return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
     
     def Calculate_Incrementor(self):
