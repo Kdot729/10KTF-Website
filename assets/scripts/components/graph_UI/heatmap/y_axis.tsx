@@ -26,7 +26,7 @@ export function Create_Y_Axis(): JSX.Element
     let { Type, Function_of_Y_Axis } = Get_Axis_Context();
 
     let Last_Value = Function_of_Y_Axis.domain()[0];
-    
+
     let Render_Y_Axis = 
         Function_of_Y_Axis
         .domain()
@@ -42,7 +42,7 @@ export function Create_Y_Axis(): JSX.Element
                         <line x1={15} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
                     {  Y_Tick_Value  != Last_Value ?
                             <text style={{textAnchor: 'end'}} 
-                            x={-5} y={-50} dy=".32em">{Y_Tick_Value}</text> : null}
+                            x={-5} y={-55} dy=".32em">{Y_Tick_Value}</text> : null}
                     </g>
                     );
         });
