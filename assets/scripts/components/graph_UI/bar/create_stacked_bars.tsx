@@ -18,7 +18,7 @@ export function Create_Stacked_Bars(): JSX.Element
     let Skip_Key = ["Total Transactions", "Address", "Month Year"];
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
-    let { Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Stacked_Bars = [];
 
@@ -52,7 +52,8 @@ export function Create_Stacked_Bars(): JSX.Element
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
                                                     Ordinal_Domain,
-                                                    Ordinal_Range
+                                                    Ordinal_Range,
+                                                    Type
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}

@@ -68,7 +68,7 @@ export function Create_Heatmap(): JSX.Element
 
     Heatmap_Data = Heatmap_Data.slice(0, 20);
     let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
-    let { Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Testing = Function_of_Y_Axis(6)
     // console.log(Function_of_Y_Axis(6))
@@ -96,7 +96,6 @@ export function Create_Heatmap(): JSX.Element
 
                 let Bar_Height = Function_of_Y_Axis(7) || 0;
                 Y_Coordinate -= Bar_Height;
-                console.log(Y_Coordinate)
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, 
                                                     Dictionary_Key,
@@ -106,7 +105,8 @@ export function Create_Heatmap(): JSX.Element
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
                                                     Ordinal_Domain,
-                                                    Ordinal_Range
+                                                    Ordinal_Range,
+                                                    Type
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
