@@ -5,7 +5,7 @@ import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
-export let Generate_X_Axis = (): ScaleBand<string> =>
+export let Generate_Scale_Band_X_Axis = (): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
     let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
@@ -20,7 +20,7 @@ export let Generate_X_Axis = (): ScaleBand<string> =>
             .align(0.5);
 };    
 
-export let Create_X_Axis = (): JSX.Element =>
+export let Scale_Band_X_Axis = (): JSX.Element =>
 {
     let { Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
