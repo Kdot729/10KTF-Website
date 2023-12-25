@@ -1,8 +1,4 @@
-import { useFetch_Data } from "../../../custom_hooks/custom_hook";
-import { scaleSequential, interpolatePuBu, extent } from "d3";
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
-import { Generate_Function_of_X_Axis_for_Heatmap } from "./x_axis";
-import { Generate_Y_Axis_for_Heatmap } from "./y_axis";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Stacked_Bars } from "../bar/plot_stacked_bars";
@@ -36,8 +32,8 @@ export function Create_Heatmap(): JSX.Element
 
     let Bars_in_Stacked_Heatmap = ({Data, X_Axis_Key}): JSX.Element[] => 
     {
-        // //Note The lowest tick value is the last element because the array is descending
-        // //Note If value is "falsy" which is when we're still requesting the data then use 0
+        //Note The lowest tick value is the last element because the array is descending
+        //Note If value is "falsy" which is when we're still requesting the data then use 0
         let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
         
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
@@ -47,7 +43,7 @@ export function Create_Heatmap(): JSX.Element
     
         for (const Dictionary_Key in Data)
         {
-            //NOte Could do the inverse. If the type is included in the array then render the bar
+            //Note Could do the inverse. If the type is included in the array then render the bar
             //Note Heatmap wants to render bars that are 0
             if (!Skip_Key.includes(Dictionary_Key))
             {
