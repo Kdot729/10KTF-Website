@@ -2,7 +2,8 @@ import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_h
 import { Axis_Info } from "../../custom_hooks/graph_context";
 import { Scale_Band_X_Axis, Generate_Scale_Band_X_Axis } from "../graph_UI/superclass/x_axis/scale_band_x_axis";
 import { Create_Heatmap } from "../graph_UI/heatmap/create_heatmap";
-import { Create_Y_Axis, Generate_Y_Axis } from "../graph_UI/heatmap/y_axis";
+import { Create_Y_Axis } from "../graph_UI/heatmap/y_axis";
+import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 
 export function Default_Heatmap_Component(): JSX.Element
 {
