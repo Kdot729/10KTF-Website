@@ -3,7 +3,7 @@ import { X_Tick } from "../../superclass/x_axis/x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 
-export let Generate_X_Axis = (): ScaleTime<number, number, never> => 
+export let Generate_Scale_Time_X_Axis = (): ScaleTime<number, number, never> => 
 {
     return scaleTime()
             .domain([new Date("2021-10-08T00:00"), new Date()])
@@ -11,7 +11,7 @@ export let Generate_X_Axis = (): ScaleTime<number, number, never> =>
 };
 
 
-export let Create_X_Axis = (): JSX.Element =>
+export let Scale_Time_X_Axis = (): JSX.Element =>
 {
     let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
