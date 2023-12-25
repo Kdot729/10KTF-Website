@@ -1,27 +1,27 @@
-
-import { Create_Heatmap } from "../graph_UI/heatmap/heatmap_coordinates";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Axis_Info } from "../../custom_hooks/graph_context";
 import { Create_X_Axis, Generate_X_Axis } from "../graph_UI/bar/axis/x_axis";
+import { Create_Heatmap } from "../graph_UI/heatmap/create_heatmap";
+import { Create_Y_Axis, Generate_Y_Axis } from "../graph_UI/heatmap/y_axis";
 
 export function Default_Heatmap_Component(): JSX.Element
 {
-
     let Type = Returning_Graph_Type_From_useParams();
 
     let Function_of_X_Axis = Generate_X_Axis();
-    // let Function_of_Y_Axis = Generate_Y_Axis();
+    let Function_of_Y_Axis = Generate_Y_Axis();
+
     let First_X_Tick = Function_of_X_Axis.domain()[0];
     //Note Minus 50 because of the sidebar
     let Shift_to_the_Right =  innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
 
 
-    let Axis_Context = { Type, Function_of_X_Axis, Shift_to_the_Right };
+    let Axis_Context = { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right };
     return  (
             <Axis_Info.Provider value={Axis_Context}>
                 <Create_X_Axis />
-                {/* <Create_Y_Axis_for_Heatmap />
-                <Create_Heatmap />  */}
+                <Create_Y_Axis />
+                <Create_Heatmap /> 
             </Axis_Info.Provider>
             );
 };
