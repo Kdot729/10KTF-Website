@@ -1,5 +1,5 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
-import { X_Tick } from "../../superclass/x_axis/x_tick";
+import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
