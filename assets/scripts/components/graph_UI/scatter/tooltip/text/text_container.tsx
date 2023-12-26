@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
-import { Render_Children } from "../children";
+import { Render_Children } from "../../../children";
 import { Span_of_Text } from "./span_of_text";
 import { Icon_Container } from "../icon_container";
 import { External_Website_Icons } from "../icons_for_text/external_website_icons";
