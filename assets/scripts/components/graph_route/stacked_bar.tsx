@@ -2,7 +2,7 @@ import { Generate_Scale_Band_X_Axis, Scale_Band_X_Axis } from "../graph_UI/super
 import { Create_Y_Axis } from "../graph_UI/superclass/y_axis/scale_linear_y_axis";
 import { Returning_Graph_Type_From_useParams } from "../../custom_hooks/custom_hook";
 import { Axis_Info } from "../../custom_hooks/graph_context";
-import { Generate_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
+import { Generate_Scale_Linear_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 import { Create_Stacked_Bars } from "../graph_UI/bar/create_stacked_bars";
 
 export function Stacked_Bar(): JSX.Element
@@ -10,7 +10,7 @@ export function Stacked_Bar(): JSX.Element
     let Type = Returning_Graph_Type_From_useParams();
 
     let Function_of_X_Axis = Generate_Scale_Band_X_Axis();
-    let Function_of_Y_Axis = Generate_Y_Axis();
+    let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();
 
     let First_X_Tick = Function_of_X_Axis.domain()[0];
 
