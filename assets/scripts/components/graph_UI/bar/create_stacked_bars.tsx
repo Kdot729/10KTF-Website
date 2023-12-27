@@ -30,8 +30,7 @@ export function Create_Stacked_Bars(): JSX.Element
         for (const Dictionary_Key in Data)
         {
             //NOte Could do the inverse. If the type is included in the array then render the bar
-            //Note Checking that's it's also not 0 because you don't want to render bars that are empty
-            if (!Skip_Key.includes(Dictionary_Key) && (Data[Dictionary_Key] != 0))
+            if (!Skip_Key.includes(Dictionary_Key))
             {
                 let Key_for_Color_Palette = Dictionary_Key;
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
