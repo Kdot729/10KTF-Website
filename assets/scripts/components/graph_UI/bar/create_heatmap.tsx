@@ -1,7 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Plot_Stacked_Bars } from "../bar/plot_rectangles";
+import { Plot_Stacked_Bars } from "./plot_rectangles";
 interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
