@@ -1,20 +1,16 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
-import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
-import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
+import { Get_Axis_Key_and_Values } from "../axis";
 
 export let Generate_Scale_Band_X_Axis = (): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
-    let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
-
-    let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
-    X_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(X_Axis_Values[Key_of_X_Axis]);
+    let { Axis_Values } = Get_Axis_Key_and_Values("X Axis");
 
     return scaleBand()
-            .domain(X_Axis_Values ?? [0])
+            .domain(Axis_Values ?? [0])
             .range([0, Upper_Bound_of_Range])
             .paddingInner(0.03)
             .align(0.5);
