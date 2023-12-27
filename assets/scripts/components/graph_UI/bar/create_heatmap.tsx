@@ -20,7 +20,6 @@ export function Create_Heatmap(): JSX.Element
     //TODO Also grab the Minimum_Y_Tick_Value
     let [Heatmap_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
-    let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range");
 
     let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
 
@@ -64,7 +63,6 @@ export function Create_Heatmap(): JSX.Element
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
                                                     Ordinal_Domain,
-                                                    Ordinal_Range,
                                                     Type
                                                 };
         

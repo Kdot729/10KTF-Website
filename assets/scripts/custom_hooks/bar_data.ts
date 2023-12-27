@@ -19,14 +19,13 @@ export let Bar_Data = () =>
         
             let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
             let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
-            let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range");
         
             let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
             let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
         
             Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
         
-            Set_Data({Stacked_Bar_Data, Ordinal_Domain, Ordinal_Range, 
+            Set_Data({Stacked_Bar_Data, Ordinal_Domain,
                     Minimum_Y_Tick_Value, Key_of_X_Axis,
                     Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right});
         };

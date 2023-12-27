@@ -6,7 +6,7 @@ import { Setup_Foreign_Object } from "./setup_foreign_object";
 export let Plot_Stacked_Bars = (): JSX.Element =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let { Type, X_Coordinate, Y_Coordinate, Width, Height, Dictionary_Key, Ordinal_Domain, Ordinal_Range, Dictionary_Key_Value } = Get_Tooltip_Info() as any;
+    let { Type, X_Coordinate, Y_Coordinate, Width, Height, Dictionary_Key, Ordinal_Domain, Dictionary_Key_Value } = Get_Tooltip_Info() as any;
 
     let Color_Scale = Determine_Color_Scale(Type, Ordinal_Domain);
 
