@@ -49,13 +49,14 @@ export function Create_Heatmap(): JSX.Element
             //Note Heatmap wants to render bars that are 0
             if (!Skip_Key.includes(Dictionary_Key))
             {
+                let Key_for_Color_Palette = Data[Dictionary_Key];
+
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 Y_Coordinate -= Bar_Height;
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, 
-                                                    Dictionary_Key,
-                                                    Dictionary_Key_Value: Data[Dictionary_Key],
+                                                    Key_for_Color_Palette,
                                                     X_Coordinate,
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),

@@ -33,6 +33,7 @@ export function Create_Stacked_Bars(): JSX.Element
             //Note Checking that's it's also not 0 because you don't want to render bars that are empty
             if (!Skip_Key.includes(Dictionary_Key) && (Data[Dictionary_Key] != 0))
             {
+                let Key_for_Color_Palette = Dictionary_Key;
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
@@ -40,8 +41,7 @@ export function Create_Stacked_Bars(): JSX.Element
         
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, 
-                                                    Dictionary_Key,
-                                                    Dictionary_Key_Value: Data[Dictionary_Key],
+                                                    Key_for_Color_Palette,
                                                     X_Coordinate,
                                                     Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
