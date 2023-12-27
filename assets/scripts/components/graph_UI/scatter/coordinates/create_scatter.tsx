@@ -14,10 +14,10 @@ export let Create_Scatter = (): JSX.Element =>
         (Dataset_of_Scatter: Data_Format_of_Basic_Scatter, index: number): JSX.Element => 
             {
 
-                let Arrow_Function_for_X_Values = (Dataset_of_Scatter: Data_Format_of_Basic_Scatter) => new Date(Dataset_of_Scatter.Date);
-
+                let Converted_to_Date = new Date(Dataset_of_Scatter.Date);  
+                
                 //Note If falsey, use 0 as default
-                let X_Coordinate = Function_of_X_Axis(Arrow_Function_for_X_Values(Dataset_of_Scatter)) + Shift_to_the_Right|| 0;
+                let X_Coordinate = Function_of_X_Axis(Converted_to_Date) + Shift_to_the_Right|| 0;
                 let Y_Coordinate = Function_of_Y_Axis(Dataset_of_Scatter.ETH) || 0;
 
                 let Key_of_Coordinates = `${index}, ${Dataset_of_Scatter.Hash}`;
