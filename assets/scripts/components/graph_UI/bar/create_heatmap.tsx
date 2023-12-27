@@ -2,6 +2,7 @@ import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Get_Axis_Key_and_Values } from "../superclass/axis";
+import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
 import { Plot_Stacked_Bars } from "./plot_rectangles";
 interface Format_of_Heatmap_Data
 {
@@ -18,12 +19,11 @@ export function Create_Heatmap(): JSX.Element
     //TODO Also slice the data
     //TODO Also call Get_Axis_Context
     //TODO Also grab the Minimum_Y_Tick_Value
-    let [Heatmap_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let Heatmap_Data = Slicing_Coordinates();
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
 
     let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
 
-    Heatmap_Data = Heatmap_Data.slice(0, 20);
     let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 

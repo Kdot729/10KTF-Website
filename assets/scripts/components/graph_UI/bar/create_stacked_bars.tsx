@@ -3,17 +3,17 @@ import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Get_Axis_Key_and_Values } from "../superclass/axis";
 import { Plot_Stacked_Bars } from "./plot_rectangles";
-
+import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
 export function Create_Stacked_Bars(): JSX.Element
 {
-    let [Stacked_Bar_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    let Stacked_Bar_Data = Slicing_Coordinates();
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
 
     let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
 
     //TODO Should I put the "Skip_Key" in the REST API instead
     let Skip_Key = ["Total Transactions", "Address", "Month Year"];
-    Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
+
 
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
     
