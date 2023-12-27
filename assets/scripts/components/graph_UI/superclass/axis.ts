@@ -1,16 +1,18 @@
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 
+type Axis_Dimension = `${"X" | "Y"} Axis`;
+
 interface Axis
 {
     Key_of_Axis: string;
     Axis_Values: any[];
 };
 
-export let Get_Axis_Key_and_Values = (Axis: string): Axis =>
+export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension): Axis =>
 {
 
-    let [Axis_Values] = useFetch_Array_of_Values(Axis);
+    let [Axis_Values] = useFetch_Array_of_Values(Axis_Dimension);
 
     let Key_of_Axis = Object.keys(Axis_Values)[0];
     Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Axis_Values[Key_of_Axis]);
