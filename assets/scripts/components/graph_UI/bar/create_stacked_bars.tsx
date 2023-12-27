@@ -2,7 +2,7 @@ import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { Plot_Stacked_Bars } from "./plot_stacked_bars";
+import { Plot_Stacked_Bars } from "./plot_rectangles";
 
 export function Create_Stacked_Bars(): JSX.Element
 {
