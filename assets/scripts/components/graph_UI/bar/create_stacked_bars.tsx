@@ -19,15 +19,17 @@ export function Create_Stacked_Bars(): JSX.Element
     Stacked_Bar_Data = Stacked_Bar_Data.slice(0, 20);
 
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    
+    // //Note The lowest tick value is the last element because the array is descending
+    // //Note If value is "falsy" which is when we're still requesting the data then use 0
+    let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
+
 
     let Stacked_Bars = [];
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
     {
-        // //Note The lowest tick value is the last element because the array is descending
-        // //Note If value is "falsy" which is when we're still requesting the data then use 0
-        let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
-    
+
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars = [];
