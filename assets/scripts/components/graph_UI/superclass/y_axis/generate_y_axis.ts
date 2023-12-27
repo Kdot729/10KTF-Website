@@ -1,6 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
+import { Get_Axis_Key_and_Values } from "../axis";
 
 // function Get_Upper_Bound_of_Y_Axis()
 // {
@@ -27,15 +28,13 @@ export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, neve
 
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
 
-    let [Y_Axis_Values] = useFetch_Array_of_Values("Y Axis");
 
-    let Key_of_X_Axis = Object.keys(Y_Axis_Values)[0];
-    Y_Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Y_Axis_Values[Key_of_X_Axis]);
+    let { Axis_Values } = Get_Axis_Key_and_Values("Y Axis");
 
     return scaleLinear()
 
             //Note Added an array with 0 for when we're still waiting for the data
-            .domain(Y_Axis_Values ?? [0])
+            .domain(Axis_Values ?? [0])
 
             //Note Range equation is y = -2.47x + 865.5168 when innerHeight is 960 (zoom level 150%), max range is 123.5056
             //Note Range equation is y = -3.84x + 1344 when innerHeight is 1441 (zoom level 100%), max range is 192
