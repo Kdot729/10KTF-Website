@@ -4,6 +4,7 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Get_Axis_Key_and_Values } from "../superclass/axis";
 import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
 import { Plot_Stacked_Bars } from "./plot_rectangles";
+import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
@@ -31,15 +32,12 @@ export function Create_Heatmap(): JSX.Element
     let Number_for_Bar_Height = Function_of_Y_Axis.domain()[1] || 0;
     let Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
 
-    //Note The lowest tick value is the last element because the array is descending
-    //Note If value is "falsy" which is when we're still requesting the data then use 0
-    let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
+    let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
 
     let Heatmap = [];
 
     let Bars_in_Stacked_Heatmap = ({Data, X_Axis_Key}): JSX.Element[] => 
     {
-
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
 

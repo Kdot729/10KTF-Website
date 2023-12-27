@@ -4,6 +4,7 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Get_Axis_Key_and_Values } from "../superclass/axis";
 import { Plot_Stacked_Bars } from "./plot_rectangles";
 import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
+import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 export function Create_Stacked_Bars(): JSX.Element
 {
     let Stacked_Bar_Data = Slicing_Coordinates();
@@ -14,19 +15,14 @@ export function Create_Stacked_Bars(): JSX.Element
     //TODO Should I put the "Skip_Key" in the REST API instead
     let Skip_Key = ["Total Transactions", "Address", "Month Year"];
 
-
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
     
-    // //Note The lowest tick value is the last element because the array is descending
-    // //Note If value is "falsy" which is when we're still requesting the data then use 0
-    let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
-
+    let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
 
     let Stacked_Bars = [];
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
     {
-
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars = [];
