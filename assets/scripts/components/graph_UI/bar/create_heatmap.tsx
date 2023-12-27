@@ -1,6 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Get_Axis_Key_and_Values } from "../superclass/axis";
 import { Plot_Stacked_Bars } from "./plot_rectangles";
 interface Format_of_Heatmap_Data
 {
@@ -21,8 +22,7 @@ export function Create_Heatmap(): JSX.Element
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
     let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range");
 
-    let [X_Axis_Values] = useFetch_Array_of_Values("X Axis");
-    let Key_of_X_Axis = Object.keys(X_Axis_Values)[0];
+    let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
 
     Heatmap_Data = Heatmap_Data.slice(0, 20);
     let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
@@ -84,8 +84,8 @@ export function Create_Heatmap(): JSX.Element
     for (const index in Heatmap_Data)
     {
         Heatmap.push(
-                            <g key={index} id={Heatmap_Data[index][Key_of_X_Axis]}>
-                                <Bars_in_Stacked_Heatmap Data={Heatmap_Data[index]} X_Axis_Key={Heatmap_Data[index][Key_of_X_Axis]} />
+                            <g key={index} id={Heatmap_Data[index][Key_of_Axis]}>
+                                <Bars_in_Stacked_Heatmap Data={Heatmap_Data[index]} X_Axis_Key={Heatmap_Data[index][Key_of_Axis]} />
                             </g>
                             );
     };
