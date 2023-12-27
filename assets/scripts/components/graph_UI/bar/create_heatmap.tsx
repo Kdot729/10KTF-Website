@@ -13,7 +13,9 @@ interface Format_of_Heatmap_Data
 
 export function Create_Heatmap(): JSX.Element
 {
-    //TODO Could create a custom hook for fetch "Data to Create Coordinates", "X Axis", "Ordinal Domain", and "Ordinal Domain". Also slice the data
+    //TODO Could create a custom hook for fetch "Data to Create Coordinates", "X Axis", "Ordinal Domain", and "Ordinal Domain"
+    //TODO Also slice the data
+    //TODO Also call Get_Axis_Context
     let [Heatmap_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
     let [Ordinal_Range] = useFetch_Array_of_Values("Ordinal Range");
