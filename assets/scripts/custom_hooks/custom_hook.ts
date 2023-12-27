@@ -4,43 +4,43 @@ import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 
 export function useFetch_Data()
 {
-  let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
+    let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
 
-  let { Type, NFT } = useParams();
+    let { Type, NFT } = useParams();
 
-  useEffect(() => 
-  {
+    useEffect(() => 
+    {
     let Async_Function_to_Retrieve_Data = 
     async () => 
     {
-      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
-      Set_Data_Used_to_Build_Graph(await Data_Used_to_Build_Graph);
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
+        Set_Data_Used_to_Build_Graph(await Data_Used_to_Build_Graph);
     };
     Async_Function_to_Retrieve_Data();
-  }, []);
+    }, []);
 
-  return [Data_Used_to_Build_Graph];
+    return [Data_Used_to_Build_Graph];
 };
 
 export function useFetch_Array_of_Values(Index_Dictionary: string)
 {
-  let [Array_of_Values, Set_Array_of_Values] = useState([]);
-  let { Type, NFT } = useParams();
+    let [Array_of_Values, Set_Array_of_Values] = useState([]);
+    let { Type, NFT } = useParams();
 
-  useEffect(() => 
-  {
-    let Async_Function_to_Retrieve_Array_of_Values = 
-    async () => 
+    useEffect(() => 
     {
-      let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
-      
-      Set_Array_of_Values(await Data_Used_to_Build_Graph[Index_Dictionary])
+        let Async_Function_to_Retrieve_Array_of_Values = 
+        async () => 
+        {
+        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Type, NFT);
+        
+        Set_Array_of_Values(await Data_Used_to_Build_Graph[Index_Dictionary])
 
-    };
-    Async_Function_to_Retrieve_Array_of_Values();
-  }, []);
+        };
+        Async_Function_to_Retrieve_Array_of_Values();
+    }, []);
 
-  return [Array_of_Values];
+    return [Array_of_Values];
 };
 
 
