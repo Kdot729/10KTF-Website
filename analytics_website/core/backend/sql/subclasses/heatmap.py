@@ -50,13 +50,13 @@ class Heatmap(Query):
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].drop_duplicates()
     
-    #TODO Need to change function name
+
     def Create_Linear_Y_Axis_Values(self):
 
-        #TODO Might need to pass 2 list for Y axis
-        #TODO One for the linear scale and one is used for the text
+        #Note Passing an array of numbers to repersent the day of the week since we're using a linear scale
+        #Note Even though 8 isn't a day of the week. We need 8 to render a line
         return numpy.arange(1, 9, 1)
-        # return self.Dataframe[self.Y_Axis_Key].drop_duplicates()
+
     
     def Calculate_Incrementor(self):
         pass
@@ -65,7 +65,6 @@ class Heatmap(Query):
         self.Sort_Columns_Values()
         self.Create_Sequential_Values()
         self.Frontend_Data = self.Creating_Data_for_Graph()
-        print(self.Dataframe) 
 
     def Sort_Columns_Values(self):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
@@ -84,13 +83,11 @@ class Heatmap(Query):
 
         self.Dataframe = self.Dataframe.reset_index()
 
-        # #Note Removes "column name", "Numbered Day" and sets it to none
+        #Note Removes the column name, "Numbered Day" and sets it to none
         self.Dataframe.columns.name = None
 
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
 
-        #Note Need the "Numbered_Day" since we changed the y axis to be linear
-        # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
 
     def Create_Sequential_Values(self):
         Minimum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].min(axis=1).min()
@@ -98,7 +95,6 @@ class Heatmap(Query):
         self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
     
     def Format_Data_for_Coordinates(self):
-
         return self.Dataframe.to_dict(orient='records')
     
 

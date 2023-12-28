@@ -96,7 +96,7 @@ class Monthly_Volume(Query):
     
     def Change_Columns_Name(self):
 
-        #Note Removes "column name", "Weekday Nnumber" and sets it to none
+        #Note Removes the column name, "Weekday Nnumber" and sets it to none
         self.Dataframe.columns.name = None
 
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
