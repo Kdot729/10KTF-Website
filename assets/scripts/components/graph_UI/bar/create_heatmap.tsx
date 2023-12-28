@@ -3,7 +3,7 @@ import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Get_Axis_Key_and_Values } from "../superclass/axis";
 import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
-import { Plot_Stacked_Bars } from "./plot_rectangles";
+import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 interface Format_of_Heatmap_Data
 {
@@ -68,7 +68,7 @@ export function Create_Heatmap(): JSX.Element
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                 Individual_Bars.push(
                                     <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
-                                        <Plot_Stacked_Bars></Plot_Stacked_Bars>
+                                        <Plot_Rectangles></Plot_Rectangles>
                                     </Tooltip_Info.Provider>
                                 )
             }

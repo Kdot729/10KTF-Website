@@ -3,7 +3,7 @@ import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Setup_Foreign_Object } from "./setup_foreign_object";
 
-export let Plot_Stacked_Bars = (): JSX.Element =>
+export let Plot_Rectangles = (): JSX.Element =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
     let { Type, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette } = Get_Tooltip_Info() as any;
