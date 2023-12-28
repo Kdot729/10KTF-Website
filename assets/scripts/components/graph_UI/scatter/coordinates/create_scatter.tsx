@@ -3,17 +3,19 @@ import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Plot_Scatter } from "./plot_scatter";
 import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
+import { Plot_Stacked_Bars } from "../../bar/plot_rectangles";
 
 export let Create_Scatter = (): JSX.Element =>
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let [Scatter_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
-    
+    let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
     let Scatter_Coordinates = Scatter_Data.map(
         (Dataset_of_Scatter: Data_Format_of_Basic_Scatter, index: number): JSX.Element => 
             {
 
+                let Key_for_Color_Palette = Dataset_of_Scatter.ETH;
                 let Converted_to_Date = new Date(Dataset_of_Scatter.Date);  
                 
                 //Note If falsey, use 0 as default
@@ -22,18 +24,20 @@ export let Create_Scatter = (): JSX.Element =>
 
                 let Key_of_Coordinates = `${index}, ${Dataset_of_Scatter.Hash}`;
                 
-                let Amount_of_Rows_for_Tooltip = Object.keys(Dataset_of_Scatter).length;
                 let Data_to_Pass_to_Provider =  {
                                                 X_Coordinate, 
-                                                Y_Coordinate, Dataset_of_Scatter, 
-                                                Amount_of_Rows_for_Tooltip,
+                                                Y_Coordinate, 
+                                                Key_for_Color_Palette,
+                                                Width: 5,
+                                                Height: 5,
+                                                Ordinal_Domain,
                                                 Type
                                                 };
 
                 return  (
                         <g key={Key_of_Coordinates}>
                             <Tooltip_Info.Provider value={ Data_to_Pass_to_Provider }>
-                            <Plot_Scatter />
+                            <Plot_Stacked_Bars />
                             </Tooltip_Info.Provider>
                         </g>
                         );  
