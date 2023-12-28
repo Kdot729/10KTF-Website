@@ -7,12 +7,6 @@ class Heatmap(Query):
     Y_Axis_Key = "Weekday Name"
     # Sequential_Key = "Weekday Total ETH"
     Numbered_Day = "Numbered Day"
-
-    
-    #TODO Probably need to fix the ordinal values
-    Ordinal_Domain = [1, 2, 3, 4, 5, 6, 7]
-    # Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    Ordinal_Range = ["#12F4E8", "#12E5F4", "#12C0F4", "#129DF4", "#127FF4", "#1269F4", "#1258F4"]
     
     def __init__(self, NFT): 
         super().__init__(NFT)
