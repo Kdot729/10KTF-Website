@@ -76,7 +76,7 @@ class Monthly_Volume(Query):
 
         self.List_of_Months = self.Dataframe[self.X_Axis_Key].values.tolist()
 
-        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Day_Week) + 1], self.Names_of_Day_Week)
+        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Day_of_Week_Name) + 1], self.Day_of_Week_Name)
         Rename_Columns = dict(Combined_Arrays)
         self.Dataframe.rename(columns=Rename_Columns, inplace=True)
     
@@ -84,7 +84,7 @@ class Monthly_Volume(Query):
 
         Non_Cumulative_ETH = self.Dataframe.iloc[:, 1:8].values.tolist()
 
-        Cumulative_ETH = self.Dataframe[self.Names_of_Day_Week].cumsum(axis="columns").values.tolist()
+        Cumulative_ETH = self.Dataframe[self.Day_of_Week_Name].cumsum(axis="columns").values.tolist()
 
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
@@ -92,11 +92,11 @@ class Monthly_Volume(Query):
                                                 Unstack, 
                                                 name=self.Y_Axis_Key, 
                                                 dims=[self.X_Axis_Key, "Day of Week", "ETH Columns"], 
-                                                coords=[self.List_of_Months, self.Names_of_Day_Week, self.ETH_Columns]
+                                                coords=[self.List_of_Months, self.Day_of_Week_Name, self.ETH_Columns]
                                             )
 
     def Create_Sequential_Values(self):
         #Note Using a deepcopy, just in case
-        self.Ordinal_Domain = copy.deepcopy(self.Names_of_Day_Week)
+        self.Ordinal_Domain = copy.deepcopy(self.Day_of_Week_Name)
     
 
