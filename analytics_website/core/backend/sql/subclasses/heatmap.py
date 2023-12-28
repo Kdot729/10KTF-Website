@@ -6,7 +6,7 @@ class Heatmap(Bar):
 
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "Weekday Name"
-
+    # Sequential_Key = "Weekday Total ETH"
     Numbered_Day = "Numbered Day"
 
     
@@ -97,7 +97,13 @@ class Heatmap(Bar):
         #Note Need the "Numbered_Day" since we changed the y axis to be linear
         # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
 
+    def Create_Sequential_Values(self):
+        Minimum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].min(axis=1).min()
+        Maximum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].max(axis=1).max()
+        return [Minimum_Value, Maximum_Value]
+    
     def Format_Data_for_Coordinates(self):
+
         return self.Dataframe.to_dict(orient='records')
     
 
