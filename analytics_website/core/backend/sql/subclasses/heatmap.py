@@ -1,8 +1,8 @@
-from ..superclass import Query
+from ..ordinal_scale import Bar
 import pandas as panda, numpy
 
 
-class Heatmap(Query):
+class Heatmap(Bar):
 
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "Weekday Name"
@@ -93,11 +93,12 @@ class Heatmap(Query):
         self.Dataframe.columns.name = None
 
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
-        print(self.Dataframe)
 
         #Note Need the "Numbered_Day" since we changed the y axis to be linear
         # self.Dataframe =  self.Dataframe.drop([self.Numbered_Day], axis="columns")
 
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient='records')
+    
+
 
