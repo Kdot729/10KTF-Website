@@ -70,6 +70,7 @@ class Heatmap(Bar):
 
     def Format_Data_for_Frontend(self):
         self.Sort_Columns_Values()
+        self.Create_Sequential_Values()
         self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Sort_Columns_Values(self):
@@ -100,7 +101,7 @@ class Heatmap(Bar):
     def Create_Sequential_Values(self):
         Minimum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].min(axis=1).min()
         Maximum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].max(axis=1).max()
-        return [Minimum_Value, Maximum_Value]
+        self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
     
     def Format_Data_for_Coordinates(self):
 

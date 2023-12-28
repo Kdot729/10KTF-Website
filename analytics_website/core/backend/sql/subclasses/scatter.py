@@ -6,7 +6,6 @@ class Default_Scatter(Query):
     X_Axis_Key = "Date"
     Y_Axis_Key = "ETH"
 
-    Ordinal_Domain = [5, 10, 15, 20, 25, 30, 35]
     def __init__(self, NFT): 
         super().__init__(NFT)
 
@@ -20,7 +19,9 @@ class Default_Scatter(Query):
                             FROM {self.NFT};""")
         
     def Format_Data_for_Frontend(self):
+        self.Create_Sequential_Values()
         self.Frontend_Data = self.Creating_Data_for_Graph()
+
     
     def Create_X_Axis_Values(self):
 
@@ -48,4 +49,4 @@ class Default_Scatter(Query):
     def Create_Sequential_Values(self):
         Minimum_Value = self.Dataframe[self.Y_Axis_Key].min()
         Maximum_Value = self.Dataframe[self.Y_Axis_Key].max()
-        return [Minimum_Value, Maximum_Value]
+        self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
