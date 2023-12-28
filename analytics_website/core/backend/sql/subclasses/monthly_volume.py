@@ -1,4 +1,4 @@
-from ..ordinal_scale import Bar
+from ..superclass import Query
 import pandas as panda
 import numpy, xarray, math
 
@@ -8,7 +8,7 @@ panda.set_option('display.max_columns', None)
 panda.set_option('display.width', None)
 panda.set_option('display.max_colwidth', None)
 
-class Monthly_Volume(Bar):
+class Monthly_Volume(Query):
     
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "ETH"

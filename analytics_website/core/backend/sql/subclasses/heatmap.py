@@ -1,8 +1,7 @@
-from ..ordinal_scale import Bar
 import pandas as panda, numpy
+from ..superclass import Query
 
-
-class Heatmap(Bar):
+class Heatmap(Query):
 
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "Weekday Name"

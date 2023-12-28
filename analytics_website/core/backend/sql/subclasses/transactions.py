@@ -1,7 +1,7 @@
-from ..ordinal_scale import Bar
+from ..superclass import Query
 import numpy, math
 
-class Transactions(Bar):
+class Transactions(Query):
     
     X_Axis_Key = "Address"
     Y_Axis_Key = "Total Transactions"
