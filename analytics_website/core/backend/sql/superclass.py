@@ -100,7 +100,6 @@ class Query(ABC):
     
     def Create_Sequential_Values(self):
         pass
-        # Mininimu_Value = 
 
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
