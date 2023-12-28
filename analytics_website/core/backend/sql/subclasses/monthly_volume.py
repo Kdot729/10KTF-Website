@@ -1,6 +1,6 @@
 from ..superclass import Query
 import pandas as panda
-import numpy, xarray, math
+import numpy, xarray, math, copy
 
 
 panda.set_option('display.max_rows', None)
@@ -14,7 +14,7 @@ class Monthly_Volume(Query):
     Y_Axis_Key = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
     Day_of_Week_Number = "Day of Week Number"
-    Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
 
     def __init__(self, NFT): 
         super().__init__(NFT)
@@ -49,6 +49,7 @@ class Monthly_Volume(Query):
         return int(round(float(Divisble) / 50) * 50)
 
     def Format_Data_for_Coordinates(self):
+        self.Create_Sequential_Values()
         return self.Dataframe.to_dict(orient="records")
 
     def Pivot_Table(self):
@@ -94,6 +95,8 @@ class Monthly_Volume(Query):
                                                 coords=[self.List_of_Months, self.Names_of_Day_Week, self.ETH_Columns]
                                             )
 
-
+    def Create_Sequential_Values(self):
+        #Note Using a deepcopy, just in case
+        self.Ordinal_Domain = copy.deepcopy(self.Names_of_Day_Week)
     
 
