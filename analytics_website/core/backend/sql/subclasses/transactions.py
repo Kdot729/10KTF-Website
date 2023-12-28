@@ -35,16 +35,10 @@ class Transactions(Query):
 
     def Calculate_Incrementor(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
-        # print(Maximum_ETH)
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
     
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
 
     def Format_Data_for_Coordinates(self):
-        # print(self.Dataframe.to_dict(orient="records"))
         return self.Dataframe.to_dict(orient="records")
-
-        #! Code below works
-        # Address_Index_Dataframe = self.Dataframe.set_index("Address")
-        # return Address_Index_Dataframe.to_dict(orient="index")
