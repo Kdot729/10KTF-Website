@@ -24,7 +24,7 @@ export let Plot_Rectangles = (): JSX.Element =>
             );  
 };
 
-let Determine_Color_Scale = (Type: string, Ordinal_Domain): any =>
+let Determine_Color_Scale = (Type: string, Ordinal_Domain: any): any =>
 {
     switch (Type)
     {
