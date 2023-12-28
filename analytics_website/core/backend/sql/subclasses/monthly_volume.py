@@ -91,7 +91,7 @@ class Monthly_Volume(Query):
         self.Converted_X_Array = xarray.DataArray(
                                                 Unstack, 
                                                 name=self.Y_Axis_Key, 
-                                                dims=[self.X_Axis_Key, "Weekday", "ETH Columns"], 
+                                                dims=[self.X_Axis_Key, "Day of Week", "ETH Columns"], 
                                                 coords=[self.List_of_Months, self.Names_of_Day_Week, self.ETH_Columns]
                                             )
 
