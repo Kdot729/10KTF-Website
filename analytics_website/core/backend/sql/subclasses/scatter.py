@@ -5,7 +5,7 @@ class Default_Scatter(Query):
 
     X_Axis_Key = "Date"
     Y_Axis_Key = "ETH"
-
+    Ordinal_Domain = [5, 10, 15, 20, 25, 30, 35]
     def __init__(self, NFT): 
         super().__init__(NFT)
 
