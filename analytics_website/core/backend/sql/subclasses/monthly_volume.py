@@ -50,34 +50,7 @@ class Monthly_Volume(Query):
         return int(round(float(Divisble) / 50) * 50)
 
     def Format_Data_for_Coordinates(self):
-
         return self.Dataframe.to_dict(orient="records")
-        # Month_Incrementer = 0
-        # Data_to_Create_Coordinates = {}
-
-        # for Month_Year in self.Converted_X_Array:
-
-        #     Current_Month = self.List_of_Months[Month_Incrementer]
-        #     Month_Incrementer += 1
-        #     Weekday_Incrementer = 0
-
-        #     Data_to_Create_Coordinates.update({Current_Month: {}})
-
-        #     for Weekday in Month_Year:
-
-        #         Current_Weekday = self.Names_of_Weekday[Weekday_Incrementer]
-
-        #         Data_to_Create_Coordinates[Current_Month].update(  
-        #                                             {
-        #                                                 Current_Weekday: 
-        #                                                 {
-        #                                                     self.ETH_Columns[0]: Weekday.values[0],
-        #                                                     self.ETH_Columns[1]: Weekday.values[1]
-        #                                                 }
-        #                                             })                                              
-        #         Weekday_Incrementer += 1
-
-        # return Data_to_Create_Coordinates
 
     def Pivot_Table(self):
 
