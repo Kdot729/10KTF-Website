@@ -21,16 +21,18 @@ export function Setup_Foreign_Object(): JSX.Element
             Individual_Row_Height = 30;
             Width_of_Hover_Info = 270;
             Rows_in_Tooltip = 5;
+            break;
         default:
             Translate_X_Coordinate = X_Coordinate + Width + 5;
             Translate_Y_Coordinate = Y_Coordinate - 30;
             Individual_Row_Height = 25;
             Width_of_Hover_Info = 75;
             Rows_in_Tooltip = 3;
+            break;
 
     };
 
-    let Height_of_Foreign_Object = Rows_in_Tooltip * 3;
+    let Height_of_Foreign_Object = Rows_in_Tooltip * Individual_Row_Height;
 
     //TODO The tooltip doen't work for the rightmost bar because it's off screen
     let Translating_Rectangle_Element = `translate(${Translate_X_Coordinate}, ${Translate_Y_Coordinate})`;
