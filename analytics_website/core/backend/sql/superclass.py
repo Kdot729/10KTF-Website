@@ -70,6 +70,7 @@ class Query(ABC):
     def Get_Frontend_Data(self):
         return self.Frontend_Data  
     
+    #TODO Need to make superclass bar function Creating_Data_for_Graph
     def Creating_Data_for_Graph(self):
         Data_to_Create_Graph =  {
                                     "X Axis": {self.X_Axis_Key: self.Create_X_Axis_Values()},
@@ -81,6 +82,7 @@ class Query(ABC):
                                 }
 
         Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
+        Data_to_Create_Graph["Ordinal Domain"] = self.Ordinal_Domain
 
         return Data_to_Create_Graph
 
