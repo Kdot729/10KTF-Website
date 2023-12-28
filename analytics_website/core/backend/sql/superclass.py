@@ -8,7 +8,7 @@ from sqlalchemy.engine import URL
 load_dotenv()
 class Query(ABC):
 
-    Names_of_Weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    Names_of_Day_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
     def __init__(self, NFT):
         self.NFT = NFT

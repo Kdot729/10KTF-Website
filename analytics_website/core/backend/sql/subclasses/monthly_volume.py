@@ -13,7 +13,7 @@ class Monthly_Volume(Query):
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
-    Weekday_Number_String = "Weekday Number"
+    Day_of_Week_Number = "Day of Week Number"
     Ordinal_Domain = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
     def __init__(self, NFT): 
@@ -23,10 +23,10 @@ class Monthly_Volume(Query):
 
         self.Query_Statement = (f"""SELECT
                     To_Char(date, 'Mon-YY') as "{self.X_Axis_Key}",
-                    To_Char(date, 'ID') AS "{self.Weekday_Number_String}",
+                    To_Char(date, 'ID') AS "{self.Day_of_Week_Number}",
                     ROUND(SUM(ETH)::numeric, 2) as "{self.Y_Axis_Key}"
                     FROM {self.NFT}
-                    GROUP BY "{self.X_Axis_Key}", "{self.Weekday_Number_String}"
+                    GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}"
                     ;""")
     
     def Format_Data_for_Frontend(self):
@@ -56,7 +56,7 @@ class Monthly_Volume(Query):
         self.Dataframe = panda.pivot_table(self.Dataframe,
                                                     values=[self.Y_Axis_Key],                          
                                                     index=[self.X_Axis_Key],
-                                                    columns=[self.Weekday_Number_String], 
+                                                    columns=[self.Day_of_Week_Number], 
 
                                                     #Note If a weekday didn't have any volumne use a zero
                                                     fill_value=0)
@@ -68,14 +68,14 @@ class Monthly_Volume(Query):
     
     def Change_Columns_Name(self):
 
-        #Note Removes the column name, "Weekday Nnumber" and sets it to none
+        #Note Removes the column name, "Day of Week Number" and sets it to none
         self.Dataframe.columns.name = None
 
         self.Dataframe = self.Sort_Dataframe_by_Acscending_Month_Year(self.Dataframe, [self.X_Axis_Key])
 
         self.List_of_Months = self.Dataframe[self.X_Axis_Key].values.tolist()
 
-        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Weekday) + 1], self.Names_of_Weekday)
+        Combined_Arrays = zip(self.Dataframe.columns[1:len(self.Names_of_Day_Week) + 1], self.Names_of_Day_Week)
         Rename_Columns = dict(Combined_Arrays)
         self.Dataframe.rename(columns=Rename_Columns, inplace=True)
     
@@ -83,7 +83,7 @@ class Monthly_Volume(Query):
 
         Non_Cumulative_ETH = self.Dataframe.iloc[:, 1:8].values.tolist()
 
-        Cumulative_ETH = self.Dataframe[self.Names_of_Weekday].cumsum(axis="columns").values.tolist()
+        Cumulative_ETH = self.Dataframe[self.Names_of_Day_Week].cumsum(axis="columns").values.tolist()
 
         Unstack = numpy.dstack((Non_Cumulative_ETH, Cumulative_ETH))
 
@@ -91,7 +91,7 @@ class Monthly_Volume(Query):
                                                 Unstack, 
                                                 name=self.Y_Axis_Key, 
                                                 dims=[self.X_Axis_Key, "Weekday", "ETH Columns"], 
-                                                coords=[self.List_of_Months, self.Names_of_Weekday, self.ETH_Columns]
+                                                coords=[self.List_of_Months, self.Names_of_Day_Week, self.ETH_Columns]
                                             )
 
 
