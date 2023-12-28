@@ -6,16 +6,34 @@ export function Setup_Foreign_Object(): JSX.Element
 {    
     let { X_Coordinate, Y_Coordinate, Width, Type } = Get_Tooltip_Info() as any;
 
+    var Translate_X_Coordinate;
+    var Translate_Y_Coordinate;
+    var Individual_Row_Height;
+    var Width_of_Hover_Info;
+    var Rows_in_Tooltip;
+    switch (Type)
+    {
+        //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
+        //Note boxSizing: "border-box" doesn't work on the foreginObject
+        case "basic":
+            Translate_X_Coordinate = X_Coordinate + 5;
+            Translate_Y_Coordinate = Y_Coordinate - 80;
+            Individual_Row_Height = 30;
+            Width_of_Hover_Info = 270;
+            Rows_in_Tooltip = 5;
+        default:
+            Translate_X_Coordinate = X_Coordinate + Width + 5;
+            Translate_Y_Coordinate = Y_Coordinate - 30;
+            Individual_Row_Height = 25;
+            Width_of_Hover_Info = 75;
+            Rows_in_Tooltip = 3;
+
+    };
+
+    let Height_of_Foreign_Object = Rows_in_Tooltip * 3;
+
     //TODO The tooltip doen't work for the rightmost bar because it's off screen
-    //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
-    let Translating_Rectangle_Element = `translate(${X_Coordinate + Width + 5}, ${Y_Coordinate - 30})`;
-
-    let Individual_Row_Height = 25;
-
-    //Note boxSizing: "border-box" doesn't work on the foreginObject
-    let Height_of_Foreign_Object = (3 * Individual_Row_Height);
-
-    let Width_of_Hover_Info = 75;
+    let Translating_Rectangle_Element = `translate(${Translate_X_Coordinate}, ${Translate_Y_Coordinate})`;
 
     return  (
             <Foreign_Object Translating_Rectangle_Element={Translating_Rectangle_Element} 
