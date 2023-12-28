@@ -5,7 +5,7 @@ class Heatmap(Query):
 
     X_Axis_Key = "Month Year"
     Y_Axis_Key = "Weekday Name"
-    # Sequential_Key = "Weekday Total ETH"
+    Day_of_Week_Total_ETH = "Day of Week Total ETH"
     Numbered_Day = "Numbered Day"
     
     def __init__(self, NFT): 
@@ -26,7 +26,7 @@ class Heatmap(Query):
                 To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'Mon-YY') as "{self.X_Axis_Key}",
                 To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'Dy') AS "{self.Y_Axis_Key}",
                 To_Char("{Monthly_Day_of_Week_Sum}"."{Date}", 'ID') AS "{self.Numbered_Day}",
-                COALESCE(SUM("{Monthly_Day_of_Week_Sum}"."{Daily_Total_Sum}"), 0)::float as "Weekday Total ETH"
+                COALESCE(SUM("{Monthly_Day_of_Week_Sum}"."{Daily_Total_Sum}"), 0)::float as "{self.Day_of_Week_Total_ETH}"
                     FROM
                         (
                         SELECT 
@@ -64,14 +64,15 @@ class Heatmap(Query):
     def Format_Data_for_Frontend(self):
         self.Sort_Columns_Values()
         self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph() 
+        self.Frontend_Data = self.Creating_Data_for_Graph()
+        print(self.Dataframe) 
 
     def Sort_Columns_Values(self):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         self.Dataframe[self.Y_Axis_Key] = self.Dataframe[self.Y_Axis_Key].str.strip()
 
         self.Dataframe = panda.pivot_table(self.Dataframe,
-                                                    values=["Weekday Total ETH"],                          
+                                                    values=[self.Day_of_Week_Total_ETH],                          
                                                     index=[self.X_Axis_Key],
                                                     columns=[self.Numbered_Day], 
 
