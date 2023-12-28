@@ -8,7 +8,7 @@ interface Data_Passed_to_Tooltip_Provider
     Amount_of_Rows_for_Tooltip: number;
 };
 
-export let Tooltip_Info: Context<undefined | Data_Passed_to_Tooltip_Provider> = createContext(undefined);
+export let Tooltip_Info: Context<undefined | any> = createContext(undefined);
 
 export function Get_Tooltip_Info(): Data_Passed_to_Tooltip_Provider
 {
