@@ -6,7 +6,6 @@ class Transactions(Query):
     X_Axis_Key = "Address"
     Y_Axis_Key = "Total Transactions"
     Ordinal_Domain = ["Sold", "Bought"]
-    Ordinal_Range = ["#F33434", "#16F480"]
 
     def __init__(self, NFT): 
         super().__init__(NFT)
