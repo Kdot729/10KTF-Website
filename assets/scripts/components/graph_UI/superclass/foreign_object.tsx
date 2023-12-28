@@ -17,7 +17,8 @@ export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info
                     transform={Translating_Rectangle_Element}
                     width={Width_of_Hover_Info } height={Height_of_Foreign_Object} 
                     style={CSS_of_Foregin_Object}>
-                            {Type == "basic" ? <Scatter_Tooltip_Container /> : <Bar_Tooltip_Container />}
+                            {/*TODO Need to fix Scatter_Tooltip_Container. It has a g tag unlike Bar_Tooltip_Container which is causing the problem */}
+                            {/* {Type == "basic" ? <Scatter_Tooltip_Container /> : <Bar_Tooltip_Container />} */}
             </foreignObject>
             );
 };
