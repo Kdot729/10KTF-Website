@@ -5,6 +5,7 @@ class Default_Scatter(Query):
 
     X_Axis_Key = "Date"
     Y_Axis_Key = "ETH"
+
     Ordinal_Domain = [5, 10, 15, 20, 25, 30, 35]
     def __init__(self, NFT): 
         super().__init__(NFT)
@@ -38,8 +39,13 @@ class Default_Scatter(Query):
 
 
     def Calculate_Incrementor(self, Exact_Number_of_Ticks):
-        Maximum_ETH = math.ceil(self.Dataframe["ETH"].max())
+        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
 
     def Format_Data_for_Coordinates(self):
         return self.Dataframe.to_dict(orient="records")
+    
+    def Create_Sequential_Values(self):
+        Minimum_Value = self.Dataframe[self.Y_Axis_Key].min()
+        Maximum_Value = self.Dataframe[self.Y_Axis_Key].max()
+        return [Minimum_Value, Maximum_Value]
