@@ -96,6 +96,10 @@ class Query(ABC):
         #Note Minimum will always be 0
         return numpy.arange(0, Max_Y_Value, Incrementor).tolist()
     
+    def Create_Sequential_Values(self):
+        pass
+        # Mininimu_Value = 
+
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
             #Note Convert "Month Year" column to "datetime"
