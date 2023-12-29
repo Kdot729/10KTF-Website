@@ -54,10 +54,10 @@ export function Create_Stacked_Bars(): JSX.Element
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
                 Individual_Bars.push(
-                                    <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
-                                        <Plot_Rectangles></Plot_Rectangles>
-                                    </Tooltip_Info.Provider>
-                                );
+                                        <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
+                                            <Plot_Rectangles></Plot_Rectangles>
+                                        </Tooltip_Info.Provider>
+                                    );
             };
             // console.log(`${JSON.stringify(Data[Type], null, 1)}`);
         };
@@ -73,7 +73,8 @@ export function Create_Stacked_Bars(): JSX.Element
                             </g>
                             );
     };
-    //Important Reversing the arry because we want to change the rendering ordering of the bars because svg doesn't have a "z-index"
+
+    //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
