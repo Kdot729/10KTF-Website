@@ -90,8 +90,10 @@ class Heatmap(Query):
 
 
     def Create_Sequential_Values(self):
-        Minimum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].min(axis=1).min()
-        Maximum_Value = self.Dataframe[["1", "2", "3", "4", "5", "6", "7"]].max(axis=1).max()
+        Day_of_Week_Numbered = ["1", "2", "3", "4", "5", "6", "7"]
+
+        Minimum_Value = self.Dataframe[Day_of_Week_Numbered].min(axis=1).min()
+        Maximum_Value = self.Dataframe[Day_of_Week_Numbered].max(axis=1).max()
         self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
     
     def Format_Data_for_Coordinates(self):
