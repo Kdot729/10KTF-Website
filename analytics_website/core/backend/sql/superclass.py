@@ -72,7 +72,6 @@ class Query(ABC):
     def Get_Frontend_Data(self):
         return self.Frontend_Data  
     
-    #TODO Need to make superclass bar function Creating_Data_for_Graph
     def Creating_Data_for_Graph(self):
         Data_to_Create_Graph =  {
                                     "X Axis": {self.X_Axis_Key: self.Create_X_Axis_Values()},
@@ -88,8 +87,6 @@ class Query(ABC):
 
         return Data_to_Create_Graph
 
-    #TODO Create a class for when y axis is scaleLinear and scaleBand thats inherits Query?
-    #Note Currently this class only works if the y axis is linear
     def Create_Linear_Y_Axis_Values(self):
 
         #Note Linear Y axis needs to have exactly 8 ticks
