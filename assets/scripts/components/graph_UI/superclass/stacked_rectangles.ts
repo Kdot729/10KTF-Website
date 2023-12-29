@@ -6,8 +6,9 @@ export let Get_Info_for_Stacked_Bars = () =>
 {
     let Data_for_Coordinates = Slicing_Coordinates();
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
+    let [Skip_Key] = useFetch_Array_of_Values("Skip Key");
 
     let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
 
-    return { Data_for_Coordinates, Ordinal_Domain, Key_of_Axis };
+    return { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis };
 };
