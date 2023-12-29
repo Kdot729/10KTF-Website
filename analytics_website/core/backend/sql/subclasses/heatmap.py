@@ -61,11 +61,6 @@ class Heatmap(Query):
     def Calculate_Spread_Between_Axis_Values(self):
         pass
 
-    def Format_Data_for_Frontend(self):
-        self.Sort_Columns_Values()
-        self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph()
-
     def Sort_Columns_Values(self):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
         self.Dataframe[self.Y_Axis_Key] = self.Dataframe[self.Y_Axis_Key].str.strip()
@@ -96,5 +91,8 @@ class Heatmap(Query):
         Maximum_Value = self.Dataframe[Day_of_Week_Numbered].max(axis=1).max()
         self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
     
-
+    def Format_Data_for_Frontend(self):
+        self.Sort_Columns_Values()
+        self.Create_Sequential_Values()
+        self.Frontend_Data = self.Creating_Data_for_Graph()
 

@@ -17,10 +17,6 @@ class Default_Scatter(Query):
                             seller as "Seller",
                             buyer as "Buyer"
                             FROM {self.NFT};""")
-        
-    def Format_Data_for_Frontend(self):
-        self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph()
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
@@ -43,3 +39,7 @@ class Default_Scatter(Query):
         Minimum_Value = self.Dataframe[self.Y_Axis_Key].min()
         Maximum_Value = self.Dataframe[self.Y_Axis_Key].max()
         self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
+
+    def Format_Data_for_Frontend(self):
+        self.Create_Sequential_Values()
+        self.Frontend_Data = self.Creating_Data_for_Graph()

@@ -27,9 +27,6 @@ class Transactions(Query):
                         (SELECT {Buyer}, COUNT({Buyer})::smallint as "{Bought}" FROM {self.NFT} GROUP by {Buyer}) {Buys} 
                     ON {Sells}.{Seller} = {Buys}.{Buyer}
                     ;""")
-        
-    def Format_Data_for_Frontend(self):
-        self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
@@ -37,3 +34,6 @@ class Transactions(Query):
     
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
+
+    def Format_Data_for_Frontend(self):
+        self.Frontend_Data = self.Creating_Data_for_Graph() 

@@ -28,13 +28,6 @@ class Monthly_Volume(Query):
                     FROM {self.NFT}
                     GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}"
                     ;""")
-    
-    def Format_Data_for_Frontend(self):
-        self.Pivot_Table()
-        self.Change_Columns_Name()
-        self.Use_Xarray_for_Coordinates_Data()
-        self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Create_X_Axis_Values(self):
         return self.List_of_Months
@@ -95,5 +88,12 @@ class Monthly_Volume(Query):
     def Create_Sequential_Values(self):
         #Note Using a deepcopy, just in case
         self.Ordinal_Domain = copy.deepcopy(self.Day_of_Week_Name)
+
+    def Format_Data_for_Frontend(self):
+        self.Pivot_Table()
+        self.Change_Columns_Name()
+        self.Use_Xarray_for_Coordinates_Data()
+        self.Create_Sequential_Values()
+        self.Frontend_Data = self.Creating_Data_for_Graph() 
     
 
