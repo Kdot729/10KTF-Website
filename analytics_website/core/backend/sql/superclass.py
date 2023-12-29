@@ -58,12 +58,14 @@ class Query(ABC):
     def Create_X_Axis_Values(self):
         pass
 
-    @abstractmethod
     def Calculate_Spread_Between_Axis_Values(self):
         pass
 
     @abstractmethod
     def Format_Data_for_Frontend(self):
+        pass
+
+    def Create_Sequential_Values(self):
         pass
         
     @property
@@ -98,9 +100,6 @@ class Query(ABC):
         #Note Minimum will always be 0
         return numpy.arange(0, Max_Y_Value, Spread).tolist()
     
-    def Create_Sequential_Values(self):
-        pass
-
     def Convert_Dataframe_to_Record_Dictionary(self):
         return self.Dataframe.to_dict(orient="records")
     
