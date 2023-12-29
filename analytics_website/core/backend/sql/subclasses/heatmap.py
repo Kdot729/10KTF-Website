@@ -52,14 +52,10 @@ class Heatmap(Query):
     
 
     def Create_Linear_Y_Axis_Values(self):
-
         #Note Passing an array of numbers to repersent the day of the week since we're using a linear scale
         #Note Even though 8 isn't a day of the week. We need 8 to render a line
         return numpy.arange(1, 9, 1)
 
-    
-    def Calculate_Spread_Between_Axis_Values(self):
-        pass
 
     def Sort_Columns_Values(self):
         #Note Remove the spaces in the column because the SQL gives us spaces for some reason
