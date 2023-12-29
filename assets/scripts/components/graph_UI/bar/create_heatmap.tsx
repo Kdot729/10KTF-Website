@@ -1,10 +1,8 @@
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Get_Axis_Key_and_Values } from "../superclass/axis";
-import { Slicing_Coordinates } from "../superclass/slicing_coordinates";
 import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
+import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles";
 interface Format_of_Heatmap_Data
 {
     [key: string]: number | string;
@@ -16,14 +14,7 @@ interface Format_of_Heatmap_Data
 
 export function Create_Heatmap(): JSX.Element
 {
-    //TODO Could create a custom hook for fetch "Data to Create Coordinates", "X Axis", "Ordinal Domain", and "Ordinal Domain"
-    //TODO Also slice the data
-    //TODO Also call Get_Axis_Context
-    //TODO Also grab the Minimum_Y_Tick_Value
-    let Heatmap_Data = Slicing_Coordinates();
-    let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
-
-    let { Key_of_Axis } = Get_Axis_Key_and_Values("X Axis");
+    let { Data_for_Coordinates, Ordinal_Domain, Key_of_Axis } = Get_Info_for_Stacked_Bars();
 
     let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
@@ -78,11 +69,11 @@ export function Create_Heatmap(): JSX.Element
         return Individual_Bars;
     };
 
-    for (const index in Heatmap_Data)
+    for (const index in Data_for_Coordinates)
     {
         Heatmap.push(
-                            <g key={index} id={Heatmap_Data[index][Key_of_Axis]}>
-                                <Bars_in_Stacked_Heatmap Data={Heatmap_Data[index]} X_Axis_Key={Heatmap_Data[index][Key_of_Axis]} />
+                            <g key={index} id={Data_for_Coordinates[index][Key_of_Axis]}>
+                                <Bars_in_Stacked_Heatmap Data={Data_for_Coordinates[index]} X_Axis_Key={Data_for_Coordinates[index][Key_of_Axis]} />
                             </g>
                             );
     };
