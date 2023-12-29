@@ -11,9 +11,9 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
         self.Query_Statement = (f"""SELECT 
-                            date as "Date",
+                            date as "{self.X_Axis_Key}",
                             hash as "Hash",
-                            eth as "ETH",
+                            eth as "{self.Y_Axis_Key}",
                             seller as "Seller",
                             buyer as "Buyer"
                             FROM {self.NFT};""")
