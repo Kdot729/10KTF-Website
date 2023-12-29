@@ -24,10 +24,25 @@ export function Create_Stacked_Bars(): JSX.Element
             //NOte Could do the inverse. If the type is included in the array then render the bar
             if (!Skip_Key.includes(Dictionary_Key))
             {
-                let Key_for_Color_Palette = Dictionary_Key;
+                var Key_for_Color_Palette;
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
-                let Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
+                var Bar_Height;
+
+                switch (Type)
+                {
+                    case "heatmap":
+                        //Note Grabbing the second index because the first index will result in a height of 0
+                        let Number_for_Bar_Height = Function_of_Y_Axis.domain()[1] || 0;
+                        Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
+                        Key_for_Color_Palette = Data[Dictionary_Key];
+                        break;
+                    default:
+                        Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
+                        Key_for_Color_Palette = Dictionary_Key;
+                        break;
+                };
+
                 Y_Coordinate -= Bar_Height;
         
                 let Data_to_Pass_to_Provider =  {
