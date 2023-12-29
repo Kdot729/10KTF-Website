@@ -11,7 +11,8 @@ export let Generate_Scale_Band_X_Axis = (Type: string): ScaleBand<string> =>
 
     let Scale_Band = scaleBand()
                     .domain(Axis_Values ?? [0])
-                    .range([0, Upper_Bound_of_Range]);
+                    .range([0, Upper_Bound_of_Range])
+                    .paddingInner(0.01);
     switch (Type)
     {
         case "transactions":
