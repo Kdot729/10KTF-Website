@@ -30,9 +30,6 @@ export function Graph_Component(): JSX.Element
         case "basic":
             Graph = <Create_Scatter />;
             break;
-        case "heatmap": 
-            Graph = <Create_Heatmap />;
-            break;
         default: 
             Graph = <Create_Stacked_Bars />;
             break;
