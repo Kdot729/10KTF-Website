@@ -16,11 +16,9 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
             return  (
                     <g className="y-tick" key={Y_Tick_Value} 
                             transform={Translate_Group_Element}>  
-                        <line x1={15} x2={innerWidth} stroke={"#4A4A4A"} strokeWidth={"1"}/>
+                        
                         <Scale_Linear_Text Type={Type} Function_of_Y_Axis={Function_of_Y_Axis} Y_Tick_Value={Y_Tick_Value} />
-                        {/* <ETH_Logo X_Coordinate_to_Translate={-10} Y_Coordinate_to_Translate={-13} />
-                        <text style={{textAnchor: 'end'}} 
-                            x={-5} dy=".32em">{Y_Tick_Value}</text> */}
+                        <line x1={15} x2={innerWidth} stroke={"black"} strokeWidth={"1"}/>
                     </g>
                     );
         });
