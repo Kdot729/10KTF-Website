@@ -12,17 +12,17 @@ export function Graph_Component(): JSX.Element
     let { Type } = Axis_Context;
 
     var Axis_Scale;
-    var Graph;
+    var Graph_Component;
 
     switch(Type)
     {
         case "basic":
-            Axis_Scale =  <Scale_Time_X_Axis />;
-            Graph = <Rectangles />;
+            Axis_Scale = <Scale_Time_X_Axis />;
+            Graph_Component = <Rectangles />;
             break;
         default: 
-            Axis_Scale =  <Scale_Band_X_Axis />;
-            Graph = <Stacked_Rectangles />;
+            Axis_Scale = <Scale_Band_X_Axis />;
+            Graph_Component = <Stacked_Rectangles />;
             break;
     };
 
@@ -30,7 +30,7 @@ export function Graph_Component(): JSX.Element
             <Axis_Info.Provider value={Axis_Context}>
                 { Axis_Scale }
                 <Scale_Linear_Y_Axis />
-                { Graph }
+                { Graph_Component }
             </Axis_Info.Provider>
             );
 };
