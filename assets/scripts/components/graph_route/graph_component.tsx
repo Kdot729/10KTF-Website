@@ -3,7 +3,7 @@ import { Scale_Band_X_Axis } from "../graph_UI/superclass/x_axis/scale_band_x_ax
 import { Scale_Linear_Y_Axis } from "../graph_UI/superclass/y_axis/scale_linear_y_axis";
 import { Setup_Axis } from "../graph_UI/superclass/setup_axis";
 import { Scale_Time_X_Axis } from "../graph_UI/superclass/x_axis/scale_time_x_axis";
-import { Stacked_Rectangles } from "../graph_UI/bar/create_stacked_bars";
+import { Stacked_Rectangles } from "../graph_UI/bar/stacked_rectangles";
 import { Create_Scatter } from "../graph_UI/scatter/coordinates/create_scatter";
 
 export function Graph_Component(): JSX.Element
