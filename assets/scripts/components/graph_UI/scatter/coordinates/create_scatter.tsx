@@ -5,7 +5,7 @@ import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { Plot_Rectangles } from "../../bar/plot_rectangles";
 
-export let Create_Scatter = (): JSX.Element =>
+export let Rectangles = (): JSX.Element =>
 {
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 

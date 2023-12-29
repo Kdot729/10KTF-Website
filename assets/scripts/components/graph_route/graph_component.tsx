@@ -4,7 +4,7 @@ import { Scale_Linear_Y_Axis } from "../graph_UI/superclass/y_axis/scale_linear_
 import { Setup_Axis } from "../graph_UI/superclass/setup_axis";
 import { Scale_Time_X_Axis } from "../graph_UI/superclass/x_axis/scale_time_x_axis";
 import { Stacked_Rectangles } from "../graph_UI/bar/stacked_rectangles";
-import { Create_Scatter } from "../graph_UI/scatter/coordinates/create_scatter";
+import { Rectangles } from "../graph_UI/scatter/coordinates/create_scatter";
 
 export function Graph_Component(): JSX.Element
 {
@@ -27,7 +27,7 @@ export function Graph_Component(): JSX.Element
     switch(Type)
     {
         case "basic":
-            Graph = <Create_Scatter />;
+            Graph = <Rectangles />;
             break;
         default: 
             Graph = <Stacked_Rectangles />;
