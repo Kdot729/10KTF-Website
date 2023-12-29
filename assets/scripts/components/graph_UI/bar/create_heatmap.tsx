@@ -14,15 +14,12 @@ interface Format_of_Heatmap_Data
 
 export function Create_Heatmap(): JSX.Element
 {
-    let { Data_for_Coordinates, Ordinal_Domain, Key_of_Axis } = Get_Info_for_Stacked_Bars();
-
-    let Skip_Key = ["Month Year", "Weekday Name", "Numbered Day"]
+    let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     //Note Grabbing the second index because the first index will result in a height of 0
     let Number_for_Bar_Height = Function_of_Y_Axis.domain()[1] || 0;
     let Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-
     let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
 
     let Heatmap = [];

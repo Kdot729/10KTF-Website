@@ -6,15 +6,11 @@ import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles";
 
 export function Create_Stacked_Bars(): JSX.Element
 {
-    let { Data_for_Coordinates, Ordinal_Domain, Key_of_Axis } = Get_Info_for_Stacked_Bars();
-
-    //TODO Should I put the "Skip_Key" in the REST API instead
-    let Skip_Key = ["Total Transactions", "Address", "Month Year"];
-
+    let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
     let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
-    
-    let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
 
+    let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
+    
     let Stacked_Bars = [];
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
