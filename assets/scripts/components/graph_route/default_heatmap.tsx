@@ -4,20 +4,12 @@ import { Scale_Band_X_Axis, Generate_Scale_Band_X_Axis } from "../graph_UI/super
 import { Create_Heatmap } from "../graph_UI/bar/create_heatmap";
 import { Generate_Scale_Linear_Y_Axis } from "../graph_UI/superclass/y_axis/generate_y_axis";
 import { Scale_Linear_Y_Axis } from "../graph_UI/superclass/y_axis/scale_linear_y_axis";
+import { Setup_Axis } from "../graph_UI/superclass/setup_axis";
 
 export function Default_Heatmap_Component(): JSX.Element
 {
-    let Type = Returning_Graph_Type_From_useParams();
-
-    let Function_of_X_Axis = Generate_Scale_Band_X_Axis(Type);
-    let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();
-
-    let First_X_Tick = Function_of_X_Axis.domain()[0];
-    //Note Minus 50 because of the sidebar
-    let Shift_to_the_Right =  innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick));
-
-
-    let Axis_Context = { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right };
+    let Axis_Context = Setup_Axis();
+    
     return  (
             <Axis_Info.Provider value={Axis_Context}>
                 <Scale_Band_X_Axis />
