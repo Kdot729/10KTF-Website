@@ -35,7 +35,7 @@ class Default_Scatter(Query):
 
         return Range_of_Dates[::Slicing]
 
-    def Calculate_Incrementor(self, Exact_Number_of_Ticks):
+    def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
 

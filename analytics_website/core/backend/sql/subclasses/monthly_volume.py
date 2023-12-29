@@ -38,7 +38,7 @@ class Monthly_Volume(Query):
     def Create_X_Axis_Values(self):
         return self.List_of_Months
     
-    def Calculate_Incrementor(self, Exact_Number_of_Ticks):
+    def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
 
         Maximum_Volume = self.Converted_X_Array.max()
         Maximum_Volume_to_Nearest_50 = numpy.round(math.ceil(Maximum_Volume / 50)) * 50

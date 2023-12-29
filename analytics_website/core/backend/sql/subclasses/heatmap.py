@@ -58,7 +58,7 @@ class Heatmap(Query):
         return numpy.arange(1, 9, 1)
 
     
-    def Calculate_Incrementor(self):
+    def Calculate_Spread_Between_Axis_Values(self):
         pass
 
     def Format_Data_for_Frontend(self):

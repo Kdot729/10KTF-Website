@@ -59,7 +59,7 @@ class Query(ABC):
         pass
 
     @abstractmethod
-    def Calculate_Incrementor(self):
+    def Calculate_Spread_Between_Axis_Values(self):
         pass
 
     @abstractmethod
@@ -92,11 +92,11 @@ class Query(ABC):
 
         #Note Linear Y axis needs to have exactly 8 ticks
         Exact_Number_of_Ticks = 8
-        Incrementor = self.Calculate_Incrementor(8)
-        Max_Y_Value = Incrementor * Exact_Number_of_Ticks
+        Spread = self.Calculate_Spread_Between_Axis_Values(8)
+        Max_Y_Value = Spread * Exact_Number_of_Ticks
 
         #Note Minimum will always be 0
-        return numpy.arange(0, Max_Y_Value, Incrementor).tolist()
+        return numpy.arange(0, Max_Y_Value, Spread).tolist()
     
     def Create_Sequential_Values(self):
         pass
