@@ -25,9 +25,8 @@ export function Create_Stacked_Bars(): JSX.Element
             if (!Skip_Key.includes(Dictionary_Key))
             {
                 var Key_for_Color_Palette;
-                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
-
                 var Bar_Height;
+                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 switch (Type)
                 {
@@ -46,14 +45,11 @@ export function Create_Stacked_Bars(): JSX.Element
                 Y_Coordinate -= Bar_Height;
         
                 let Data_to_Pass_to_Provider =  {
-                                                    X_Axis_Key, 
-                                                    Key_for_Color_Palette,
-                                                    X_Coordinate,
-                                                    Y_Coordinate,
+                                                    X_Axis_Key, Key_for_Color_Palette,
+                                                    X_Coordinate,Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth(),
                                                     Height: Bar_Height,
-                                                    Ordinal_Domain,
-                                                    Type
+                                                    Ordinal_Domain, Type
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
@@ -81,5 +77,6 @@ export function Create_Stacked_Bars(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    return <g className="stacked-bars">{Stacked_Bars.reverse()}</g>;
+    let Class_Name = `${Type}-stacked-bars`
+    return <g className={Class_Name}>{Stacked_Bars.reverse()}</g>;
 };
