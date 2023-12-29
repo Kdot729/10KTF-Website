@@ -6,7 +6,8 @@ class Transactions(Query):
     X_Axis_Key = "Address"
     Y_Axis_Key = "Total Transactions"
     Ordinal_Domain = ["Sold", "Bought"]
-
+    Skip_Key = [X_Axis_Key, Y_Axis_Key]
+    
     def __init__(self, NFT): 
         super().__init__(NFT)
 

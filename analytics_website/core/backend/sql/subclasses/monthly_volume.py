@@ -14,7 +14,7 @@ class Monthly_Volume(Query):
     Y_Axis_Key = "ETH"
     ETH_Columns = ["Non Cumulative ETH", "Cumulative ETH"]
     Day_of_Week_Number = "Day of Week Number"
-
+    Skip_Key = [X_Axis_Key]
 
     def __init__(self, NFT): 
         super().__init__(NFT)

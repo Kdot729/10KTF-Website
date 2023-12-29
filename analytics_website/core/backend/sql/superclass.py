@@ -9,7 +9,8 @@ load_dotenv()
 class Query(ABC):
 
     Day_of_Week_Name = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-
+    Skip_Key = []
+    
     def __init__(self, NFT):
         self.NFT = NFT
 
@@ -84,6 +85,7 @@ class Query(ABC):
 
         Data_to_Create_Graph["Data to Create Coordinates"] = self.Convert_Dataframe_to_Record_Dictionary()
         Data_to_Create_Graph["Ordinal Domain"] = self.Ordinal_Domain
+        Data_to_Create_Graph["Skip Key"] = self.Skip_Key
 
         return Data_to_Create_Graph
 

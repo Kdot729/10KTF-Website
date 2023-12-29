@@ -7,13 +7,12 @@ class Heatmap(Query):
     Y_Axis_Key = "Weekday Name"
     Day_of_Week_Total_ETH = "Day of Week Total ETH"
     Numbered_Day = "Numbered Day"
-    
+    Skip_Key = [X_Axis_Key, Y_Axis_Key, Numbered_Day]
+
     def __init__(self, NFT): 
         super().__init__(NFT)
 
-
     def Retrieve_Query_Statement(self):
-
         #Note Using variables because we're less likely to mistype the query
         Calendar_Day = "Calendar Day"
         Monthly_Day_of_Week_Sum = "Monthly Day of Week Sum"
