@@ -18,18 +18,10 @@ export function Graph_Component(): JSX.Element
     {
         case "basic":
             Axis_Scale =  <Scale_Time_X_Axis />;
-            break;
-        default: 
-            Axis_Scale =  <Scale_Band_X_Axis />;
-            break;
-    };
-
-    switch(Type)
-    {
-        case "basic":
             Graph = <Rectangles />;
             break;
         default: 
+            Axis_Scale =  <Scale_Band_X_Axis />;
             Graph = <Stacked_Rectangles />;
             break;
     };
