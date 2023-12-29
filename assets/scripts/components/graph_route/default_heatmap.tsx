@@ -9,7 +9,7 @@ export function Default_Heatmap_Component(): JSX.Element
 {
     let Type = Returning_Graph_Type_From_useParams();
 
-    let Function_of_X_Axis = Generate_Scale_Band_X_Axis();
+    let Function_of_X_Axis = Generate_Scale_Band_X_Axis(Type);
     let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();
 
     let First_X_Tick = Function_of_X_Axis.domain()[0];
