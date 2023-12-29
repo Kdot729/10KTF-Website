@@ -22,22 +22,18 @@ class Default_Scatter(Query):
         self.Create_Sequential_Values()
         self.Frontend_Data = self.Creating_Data_for_Graph()
 
-    
     def Create_X_Axis_Values(self):
-
         #Note datetime64[D] means Year-Month-Day
         #Note 2021-10-08 is the day tools started trading
         Range_of_Dates = numpy.arange(datetime(2021, 10, 8), date.today(), timedelta(days=1), dtype="datetime64[D]")
 
         Number_of_Dates = len(Range_of_Dates)
-        #TODO Amount need to change the value of "Amount_of_Values_to_Grab"
         Amount_of_Values_to_Grab = 9
         Divisible_Length = Amount_of_Values_to_Grab * (Number_of_Dates // Amount_of_Values_to_Grab)
 
         Slicing = int(Divisible_Length / Amount_of_Values_to_Grab)
 
         return Range_of_Dates[::Slicing]
-
 
     def Calculate_Incrementor(self, Exact_Number_of_Ticks):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
