@@ -39,9 +39,6 @@ class Default_Scatter(Query):
         Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
 
-    def Format_Data_for_Coordinates(self):
-        return self.Dataframe.to_dict(orient="records")
-    
     def Create_Sequential_Values(self):
         Minimum_Value = self.Dataframe[self.Y_Axis_Key].min()
         Maximum_Value = self.Dataframe[self.Y_Axis_Key].max()

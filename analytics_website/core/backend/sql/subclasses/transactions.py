@@ -29,8 +29,6 @@ class Transactions(Query):
                     ;""")
         
     def Format_Data_for_Frontend(self):
-
-        
         self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
@@ -39,6 +37,3 @@ class Transactions(Query):
     
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
-
-    def Format_Data_for_Coordinates(self):
-        return self.Dataframe.to_dict(orient="records")

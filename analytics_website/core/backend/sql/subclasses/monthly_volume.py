@@ -33,6 +33,7 @@ class Monthly_Volume(Query):
         self.Pivot_Table()
         self.Change_Columns_Name()
         self.Use_Xarray_for_Coordinates_Data()
+        self.Create_Sequential_Values()
         self.Frontend_Data = self.Creating_Data_for_Graph() 
 
     def Create_X_Axis_Values(self):
@@ -47,10 +48,6 @@ class Monthly_Volume(Query):
         #Note Then multiply the rounded number by 8 for the new Maximum_Volume
         Divisble = Maximum_Volume_to_Nearest_50 / Exact_Number_of_Ticks
         return int(round(float(Divisble) / 50) * 50)
-
-    def Format_Data_for_Coordinates(self):
-        self.Create_Sequential_Values()
-        return self.Dataframe.to_dict(orient="records")
 
     def Pivot_Table(self):
 

@@ -96,8 +96,5 @@ class Heatmap(Query):
         Maximum_Value = self.Dataframe[Day_of_Week_Numbered].max(axis=1).max()
         self.Ordinal_Domain = [Minimum_Value, Maximum_Value]
     
-    def Format_Data_for_Coordinates(self):
-        return self.Dataframe.to_dict(orient='records')
-    
 
 

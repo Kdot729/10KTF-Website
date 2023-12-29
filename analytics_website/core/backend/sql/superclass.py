@@ -81,7 +81,7 @@ class Query(ABC):
                                     "Y Axis": {self.Y_Axis_Key: self.Create_Linear_Y_Axis_Values()[::-1]}
                                 }
 
-        Data_to_Create_Graph["Data to Create Coordinates"] = self.Format_Data_for_Coordinates()
+        Data_to_Create_Graph["Data to Create Coordinates"] = self.Convert_Dataframe_to_Record_Dictionary()
         Data_to_Create_Graph["Ordinal Domain"] = self.Ordinal_Domain
 
         return Data_to_Create_Graph
@@ -101,6 +101,9 @@ class Query(ABC):
     def Create_Sequential_Values(self):
         pass
 
+    def Convert_Dataframe_to_Record_Dictionary(self):
+        return self.Dataframe.to_dict(orient="records")
+    
     def Sort_Dataframe_by_Acscending_Month_Year(self, Dataframe, Columns_to_Sort):
         try:
             #Note Convert "Month Year" column to "datetime"
