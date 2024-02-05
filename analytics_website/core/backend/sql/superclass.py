@@ -1,8 +1,6 @@
 from abc import ABC, abstractmethod
-import pandas as panda, os, numpy, math
+import pandas as panda, numpy
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
 from django.db import connection
 
 #Note Load environment variables from .env.

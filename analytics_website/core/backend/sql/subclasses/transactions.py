@@ -1,5 +1,5 @@
 from ..superclass import Query
-import numpy, math
+import math
 
 class Transactions(Query):
     
