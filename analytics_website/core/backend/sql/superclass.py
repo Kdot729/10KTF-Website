@@ -3,6 +3,7 @@ import pandas as panda, os, numpy, math
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+from django.db import connection
 
 #Note Load environment variables from .env.
 load_dotenv()
@@ -14,19 +15,18 @@ class Query(ABC):
     def __init__(self, NFT):
         self.NFT = NFT
 
+    def Fetch_All_as_Dictionary(self):
+
+        #Note Return all rows from a cursor as a dict. Assume the column names are unique
+        columns = [col[0] for col in self.cursor.description]
+        return [dict(zip(columns, row)) for row in self.cursor.fetchall()]
+
     def Connect_to_Database(self):
-        Database_URL = URL.create(
-                                    "postgresql+psycopg2", 
-                                    username=os.getenv("user"), 
-                                    password=os.getenv("password"), 
-                                    host=os.getenv("host"), port=os.getenv("port"), 
-                                    database=os.getenv("Database_Name")
-                                )
+        self.cursor = connection.cursor()
+        self.cursor.execute(self.Query_Statement)
+        result = self.Fetch_All_as_Dictionary()
 
-        self.Alchemy_Engine = create_engine(Database_URL)
-        Database_Connection = self.Alchemy_Engine.connect()
-
-        self.Dataframe = panda.read_sql(self.Query_Statement, Database_Connection)
+        self.Dataframe = panda.DataFrame.from_dict(result)
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
