@@ -1,7 +1,4 @@
-import { Default_Scatter_Component } from "./default_scatter"
-import { Default_Heatmap_Component } from "./default_heatmap"
 import { Routes, Route } from "react-router-dom"
-import { Stacked_Bar } from "./stacked_bar";
 import { Graph_Component } from "./graph_component";
 
 export let SVG_Component = (): JSX.Element =>
