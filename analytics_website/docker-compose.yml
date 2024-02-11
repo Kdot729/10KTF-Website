@@ -1,0 +1,12 @@
+version: "3.12"
+
+services: 
+  django:
+    build: . 
+    volumes: 
+      - .:/django
+    ports:
+      - 8000:8000
+    image: django:django
+    container_name: 10ktf_django
+    command: python manage.py runserver 0.0.0.0:8000
