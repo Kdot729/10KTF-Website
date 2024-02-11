@@ -14,7 +14,7 @@ module.exports = {
         'filename': 'bundle.js',
 
         //Note Store the file in the file path. Use an absolute path
-        'path': path.resolve(__dirname, 'analytics_website/core/static')
+        'path': path.resolve(__dirname, '../analytics_website/core/static')
     },
 
     //Note Resolve ".tsx" file first. "..." is the spread operator
