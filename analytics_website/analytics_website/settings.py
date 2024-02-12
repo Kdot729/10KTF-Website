@@ -49,7 +49,7 @@ MIDDLEWARE = [
     'livereload.middleware.LiveReloadScript'
 ]
 
-ROOT_URLCONF = 'analytics_website.urls'
+ROOT_URLCONF = 'backend.urls'
 CORS_ALLOW_ALL_ORIGINS = True
 
 TEMPLATES = [
@@ -68,7 +68,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'analytics_website.wsgi.application'
+WSGI_APPLICATION = 'backend.wsgi.application'
 
 
 # Database
