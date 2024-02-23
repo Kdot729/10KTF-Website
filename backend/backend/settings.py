@@ -77,9 +77,9 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': os.getenv("Database_Name"),
-        'USER': os.getenv("user"),
-        'PASSWORD': os.getenv("password"),
+        'NAME': os.getenv("Postgres_Database_Name"),
+        'USER': os.getenv("Postgres_User"),
+        'PASSWORD': os.getenv("Postgres_Password"),
         'HOST': os.getenv("host"),
         'PORT': os.getenv("port"),
     }
