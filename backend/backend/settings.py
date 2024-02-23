@@ -80,7 +80,7 @@ DATABASES = {
         'NAME': os.getenv("Postgres_Database_Name"),
         'USER': os.getenv("Postgres_User"),
         'PASSWORD': os.getenv("Postgres_Password"),
-        'HOST': os.getenv("host"),
+        'HOST': os.getenv("Postgres_Host"),
         'PORT': os.getenv("port"),
     }
 }
