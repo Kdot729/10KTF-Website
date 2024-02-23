@@ -11,12 +11,12 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
         self.Query_Statement = (f"""SELECT 
-                            date as "{self.X_Axis_Key}",
-                            hash as "Hash",
-                            eth as "{self.Y_Axis_Key}",
-                            seller as "Seller",
-                            buyer as "Buyer"
-                            FROM {self.NFT};""")
+                            "Timestamp" as "{self.X_Axis_Key}",
+                            "Transaction Hash" as "Hash",
+                            "ETH" as "{self.Y_Axis_Key}",
+                            "Sender Address Hash" as "Seller",
+                            "Receiver Address Hash" as "Buyer"
+                            FROM "Cute Lil' Thimble";""")
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
