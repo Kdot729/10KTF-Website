@@ -10,3 +10,27 @@ services:
     image: django:django
     container_name: 10ktf_django
     command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      #Note Ovverride the host value in settings.py
+      BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
+    depends_on:
+      - postgres
+  postgres:
+    container_name: 10ktf_postgres
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER:  ${Postgres_User}
+      POSTGRES_PASSWORD: ${Postgres_Password}
+      POSTGRES_DB: ${Postgres_Database_Name}
+    ports:
+      - "5432:5432"
+  pgadmin:
+    container_name: 10ktf_pgadmin4
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${Pgadmin_Email}
+      PGADMIN_DEFAULT_PASSWORD: ${Pgadmin_Password}
+    ports:
+      - "5050:80"
