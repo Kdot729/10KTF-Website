@@ -26,6 +26,19 @@ class Query(ABC):
 
         self.Dataframe = panda.DataFrame.from_dict(result)
 
+    def Find_Table(self):
+        Find_Table_SQL = f"""SELECT table_schema, table_name
+                        FROM information_schema.tables
+                        WHERE table_name ILIKE '%{self.NFT}%'
+                            AND table_schema not in ('information_schema', 'pg_catalog')
+                            AND table_type = 'BASE TABLE'
+                        ORDER BY table_name,table_schema;"""
+        
+        self.cursor.execute(Find_Table_SQL)
+        result = self.Fetch_All_as_Dictionary()
+        return result[0]["table_name"]
+
+
     #Note This will chose which graph object to instantiate 
     @staticmethod
     def Decide_Which_Query_to_Use(Graph_Specificity, NFT):
