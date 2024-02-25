@@ -16,7 +16,7 @@ class Default_Scatter(Query):
                             "ETH" as "{self.Y_Axis_Key}",
                             "Sender Address Hash" as "Seller",
                             "Receiver Address Hash" as "Buyer"
-                            FROM "Cute Lil' Thimble";""")
+                            FROM "{self.Table_Name}";""")
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
