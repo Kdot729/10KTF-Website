@@ -21,6 +21,8 @@ class Query(ABC):
 
     def Connect_to_Database(self):
         self.cursor = connection.cursor()
+
+    def Execute_Query(self):
         self.cursor.execute(self.Query_Statement)
         result = self.Fetch_All_as_Dictionary()
 
