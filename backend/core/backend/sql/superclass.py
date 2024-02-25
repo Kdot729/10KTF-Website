@@ -36,7 +36,7 @@ class Query(ABC):
         
         self.cursor.execute(Find_Table_SQL)
         result = self.Fetch_All_as_Dictionary()
-        return result[0]["table_name"]
+        self.Table_Name = result[0]["table_name"]
 
 
     #Note This will chose which graph object to instantiate 
