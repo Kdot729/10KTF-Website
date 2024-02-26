@@ -12,13 +12,13 @@ class Default_Scatter(Query):
     def Retrieve_Query_Statement(self):
 
         self.Query_Statement  = f"""SELECT 
-        "Timestamp" as "{self.X_Axis_Key}", 
-        "Transaction Hash" as "Hash", 
-        "ETH" as "{self.Y_Axis_Key}", 
-        "Sender Address Hash" as "Seller", 
-        "Receiver Address Hash" as "Buyer"
+        "{self.Timestamp_PSQL_Column}" as "{self.X_Axis_Key}", 
+        "{self.Transaction_Hash_PSQL_Column}" as "Hash", 
+        "{self.ETH_PSQL_Column}" as "{self.Y_Axis_Key}", 
+        "{self.Sender_Address_Hash_PSQL_Column}" as "Seller", 
+        "{self.Receiver_Address_Hash_PSQL_Column}" as "Buyer"
         FROM "{self.Table_Name}"
-        WHERE "ETH" != 0 
+        WHERE "{self.ETH_PSQL_Column}" != 0 
         AND 
         "Transaction Hash" NOT IN
         (
