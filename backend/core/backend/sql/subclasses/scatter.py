@@ -12,8 +12,11 @@ class Default_Scatter(Query):
     def Retrieve_Query_Statement(self):
 
         #Note count is the defualt column name for COUNT("{self.Transaction_Hash_PSQL_Column}")
-        
-        self.Query_Statement  = f"""SELECT 
+
+        Subquery_Name = "Subquery"
+
+        self.Query_Statement = f"""
+        SELECT 
         "{self.Timestamp_PSQL_Column}" as "{self.X_Axis_Key}", 
         "{self.Transaction_Hash_PSQL_Column}" as "Hash", 
         "{self.ETH_PSQL_Column}" as "{self.Y_Axis_Key}", 
@@ -24,7 +27,7 @@ class Default_Scatter(Query):
         AND 
         "{self.Transaction_Hash_PSQL_Column}" NOT IN
         (
-            SELECT "Subquery"."{self.Transaction_Hash_PSQL_Column}" FROM
+            SELECT "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}" FROM
             (
                 SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Super Clean Cotton Cloth" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
                 SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Tightly Wound Thread Spool" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
@@ -49,9 +52,9 @@ class Default_Scatter(Query):
                 SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank FO(a)MO Sword" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
                 SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Flamethrower" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
                 SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Gucci Vault Material" GROUP BY "{self.Transaction_Hash_PSQL_Column}"
-            ) as "Subquery"
-                GROUP BY "Subquery"."{self.Transaction_Hash_PSQL_Column}"
-                HAVING SUM("Subquery".count) > 1
+            ) as "{Subquery_Name}"
+                GROUP BY "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}"
+                HAVING SUM("{Subquery_Name}".count) > 1
         )"""
 
     def Create_X_Axis_Values(self):
