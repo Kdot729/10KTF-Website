@@ -33,7 +33,7 @@ services:
 
   pgadmin:
     container_name: 10ktf_pgadmin4
-    image: dpage/pgadmin4
+    image: dpage/pgadmin4:8.1
     # restart: always
     volumes:
       - ./data/pgadmin-data:/var/lib/pgadmin
