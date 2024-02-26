@@ -43,6 +43,20 @@ class Query(ABC):
         for table in result:
             self.All_Tables_List.append(table['tablename'])
 
+    def Filter_Bundle_Transactions(self):
+
+        Numbers_of_Tables = len(self.All_Tables_List)
+        Last_Table = self.All_Tables_List[Numbers_of_Tables - 1]
+        Select_Union_Tables = ""
+
+        for Individual_Table in self.All_Tables_List:
+            if Individual_Table["NFT"] != Last_Table:
+                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table["NFT"]}" UNION ALL"""
+            elif Individual_Table["NFT"] == Last_Table:
+                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table["NFT"]}" """
+
+        return Select_Union_Tables
+    
     def Execute_Query(self):
         self.cursor.execute(self.Query_Statement)
         result = self.Fetch_All_as_Dictionary()
@@ -60,7 +74,6 @@ class Query(ABC):
         self.cursor.execute(Find_Table_SQL)
         result = self.Fetch_All_as_Dictionary()
         self.Table_Name = result[0]["table_name"]
-
 
     #Note This will chose which graph object to instantiate 
     @staticmethod
