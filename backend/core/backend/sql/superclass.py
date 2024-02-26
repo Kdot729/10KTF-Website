@@ -51,7 +51,7 @@ class Query(ABC):
 
         for Individual_Table in self.All_Tables_List:
             if Individual_Table != Last_Table:
-                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" UNION ALL"""
+                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" UNION ALL """
             elif Individual_Table == Last_Table:
                 Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" """
 
