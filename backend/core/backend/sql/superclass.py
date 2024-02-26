@@ -50,10 +50,10 @@ class Query(ABC):
         Select_Union_Tables = ""
 
         for Individual_Table in self.All_Tables_List:
-            if Individual_Table["NFT"] != Last_Table:
-                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table["NFT"]}" UNION ALL"""
-            elif Individual_Table["NFT"] == Last_Table:
-                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table["NFT"]}" """
+            if Individual_Table != Last_Table:
+                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" UNION ALL"""
+            elif Individual_Table == Last_Table:
+                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" """
 
         return Select_Union_Tables
     
