@@ -157,3 +157,4 @@ bar_coordinates2.tsx
 .vscode
 node_modules
 *.sql
+data/
