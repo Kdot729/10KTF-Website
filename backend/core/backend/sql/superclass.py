@@ -9,6 +9,11 @@ class Query(ABC):
 
     Day_of_Week_Name = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     Skip_Key = []
+    Timestamp_PSQL_Column = "Timestamp"
+    Transaction_Hash_PSQL_Column = "Transaction Hash"
+    ETH_PSQL_Column = "ETH"
+    Sender_Address_Hash_PSQL_Column = "Sender Address Hash"
+    Receiver_Address_Hash_PSQL_Column = "Receiver Address Hash"
     
     def __init__(self, NFT):
         self.NFT = NFT
