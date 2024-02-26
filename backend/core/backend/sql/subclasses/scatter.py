@@ -11,6 +11,8 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
 
+        #Note count is the defualt column name for COUNT("{self.Transaction_Hash_PSQL_Column}")
+        
         self.Query_Statement  = f"""SELECT 
         "{self.Timestamp_PSQL_Column}" as "{self.X_Axis_Key}", 
         "{self.Transaction_Hash_PSQL_Column}" as "Hash", 
