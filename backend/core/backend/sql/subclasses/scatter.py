@@ -20,35 +20,35 @@ class Default_Scatter(Query):
         FROM "{self.Table_Name}"
         WHERE "{self.ETH_PSQL_Column}" != 0 
         AND 
-        "Transaction Hash" NOT IN
+        "{self.Transaction_Hash_PSQL_Column}" NOT IN
         (
-            SELECT "Subquery"."Transaction Hash" FROM
+            SELECT "Subquery"."{self.Transaction_Hash_PSQL_Column}" FROM
             (
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Super Clean Cotton Cloth" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Tightly Wound Thread Spool" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "G Tag" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Probably Leather" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Roll of Rubber" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Cute Lil' Thimble" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Stupidly Sharp Scissors" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Long Ass Tape Measure" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Socks" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Snapback" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Five Panel" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Comfy Hoodie" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Cat Ear Hoodie" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Daypack" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank High Tops" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Combat Boots" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Kevlar Vest" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Pilot Helmet" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Combat Helmet" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Sock Full of Doorknobs" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank FO(a)MO Sword" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Flamethrower" GROUP BY "Transaction Hash" UNION ALL 
-                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Gucci Vault Material" GROUP BY "Transaction Hash"
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Super Clean Cotton Cloth" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Tightly Wound Thread Spool" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "G Tag" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Probably Leather" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Roll of Rubber" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Cute Lil' Thimble" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Stupidly Sharp Scissors" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Long Ass Tape Measure" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Socks" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Snapback" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Five Panel" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Comfy Hoodie" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Cat Ear Hoodie" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Daypack" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank High Tops" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Combat Boots" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Kevlar Vest" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Pilot Helmet" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Combat Helmet" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Sock Full of Doorknobs" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank FO(a)MO Sword" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Blank Flamethrower" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL 
+                SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "Gucci Vault Material" GROUP BY "{self.Transaction_Hash_PSQL_Column}"
             ) as "Subquery"
-                GROUP BY "Subquery"."Transaction Hash"
+                GROUP BY "Subquery"."{self.Transaction_Hash_PSQL_Column}"
                 HAVING SUM("Subquery".count) > 1
         )"""
 
