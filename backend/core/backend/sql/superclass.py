@@ -27,6 +27,22 @@ class Query(ABC):
     def Connect_to_Database(self):
         self.cursor = connection.cursor()
 
+    def Get_All_Tables(self):
+        Find_All_Tables_SQL = f"""
+                            SELECT *
+                            FROM pg_catalog.pg_tables
+                            WHERE schemaname != 'pg_catalog' 
+                            AND 
+                            schemaname != 'information_schema';
+                            """
+        self.cursor.execute(Find_All_Tables_SQL)
+        result = self.Fetch_All_as_Dictionary()
+
+        self.All_Tables_List = []
+
+        for table in result:
+            self.All_Tables_List.append(table['tablename'])
+
     def Execute_Query(self):
         self.cursor.execute(self.Query_Statement)
         result = self.Fetch_All_as_Dictionary()
