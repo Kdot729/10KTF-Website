@@ -10,14 +10,47 @@ class Default_Scatter(Query):
         super().__init__(NFT)
 
     def Retrieve_Query_Statement(self):
-        self.Query_Statement = (f"""SELECT 
-                            "Timestamp" as "{self.X_Axis_Key}",
-                            "Transaction Hash" as "Hash",
-                            "ETH" as "{self.Y_Axis_Key}",
-                            "Sender Address Hash" as "Seller",
-                            "Receiver Address Hash" as "Buyer"
-                            FROM "{self.Table_Name}"
-                            WHERE "ETH" != 0;""")
+
+        self.Query_Statement  = f"""SELECT 
+        "Timestamp" as "{self.X_Axis_Key}", 
+        "Transaction Hash" as "Hash", 
+        "ETH" as "{self.Y_Axis_Key}", 
+        "Sender Address Hash" as "Seller", 
+        "Receiver Address Hash" as "Buyer"
+        FROM "{self.Table_Name}"
+        WHERE "ETH" != 0 
+        AND 
+        "Transaction Hash" NOT IN
+        (
+            SELECT "Subquery"."Transaction Hash" FROM
+            (
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Super Clean Cotton Cloth" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Tightly Wound Thread Spool" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "G Tag" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Probably Leather" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Roll of Rubber" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Cute Lil' Thimble" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Stupidly Sharp Scissors" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Long Ass Tape Measure" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Socks" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Snapback" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Five Panel" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Comfy Hoodie" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Cat Ear Hoodie" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Daypack" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank High Tops" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Combat Boots" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Kevlar Vest" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Pilot Helmet" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Combat Helmet" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Sock Full of Doorknobs" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank FO(a)MO Sword" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Blank Flamethrower" GROUP BY "Transaction Hash" UNION ALL 
+                SELECT COUNT("Transaction Hash"), "Transaction Hash" from "Gucci Vault Material" GROUP BY "Transaction Hash"
+            ) as "Subquery"
+                GROUP BY "Subquery"."Transaction Hash"
+                HAVING SUM("Subquery".count) > 1
+        )"""
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
