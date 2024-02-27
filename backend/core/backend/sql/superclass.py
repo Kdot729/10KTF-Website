@@ -47,15 +47,16 @@ class Query(ABC):
 
         Numbers_of_Tables = len(self.All_Tables_List)
         Last_Table = self.All_Tables_List[Numbers_of_Tables - 1]
-        Select_Union_Tables = ""
+        Full_Query = ""
 
         for Individual_Table in self.All_Tables_List:
+            Select_Union_Tables = f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" GROUP BY "{self.Transaction_Hash_PSQL_Column}" """
             if Individual_Table != Last_Table:
-                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" GROUP BY "{self.Transaction_Hash_PSQL_Column}" UNION ALL """
+                Full_Query += f"{Select_Union_Tables} UNION ALL "
             elif Individual_Table == Last_Table:
-                Select_Union_Tables += f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" GROUP BY "{self.Transaction_Hash_PSQL_Column}" """
+                Full_Query += f"{Select_Union_Tables}"
 
-        return Select_Union_Tables
+        return Full_Query
     
     def Execute_Query(self):
         self.cursor.execute(self.Query_Statement)
