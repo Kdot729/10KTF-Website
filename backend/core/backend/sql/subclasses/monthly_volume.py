@@ -26,6 +26,7 @@ class Monthly_Volume(Query):
                     To_Char("{self.Timestamp_PSQL_Column}", 'ID') AS "{self.Day_of_Week_Number}",
                     ROUND(SUM("{self.ETH_PSQL_Column}")::numeric, 2) as "{self.Y_Axis_Key}"
                     FROM "{self.Table_Name}"
+                    WHERE "{self.ETH_PSQL_Column}" != 0
                     GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}"
                     ;""")
 
