@@ -47,16 +47,28 @@ class Query(ABC):
 
         Numbers_of_Tables = len(self.All_Tables_List)
         Last_Table = self.All_Tables_List[Numbers_of_Tables - 1]
-        Full_Query = ""
+        Union_All_Query = ""
+        Subquery_Name = "Subquery"
 
         for Individual_Table in self.All_Tables_List:
             Select_Union_Tables = f"""SELECT COUNT("{self.Transaction_Hash_PSQL_Column}"), "{self.Transaction_Hash_PSQL_Column}" from "{Individual_Table}" GROUP BY "{self.Transaction_Hash_PSQL_Column}" """
             if Individual_Table != Last_Table:
-                Full_Query += f"{Select_Union_Tables} UNION ALL "
+                Union_All_Query += f"{Select_Union_Tables} UNION ALL "
             elif Individual_Table == Last_Table:
-                Full_Query += f"{Select_Union_Tables}"
+                Union_All_Query += f"{Select_Union_Tables}"
 
-        return Full_Query
+            Remove_Bundle_Transactions_Query = f""" WHERE "{self.ETH_PSQL_Column}" != 0 
+            AND
+            "{self.Transaction_Hash_PSQL_Column}" NOT IN
+            (
+            SELECT "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}" FROM
+            (
+                {Union_All_Query}
+            ) as "{Subquery_Name}"
+                GROUP BY "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}"
+                HAVING SUM("{Subquery_Name}".count) > 1
+            ) """
+        return Remove_Bundle_Transactions_Query
     
     def Execute_Query(self):
         self.cursor.execute(self.Query_Statement)
