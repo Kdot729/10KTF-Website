@@ -17,22 +17,22 @@ class Transactions(Query):
         Sold, Sells, Seller = "Sold", "Sells", "Seller"
         Bought, Buys, Buyer = "Bought", "Buys", "Buyer"
         self.Query_Statement = (f"""
-                    SELECT COALESCE({Sells}.{self.Sender_Address_Hash_PSQL_Column}, 
-                        {Buys}.{self.Receiver_Address_Hash_PSQL_Column}) as "{self.X_Axis_Key}", 
+                    SELECT COALESCE({Sells}."{self.Sender_Address_Hash_PSQL_Column}", 
+                        {Buys}."{self.Receiver_Address_Hash_PSQL_Column}") as "{self.X_Axis_Key}", 
                     COALESCE({Sells}."{Sold}", 0) as "{Sold}", 
                     COALESCE({Buys}."{Bought}", 0) as "{Bought}",
                     COALESCE({Sells}."{Sold}", 0) + COALESCE({Buys}."{Bought}", 0) as "{self.Y_Axis_Key}"
                     FROM
-                        (SELECT {self.Sender_Address_Hash_PSQL_Column}, 
-                            COUNT({self.Sender_Address_Hash_PSQL_Column})::smallint as "{Sold}" 
-                            FROM {self.Table_Name} 
-                                GROUP by {self.Sender_Address_Hash_PSQL_Column}) {Sells} 
+                        (SELECT "{self.Sender_Address_Hash_PSQL_Column}", 
+                            COUNT("{self.Sender_Address_Hash_PSQL_Column}")::smallint as "{Sold}" 
+                            FROM "{self.Table_Name}" 
+                                GROUP by "{self.Sender_Address_Hash_PSQL_Column}") {Sells} 
                             FULL OUTER JOIN
-                        (SELECT {self.Receiver_Address_Hash_PSQL_Column}, 
-                            COUNT({self.Receiver_Address_Hash_PSQL_Column})::smallint as "{Bought}" 
-                            FROM {self.NFT} 
-                                GROUP by {self.Receiver_Address_Hash_PSQL_Column}) {Buys} 
-                        ON {Sells}.{self.Sender_Address_Hash_PSQL_Column} = {Buys}.{self.Receiver_Address_Hash_PSQL_Column}
+                        (SELECT "{self.Receiver_Address_Hash_PSQL_Column}", 
+                            COUNT("{self.Receiver_Address_Hash_PSQL_Column}")::smallint as "{Bought}" 
+                            FROM "{self.Table_Name}" 
+                                GROUP by "{self.Receiver_Address_Hash_PSQL_Column}") {Buys} 
+                        ON {Sells}."{self.Sender_Address_Hash_PSQL_Column}" = {Buys}."{self.Receiver_Address_Hash_PSQL_Column}"
                     ;""")
 
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
