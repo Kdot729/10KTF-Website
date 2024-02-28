@@ -24,8 +24,8 @@ services:
       POSTGRES_USER:  ${Postgres_User}
       POSTGRES_PASSWORD: ${Postgres_Password}
       POSTGRES_DB: ${Postgres_Database_Name}
-    ports:
-      - "5432:5432"
+    # ports:
+    #   - "5432:5432"
     # networks:
     #   app_net:
     #     ipv4_address: 192.168.0.2  
