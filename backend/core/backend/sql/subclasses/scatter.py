@@ -11,9 +11,6 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
 
-
-
-        Subquery_Name = "Subquery"
         Filter_SQL = self.Filter_Bundle_Transactions()
         
         self.Query_Statement = f"""
