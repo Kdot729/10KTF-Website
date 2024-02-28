@@ -57,6 +57,7 @@ class Query(ABC):
             elif Individual_Table == Last_Table:
                 Union_All_Query += f"{Select_Union_Tables}"
 
+            #Note count is the defualt column name for COUNT("{self.Transaction_Hash_PSQL_Column}")
             Remove_Bundle_Transactions_Query = f""" WHERE "{self.ETH_PSQL_Column}" != 0 
             AND
             "{self.Transaction_Hash_PSQL_Column}" NOT IN
