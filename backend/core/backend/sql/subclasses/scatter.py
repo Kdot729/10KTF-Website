@@ -11,7 +11,7 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
 
-        Filter_SQL = self.Filter_Bundle_Transactions()
+        Remove_Bundle_Transactions = self.Filter_Bundle_Transactions()
         
         self.Query_Statement = f"""
         SELECT 
@@ -21,7 +21,7 @@ class Default_Scatter(Query):
         "{self.Sender_Address_Hash_PSQL_Column}" as "Seller", 
         "{self.Receiver_Address_Hash_PSQL_Column}" as "Buyer"
         FROM "{self.Table_Name}"
-        {Filter_SQL}"""
+        {Remove_Bundle_Transactions}"""
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day

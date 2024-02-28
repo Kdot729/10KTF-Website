@@ -21,14 +21,14 @@ class Monthly_Volume(Query):
 
     def Retrieve_Query_Statement(self):
 
-        Filter_SQL = self.Filter_Bundle_Transactions()
+        Remove_Bundle_Transactions = self.Filter_Bundle_Transactions()
 
         self.Query_Statement = f"""SELECT
                     To_Char("{self.Timestamp_PSQL_Column}", 'Mon-YY') as "{self.X_Axis_Key}",
                     To_Char("{self.Timestamp_PSQL_Column}", 'ID') AS "{self.Day_of_Week_Number}",
                     ROUND(SUM("{self.ETH_PSQL_Column}")::numeric, 2) as "{self.Y_Axis_Key}"
                     FROM "{self.Table_Name}"
-                    {Filter_SQL}
+                    {Remove_Bundle_Transactions}
                     GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}" """
 
     def Create_X_Axis_Values(self):
