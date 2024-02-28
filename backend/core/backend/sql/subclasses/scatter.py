@@ -11,7 +11,7 @@ class Default_Scatter(Query):
 
     def Retrieve_Query_Statement(self):
 
-        #Note count is the defualt column name for COUNT("{self.Transaction_Hash_PSQL_Column}")
+
 
         Subquery_Name = "Subquery"
         Filter_SQL = self.Filter_Bundle_Transactions()
