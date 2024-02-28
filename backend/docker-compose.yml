@@ -19,7 +19,7 @@ services:
     container_name: 10ktf_postgres_container
     image: postgres:16
     volumes:
-      - ./data/db:/var/lib/postgresql/data
+      - ./data/postgres:/var/lib/postgresql/data
     environment:
       POSTGRES_USER:  ${Postgres_User}
       POSTGRES_PASSWORD: ${Postgres_Password}
