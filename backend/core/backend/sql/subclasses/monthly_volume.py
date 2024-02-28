@@ -29,18 +29,8 @@ class Monthly_Volume(Query):
                     To_Char("{self.Timestamp_PSQL_Column}", 'ID') AS "{self.Day_of_Week_Number}",
                     ROUND(SUM("{self.ETH_PSQL_Column}")::numeric, 2) as "{self.Y_Axis_Key}"
                     FROM "{self.Table_Name}"
-                    WHERE "{self.ETH_PSQL_Column}" != 0
-                    AND 
-                    "{self.Transaction_Hash_PSQL_Column}" NOT IN
-                    (
-                        SELECT "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}" FROM
-                        (
-                            {Filter_SQL}
-                        ) as "{Subquery_Name}"
-                            GROUP BY "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}"
-                            HAVING SUM("{Subquery_Name}".count) > 1
-                    )
-                    GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}"; """
+                    {Filter_SQL}
+                    GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}" """
 
     def Create_X_Axis_Values(self):
         return self.List_of_Months

@@ -24,17 +24,7 @@ class Default_Scatter(Query):
         "{self.Sender_Address_Hash_PSQL_Column}" as "Seller", 
         "{self.Receiver_Address_Hash_PSQL_Column}" as "Buyer"
         FROM "{self.Table_Name}"
-        WHERE "{self.ETH_PSQL_Column}" != 0 
-        AND 
-        "{self.Transaction_Hash_PSQL_Column}" NOT IN
-        (
-            SELECT "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}" FROM
-            (
-                {Filter_SQL}
-            ) as "{Subquery_Name}"
-                GROUP BY "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}"
-                HAVING SUM("{Subquery_Name}".count) > 1
-        ); """
+        {Filter_SQL}"""
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
