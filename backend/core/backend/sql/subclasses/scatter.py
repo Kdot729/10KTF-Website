@@ -34,7 +34,7 @@ class Default_Scatter(Query):
             ) as "{Subquery_Name}"
                 GROUP BY "{Subquery_Name}"."{self.Transaction_Hash_PSQL_Column}"
                 HAVING SUM("{Subquery_Name}".count) > 1
-        )"""
+        ); """
 
     def Create_X_Axis_Values(self):
         #Note datetime64[D] means Year-Month-Day
