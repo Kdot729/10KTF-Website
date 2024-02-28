@@ -22,10 +22,10 @@ class Monthly_Volume(Query):
     def Retrieve_Query_Statement(self):
 
         self.Query_Statement = (f"""SELECT
-                    To_Char(date, 'Mon-YY') as "{self.X_Axis_Key}",
-                    To_Char(date, 'ID') AS "{self.Day_of_Week_Number}",
-                    ROUND(SUM(ETH)::numeric, 2) as "{self.Y_Axis_Key}"
-                    FROM {self.NFT}
+                    To_Char("{self.Timestamp_PSQL_Column}", 'Mon-YY') as "{self.X_Axis_Key}",
+                    To_Char("{self.Timestamp_PSQL_Column}", 'ID') AS "{self.Day_of_Week_Number}",
+                    ROUND(SUM("{self.ETH_PSQL_Column}")::numeric, 2) as "{self.Y_Axis_Key}"
+                    FROM "{self.Table_Name}"
                     GROUP BY "{self.X_Axis_Key}", "{self.Day_of_Week_Number}"
                     ;""")
 
