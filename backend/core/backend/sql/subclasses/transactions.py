@@ -14,8 +14,8 @@ class Transactions(Query):
     def Retrieve_Query_Statement(self):
 
         #Note Using variables because we're less likely to mistype the query
-        Sold, Sells, Seller = "Sold", "Sells", "Seller"
-        Bought, Buys, Buyer = "Bought", "Buys", "Buyer"
+        Sold, Sells = "Sold", "Sells"
+        Bought, Buys = "Bought", "Buys"
         self.Query_Statement = (f"""
                     SELECT COALESCE({Sells}."{self.Sender_Address_Hash_PSQL_Column}", 
                         {Buys}."{self.Receiver_Address_Hash_PSQL_Column}") as "{self.X_Axis_Key}", 
