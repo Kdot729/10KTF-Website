@@ -1,6 +1,5 @@
 import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Foreign_Object } from "../../superclass/foreign_object";
-import { Tooltip_Container } from "./tooltip_container";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Setup_Foreign_Object(): JSX.Element
