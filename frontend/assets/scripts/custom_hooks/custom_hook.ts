@@ -47,13 +47,13 @@ export function useFetch_Array_of_Values(Index_Dictionary: string)
 
 export function Returning_NFT_From_useParams(): string
 {
-  let { Type, NFT } = useParams();
-  return NFT;
+    let { NFT } = useParams();
+    return NFT;
 };
 
 export function Returning_Graph_Type_From_useParams(): Graph_Type
 {
-  let { Type, NFT } = useParams();
-  return Type as Graph_Type;
+    let { Type } = useParams();
+    return Type as Graph_Type;
 };
 
