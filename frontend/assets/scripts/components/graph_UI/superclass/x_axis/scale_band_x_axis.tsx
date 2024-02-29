@@ -3,8 +3,9 @@ import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 import { Get_Axis_Key_and_Values } from "../axis";
+import { Graph_Type } from "../../../../custom_hooks/tooltip_context";
 
-export let Generate_Scale_Band_X_Axis = (Type: string): ScaleBand<string> =>
+export let Generate_Scale_Band_X_Axis = (Type: Graph_Type): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
     let { Axis_Values } = Get_Axis_Key_and_Values("X Axis");
