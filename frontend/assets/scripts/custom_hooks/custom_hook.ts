@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
+import { Graph_Type } from "./tooltip_context";
 
 export function useFetch_Data()
 {
@@ -50,9 +51,9 @@ export function Returning_NFT_From_useParams(): string
   return NFT;
 };
 
-export function Returning_Graph_Type_From_useParams(): string
+export function Returning_Graph_Type_From_useParams(): Graph_Type
 {
   let { Type, NFT } = useParams();
-  return Type;
+  return Type as Graph_Type;
 };
 
