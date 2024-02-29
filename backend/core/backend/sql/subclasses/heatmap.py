@@ -33,9 +33,9 @@ class Heatmap(Query):
                         ROUND("{All_Dates}"."Placeholder ETH" + "{Daily_Sum}"."ETH"::numeric, 2) as "{Daily_Total_Sum}"
                         FROM
                         (SELECT 
-                            date::DATE as "{Date}",
-                            SUM(eth) as "ETH"
-                            FROM {self.NFT}
+                            "{self.Timestamp_PSQL_Column}"::DATE as "{Date}",
+                            SUM("{self.ETH_PSQL_Column}") as "ETH"
+                            FROM "{self.Table_Name}"
                             GROUP BY "{Date}") as "{Daily_Sum}"
                         FULL OUTER JOIN
                             (SELECT generate_series('2021-10-08', CURRENT_DATE, '1 day')::DATE AS "{Calendar_Day}", 
