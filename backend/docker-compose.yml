@@ -1,20 +1,6 @@
 version: "3.12"
 
-services: 
-  django:
-    build: . 
-    volumes: 
-      - .:/django
-    ports:
-      - 8000:8000
-    image: django:django
-    container_name: 10ktf_django_container
-    command: python manage.py runserver 0.0.0.0:8000
-    environment:
-      #Note Ovverride the host value in settings.py
-      BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
-    depends_on:
-      - postgres
+services:
   postgres:
     container_name: 10ktf_postgres_container
     image: postgres:16
@@ -29,6 +15,21 @@ services:
     # networks:
     #   app_net:
     #     ipv4_address: 192.168.0.2  
+    
+  django:
+    build: . 
+    volumes: 
+      - .:/django
+    ports:
+      - 8000:8000
+    image: django:django
+    container_name: 10ktf_django_container
+    command: python manage.py runserver 0.0.0.0:8000
+    environment:
+      #Note Ovverride the host value in settings.py
+      BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
+    depends_on:
+      - postgres
 
   # pgadmin:
   #   container_name: 10ktf_pgadmin4
