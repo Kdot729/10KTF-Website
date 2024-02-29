@@ -8,11 +8,12 @@ services:
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     environment:
-      POSTGRES_USER:  ${Postgres_User}
+      POSTGRES_USER: ${Postgres_User}
       POSTGRES_PASSWORD: ${Postgres_Password}
       POSTGRES_DB: ${Postgres_Database_Name}
     ports:
       - "5432:5432"
+    restart: on-failure
     # networks:
     #   app_net:
     #     ipv4_address: 192.168.0.2  
