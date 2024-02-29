@@ -6,6 +6,7 @@ interface Data_Passed_to_Tooltip_Provider
     Y_Coordinate: number;
     Dataset_of_Scatter: Data_Format_of_Basic_Scatter;
     Amount_of_Rows_for_Tooltip: number;
+    Type: "basic" | "volume" | "transactions" | "heatmap";
 };
 
 export let Tooltip_Info: Context<undefined | any> = createContext(undefined);
