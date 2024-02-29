@@ -4,6 +4,13 @@ import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 
+type Stacked_Bar_X_Axis = "Month Year" | "Address";
+interface Stacked_Bars_Parameters
+{
+    Data: any;
+    X_Axis_Key: Stacked_Bar_X_Axis;
+};
+
 export function Stacked_Rectangles(): JSX.Element
 {
     let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
@@ -13,7 +20,7 @@ export function Stacked_Rectangles(): JSX.Element
     
     let Stacked_Bars = [];
 
-    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
+    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
     {
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
