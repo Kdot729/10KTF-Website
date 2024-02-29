@@ -14,7 +14,7 @@ export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension): Axis =>
 
     let [Axis_Values] = useFetch_Array_of_Values(Axis_Dimension);
 
-    let Key_of_Axis = Object.keys(Axis_Values)[0];
+    let Key_of_Axis = Object.keys(Axis_Values)[0] as any;
     Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Axis_Values[Key_of_Axis]);
 
     return  {Key_of_Axis, Axis_Values}
