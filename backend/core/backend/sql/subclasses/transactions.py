@@ -26,11 +26,13 @@ class Transactions(Query):
                         (SELECT "{self.Sender_Address_Hash_PSQL_Column}", 
                             COUNT("{self.Sender_Address_Hash_PSQL_Column}")::smallint as "{Sold}" 
                             FROM "{self.Table_Name}" 
+                                WHERE "{self.ETH_PSQL_Column}" != 0
                                 GROUP by "{self.Sender_Address_Hash_PSQL_Column}") {Sells} 
                             FULL OUTER JOIN
                         (SELECT "{self.Receiver_Address_Hash_PSQL_Column}", 
                             COUNT("{self.Receiver_Address_Hash_PSQL_Column}")::smallint as "{Bought}" 
-                            FROM "{self.Table_Name}" 
+                            FROM "{self.Table_Name}"
+                                WHERE "{self.ETH_PSQL_Column}" != 0 
                                 GROUP by "{self.Receiver_Address_Hash_PSQL_Column}") {Buys} 
                         ON {Sells}."{self.Sender_Address_Hash_PSQL_Column}" = {Buys}."{self.Receiver_Address_Hash_PSQL_Column}"
                     ;""")
