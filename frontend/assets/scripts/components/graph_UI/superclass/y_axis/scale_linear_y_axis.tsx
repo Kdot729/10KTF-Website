@@ -57,6 +57,6 @@ interface Deconstruct_Y_Tick
 
 let Name_of_Day_of_Week = ({Y_Tick_Value}: Deconstruct_Y_Tick): JSX.Element =>
 {
-    let Names_of_Weekday = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
-    return <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Names_of_Weekday[Y_Tick_Value]}</text>;
+    let Names_of_Day_of_Week = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
+    return <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Names_of_Day_of_Week[Y_Tick_Value]}</text>;
 };
