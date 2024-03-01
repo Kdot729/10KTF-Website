@@ -1,5 +1,5 @@
 
-export type Stacked_Bar_Data = Data_Format_of_Monthly_Volume | Data_Format_of_Transactions_Bar;
+export type Stacked_Bar_Data = Data_Format_of_Monthly_Volume | Tranasctions_Data;
 export interface Data_Format_of_Monthly_Volume
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
@@ -19,23 +19,12 @@ type Tranasctions_Data = {
     readonly [key in keyof(Transactions_Dictionary)]: Transactions_Dictionary[key];
 };
 
-type Transactions_Dictionary = {
-    "Address": string;
-    "Sold": number;
-    "Bought": number;
-    "Total Transactions": number;
-};
-
-
-export interface Data_Format_of_Transactions_Bar
-{
-    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
-    [key: string]: number | string;
-    "Address": string;
-    "Sold": number;
-    "Bought": number;
-    "Total Transactions": number;
-};
+type Transactions_Dictionary =  {
+                                    "Address": string;
+                                    "Sold": number;
+                                    "Bought": number;
+                                    "Total Transactions": number;
+                                };
 
 let Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
