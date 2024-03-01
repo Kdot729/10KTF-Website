@@ -12,7 +12,7 @@ export type Monthly_Volume_Dictionary =
 {
     "Month Year": Month_Year;
     "Total Month Sum": number;
-}   & Full_Day_of_Week_Format;
+}   & Day_of_Week_ETH;
 
 type Transactions_Dictionary =  {
                                     "Address": string;
@@ -35,6 +35,6 @@ let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 
 type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
-type Full_Day_of_Week_Format =  {
+type Day_of_Week_ETH =  {
                             [key in Full_Day_of_Week]: number
                         };
