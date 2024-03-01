@@ -15,11 +15,8 @@ export interface Data_Format_of_Monthly_Volume
     "Total Month Sum": number;
 };
 
-
-type Transctions_Dictionary_Key = "Address" | "Sold" | "Bought" | "Total Transactions";
-
 type Tranasctions_Data = {
-    [key in Transctions_Dictionary_Key]: Transactions_Dictionary[key];
+    readonly [key in keyof(Transactions_Dictionary)]: Transactions_Dictionary[key];
 };
 
 type Transactions_Dictionary = {
