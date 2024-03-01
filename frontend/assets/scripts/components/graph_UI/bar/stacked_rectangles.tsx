@@ -12,13 +12,13 @@ export function Stacked_Rectangles(): JSX.Element
 
     let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
     
-    let Stacked_Bars = [];
+    let Stacked_Bars: JSX.Element[] = [];
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
     {
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-        let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
-        let Individual_Bars = [];
+        let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+        let Individual_Bars: JSX.Element[] = [];
         console.log(X_Axis_Key)
         let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
 
@@ -28,7 +28,7 @@ export function Stacked_Rectangles(): JSX.Element
             if (!Skip_Key.includes(Dictionary_Key))
             {
                 var Key_for_Color_Palette;
-                var Bar_Height;
+                var Bar_Height: number;
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 switch (Type)
