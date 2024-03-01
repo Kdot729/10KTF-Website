@@ -3,6 +3,7 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
+import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_annotations/graph/bar";
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -13,16 +14,17 @@ export function Stacked_Rectangles(): JSX.Element
     
     let Stacked_Bars = [];
 
-    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}): JSX.Element[] => 
+    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
     {
-        console.log(Data)
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars = [];
-    
-        for (const Dictionary_Key in Data)
+        console.log(X_Axis_Key)
+        let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
+
+        for (Dictionary_Key in Data)
         {
-            //NOte Could do the inverse. If the type is included in the array then render the bar
+
             if (!Skip_Key.includes(Dictionary_Key))
             {
                 var Key_for_Color_Palette;
