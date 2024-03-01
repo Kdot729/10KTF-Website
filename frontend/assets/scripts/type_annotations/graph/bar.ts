@@ -20,14 +20,6 @@ export type Monthly_Volume_Dictionary = {
     "Total Month Sum": number;
 };
 
-type Montly_Volume_Data = {
-    readonly [key in keyof(Monthly_Volume_Dictionary)]: Monthly_Volume_Dictionary[key];
-};
-
-type Tranasctions_Data = {
-    readonly [key in keyof(Transactions_Dictionary)]: Transactions_Dictionary[key];
-};
-
 type Transactions_Dictionary =  {
                                     "Address": string;
                                     "Sold": number;
