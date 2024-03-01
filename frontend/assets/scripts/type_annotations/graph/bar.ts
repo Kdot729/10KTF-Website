@@ -15,6 +15,21 @@ export interface Data_Format_of_Monthly_Volume
     "Total Month Sum": number;
 };
 
+
+type Transctions_Dictionary_Key = "Address" | "Sold" | "Bought" | "Total Transactions";
+
+type Tranasctions_Data = {
+    [key in Transctions_Dictionary_Key]: Transactions_Dictionary[key];
+};
+
+type Transactions_Dictionary = {
+    "Address": string;
+    "Sold": number;
+    "Bought": number;
+    "Total Transactions": number;
+};
+
+
 export interface Data_Format_of_Transactions_Bar
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
