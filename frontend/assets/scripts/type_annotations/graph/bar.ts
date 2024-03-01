@@ -12,7 +12,7 @@ export type Monthly_Volume_Dictionary =
 {
     "Month Year": Month_Year;
     "Total Month Sum": number;
-}   & Weekdays_Format;
+}   & Full_Day_of_Week_Format;
 
 type Transactions_Dictionary =  {
                                     "Address": string;
@@ -32,19 +32,19 @@ type Years_Since_Trading = typeof Years_Since_Trading[number];
 export type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
 
-let Weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
-type Weekdays = typeof Weekdays[number];
+type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
 type Weekday_Values =   {
                             "Cumulative ETH": number, 
                             "Non_Cumulative_ETH": number
                         };
 
-type Weekdays_Format =  {
-                            [key in Weekdays]: number
+type Full_Day_of_Week_Format =  {
+                            [key in Full_Day_of_Week]: number
                         };
 
 export type Monthly_Volume_Format =     {
-                                            [key in Month_Year]: Weekdays_Format
+                                            [key in Month_Year]: Full_Day_of_Week_Format
                                         };
