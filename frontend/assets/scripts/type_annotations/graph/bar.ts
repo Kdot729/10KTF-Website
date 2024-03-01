@@ -1,11 +1,10 @@
-export type Month_Year_Format = `${string}-${number}`;
 
 export type Stacked_Bar_Data = Data_Format_of_Monthly_Volume | Data_Format_of_Transactions_Bar;
 export interface Data_Format_of_Monthly_Volume
 {
     //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
     [key: string]: number | string;
-    "Month Year": Month_Year_Format;
+    "Month Year": Month_Year;
     "Monday": number;
     "Tuesday": number;
     "Wednesday": number;
