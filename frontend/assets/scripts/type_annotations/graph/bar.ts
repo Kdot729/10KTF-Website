@@ -1,9 +1,7 @@
 
-export type Stacked_Bar_Data = Data_Format_of_Monthly_Volume | Tranasctions_Data;
-export interface Data_Format_of_Monthly_Volume
-{
-    //Note When you use a "key" that is a string. It's expecting a "value" that is a "number" or "string"
-    [key: string]: number | string;
+export type Stacked_Bar_Data = Montly_Volume_Data | Tranasctions_Data;
+
+export type Monthly_Volume_Dictionary = {
     "Month Year": Month_Year;
     "Monday": number;
     "Tuesday": number;
@@ -13,6 +11,10 @@ export interface Data_Format_of_Monthly_Volume
     "Saturday": number;
     "Sunday": number;
     "Total Month Sum": number;
+};
+
+type Montly_Volume_Data = {
+    readonly [key in keyof(Monthly_Volume_Dictionary)]: Monthly_Volume_Dictionary[key];
 };
 
 type Tranasctions_Data = {
