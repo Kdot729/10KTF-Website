@@ -1,6 +1,3 @@
-
-export type Stacked_Bar_Data = Montly_Volume_Data | Tranasctions_Data;
-
 export type Monthly_Volume_Dictionary = {
     "Month Year": Month_Year;
     "Monday": number;
