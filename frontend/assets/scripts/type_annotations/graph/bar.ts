@@ -8,17 +8,11 @@ export type Stacked_Bars_Parameters =
 export type Possible_Stacked_Bar_Dictionary_Keys = keyof Monthly_Volume_Dictionary | keyof Transactions_Dictionary;
 type Stacked_Bar_Dictionary = Monthly_Volume_Dictionary |  Transactions_Dictionary;
 
-export type Monthly_Volume_Dictionary = {
+export type Monthly_Volume_Dictionary = 
+{
     "Month Year": Month_Year;
-    "Monday": number;
-    "Tuesday": number;
-    "Wednesday": number;
-    "Thrusday": number;
-    "Friday": number;
-    "Saturday": number;
-    "Sunday": number;
     "Total Month Sum": number;
-};
+}   & Weekdays_Format;
 
 type Transactions_Dictionary =  {
                                     "Address": string;
@@ -48,7 +42,7 @@ type Weekday_Values =   {
                         };
 
 type Weekdays_Format =  {
-                            [key in Weekdays]: Weekday_Values
+                            [key in Weekdays]: number
                         };
 
 export type Monthly_Volume_Format =     {
