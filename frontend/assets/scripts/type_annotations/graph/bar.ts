@@ -33,6 +33,6 @@ export type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
 let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
-type Full_Day_of_Week = typeof Full_Day_of_Week[number];
+export type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
 type Day_of_Week_ETH = { [key in Full_Day_of_Week]: number };
