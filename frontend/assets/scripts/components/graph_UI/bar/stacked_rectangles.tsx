@@ -3,7 +3,10 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
-import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_annotations/graph/bar";
+import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys, Full_Day_of_Week } from "../../../type_annotations/graph/bar";
+
+type Color_Palette = "Sold" | "Bought" | Full_Day_of_Week | number;
+type Color_Palette_Without_Number = Exclude<Color_Palette, number>;
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -27,7 +30,7 @@ export function Stacked_Rectangles(): JSX.Element
 
             if (!Skip_Key.includes(Dictionary_Key))
             {
-                var Key_for_Color_Palette;
+                var Key_for_Color_Palette: Color_Palette;
                 var Bar_Height: number;
                 let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
@@ -41,7 +44,7 @@ export function Stacked_Rectangles(): JSX.Element
                         break;
                     default:
                         Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
-                        Key_for_Color_Palette = Dictionary_Key;
+                        Key_for_Color_Palette = Dictionary_Key as Color_Palette_Without_Number;
                         break;
                 };
 
