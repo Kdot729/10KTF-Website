@@ -1,7 +1,6 @@
-import { max, min } from "d3";
-import { Returning_Graph_Type_From_useParams } from "../custom_hooks/custom_hook";
+import { All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
 
-export async function Retrieve_Data_from_Django_Rest_API(Type: string, NFT: string): Promise<any>
+export async function Retrieve_Data_from_Django_Rest_API(Type: string, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
     let response = await fetch(`http://localhost:8000/data/${Type}/${NFT}`);   
 
