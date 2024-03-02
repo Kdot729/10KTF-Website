@@ -8,7 +8,7 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Type, NFT: 
     return await response.json();
 }
 
-type Values = string[] | number[] | Month_Year[];
+export type Values = string[] | number[] | Month_Year[];
 
 export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: Values): Values | unknown
 {
