@@ -23,7 +23,9 @@ export function useFetch_Data()
     return [Data_Used_to_Build_Graph];
 };
 
-export function useFetch_Array_of_Values(Index_Dictionary: string)
+export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
+
+export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
     let { Type, NFT } = useParams();
