@@ -1,7 +1,7 @@
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values, Index_Dictionary } from "../../../custom_hooks/custom_hook";
 
-type Axis_Dimension = `${"X" | "Y"} Axis`;
+type Axis_Dimension = Extract<Index_Dictionary, `${"X" | "Y"} Axis`>;
 
 interface Axis
 {
