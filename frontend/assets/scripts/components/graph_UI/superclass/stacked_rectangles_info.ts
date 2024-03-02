@@ -3,7 +3,7 @@ import { Get_Axis_Key_and_Values } from "./axis";
 import { Slicing_Coordinates } from "./slicing_coordinates";
 import { Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_annotations/graph/bar";
 
-type Stacked_Bars_Skipped_Keys = Possible_Stacked_Bar_Dictionary_Keys | "Weekday Name" | "Numbered Day"
+type Stacked_Bars_Skipped_Keys = Possible_Stacked_Bar_Dictionary_Keys | "Day of Week Name" | "Numbered Day"
 
 export let Get_Info_for_Stacked_Bars = () =>
 {
