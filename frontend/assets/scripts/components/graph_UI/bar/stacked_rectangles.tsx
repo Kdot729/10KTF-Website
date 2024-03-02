@@ -5,8 +5,8 @@ import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys, Full_Day_of_Week } from "../../../type_annotations/graph/bar";
 
-type Color_Palette = "Sold" | "Bought" | Full_Day_of_Week | number;
-type Color_Palette_Without_Number = Exclude<Color_Palette, number>;
+type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
+type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -22,7 +22,6 @@ export function Stacked_Rectangles(): JSX.Element
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars: JSX.Element[] = [];
-        console.log(X_Axis_Key)
         let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
 
         for (Dictionary_Key in Data)
@@ -38,9 +37,9 @@ export function Stacked_Rectangles(): JSX.Element
                 {
                     case "heatmap":
                         //Note Grabbing the second index because the first index will result in a height of 0
-                        let Number_for_Bar_Height = Function_of_Y_Axis.domain()[1] || 0;
+                        let Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                         Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-                        Key_for_Color_Palette = Data[Dictionary_Key];
+                        Key_for_Color_Palette = Data[Dictionary_Key] as any as number;
                         break;
                     default:
                         Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
