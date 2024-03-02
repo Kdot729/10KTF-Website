@@ -2,13 +2,20 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 import { Graph_Type } from "./tooltip_context";
-import { All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
+import { All_Categories_Underscore_Delimiter, Single_NFT_in_Category } from "../type_annotations/nft";
+
+
+type URL_Params = 
+{
+    readonly Type: Graph_Type;
+    readonly NFT: All_Categories_Underscore_Delimiter;
+};
 
 export function useFetch_Data()
 {
     let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
 
-    let { Type, NFT } = useParams();
+    let { Type, NFT }= useParams<keyof URL_Params>();
 
     useEffect(() => 
     {
@@ -48,10 +55,10 @@ export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
 };
 
 
-export function Returning_NFT_From_useParams(): All_Categories_Underscore_Delimiter
+export function Returning_NFT_From_useParams(): Single_NFT_in_Category<"_">
 {
     let { NFT } = useParams();
-    return NFT;
+    return NFT as Single_NFT_in_Category<"_">;
 };
 
 export function Returning_Graph_Type_From_useParams(): Graph_Type
