@@ -15,7 +15,7 @@ export function useFetch_Data()
 {
     let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
 
-    let { Type, NFT }= useParams<keyof URL_Params>();
+    let { Type, NFT } = useParams<keyof URL_Params>() as unknown as URL_Params;
 
     useEffect(() => 
     {
@@ -36,7 +36,7 @@ export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" |
 export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
-    let { Type, NFT } = useParams();
+    let { Type, NFT } = useParams<keyof URL_Params>() as unknown as URL_Params;
 
     useEffect(() => 
     {
