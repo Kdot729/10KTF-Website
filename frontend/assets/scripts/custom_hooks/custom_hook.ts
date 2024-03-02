@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 import { Graph_Type } from "./tooltip_context";
+import { All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
 
 export function useFetch_Data()
 {
@@ -47,7 +48,7 @@ export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
 };
 
 
-export function Returning_NFT_From_useParams(): string
+export function Returning_NFT_From_useParams(): All_Categories_Underscore_Delimiter
 {
     let { NFT } = useParams();
     return NFT;
