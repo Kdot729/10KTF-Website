@@ -31,7 +31,7 @@ export function Stacked_Rectangles(): JSX.Element
             {
                 var Key_for_Color_Palette: Color_Palette;
                 var Bar_Height: number;
-                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
+                let X_Coordinate: number = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
                 switch (Type)
                 {
@@ -52,7 +52,7 @@ export function Stacked_Rectangles(): JSX.Element
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, Key_for_Color_Palette,
                                                     X_Coordinate,Y_Coordinate,
-                                                    Width: Function_of_X_Axis.bandwidth(),
+                                                    Width: Function_of_X_Axis.bandwidth() as number,
                                                     Height: Bar_Height,
                                                     Ordinal_Domain, Type
                                                 };
@@ -64,7 +64,7 @@ export function Stacked_Rectangles(): JSX.Element
                                         </Tooltip_Info.Provider>
                                     );
             };
-            // console.log(`${JSON.stringify(Data[Type], null, 1)}`);
+
         };
     
         return Individual_Bars;
