@@ -1,6 +1,6 @@
 import { Graph_Type } from "../custom_hooks/tooltip_context";
 import { All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
-
+import { Month_Year } from "../type_annotations/graph/bar";
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Type, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
     let response = await fetch(`http://localhost:8000/data/${Type}/${NFT}`);   
@@ -8,9 +8,10 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Type, NFT: 
     return await response.json();
 }
 
-export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: any): any
-{
+type Values = string[] | number[] | Month_Year[];
 
+export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: Values): Values
+{
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 
     //Note More than 50 is clutter, so that's why we're slicing when there's more than 50 bars
