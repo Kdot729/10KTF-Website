@@ -7,11 +7,11 @@ from rest_framework.response import Response
 def home(request):
     return render(request, 'home.html', {})
 
-def route_graph(request, graph_name, graph_specificity, stockroom_item):
+def route_graph(request, graph_category, graph_classification, nft):
     
     return render(request, "graph/base_graph.html")
 
 class MyOwnView(APIView):
 
-    def get(self, request, graph_specificity, stockroom_item):
-        return Response(Querying.Querying(graph_specificity, stockroom_item))
+    def get(self, request, graph_classification, nft):
+        return Response(Querying.Querying(graph_classification, nft))
