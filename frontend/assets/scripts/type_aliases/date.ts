@@ -12,4 +12,4 @@ let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 
 export type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
-type Day_of_Week_ETH = { [key in Full_Day_of_Week]: number };
+export type Day_of_Week_ETH = { [key in Full_Day_of_Week]: number };
