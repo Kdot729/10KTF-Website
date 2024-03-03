@@ -1,10 +1,10 @@
 import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 import { Bar_Tooltip_Container } from "../bar/tooltip/tooltip_container";
 import { Graph_Classification_Alias } from "../../../type_aliases/graph/categories";
-
+import { Translate_Element } from "../../../type_aliases/tooltip/tooltip";
 interface Deconstruct_Foreign_Object
 {
-    Translating_Rectangle_Element: string;
+    Translating_Rectangle_Element: Translate_Element;
     Width_of_Hover_Info: number;
     Height_of_Foreign_Object: number;
     Graph_Classification: Graph_Classification_Alias;

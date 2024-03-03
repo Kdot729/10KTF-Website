@@ -1,4 +1,5 @@
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Translate_Element } from "../../../type_aliases/tooltip/tooltip";
 import { Foreign_Object } from "../superclass/foreign_object";
 
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
@@ -35,7 +36,7 @@ export function Setup_Foreign_Object(): JSX.Element
     let Height_of_Foreign_Object = Rows_in_Tooltip * Individual_Row_Height;
 
     //TODO The tooltip doen't work for the rightmost bar because it's off screen
-    let Translating_Rectangle_Element = `translate(${Translate_X_Coordinate}, ${Translate_Y_Coordinate})`;
+    let Translating_Rectangle_Element: Translate_Element = `translate(${Translate_X_Coordinate}, ${Translate_Y_Coordinate})`;
 
     return  (
             <Foreign_Object Translating_Rectangle_Element={Translating_Rectangle_Element} 
