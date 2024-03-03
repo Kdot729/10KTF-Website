@@ -1,5 +1,5 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
-import { X_Tick } from "./x_tick";
+import { Create_X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
@@ -45,7 +45,7 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
         //Note Error is "Each child in a list should have a unique "key" prop"
         return  ( 
                 <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
-                    <X_Tick X_Tick_Value={X_Tick_Value} />
+                    <Create_X_Tick X_Tick_Value={X_Tick_Value} />
                 </g>
                 );
     });

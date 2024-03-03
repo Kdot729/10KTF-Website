@@ -1,5 +1,5 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
-import { X_Tick } from "./x_tick";
+import { Create_X_Tick } from "./x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 
@@ -28,7 +28,7 @@ export let Scale_Time_X_Axis = (): JSX.Element =>
 
         return  ( 
                 <g className="x-tick" key={Month_and_Year_Date} transform={Translate_Group_Element}>
-                    <X_Tick X_Tick_Value={Month_and_Year_Date} />
+                    <Create_X_Tick X_Tick_Value={Month_and_Year_Date} />
                 </g>
                 );
     });
