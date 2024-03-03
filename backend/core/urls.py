@@ -6,7 +6,7 @@ from .views import MyOwnView
 urlpatterns = [
     #Note Calls the "home" function in "views"
     path('', views.home, name='home'),
-    path('graph/<str:graph_name>/<str:graph_specificity>/<str:stockroom_item>/', views.route_graph, name='graph_route'),
-    path('data/<str:graph_specificity>/<str:stockroom_item>/', MyOwnView.as_view())
+    path('graph/<str:graph_category>/<str:graph_classification>/<str:nft>/', views.route_graph, name='graph_route'),
+    path('data/<str:graph_classification>/<str:nft>/', MyOwnView.as_view())
 
 ]
