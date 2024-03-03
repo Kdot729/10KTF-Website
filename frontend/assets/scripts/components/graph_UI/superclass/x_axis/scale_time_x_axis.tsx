@@ -13,7 +13,7 @@ export let Generate_Scale_Time_X_Axis = (): ScaleTime<number, number, never> =>
 
 export let Scale_Time_X_Axis = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Render_X_Axis = 
     Function_of_X_Axis

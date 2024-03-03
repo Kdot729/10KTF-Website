@@ -1,11 +1,11 @@
 import { ScaleLinear } from "d3";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
-import { Graph_Type } from "../../../../custom_hooks/tooltip_context";
+import { Graph_Classification_Annotation } from "../../../../type_annotations/graph/graph";
 
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    let { Type, Function_of_Y_Axis } = Get_Axis_Context();
+    let { Graph_Classification, Function_of_Y_Axis } = Get_Axis_Context();
 
     let Render_Y_Axis = 
         Function_of_Y_Axis
@@ -19,7 +19,7 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
                     <g className="y-tick" key={Y_Tick_Value} 
                             transform={Translate_Group_Element}>  
                         
-                        <Scale_Linear_Text Type={Type} Function_of_Y_Axis={Function_of_Y_Axis} Y_Tick_Value={Y_Tick_Value} />
+                        <Scale_Linear_Text Graph_Classification={Graph_Classification} Function_of_Y_Axis={Function_of_Y_Axis} Y_Tick_Value={Y_Tick_Value} />
                         <line x1={15} x2={innerWidth} stroke={"black"} strokeWidth={"1"}/>
                     </g>
                     );
@@ -36,14 +36,14 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
 
 interface Linear_Text
 {
-    Type: Graph_Type;
+    Graph_Classification: Graph_Classification_Annotation;
     Function_of_Y_Axis: ScaleLinear<number, number, never>;
     Y_Tick_Value: number;
 }
 
-let Scale_Linear_Text = ({Type, Function_of_Y_Axis, Y_Tick_Value}: Linear_Text): JSX.Element =>
+let Scale_Linear_Text = ({Graph_Classification, Function_of_Y_Axis, Y_Tick_Value}: Linear_Text): JSX.Element =>
 {
-    switch (Type)
+    switch (Graph_Classification)
     {
         case "heatmap":
             let Last_Value = Function_of_Y_Axis.domain()[0];

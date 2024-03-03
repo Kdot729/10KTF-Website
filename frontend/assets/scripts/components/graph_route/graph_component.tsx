@@ -9,12 +9,12 @@ import { Rectangles } from "../graph_UI/scatter/coordinates/rectangles";
 export function Graph_Component(): JSX.Element
 {
     let Axis_Context = Setup_Axis();
-    let { Type } = Axis_Context;
+    let { Graph_Classification } = Axis_Context;
 
     var Axis_Scale;
     var Graph_Component;
 
-    switch(Type)
+    switch(Graph_Classification)
     {
         case "basic":
             Axis_Scale = <Scale_Time_X_Axis />;

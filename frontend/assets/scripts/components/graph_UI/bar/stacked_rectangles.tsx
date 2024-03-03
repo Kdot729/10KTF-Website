@@ -3,6 +3,10 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
+import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys, Full_Day_of_Week } from "../../../type_annotations/graph/bar";
+
+type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
+type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;
 
 type Stacked_Bar_X_Axis = "Month Year" | "Address";
 interface Stacked_Bars_Parameters
@@ -14,38 +18,39 @@ interface Stacked_Bars_Parameters
 export function Stacked_Rectangles(): JSX.Element
 {
     let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
     
-    let Stacked_Bars = [];
+    let Stacked_Bars: JSX.Element[] = [];
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
     {
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-        let Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
-        let Individual_Bars = [];
-    
-        for (const Dictionary_Key in Data)
+        let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+        let Individual_Bars: JSX.Element[] = [];
+        let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
+
+        for (Dictionary_Key in Data)
         {
-            //NOte Could do the inverse. If the type is included in the array then render the bar
+
             if (!Skip_Key.includes(Dictionary_Key))
             {
-                var Key_for_Color_Palette;
-                var Bar_Height;
-                let X_Coordinate = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
+                var Key_for_Color_Palette: Color_Palette;
+                var Bar_Height: number;
+                let X_Coordinate: number = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
-                switch (Type)
+                switch (Graph_Classification)
                 {
                     case "heatmap":
                         //Note Grabbing the second index because the first index will result in a height of 0
-                        let Number_for_Bar_Height = Function_of_Y_Axis.domain()[1] || 0;
+                        let Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                         Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-                        Key_for_Color_Palette = Data[Dictionary_Key];
+                        Key_for_Color_Palette = Data[Dictionary_Key] as any as number;
                         break;
                     default:
                         Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
-                        Key_for_Color_Palette = Dictionary_Key;
+                        Key_for_Color_Palette = Dictionary_Key as Color_Palette_Without_Number;
                         break;
                 };
 
@@ -54,9 +59,9 @@ export function Stacked_Rectangles(): JSX.Element
                 let Data_to_Pass_to_Provider =  {
                                                     X_Axis_Key, Key_for_Color_Palette,
                                                     X_Coordinate,Y_Coordinate,
-                                                    Width: Function_of_X_Axis.bandwidth(),
+                                                    Width: Function_of_X_Axis.bandwidth() as number,
                                                     Height: Bar_Height,
-                                                    Ordinal_Domain, Type
+                                                    Ordinal_Domain, Graph_Classification
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
@@ -66,7 +71,7 @@ export function Stacked_Rectangles(): JSX.Element
                                         </Tooltip_Info.Provider>
                                     );
             };
-            // console.log(`${JSON.stringify(Data[Type], null, 1)}`);
+
         };
     
         return Individual_Bars;
@@ -85,6 +90,6 @@ export function Stacked_Rectangles(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    let Class_Name = `${Type}-stacked-bars`
+    let Class_Name = `${Graph_Classification}-stacked-bars`
     return <g className={Class_Name}>{Stacked_Bars.reverse()}</g>;
 };

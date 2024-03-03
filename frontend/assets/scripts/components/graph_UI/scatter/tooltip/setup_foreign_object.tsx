@@ -4,7 +4,7 @@ import { Foreign_Object } from "../../superclass/foreign_object";
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Setup_Foreign_Object(): JSX.Element
 {    
-    let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip, Type } = Get_Tooltip_Info();
+    let { X_Coordinate, Y_Coordinate, Amount_of_Rows_for_Tooltip, Graph_Classification } = Get_Tooltip_Info();
 
     //Note Plus 5 to the "X_Coordinate" because the rectangle's width is 5
     let Translating_Rectangle_Element = `translate(${X_Coordinate + 5}, ${Y_Coordinate - 80})`;
@@ -19,6 +19,6 @@ export function Setup_Foreign_Object(): JSX.Element
     return  (
             <Foreign_Object Translating_Rectangle_Element={Translating_Rectangle_Element} 
                 Width_of_Hover_Info={Width_of_Hover_Info}  Height_of_Foreign_Object={Height_of_Foreign_Object} 
-                Type={Type} />
+                Graph_Classification={Graph_Classification} />
             );
 };

@@ -1,42 +1,29 @@
 
 import { useContext, createContext, Context } from "react";
-import { ScaleBand, ScaleLinear, ScaleTime } from "d3"; 
-
-
-interface Graph_Context
-{
-    Type: "volume" | "transactions" | "basic";
-    Function_of_X_Axis: ScaleBand<string> | ScaleTime<number, number, never>;
-    Function_of_Y_Axis: ScaleLinear<number, number, never>;
-};
+import { Capitalized_Graph_Classification_Annotation } from "../type_annotations/graph/graph";
 
 export let Axis_Info = createContext(undefined);
-
 
 export function Get_Axis_Context()
 {
     return useContext(Axis_Info);
 };
 
-type Scatter_Specific = "Basic";
-type Bar_Specific = "Volume" | "Transactions";
-type Heatmap_Specific = "Heatmap";
-
-interface Interface_Graph_Categories
+interface Graph_Categories_Annotation
 {
-    Scatter: Scatter_Specific[];
-    Bar: Bar_Specific[];
-    Heatmap: Heatmap_Specific[];
+    Scatter: Extract<Capitalized_Graph_Classification_Annotation, "Basic">[];
+    Bar: Extract<Capitalized_Graph_Classification_Annotation, "Volume" | "Transactions">[];
+    Heatmap: Extract<Capitalized_Graph_Classification_Annotation, "Heatmap">[];
 };
 
-export let Graph_Categories: Context<Interface_Graph_Categories> = createContext(
+export let Graph_Categories: Context<Graph_Categories_Annotation> = createContext(
 {
-    "Scatter": ["Basic"],
-    "Bar": ["Volume", "Transactions"],
-    "Heatmap": ["Heatmap"]
+    Scatter: ["Basic"],
+    Bar: ["Volume", "Transactions"],
+    Heatmap: ["Heatmap"]
 });
 
-export function Get_Graph_Categories(): Interface_Graph_Categories
+export function Get_Graph_Categories(): Graph_Categories_Annotation
 {
     return useContext(Graph_Categories);
 };

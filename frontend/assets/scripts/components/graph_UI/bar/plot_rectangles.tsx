@@ -1,14 +1,15 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
-import { Get_Tooltip_Info, Graph_Type } from "../../../custom_hooks/tooltip_context";
+import { Get_Tooltip_Info  } from "../../../custom_hooks/tooltip_context";
 import { Setup_Foreign_Object } from "./setup_foreign_object";
+import { Graph_Classification_Annotation } from "../../../type_annotations/graph/graph";
 
 export let Plot_Rectangles = (): JSX.Element =>
 {
     let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let { Type, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette } = Get_Tooltip_Info() as any;
+    let { Graph_Classification, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette } = Get_Tooltip_Info() as any;
 
-    let Color_Scale = Determine_Color_Scale(Type, Ordinal_Domain);
+    let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
     return  (
             <>
@@ -24,9 +25,9 @@ export let Plot_Rectangles = (): JSX.Element =>
             );  
 };
 
-let Determine_Color_Scale = (Type: Graph_Type, Ordinal_Domain: any): any =>
+let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Annotation, Ordinal_Domain: any): any =>
 {
-    switch (Type)
+    switch (Graph_Classification)
     {
         case "heatmap":
         case "basic":

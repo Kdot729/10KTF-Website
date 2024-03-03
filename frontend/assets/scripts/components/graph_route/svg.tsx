@@ -14,9 +14,9 @@ export let SVG_Component = (): JSX.Element =>
                     <rect width={Width_of_SVG} height={innerHeight} fill={"pink"}/>
                     <g id={"transforming-svg-container"} transform={ Translating_Group_Element }>
                     <Routes> 
-                        <Route path="scatter/:Type/:NFT" element={<Graph_Component /> }/>
-                        <Route path="bar/:Type/:NFT" element={<Graph_Component /> }/>
-                        <Route path="heatmap/:Type/:NFT" element={ <Graph_Component /> }/>
+                        <Route path="scatter/:Graph_Classification/:NFT" element={<Graph_Component /> }/>
+                        <Route path="bar/:Graph_Classification/:NFT" element={<Graph_Component /> }/>
+                        <Route path="heatmap/:Graph_Classification/:NFT" element={ <Graph_Component /> }/>
                     </Routes> 
                     </g>
                 </svg>         

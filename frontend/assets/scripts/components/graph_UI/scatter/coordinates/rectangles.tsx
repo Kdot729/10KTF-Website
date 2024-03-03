@@ -7,7 +7,7 @@ import { Plot_Rectangles } from "../../bar/plot_rectangles";
 
 export let Rectangles = (): JSX.Element =>
 {
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let [Scatter_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
@@ -31,7 +31,7 @@ export let Rectangles = (): JSX.Element =>
                                                 Width: 5,
                                                 Height: 5,
                                                 Ordinal_Domain,
-                                                Type
+                                                Graph_Classification
                                                 };
 
                 return  (
