@@ -1,13 +1,13 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "./x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
-import { Determine_Width_Accounting_for_Sidebar } from "../../ulitily";
+import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 
 export let Generate_Scale_Time_X_Axis = (): ScaleTime<number, number, never> => 
 {
     return scaleTime()
             .domain([new Date("2021-10-08T00:00"), new Date()])
-            .range([0, Determine_Width_Accounting_for_Sidebar()])
+            .range([0, Determine_Width_of_SVG_Accounting_for_Sidebar()])
 };
 
 
