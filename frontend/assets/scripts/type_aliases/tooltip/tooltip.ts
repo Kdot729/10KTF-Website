@@ -58,3 +58,5 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                         gridColumn: Specify_Vector_and_Amount_Spanning,
                                         gridAutoRows: Specify_Vector_and_Amount_Spanning
                                     };
+
+export type Translate_Element = `translate(${number}, ${number})`;
