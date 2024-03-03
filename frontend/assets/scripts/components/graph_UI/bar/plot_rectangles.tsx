@@ -2,7 +2,7 @@ import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Get_Tooltip_Info  } from "../../../custom_hooks/tooltip_context";
 import { Setup_Foreign_Object } from "./setup_foreign_object";
-import { Graph_Type } from "../../../type_annotations/graph/graph";
+import { Graph_Classification_Annotation } from "../../../type_annotations/graph/graph";
 
 export let Plot_Rectangles = (): JSX.Element =>
 {
@@ -25,7 +25,7 @@ export let Plot_Rectangles = (): JSX.Element =>
             );  
 };
 
-let Determine_Color_Scale = (Type: Graph_Type, Ordinal_Domain: any): any =>
+let Determine_Color_Scale = (Type: Graph_Classification_Annotation, Ordinal_Domain: any): any =>
 {
     switch (Type)
     {

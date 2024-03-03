@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 import { All_Categories_Underscore_Delimiter, Single_NFT_in_Category } from "../type_annotations/nft";
-import { Graph_Type } from "../type_annotations/graph/graph";
+import { Graph_Classification_Annotation } from "../type_annotations/graph/graph";
 
 
 type URL_Params = 
 {
-    readonly Type: Graph_Type;
+    readonly Type: Graph_Classification_Annotation;
     readonly NFT: All_Categories_Underscore_Delimiter;
 };
 
@@ -61,9 +61,9 @@ export function Returning_NFT_From_useParams(): Single_NFT_in_Category<"_">
     return NFT as Single_NFT_in_Category<"_">;
 };
 
-export function Returning_Graph_Type_From_useParams(): Graph_Type
+export function Returning_Graph_Classification_Annotation_From_useParams(): Graph_Classification_Annotation
 {
     let { Type } = useParams();
-    return Type as Graph_Type;
+    return Type as Graph_Classification_Annotation;
 };
 
