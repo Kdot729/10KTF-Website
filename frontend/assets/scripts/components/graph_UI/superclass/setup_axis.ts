@@ -1,11 +1,11 @@
 import { Generate_Scale_Band_X_Axis } from "./x_axis/scale_band_x_axis";
 import { Generate_Scale_Linear_Y_Axis } from "./y_axis/generate_y_axis";
-import { Returning_Graph_Type_From_useParams } from "../../../custom_hooks/custom_hook";
+import { Returning_Graph_Classification_From_useParams } from "../../../custom_hooks/custom_hook";
 import { Generate_Scale_Time_X_Axis } from "./x_axis/scale_time_x_axis";
 
 export let Setup_Axis = () =>
 {
-    let Type = Returning_Graph_Type_From_useParams();
+    let Type = Returning_Graph_Classification_From_useParams();
 
     var Function_of_X_Axis;
     let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();

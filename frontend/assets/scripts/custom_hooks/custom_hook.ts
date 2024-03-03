@@ -61,7 +61,7 @@ export function Returning_NFT_From_useParams(): Single_NFT_in_Category<"_">
     return NFT as Single_NFT_in_Category<"_">;
 };
 
-export function Returning_Graph_Classification_Annotation_From_useParams(): Graph_Classification_Annotation
+export function Returning_Graph_Classification_From_useParams(): Graph_Classification_Annotation
 {
     let { Type } = useParams();
     return Type as Graph_Classification_Annotation;
