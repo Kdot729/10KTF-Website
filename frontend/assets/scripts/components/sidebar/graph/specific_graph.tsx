@@ -2,8 +2,8 @@ import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context"
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../custom_hooks/graph_context";
-import { Background_Color_and_Visible_Grid, Overflow_Grid } from "../../../type_annotations/sidebar/component_grid";
-import { Graph_Groupings } from "../../../type_annotations/graph/graph";
+import { Background_Color_and_Visible_Grid, Overflow_Grid } from "../../../type_aliases/sidebar/component_grid";
+import { Graph_Groupings } from "../../../type_aliases/graph/categories";
 import { Use_Grid_and_Background_Color } from "../../../custom_hooks/hover_effects";
 
 export function Specific_Graph(): JSX.Element[]

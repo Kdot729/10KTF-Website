@@ -1,6 +1,6 @@
 import { useContext, createContext, Context } from "react";
-import { Data_Format_of_Basic_Scatter } from "../type_annotations/graph/scatter";
-import { Graph_Classification_Annotation } from "../type_annotations/graph/graph";
+import { Data_Format_of_Basic_Scatter } from "../type_aliases/graph/scatter";
+import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
 
 interface Data_Passed_to_Tooltip_Provider
 {
@@ -8,7 +8,7 @@ interface Data_Passed_to_Tooltip_Provider
     Y_Coordinate: number;
     Dataset_of_Scatter: Data_Format_of_Basic_Scatter;
     Amount_of_Rows_for_Tooltip: number;
-    Graph_Classification: Graph_Classification_Annotation;
+    Graph_Classification: Graph_Classification_Alias;
 };
 
 export let Tooltip_Info: Context<undefined | any> = createContext(undefined);

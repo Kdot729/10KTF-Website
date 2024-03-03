@@ -1,6 +1,4 @@
 import Sidebar_Container from "./components/sidebar/sidebar"
-import { store } from "../scripts/components/redux/store"
-import { Provider } from "react-redux"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import "../styles/main.css"
 import { SVG_Component } from "./components/graph_route/svg"
@@ -30,7 +28,6 @@ export default function App()
     return(
         <>
             <BrowserRouter>
-                <Provider store={store}>
                 <Sidebar_Container />
 
                 {/* The div is covering the white part because we don't have enought images to fill the sidebar */}
@@ -39,7 +36,6 @@ export default function App()
                         <Route path="graph/*" element={ <SVG_Component /> }>
                         </Route>
                     </Routes>
-                </Provider>
             </BrowserRouter>
         </>
         )

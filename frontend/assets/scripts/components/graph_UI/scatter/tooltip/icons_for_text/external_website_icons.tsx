@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Generate_Images } from "../../../../sidebar/nft_images/images_generator";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
-import { Logo_Dimensions } from "../../../../../type_annotations/tooltip/tooltip";
+import { Logo_Dimensions } from "../../../../../type_aliases/tooltip/tooltip";
 import {    Format_of_Hash, Format_of_Address, 
-            Available_NFT_Websites, All_Available_URL_of_NFT_Websites } from "../../../../../type_annotations/tooltip/website";
+            Available_NFT_Websites, All_Available_URL_of_NFT_Websites } from "../../../../../type_aliases/tooltip/website";
 
 export function External_Website_Icon_for_Hash(Value_of_Column: string): Format_of_Hash
 {

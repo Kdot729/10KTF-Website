@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Get_Hover_Context } from "../../../../../custom_hooks/hover_info_context";
-import { Render_Children } from "../../../children";
+import { Render_Child_Components } from "../../../ulitily";
 import { Span_of_Text } from "./span_of_text";
 import { Icon_Container } from "../icon_container";
 import { External_Website_Icons } from "../icons_for_text/external_website_icons";
@@ -29,7 +29,7 @@ export function Text_Container(): JSX.Element
 
     return  (
             <div id={ Div_ID } className="row-grid" style={ Template_Columns }>
-                    <Render_Children>
+                    <Render_Child_Components>
                         {/*Note If it's "Date" or "ETH", it will render null */}
                         <Span_of_Text />
                         {
@@ -37,7 +37,7 @@ export function Text_Container(): JSX.Element
                             Column_Name == "Seller" || Column_Name == "Buyer" ? <Icon_Container /> : 
                             null
                         } 
-                    </Render_Children>
+                    </Render_Child_Components>
             </div>
             );
 };
