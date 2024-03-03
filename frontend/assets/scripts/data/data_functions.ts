@@ -1,5 +1,5 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
-import { Month_Year } from "../type_aliases/graph/bar";
+import { Month_Year } from "../type_aliases/date";
 import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<any>
