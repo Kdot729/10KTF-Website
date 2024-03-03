@@ -14,7 +14,7 @@ export function Specific_Graph(): JSX.Element[]
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     return Object.entries(Graph_Categories)
-    .map((Each_Graph_Category: Graph_Groupings, index: number): JSX.Element => 
+    .map((Graph_Group: Graph_Groupings, index: number): JSX.Element => 
     {
         let {   values: { Boolean_of_Display, Background_Color }, 
                 actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
@@ -22,11 +22,11 @@ export function Specific_Graph(): JSX.Element[]
         //Note Incrementing index because rows start at 1, not 0
         let Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);
 
-        let ID_of_Div = `${Specific_NFT}-${Each_Graph_Category[0].toLowerCase()}`;
+        let ID_of_Div = `${Specific_NFT}-${Graph_Group[0].toLowerCase()}`;
 
-        //Note Each_Graph_Category[0] is the key of Graph_Categories. Each_Graph_Category[1] is the value of Graph_Categories which is an array
-        let Navlinks =  <Div_of_Navlinks graph_navlinks={Each_Graph_Category[1]} >
-                            <Specific_Graph_Navlinks graph_navlinks={Each_Graph_Category[1]} graph_type={ Each_Graph_Category[0] }/>  
+        //Note Graph_Group[0] is the key of Graph_Categories. Graph_Group[1] is the value of Graph_Categories which is an array
+        let Navlinks =  <Div_of_Navlinks graph_navlinks={Graph_Group[1]} >
+                            <Specific_Graph_Navlinks graph_navlinks={Graph_Group[1]} graph_type={ Graph_Group[0] }/>  
                         </Div_of_Navlinks>;
 
         let All_Specific_Graph_Styles: Background_Color_and_Visible_Grid = {...Grid_of_Specific_Graph, ...Background_Color};
@@ -35,7 +35,7 @@ export function Specific_Graph(): JSX.Element[]
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
                     onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                     onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                    <span className="center-text">{ Each_Graph_Category[0] }</span>
+                    <span className="center-text">{ Graph_Group[0] }</span>
                     { Boolean_of_Display ? Navlinks : null }
                 </div>
                 );
