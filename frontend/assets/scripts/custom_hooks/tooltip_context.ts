@@ -1,8 +1,6 @@
 import { useContext, createContext, Context } from "react";
 import { Data_Format_of_Basic_Scatter } from "../type_annotations/graph/scatter";
 
-export type Graph_Type = "basic" | "volume" | "transactions" | "heatmap";
-
 interface Data_Passed_to_Tooltip_Provider
 {
     X_Coordinate: number;
