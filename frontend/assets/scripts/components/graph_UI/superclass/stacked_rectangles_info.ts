@@ -1,7 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Get_Axis_Key_and_Values } from "./axis";
 import { Slicing_Coordinates } from "./slicing_coordinates";
-import { Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_annotations/graph/bar";
+import { Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
 
 type Stacked_Bars_Skipped_Keys = Possible_Stacked_Bar_Dictionary_Keys | "Day of Week Name" | "Numbered Day"
 

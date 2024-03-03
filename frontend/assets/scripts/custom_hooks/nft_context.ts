@@ -1,5 +1,5 @@
 import { useContext, createContext, Context } from "react";
-import { Single_NFT_in_Category_Underscore_Delimiter, All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
+import { Single_NFT_in_Category_Underscore_Delimiter, All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
 
 export let List_of_NFTs = createContext([]);
 

@@ -1,7 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 import { Plot_Scatter } from "./plot_scatter";
-import { Data_Format_of_Basic_Scatter } from "../../../../type_annotations/graph/scatter";
+import { Data_Format_of_Basic_Scatter } from "../../../../type_aliases/graph/scatter";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { Plot_Rectangles } from "../../bar/plot_rectangles";
 

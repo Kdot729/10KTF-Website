@@ -1,6 +1,6 @@
 
 import { useContext, createContext, Context } from "react";
-import { Capitalized_Graph_Classification_Annotation } from "../type_annotations/graph/graph";
+import { Capitalized_Graph_Classification_Annotation } from "../type_aliases/graph/graph";
 
 export let Axis_Info = createContext(undefined);
 

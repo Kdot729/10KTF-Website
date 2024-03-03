@@ -1,7 +1,7 @@
 import { ScaleLinear } from "d3";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
-import { Graph_Classification_Annotation } from "../../../../type_annotations/graph/graph";
+import { Graph_Classification_Annotation } from "../../../../type_aliases/graph/graph";
 
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {

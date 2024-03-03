@@ -1,6 +1,6 @@
 import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 import { Bar_Tooltip_Container } from "../bar/tooltip/tooltip_container";
-import { Graph_Classification_Annotation } from "../../../type_annotations/graph/graph";
+import { Graph_Classification_Annotation } from "../../../type_aliases/graph/graph";
 
 interface Deconstruct_Foreign_Object
 {

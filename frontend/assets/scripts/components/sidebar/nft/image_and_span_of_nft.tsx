@@ -1,7 +1,7 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
 import { Get_Specific_NFT_in_Category } from "../../../custom_hooks/nft_context";
-import { Double_Pixel_Column_and_Single_Pixel_Row_Grid } from "../../../type_annotations/sidebar/component_grid";
+import { Double_Pixel_Column_and_Single_Pixel_Row_Grid } from "../../../type_aliases/sidebar/component_grid";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
