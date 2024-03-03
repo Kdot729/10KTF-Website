@@ -2,7 +2,7 @@ import { ScaleLinear } from "d3";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
 import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
-
+import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
     let { Graph_Classification, Function_of_Y_Axis } = Get_Axis_Context();
@@ -60,20 +60,8 @@ let Scale_Linear_Text = ({Graph_Classification, Function_of_Y_Axis, Y_Tick_Value
 };
 type Y_Tick_Alias = Pick<Linear_Text, "Y_Tick_Value">;
 
-interface Abbreviated_Day_of_Week
-{
-    [key: number]: string;
-    1: "Mon";
-    2: "Tues", 
-    3: "Wed", 
-    4: "Thurs", 
-    5: "Fri", 
-    6: "Sat", 
-    7: "Sun"
-};
-
 let Name_of_Day_of_Week = ({Y_Tick_Value}: Y_Tick_Alias): JSX.Element =>
 {
-    let Names_of_Day_of_Week: Abbreviated_Day_of_Week = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
+    let Names_of_Day_of_Week: Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
     return <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Names_of_Day_of_Week[Y_Tick_Value]}</text>;
 };
