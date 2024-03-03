@@ -3,9 +3,9 @@ import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
-import { Graph_Classification_Annotation } from "../../../../type_aliases/graph/categories";
+import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
 
-export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Annotation): ScaleBand<string> =>
+export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_of_SVG_Accounting_for_Sidebar();
     let { Axis_Values } = Get_Axis_Key_and_Values("X Axis");
