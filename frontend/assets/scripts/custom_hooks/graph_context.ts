@@ -1,6 +1,6 @@
 
 import { useContext, createContext, Context } from "react";
-import { Capitalized_Graph_Classification_Annotation } from "../type_aliases/graph/categories";
+import { Capitalized_Graph_Classification_Alias } from "../type_aliases/graph/categories";
 
 export let Axis_Info = createContext(undefined);
 
@@ -11,9 +11,9 @@ export function Get_Axis_Context()
 
 interface Graph_Categories_Annotation
 {
-    Scatter: Extract<Capitalized_Graph_Classification_Annotation, "Basic">[];
-    Bar: Extract<Capitalized_Graph_Classification_Annotation, "Volume" | "Transactions">[];
-    Heatmap: Extract<Capitalized_Graph_Classification_Annotation, "Heatmap">[];
+    Scatter: Extract<Capitalized_Graph_Classification_Alias, "Basic">[];
+    Bar: Extract<Capitalized_Graph_Classification_Alias, "Volume" | "Transactions">[];
+    Heatmap: Extract<Capitalized_Graph_Classification_Alias, "Heatmap">[];
 };
 
 export let Graph_Categories: Context<Graph_Categories_Annotation> = createContext(
