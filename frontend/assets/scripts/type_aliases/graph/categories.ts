@@ -8,4 +8,4 @@ export type Capitalized_Graph_Category = Capitalize<Graph_Category>;
 
 export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_Alias[]];
 
-export type Axis_Key_Annotation = "ETH" | "Month Year" | "Address" | "Total Transactions" | "Day of Week Name";
+export type Axis_Key_Alias = "ETH" | "Month Year" | "Address" | "Total Transactions" | "Day of Week Name";
