@@ -4,6 +4,7 @@ import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
 import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
+import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
 {
@@ -33,7 +34,7 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
     let Render_X_Axis = 
     Function_of_X_Axis
     .domain()
-    .map((X_Tick_Value: string): JSX.Element  => 
+    .map((X_Tick_Value: X_Tick_Alias): JSX.Element  => 
     {
         let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
         let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
