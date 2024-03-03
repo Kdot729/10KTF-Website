@@ -13,3 +13,19 @@ let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 export type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
 export type Day_of_Week_ETH = { [key in Full_Day_of_Week]: number };
+
+let Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"] as const;
+
+export type Abbreviated_Day_of_Week = typeof Abbreviated_Day_of_Week[number];
+
+export type Abbreviated_Day_of_Week_Alias = 
+{
+    [key: number]: Abbreviated_Day_of_Week;
+    1: "Mon";
+    2: "Tues", 
+    3: "Wed", 
+    4: "Thurs", 
+    5: "Fri", 
+    6: "Sat", 
+    7: "Sun"
+};
