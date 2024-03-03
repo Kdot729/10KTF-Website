@@ -58,11 +58,7 @@ let Scale_Linear_Text = ({Graph_Classification, Function_of_Y_Axis, Y_Tick_Value
                     );
     };
 };
-
-interface Deconstruct_Y_Tick
-{
-    Y_Tick_Value: number;
-};
+type Y_Tick_Alias = Pick<Linear_Text, "Y_Tick_Value">;
 
 interface Abbreviated_Day_of_Week
 {
@@ -76,7 +72,7 @@ interface Abbreviated_Day_of_Week
     7: "Sun"
 };
 
-let Name_of_Day_of_Week = ({Y_Tick_Value}: Deconstruct_Y_Tick): JSX.Element =>
+let Name_of_Day_of_Week = ({Y_Tick_Value}: Y_Tick_Alias): JSX.Element =>
 {
     let Names_of_Day_of_Week: Abbreviated_Day_of_Week = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
     return <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Names_of_Day_of_Week[Y_Tick_Value]}</text>;
