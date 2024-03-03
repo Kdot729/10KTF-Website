@@ -1,7 +1,7 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "./x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
-import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
+import { Determine_Width_Accounting_for_Sidebar } from "../../ulitily";
 
 export let Generate_Scale_Time_X_Axis = (): ScaleTime<number, number, never> => 
 {

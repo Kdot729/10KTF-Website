@@ -1,7 +1,7 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
-import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
+import { Determine_Width_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
 import { Graph_Classification_Annotation } from "../../../../type_annotations/graph/graph";
 
