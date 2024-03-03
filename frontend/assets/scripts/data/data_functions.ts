@@ -1,6 +1,7 @@
-import { Graph_Type } from "../custom_hooks/tooltip_context";
 import { All_Categories_Underscore_Delimiter } from "../type_annotations/nft";
 import { Month_Year } from "../type_annotations/graph/bar";
+import { Graph_Type } from "../type_annotations/graph/graph";
+
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Type, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
     let response = await fetch(`http://localhost:8000/data/${Type}/${NFT}`);   

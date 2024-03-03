@@ -1,6 +1,7 @@
 import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
 import { Bar_Tooltip_Container } from "../bar/tooltip/tooltip_container";
-import { Graph_Type } from "../../../custom_hooks/tooltip_context";
+import { Graph_Type } from "../../../type_annotations/graph/graph";
+
 interface Deconstruct_Foreign_Object
 {
     Translating_Rectangle_Element: string;

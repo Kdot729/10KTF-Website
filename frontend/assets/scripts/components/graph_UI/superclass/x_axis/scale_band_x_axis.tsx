@@ -3,7 +3,7 @@ import { X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 import { Get_Axis_Key_and_Values } from "../axis";
-import { Graph_Type } from "../../../../custom_hooks/tooltip_context";
+import { Graph_Type } from "../../../../type_annotations/graph/graph";
 
 export let Generate_Scale_Band_X_Axis = (Type: Graph_Type): ScaleBand<string> =>
 {

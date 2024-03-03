@@ -1,7 +1,8 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
-import { Get_Tooltip_Info, Graph_Type } from "../../../custom_hooks/tooltip_context";
+import { Get_Tooltip_Info  } from "../../../custom_hooks/tooltip_context";
 import { Setup_Foreign_Object } from "./setup_foreign_object";
+import { Graph_Type } from "../../../type_annotations/graph/graph";
 
 export let Plot_Rectangles = (): JSX.Element =>
 {

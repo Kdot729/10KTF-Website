@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
-import { Graph_Type } from "./tooltip_context";
 import { All_Categories_Underscore_Delimiter, Single_NFT_in_Category } from "../type_annotations/nft";
+import { Graph_Type } from "../type_annotations/graph/graph";
 
 
 type URL_Params = 

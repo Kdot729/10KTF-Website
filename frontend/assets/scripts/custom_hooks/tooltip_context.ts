@@ -1,5 +1,6 @@
 import { useContext, createContext, Context } from "react";
 import { Data_Format_of_Basic_Scatter } from "../type_annotations/graph/scatter";
+import { Graph_Type } from "../type_annotations/graph/graph";
 
 interface Data_Passed_to_Tooltip_Provider
 {
