@@ -1,8 +1,8 @@
-import { Month_Year } from "../../../../type_aliases/date";
+import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
-export type X_Tick_Alias = { X_Tick_Value: Month_Year | string };
+export type Deconstruct_X_Tick_Alias = { X_Tick_Value: X_Tick_Alias };
 
-export let Create_X_Tick = ({X_Tick_Value}: X_Tick_Alias): JSX.Element =>
+export let Create_X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Alias): JSX.Element =>
 {
     console.log(X_Tick_Value)
     let Ending_Tick_Position = innerHeight - 105;
