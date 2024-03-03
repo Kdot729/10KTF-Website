@@ -7,10 +7,10 @@ interface Deconstruct_Foreign_Object
     Translating_Rectangle_Element: string;
     Width_of_Hover_Info: number;
     Height_of_Foreign_Object: number;
-    Type: Graph_Classification_Annotation;
+    Graph_Classification: Graph_Classification_Annotation;
 };
 
-export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object, Type}: Deconstruct_Foreign_Object): JSX.Element =>
+export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info, Height_of_Foreign_Object, Graph_Classification}: Deconstruct_Foreign_Object): JSX.Element =>
 {
     let CSS_of_Foregin_Object = { overflow: "visible" };
 
@@ -20,7 +20,7 @@ export let Foreign_Object = ({Translating_Rectangle_Element, Width_of_Hover_Info
                     width={Width_of_Hover_Info } height={Height_of_Foreign_Object} 
                     style={CSS_of_Foregin_Object}>
                             {/*TODO Need to fix Scatter_Tooltip_Container. It has a g tag unlike Bar_Tooltip_Container which is causing the problem */}
-                            {/* {Type == "basic" ? <Scatter_Tooltip_Container /> : <Bar_Tooltip_Container />} */}
+                            {/* {Graph_Classification == "basic" ? <Scatter_Tooltip_Container /> : <Bar_Tooltip_Container />} */}
             </foreignObject>
             );
 };

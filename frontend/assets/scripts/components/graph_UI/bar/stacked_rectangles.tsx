@@ -11,7 +11,7 @@ type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys
 export function Stacked_Rectangles(): JSX.Element
 {
     let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
-    let { Type, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context();
 
     let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
     
@@ -33,7 +33,7 @@ export function Stacked_Rectangles(): JSX.Element
                 var Bar_Height: number;
                 let X_Coordinate: number = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
 
-                switch (Type)
+                switch (Graph_Classification)
                 {
                     case "heatmap":
                         //Note Grabbing the second index because the first index will result in a height of 0
@@ -54,7 +54,7 @@ export function Stacked_Rectangles(): JSX.Element
                                                     X_Coordinate,Y_Coordinate,
                                                     Width: Function_of_X_Axis.bandwidth() as number,
                                                     Height: Bar_Height,
-                                                    Ordinal_Domain, Type
+                                                    Ordinal_Domain, Graph_Classification
                                                 };
         
                 {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
@@ -83,6 +83,6 @@ export function Stacked_Rectangles(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    let Class_Name = `${Type}-stacked-bars`
+    let Class_Name = `${Graph_Classification}-stacked-bars`
     return <g className={Class_Name}>{Stacked_Bars.reverse()}</g>;
 };

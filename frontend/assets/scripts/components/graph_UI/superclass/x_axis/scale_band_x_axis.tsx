@@ -5,7 +5,7 @@ import { Determine_Width_Accounting_for_Sidebar } from "../../sizing_graph";
 import { Get_Axis_Key_and_Values } from "../axis";
 import { Graph_Classification_Annotation } from "../../../../type_annotations/graph/graph";
 
-export let Generate_Scale_Band_X_Axis = (Type: Graph_Classification_Annotation): ScaleBand<string> =>
+export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Annotation): ScaleBand<string> =>
 {
     let Upper_Bound_of_Range = Determine_Width_Accounting_for_Sidebar();
     let { Axis_Values } = Get_Axis_Key_and_Values("X Axis");
@@ -14,7 +14,7 @@ export let Generate_Scale_Band_X_Axis = (Type: Graph_Classification_Annotation):
                     .domain(Axis_Values ?? [0])
                     .range([0, Upper_Bound_of_Range])
                     .paddingInner(0.01);
-    switch (Type)
+    switch (Graph_Classification)
     {
         case "transactions":
         case "volume":
