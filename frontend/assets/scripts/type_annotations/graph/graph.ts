@@ -4,6 +4,6 @@ export type Capitalized_Graph_Classification_Annotation = Capitalize<Graph_Class
 
 type Graph_Category = "scatter" | "bar" | "heatmap";
 
-type Capitalized_Graph_Category = Capitalize<Graph_Category>;
+export type Capitalized_Graph_Category = Capitalize<Graph_Category>;
 
 export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_Annotation[]];
