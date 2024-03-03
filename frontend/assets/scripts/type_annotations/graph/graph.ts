@@ -1,5 +1,3 @@
-export type Types_of_Graph = "basic" | "volume" | "transactions" | "heatmap";
-
 export type Graph_Type = "basic" | "volume" | "transactions" | "heatmap";
 
 export type Capitalize_Graph_Type = Capitalize<Graph_Type>
