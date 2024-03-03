@@ -1,4 +1,6 @@
-export function Render_Children(properties: any): JSX.Element
+type Child_Components = { children: JSX.Element[] };
+
+export function Render_Child_Components(properties: Child_Components): JSX.Element[]
 {
     return properties.children
 };
