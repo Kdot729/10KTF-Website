@@ -1,10 +1,10 @@
-interface Deconstruct_X_Tick_Parameters 
-{
-    X_Tick_Value: string;
-};
+import { Month_Year } from "../../../../type_aliases/date";
 
-export let X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Parameters): JSX.Element =>
+export type X_Tick_Alias = { X_Tick_Value: Month_Year | string };
+
+export let X_Tick = ({X_Tick_Value}: X_Tick_Alias): JSX.Element =>
 {
+    console.log(X_Tick_Value)
     let Ending_Tick_Position = innerHeight - 105;
     let Starting_Tick_Position = Ending_Tick_Position - 11;
 
@@ -19,5 +19,4 @@ export let X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Parameters): JSX.Element
                 <text style={{ textAnchor: 'middle' }} dy=".71em" y={Ending_Tick_Position}>{ X_Tick_Value }</text>
             </>
             );
-
 };
