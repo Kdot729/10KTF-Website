@@ -1,7 +1,6 @@
 version: "3.12"
 
 services:
-  #TODO Add volumes for postgres
   postgres:
     container_name: 10ktf_postgres_container
     image: postgres:16
