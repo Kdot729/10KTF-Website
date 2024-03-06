@@ -6,7 +6,7 @@ import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
 
 type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>;};
 
-let Names_of_Day_of_Week: Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
+let Abbreviated_Day_of_Week: Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
 
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
@@ -30,7 +30,7 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
                                 <text style={{textAnchor: 'end'}} x={-5} dy=".32em">{Y_Tick_Value}</text>
                             </> : 
                             Y_Tick_Value != Last_Value ? 
-                                <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Names_of_Day_of_Week[Y_Tick_Value]}</text> : 
+                                <text style={{textAnchor: 'middle'}} x={-5} y={-55} dy=".32em">{Abbreviated_Day_of_Week[Y_Tick_Value]}</text> : 
                                 null 
                         }
                         <line x1={15} x2={innerWidth} stroke={"black"} strokeWidth={"1"}/>
