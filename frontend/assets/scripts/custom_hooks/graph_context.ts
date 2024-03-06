@@ -12,7 +12,7 @@ type Axis_Info_Alias =  {
                             Function_of_Y_Axis?: ScaleLinear<number, number, never>;
                         };
 
-export function Get_Axis_Context(): Axis_Info_Alias
+export function Get_Axis_Context()
 {
     return useContext(Axis_Info);
 };
