@@ -3,7 +3,8 @@ import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Plot_Rectangles } from "./plot_rectangles";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
-import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys, Full_Day_of_Week } from "../../../type_aliases/graph/bar";
+import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
+import { Full_Day_of_Week } from "../../../type_aliases/date";
 
 type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
 type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;

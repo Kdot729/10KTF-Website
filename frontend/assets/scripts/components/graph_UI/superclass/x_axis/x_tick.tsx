@@ -1,12 +1,9 @@
-interface Deconstruct_X_Tick_Parameters 
-{
-    X_Tick_Value: string;
-};
+import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
-export let X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Parameters): JSX.Element =>
+export let Create_X_Tick = ({X_Tick_Value}: {X_Tick_Value: X_Tick_Alias}): JSX.Element =>
 {
-    let Ending_Tick_Position = innerHeight - 105;
-    let Starting_Tick_Position = Ending_Tick_Position - 11;
+    let Ending_Tick_Position: number = innerHeight - 105;
+    let Starting_Tick_Position: number = Ending_Tick_Position - 11;
 
     //Note Taking the substring so we don't have to make a condition for the transactions graph
     //Note This doesn't affect the volume graph because it has exactly 8 characters
@@ -19,5 +16,4 @@ export let X_Tick = ({X_Tick_Value}: Deconstruct_X_Tick_Parameters): JSX.Element
                 <text style={{ textAnchor: 'middle' }} dy=".71em" y={Ending_Tick_Position}>{ X_Tick_Value }</text>
             </>
             );
-
 };
