@@ -52,9 +52,8 @@ let Scale_Linear_Text = ({Graph_Classification, Function_of_Y_Axis, Y_Tick_Value
         default:
             return  (
                     <>
-                        <ETH_Logo X_Coordinate_to_Translate={-10} Y_Coordinate_to_Translate={-13} />
-                                    <text style={{textAnchor: 'end'}} 
-                                        x={-5} dy=".32em">{Y_Tick_Value}</text>
+                        <ETH_Logo />
+                        <text style={{textAnchor: 'end'}} x={-5} dy=".32em">{Y_Tick_Value}</text>
                     </>
                     );
     };
