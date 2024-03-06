@@ -2,6 +2,7 @@ import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { Create_X_Tick } from "./x_tick";
 import { ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
+import { Translate_Alias } from "../../../../type_aliases/graph/categories";
 
 export let Generate_Scale_Time_X_Axis = (): ScaleTime<number, number, never> => 
 {
@@ -24,7 +25,7 @@ export let Scale_Time_X_Axis = (): JSX.Element =>
         //Note X_Tick_Value needs to be a string instead of date object
         let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value).toString();
 
-        let Translate_Group_Element = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right}, 70)`;
+        let Translate_Group_Element: Translate_Alias = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right}, 70)`;
 
         return  ( 
                 <g className="x-tick" key={Month_and_Year_Date} transform={Translate_Group_Element}>

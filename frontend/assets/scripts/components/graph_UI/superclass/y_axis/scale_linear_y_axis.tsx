@@ -1,7 +1,7 @@
 import { ScaleLinear } from "d3";
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
-import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
+import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/graph/categories";
 import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
@@ -13,7 +13,7 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
         .map((Y_Tick_Value: number): JSX.Element => 
         {
             let Y_Coordinate_to_Translate = Function_of_Y_Axis(Y_Tick_Value) || 0;
-            let Translate_Group_Element = `translate(35, ${Y_Coordinate_to_Translate})`;
+            let Translate_Group_Element: Translate_Alias = `translate(35, ${Y_Coordinate_to_Translate})`;
             
             return  (
                     <g className="y-tick" key={Y_Tick_Value} 
