@@ -3,9 +3,12 @@ import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ETH_Logo } from "../../scatter/tooltip/icons_for_text/eth_icon";
 import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/graph/categories";
 import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
+
+type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>;};
+
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    let { Graph_Classification, Function_of_Y_Axis } = Get_Axis_Context();
+    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Get_Axis_Context();
 
     let Render_Y_Axis = 
         Function_of_Y_Axis
