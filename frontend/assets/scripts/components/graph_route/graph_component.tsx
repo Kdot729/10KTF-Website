@@ -11,8 +11,8 @@ export function Graph_Component(): JSX.Element
     let Axis_Context = Setup_Axis();
     let { Graph_Classification } = Axis_Context;
 
-    var Axis_Scale;
-    var Graph_Component;
+    var Axis_Scale: JSX.Element;
+    var Graph_Component: JSX.Element;
 
     switch(Graph_Classification)
     {
