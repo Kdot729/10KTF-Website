@@ -2,9 +2,8 @@ import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
 export let Create_X_Tick = ({X_Tick_Value}: {X_Tick_Value: X_Tick_Alias}): JSX.Element =>
 {
-    console.log(X_Tick_Value)
-    let Ending_Tick_Position = innerHeight - 105;
-    let Starting_Tick_Position = Ending_Tick_Position - 11;
+    let Ending_Tick_Position: number = innerHeight - 105;
+    let Starting_Tick_Position: number = Ending_Tick_Position - 11;
 
     //Note Taking the substring so we don't have to make a condition for the transactions graph
     //Note This doesn't affect the volume graph because it has exactly 8 characters
