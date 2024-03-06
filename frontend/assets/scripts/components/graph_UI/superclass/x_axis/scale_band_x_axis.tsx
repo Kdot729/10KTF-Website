@@ -27,16 +27,18 @@ export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classificat
     return Scale_Band;
 };    
 
+type Scale_Time_Parameters_X_Axis_Deconstructor = {Function_of_X_Axis: ScaleBand<string>; Shift_to_the_Right: number;}
+
 export let Scale_Band_X_Axis = (): JSX.Element =>
 {
-    let { Function_of_X_Axis, Shift_to_the_Right } = Get_Axis_Context();
+    let {Function_of_X_Axis, Shift_to_the_Right}: Scale_Time_Parameters_X_Axis_Deconstructor = Get_Axis_Context();
 
     let Render_X_Axis = 
     Function_of_X_Axis
     .domain()
     .map((X_Tick_Value: X_Tick_Alias): JSX.Element => 
     {
-        let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
+        let Half_of_the_Width_of_the_Rectangle: number = Function_of_X_Axis.bandwidth() / 2;
         let Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
         let Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
 
