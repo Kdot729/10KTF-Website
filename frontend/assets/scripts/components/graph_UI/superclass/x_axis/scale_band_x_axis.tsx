@@ -34,11 +34,11 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
     let Render_X_Axis = 
     Function_of_X_Axis
     .domain()
-    .map((X_Tick_Value: X_Tick_Alias): JSX.Element  => 
+    .map((X_Tick_Value: X_Tick_Alias): JSX.Element => 
     {
         let Half_of_the_Width_of_the_Rectangle = Function_of_X_Axis.bandwidth() / 2;
-        let Calculated_X_Coordinate = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
-        let Translate_X_Coordinate = Calculated_X_Coordinate + Shift_to_the_Right;
+        let Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+        let Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
 
         let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
 
