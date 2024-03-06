@@ -12,13 +12,11 @@ export let Scale_Linear_Y_Axis = (): JSX.Element =>
         .domain()
         .map((Y_Tick_Value: number): JSX.Element => 
         {
-            let Y_Coordinate_to_Translate = Function_of_Y_Axis(Y_Tick_Value) || 0;
+            let Y_Coordinate_to_Translate: number = Function_of_Y_Axis(Y_Tick_Value) || 0;
             let Translate_Group_Element: Translate_Alias = `translate(35, ${Y_Coordinate_to_Translate})`;
             
             return  (
-                    <g className="y-tick" key={Y_Tick_Value} 
-                            transform={Translate_Group_Element}>  
-                        
+                    <g className="y-tick" key={Y_Tick_Value} transform={Translate_Group_Element}>  
                         <Scale_Linear_Text Graph_Classification={Graph_Classification} Function_of_Y_Axis={Function_of_Y_Axis} Y_Tick_Value={Y_Tick_Value} />
                         <line x1={15} x2={innerWidth} stroke={"black"} strokeWidth={"1"}/>
                     </g>
