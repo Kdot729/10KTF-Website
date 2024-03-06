@@ -1,16 +1,16 @@
 
 import { useContext, createContext, Context } from "react";
 import { Capitalized_Graph_Classification_Alias, Graph_Classification_Alias } from "../type_aliases/graph/categories";
-import { ScaleLinear } from "d3";
+import { ScaleBand, ScaleLinear, ScaleTime } from "d3";
 
 export let Axis_Info = createContext(undefined);
 
-type Axis_Info_Alis =   {
+type Axis_Info_Alias =   {
                             Graph_Classification: Graph_Classification_Alias; 
                             Function_of_Y_Axis: ScaleLinear<number, number, never>;
                         };
 
-export function Get_Axis_Context(): Axis_Info_Alis 
+export function Get_Axis_Context(): Axis_Info_Alias 
 {
     return useContext(Axis_Info);
 };
