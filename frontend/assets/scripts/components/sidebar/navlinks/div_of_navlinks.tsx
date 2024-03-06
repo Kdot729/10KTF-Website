@@ -6,7 +6,7 @@ export function Div_of_Navlinks(properties: any): JSX.Element
 {
     let { graph_navlinks } = properties;
 
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [{Display_Grid}] = useGrid(false);
 
     let Specific_NFT = Get_Specific_NFT_in_Category();
 

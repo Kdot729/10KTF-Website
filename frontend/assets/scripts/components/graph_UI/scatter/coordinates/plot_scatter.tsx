@@ -4,9 +4,9 @@ import { Get_Tooltip_Info } from "../../../../custom_hooks/tooltip_context";
 
 export let Plot_Scatter = (): JSX.Element =>
 {
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
-    let { X_Coordinate, Y_Coordinate  } = Get_Tooltip_Info();
+    let {X_Coordinate, Y_Coordinate} = Get_Tooltip_Info();
 
     return  (   
                 <g onMouseLeave={ Hide_Grid }>

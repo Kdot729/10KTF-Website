@@ -19,7 +19,7 @@ export function NFT_Categories(): JSX.Element[]
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 
         { 
-            let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+            let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
             let Category_ID = `${Category_Name.toLowerCase().replace(" ","-")}-category`;
 
