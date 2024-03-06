@@ -44,8 +44,6 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
 
         let Translate_Group_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, 70)`;
 
-        //Note For some reason putting the g tag in the "X Tick" component will cause a React error, so g tag is in the "Create X Axis" component
-        //Note Error is "Each child in a list should have a unique "key" prop"
         return  ( 
                 <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
                     <Create_X_Tick X_Tick_Value={X_Tick_Value} />
