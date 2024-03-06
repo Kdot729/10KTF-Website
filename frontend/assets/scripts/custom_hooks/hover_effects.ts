@@ -8,6 +8,7 @@ type Grid_Functions =   {
                             [key in Name_of_Grid_Functions]: () => void;
                         };
 
+//Note Because the last index in the tuple is a boolean it means it's optional. We don't have to deconstruct the boolean when we use useGrid
 export let useGrid = (Grid_State: boolean = false): [Grid_Functions, boolean] => 
 {
     let [Current_Grid_State, Set_Grid_State] = useState(Grid_State);
