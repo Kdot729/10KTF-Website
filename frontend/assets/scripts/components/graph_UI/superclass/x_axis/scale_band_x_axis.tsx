@@ -3,7 +3,7 @@ import { Create_X_Tick } from "./x_tick";
 import { ScaleBand, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
-import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
+import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/graph/categories";
 import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
@@ -40,7 +40,7 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
         let Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
         let Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
 
-        let Translate_Group_Element = `translate(${Translate_X_Coordinate}, 70)`;
+        let Translate_Group_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, 70)`;
 
         //Note For some reason putting the g tag in the "X Tick" component will cause a React error, so g tag is in the "Create X Axis" component
         //Note Error is "Each child in a list should have a unique "key" prop"
