@@ -1,6 +1,6 @@
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Determine_Color_Scale } from "./plot_rectangles";
+import { Determine_Color_Scale } from "./color_scale";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";

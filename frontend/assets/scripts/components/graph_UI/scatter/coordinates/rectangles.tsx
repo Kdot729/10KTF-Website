@@ -4,7 +4,7 @@ import { Data_Format_of_Basic_Scatter } from "../../../../type_aliases/graph/sca
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../../custom_hooks/hover_effects";
-import { Determine_Color_Scale } from "../../bar/plot_rectangles";
+import { Determine_Color_Scale } from "../../bar/color_scale";
 import { Setup_Foreign_Object } from "../../bar/setup_foreign_object";
 
 export let Rectangles = (): JSX.Element =>
