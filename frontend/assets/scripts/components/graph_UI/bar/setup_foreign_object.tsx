@@ -2,6 +2,7 @@ import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Translate_Alias } from "../../../type_aliases/graph/categories";
 import { Foreign_Object } from "../superclass/foreign_object";
 
+//TODO Need to implement Setup_Foreign_Object in stacked_rectangles.tsx and rectangles.tsx
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
 export function Setup_Foreign_Object(): JSX.Element
 {    
