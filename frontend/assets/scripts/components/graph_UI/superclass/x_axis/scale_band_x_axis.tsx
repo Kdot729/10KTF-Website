@@ -1,6 +1,6 @@
-import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
+import { Exclude_Certain_Keys, Get_Axis_Context, Axis_Info_With_Specified_X_Axis, Specifiy_X_Axis_Scale, Generic_Axis_Info_Alias } from "../../../../custom_hooks/graph_context";
 import { Create_X_Tick } from "./x_tick";
-import { ScaleBand, scaleBand } from "d3";
+import { ScaleBand, ScaleLinear, ScaleTime, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../axis";
 import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/graph/categories";
@@ -31,7 +31,7 @@ type Scale_Time_Parameters_X_Axis_Deconstructor = {Function_of_X_Axis: ScaleBand
 
 export let Scale_Band_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right}: Scale_Time_Parameters_X_Axis_Deconstructor = Get_Axis_Context();
+    let {Function_of_X_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
 
     let Render_X_Axis = 
     Function_of_X_Axis

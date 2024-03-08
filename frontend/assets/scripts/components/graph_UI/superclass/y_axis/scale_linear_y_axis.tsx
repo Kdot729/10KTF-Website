@@ -10,7 +10,7 @@ let Abbreviated_Day_of_Week: Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues
 
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Get_Axis_Context();
+    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Get_Axis_Context<any, ScaleLinear<number, number, never>>()
 
     let Render_Y_Axis = 
         Function_of_Y_Axis

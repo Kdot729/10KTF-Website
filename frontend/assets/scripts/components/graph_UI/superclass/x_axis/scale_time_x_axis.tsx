@@ -1,6 +1,6 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
 import { Create_X_Tick } from "./x_tick";
-import { ScaleTime, scaleTime, timeFormat } from "d3";
+import { ScaleLinear, ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Translate_Alias } from "../../../../type_aliases/graph/categories";
 
@@ -15,7 +15,7 @@ type Scale_Time_Parameters_X_Axis_Deconstructor = {Function_of_X_Axis: ScaleTime
 
 export let Scale_Time_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right}: Scale_Time_Parameters_X_Axis_Deconstructor = Get_Axis_Context();
+    let {Function_of_X_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleTime<number, number, never>, ScaleLinear<number, number, never>>();
 
     let Render_X_Axis = 
     Function_of_X_Axis
