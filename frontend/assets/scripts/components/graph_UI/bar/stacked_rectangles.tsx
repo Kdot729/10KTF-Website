@@ -1,11 +1,13 @@
 import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
 import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
-import { Plot_Rectangles } from "./plot_rectangles";
+import { Determine_Color_Scale } from "./color_scale";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
 import { Full_Day_of_Week } from "../../../type_aliases/date";
 import { ScaleBand, ScaleLinear } from "d3";
+import { useGrid } from "../../../custom_hooks/hover_effects";
+import { Setup_Foreign_Object } from "./setup_foreign_object";
 
 type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
 type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;
@@ -28,11 +30,12 @@ export function Stacked_Rectangles(): JSX.Element
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
     {
+        let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars: JSX.Element[] = [];
         let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
-
+        let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
         for (Dictionary_Key in Data)
         {
 
@@ -57,20 +60,14 @@ export function Stacked_Rectangles(): JSX.Element
                 };
 
                 Y_Coordinate -= Bar_Height;
-        
-                let Data_to_Pass_to_Provider =  {
-                                                    X_Axis_Key, Key_for_Color_Palette,
-                                                    X_Coordinate,Y_Coordinate,
-                                                    Width: Function_of_X_Axis.bandwidth() as number,
-                                                    Height: Bar_Height,
-                                                    Ordinal_Domain, Graph_Classification
-                                                };
-        
-                {/*TODO Need to create an interface for Data_to_Pass_to_Provider for bar graph */}
+
                 Individual_Bars.push(
-                                        <Tooltip_Info.Provider key={Dictionary_Key} value={ Data_to_Pass_to_Provider as any }>
-                                            <Plot_Rectangles></Plot_Rectangles>
-                                        </Tooltip_Info.Provider>
+                                        <rect x={X_Coordinate} y={Y_Coordinate}
+                                            width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
+                                            fill={Color_Scale(Key_for_Color_Palette)}
+                                            onMouseEnter={ Display_Grid }
+                                            onMouseLeave={Hide_Grid}>
+                                        </rect> 
                                     );
             };
 

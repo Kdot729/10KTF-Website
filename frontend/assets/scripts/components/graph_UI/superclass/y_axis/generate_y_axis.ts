@@ -1,34 +1,9 @@
-import { useFetch_Array_of_Values } from "../../../../custom_hooks/custom_hook";
 import { scaleLinear, ScaleLinear } from "d3";
-import { Determine_if_Data_Needs_to_be_Sliced } from "../../../../data/data_functions";
 import { Get_Axis_Key_and_Values } from "../axis";
-
-// function Get_Upper_Bound_of_Y_Axis()
-// {
-    //Note This only applies to your monitor
-    //Note If the zoom level is at 100% which is an innerHeight of 1441 on your monitor, return 192
-    //Note If the zoom level is at 150% which is an innerHeight of 960 on your monitor, return 123.5
-    //TODO Need to make the screen resize dynamically
-    // case 1441:
-    //     return 192;
-    // case 960:
-    //     return 123.5;
-
-    //TODO This formula seems to work, but need to look more in depth
-    //Note Got formula by 192-123.5 = 68.5
-    //Note Got formula by 1441-960 = 481
-    //Note Got formula by 68.5/481 = 0.1424
-    //Note Substracting 13.1984 to move the bars up. Found out by testing
-
-//     return (innerHeight * 0.1424) - 13.1984
-// };
 
 export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, never>
 {
-
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
-
-
     let { Axis_Values } = Get_Axis_Key_and_Values("Y Axis");
 
     return scaleLinear()
