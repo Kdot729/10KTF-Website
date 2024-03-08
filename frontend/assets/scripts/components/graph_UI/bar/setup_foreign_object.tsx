@@ -1,6 +1,7 @@
 import { Get_Tooltip_Info } from "../../../custom_hooks/tooltip_context";
 import { Translate_Alias } from "../../../type_aliases/graph/categories";
-import { Foreign_Object } from "../superclass/foreign_object";
+import { Scatter_Tooltip_Container } from "../scatter/tooltip/tooltip_container";
+import { Bar_Tooltip_Container } from "./tooltip/tooltip_container";
 
 //TODO Need to implement Setup_Foreign_Object in stacked_rectangles.tsx and rectangles.tsx
 //Important This tooltip only works on scatter becasuse scatter has hash, seller, and buyer which means a bigger box than the other graphs tooltips
@@ -35,13 +36,16 @@ export function Setup_Foreign_Object(): JSX.Element
     };
 
     let Height_of_Foreign_Object = Rows_in_Tooltip * Individual_Row_Height;
+    let CSS_of_Foregin_Object = { overflow: "visible" };
 
     //TODO The tooltip doen't work for the rightmost bar because it's off screen
     let Translating_Rectangle_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, ${Translate_Y_Coordinate})`;
 
     return  (
-            <Foreign_Object Translating_Rectangle_Element={Translating_Rectangle_Element} 
-                Width_of_Hover_Info={Width_of_Hover_Info}  Height_of_Foreign_Object={Height_of_Foreign_Object} 
-                Graph_Classification={Graph_Classification} />
+            <foreignObject id="tooltip-foreign-object" display={ "grid"} transform={Translating_Rectangle_Element}
+                    width={Width_of_Hover_Info } height={Height_of_Foreign_Object} style={CSS_of_Foregin_Object}>
+                            {/*TODO Need to fix Scatter_Tooltip_Container. It has a g tag unlike Bar_Tooltip_Container which is causing the problem */}
+                            {/* {Graph_Classification == "basic" ? <Scatter_Tooltip_Container /> : <Bar_Tooltip_Container />} */}
+            </foreignObject>
             );
 };
