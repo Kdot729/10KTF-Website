@@ -6,8 +6,8 @@ import { Graph_Classification_Alias } from "../../../type_aliases/graph/categori
 
 export let Plot_Rectangles = (): JSX.Element =>
 {
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let { Graph_Classification, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette } = Get_Tooltip_Info() as any;
+    let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
+    let {Graph_Classification, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette} = Get_Tooltip_Info() as any;
 
     let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 

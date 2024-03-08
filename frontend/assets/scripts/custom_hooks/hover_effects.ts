@@ -8,20 +8,22 @@ type Grid_Functions =   {
                             [key in Name_of_Grid_Functions]: () => void;
                         };
 
-export let useGrid = (Grid_State: boolean = false): [boolean, Grid_Functions] => 
+//Note Because the last index in the tuple is a boolean it means it's optional. We don't have to deconstruct the boolean when we use useGrid
+export let useGrid = (Grid_State: boolean = false): [Grid_Functions, boolean] => 
 {
-    let [ Current_Grid_State, Set_Grid_State ] = useState(Grid_State);
+    let [Current_Grid_State, Set_Grid_State] = useState(Grid_State);
 
     let Display_Grid= () => Set_Grid_State(true);
     let Hide_Grid = () => Set_Grid_State(false);
     let Set_Grid = () => Set_Grid_State(!Current_Grid_State);
 
-    return  [ Current_Grid_State,
+    return  [
                 {
                     Display_Grid,
                     Hide_Grid,
                     Set_Grid
                 },
+                Current_Grid_State,
             ];
 };
 
@@ -61,8 +63,8 @@ type Grid_and_Background_Color =
 
 export let Use_Grid_and_Background_Color = (): Grid_and_Background_Color =>
 {
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
-    let [ Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#1E3EB1");
+    let [{Display_Grid, Hide_Grid, Set_Grid}, Boolean_of_Display] = useGrid(false);
+    let [Background_Color, {Change_Background_Color, Reset_Background_Color}] = useBackground_Color(undefined, "#1E3EB1");
 
     let Display_Grid_and_Change_Background_Color = (): void =>
     {

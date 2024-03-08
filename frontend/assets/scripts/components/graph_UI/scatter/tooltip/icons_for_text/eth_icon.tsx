@@ -1,14 +1,8 @@
 import { Translate_Alias } from "../../../../../type_aliases/graph/categories";
 
-interface Coordinates 
+export let ETH_Logo = (): JSX.Element =>
 {
-    X_Coordinate_to_Translate: number;
-    Y_Coordinate_to_Translate: number;
-}
-
-export let ETH_Logo = ({X_Coordinate_to_Translate, Y_Coordinate_to_Translate}: Coordinates): JSX.Element =>
-{
-    let Translate_SVG: Translate_Alias = `translate(${X_Coordinate_to_Translate}, ${Y_Coordinate_to_Translate})`;
+    let Translate_SVG: Translate_Alias = `translate(-10, -13)`;
 
     return  (
             <g transform={Translate_SVG}>

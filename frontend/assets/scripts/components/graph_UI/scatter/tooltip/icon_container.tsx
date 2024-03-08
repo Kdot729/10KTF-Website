@@ -5,7 +5,7 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 export function Icon_Container()
 {
-    let [ Boolean_of_Display, { Display_Grid, Hide_Grid, Set_Grid }] = useGrid(false);
+    let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
     return  (
             <>
