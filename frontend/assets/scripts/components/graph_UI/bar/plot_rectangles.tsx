@@ -1,31 +1,7 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
-import { useGrid } from "../../../custom_hooks/hover_effects";
-import { Get_Tooltip_Info  } from "../../../custom_hooks/tooltip_context";
-import { Setup_Foreign_Object } from "./setup_foreign_object";
 import { Graph_Classification_Alias } from "../../../type_aliases/graph/categories";
 
-export let Plot_Rectangles = (): JSX.Element =>
-{
-    let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
-    let {Graph_Classification, X_Coordinate, Y_Coordinate, Width, Height, Ordinal_Domain, Key_for_Color_Palette} = Get_Tooltip_Info() as any;
-
-    let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
-
-    return  (
-            <>
-            <rect x={ X_Coordinate } y={ Y_Coordinate }
-                width={ Width } height={ Height } 
-                fill={Color_Scale(Key_for_Color_Palette)}
-                onMouseEnter={ Display_Grid }
-                onMouseLeave={Hide_Grid}>
-            </rect> 
-            {/* <Setup_Foreign_Object /> */}
-            {Boolean_of_Display ? <Setup_Foreign_Object /> : null}
-            </>
-            );  
-};
-
-let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Alias, Ordinal_Domain: any): any =>
+export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Alias, Ordinal_Domain: any): any =>
 {
     switch (Graph_Classification)
     {
