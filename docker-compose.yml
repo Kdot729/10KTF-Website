@@ -39,7 +39,7 @@ services:
       BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
     depends_on:
       - postgres
-    restart: on-failure
+    # restart: on-failure
 
   nginx:
     image: nginx:latest
@@ -51,7 +51,7 @@ services:
     depends_on:
       - react
       - django
-    restart: on-failure
+    # restart: on-failure
 
 volumes:
   react_build:
