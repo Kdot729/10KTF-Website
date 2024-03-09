@@ -28,13 +28,13 @@ export function Stacked_Rectangles(): JSX.Element
     
     let Stacked_Bars: JSX.Element[] = [];
 
-    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: Stacked_Bars_Parameters): JSX.Element[] => 
+    let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: any): JSX.Element[] => 
     {
         let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars: JSX.Element[] = [];
-        let Dictionary_Key: Possible_Stacked_Bar_Dictionary_Keys;
+        let Dictionary_Key: any;
         let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
         for (Dictionary_Key in Data)
         {
@@ -61,8 +61,10 @@ export function Stacked_Rectangles(): JSX.Element
 
                 Y_Coordinate -= Bar_Height;
 
+                let Unique_Key = `${Dictionary_Key}-${Data[Dictionary_Key]}`;
+
                 Individual_Bars.push(
-                                        <rect x={X_Coordinate} y={Y_Coordinate}
+                                        <rect x={X_Coordinate} y={Y_Coordinate} key={Unique_Key}
                                             width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
                                             fill={Color_Scale(Key_for_Color_Palette)}
                                             onMouseEnter={ Display_Grid }
