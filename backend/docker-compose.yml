@@ -31,6 +31,7 @@ services:
       BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
     depends_on:
       - postgres
+    restart: on-failure
 
   # pgadmin:
   #   container_name: 10ktf_pgadmin4
