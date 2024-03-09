@@ -6,10 +6,12 @@ services:
     image: postgres:16
     # volumes:
     #   - ./data/postgres:/var/lib/postgresql/data
+    env_file:
+      - ./production.env
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: PoppingPopcorn
-      POSTGRES_DB: 10ktf
+      POSTGRES_USER: ${Postgres_User}
+      POSTGRES_PASSWORD: ${Postgres_Password}
+      POSTGRES_DB: ${Postgres_Database_Name}
     ports:
       - "5432:5432"
     restart: on-failure
