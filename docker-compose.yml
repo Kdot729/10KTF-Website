@@ -28,8 +28,8 @@ services:
   django:
     build:
       context: ./backend
-    # volumes: 
-    #   - .:/django
+    volumes: 
+      - .:/django
     ports:
       - 8000:8000
     container_name: 10ktf_django_container_nginx
