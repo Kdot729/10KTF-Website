@@ -54,8 +54,10 @@ export function Stacked_Rectangles(): JSX.Element
 
                 Y_Coordinate -= Bar_Height;
 
+                let Unique_Key = `${Dictionary_Key}-${Data[Dictionary_Key]}`;
+
                 Individual_Bars.push(
-                                        <rect x={X_Coordinate} y={Y_Coordinate}
+                                        <rect x={X_Coordinate} y={Y_Coordinate} key={Unique_Key}
                                             width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
                                             fill={Color_Scale(Key_for_Color_Palette)}
                                             onMouseEnter={ Display_Grid }
