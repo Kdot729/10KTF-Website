@@ -4,7 +4,8 @@ import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
-    let response = await fetch(`http://localhost:8000/data/${Type}/${NFT}`);   
+    let Domain_Name = window.location.hostname
+    let response = await fetch(`http://${Domain_Name}:8000/data/${Type}/${NFT}`);   
 
     return await response.json();
 }
