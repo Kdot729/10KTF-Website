@@ -1,6 +1,4 @@
 from ..superclass import Query
-import math
-
 class Transactions(Query):
     
     X_Axis_Key = "Address"
@@ -37,10 +35,6 @@ class Transactions(Query):
                         ON {Sells}."{self.Sender_Address_Hash_PSQL_Column}" = {Buys}."{self.Receiver_Address_Hash_PSQL_Column}"
                     ;""")
 
-    def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
-        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
-        return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
-    
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
 

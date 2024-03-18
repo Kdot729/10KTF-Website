@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import math
 import pandas as panda, numpy
 from dotenv import load_dotenv
 from django.db import connection
@@ -120,9 +121,6 @@ class Query(ABC):
     def Create_X_Axis_Values(self):
         pass
 
-    def Calculate_Spread_Between_Axis_Values(self):
-        pass
-
     @abstractmethod
     def Format_Data_for_Frontend(self):
         pass
@@ -150,6 +148,10 @@ class Query(ABC):
 
         return Data_to_Create_Graph
 
+    def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
+        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
+        return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
+    
     def Create_Linear_Y_Axis_Values(self):
 
         #Note Linear Y axis needs to have exactly 8 ticks
