@@ -33,9 +33,9 @@ services:
       - 8000:8000
     container_name: 10ktf_django_container_nginx
     command: gunicorn backend.wsgi --bind 0.0.0.0:8000 --reload
-    environment:
-      #Note Ovverride the host value in settings.py
-      BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
+    # environment:
+    #   #Note Ovverride the host value in settings.py
+    #   BACKEND_SETTING_DATABASES: '{"default":{"HOST":"postgres"}}'
     depends_on:
       - postgres
 
