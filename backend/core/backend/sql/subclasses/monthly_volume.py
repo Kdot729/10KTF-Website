@@ -42,7 +42,11 @@ class Monthly_Volume(Query):
         #Note Divide by 8 to get a number then round it to nearest 50th or something
         #Note Then multiply the rounded number by 8 for the new Maximum_Volume
         Divisble = Maximum_Volume_to_Nearest_50 / Exact_Number_of_Ticks
-        return int(round(float(Divisble) / 50) * 50)
+        Spread = int(round(float(Divisble) / 50) * 50)
+
+        # Note Ternary for spread. If it equals 0 then that means the NFT has low volume, so we're hardcoding the "Spread"
+        Spread = 25 if Spread == 0 else Spread
+        return Spread
 
     def Pivot_Table(self):
 
