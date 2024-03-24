@@ -37,8 +37,8 @@ class Monthly_Volume(Query):
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
 
         Max_in_X_Array = self.Converted_X_Array.max()
-        Maximum_Volume = self.Round_Up_to_the_Nearest_and_Buffer(Max_in_X_Array, 100)
-        Spread = self.Round_Up_to_the_Nearest_and_Buffer(Maximum_Volume, 100) / Exact_Number_of_Ticks
+        Maximum_Volume = self.Buffer_Number(Max_in_X_Array, 100)
+        Spread = self.Buffer_Number(Maximum_Volume, 100) / Exact_Number_of_Ticks
 
         return int(math.ceil(Spread))
 

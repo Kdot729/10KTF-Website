@@ -181,7 +181,7 @@ class Query(ABC):
             print("Column 'Month Year' doesn't exist in Dataframe")
 
     # Note We're buffering by adding the "Int_Quotient" to give extra "room"
-    def Round_Up_to_the_Nearest_and_Buffer(self, Number, Round_to):
+    def Buffer_Number(self, Number, Round_to):
         Int_Quotient = int(math.ceil(Number / float(Round_to)))
         return (Int_Quotient * Round_to) + Int_Quotient
 
