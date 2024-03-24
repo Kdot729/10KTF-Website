@@ -36,17 +36,12 @@ class Monthly_Volume(Query):
     
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
 
-        Maximum_Volume = self.Converted_X_Array.max()
-        Maximum_Volume_to_Nearest_50 = numpy.round(math.ceil(Maximum_Volume / 50)) * 50
+        Round_to_Nearest = 100
+        Max_in_X_Array = self.Converted_X_Array.max()
+        Max_Buffered_Volume = self.Buffer_Number(Max_in_X_Array, Round_to_Nearest)
+        Spread = self.Buffer_Number(Max_Buffered_Volume, Round_to_Nearest) / Exact_Number_of_Ticks
 
-        #Note Divide by 8 to get a number then round it to nearest 50th or something
-        #Note Then multiply the rounded number by 8 for the new Maximum_Volume
-        Divisble = Maximum_Volume_to_Nearest_50 / Exact_Number_of_Ticks
-        Spread = int(round(float(Divisble) / 50) * 50)
-
-        # Note Ternary for spread. If it equals 0 then that means the NFT has low volume, so we're hardcoding the "Spread"
-        Spread = 25 if Spread == 0 else Spread
-        return Spread
+        return int(math.ceil(Spread))
 
     def Pivot_Table(self):
 
