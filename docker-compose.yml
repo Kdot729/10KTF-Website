@@ -2,7 +2,7 @@ version: "3.12"
 
 services:
   postgres:
-    container_name: 10ktf_postgres_container_nginx
+    container_name: 10ktf_postgres
     image: postgres:16
     volumes:
       - ./volumes/postgres:/var/lib/postgresql/data
@@ -17,18 +17,19 @@ services:
     restart: on-failure
 
   django:
+    container_name: 10ktf_django
     build:
       context: ./backend
     volumes: 
       - ./backend:/backend
     ports:
       - 8000:8000
-    container_name: 10ktf_django_container_nginx
     command: gunicorn backend.wsgi --bind 0.0.0.0:8000 --reload
     depends_on:
       - postgres
 
   nginx:
+    container_name: 10ktf_nginx
     image: nginx:latest
     ports:
       - 80:8080
