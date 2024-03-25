@@ -16,14 +16,6 @@ services:
       - "5432:5432"
     restart: on-failure
 
-  react:
-    container_name: 10ktf_react_container_nginx
-    build:
-      context: ./frontend
-    # volumes:
-    #   - react_build:/frontend/build
-    restart: on-failure
-
   django:
     build:
       context: ./backend
@@ -44,5 +36,4 @@ services:
       - ./nginx/nginx-setup.conf:/etc/nginx/conf.d/default.conf:ro
       # - ./backend/core/static:/var/www/react
     depends_on:
-      - react
       - django
