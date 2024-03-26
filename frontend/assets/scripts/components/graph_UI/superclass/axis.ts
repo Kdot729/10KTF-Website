@@ -1,5 +1,6 @@
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { useFetch_Array_of_Values, Index_Dictionary } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { Index_Dictionary } from "../../../type_aliases/graph/api";
 import { Axis_Key_Alias } from "../../../type_aliases/graph/categories";
 
 type Axis_Dimension_Alias = Extract<Index_Dictionary, `${"X" | "Y"} Axis`>;

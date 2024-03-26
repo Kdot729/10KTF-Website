@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../data/data_functions";
 import { All_Categories_Underscore_Delimiter, Single_NFT_in_Category } from "../type_aliases/nft";
 import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
-
+import { Index_Dictionary } from "../type_aliases/graph/api";
 
 type URL_Params = 
 {
@@ -30,8 +30,6 @@ export function useFetch_Data()
 
     return [Data_Used_to_Build_Graph];
 };
-
-export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
 export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
 {
