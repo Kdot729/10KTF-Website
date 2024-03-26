@@ -1,7 +1,7 @@
-type Scatter_Date = `${number}-${number}-${number}T${number}-${number}-${number}`;
+import { Year_Month_Day } from "../date";
 export interface Data_Format_of_Basic_Scatter
 {   
-    "Date": Scatter_Date;
+    "Date": Year_Month_Day;
     "Hash": string;
     "ETH": number;
     "Seller": string;
