@@ -29,3 +29,5 @@ export type Abbreviated_Day_of_Week_Alias =
     6: "Sat", 
     7: "Sun"
 };
+
+export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
