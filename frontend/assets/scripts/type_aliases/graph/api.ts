@@ -5,3 +5,12 @@ export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" |
 export type Graph_Values = string[] | number[] | Month_Year[];
 
 export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
+
+export type Rest_API<X, Y, Coordinates, Ordinal, Skipping> = 
+{
+    "X Axis": X;
+    "Y Axis": Y;
+    "Data to Create Coordinates": Coordinates;
+    "Ordinal Domain": Ordinal;
+    "Skip Key": Skipping;
+};
