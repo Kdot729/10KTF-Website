@@ -1,4 +1,4 @@
-import { Day_of_Week_ETH, Month_Year } from "../date";
+import { Abbreviated_Day_of_Week_Alias, Day_of_Week_ETH, Month_Year } from "../date";
 
 export type Stacked_Bars_Parameters = 
 {
@@ -21,3 +21,9 @@ type Transactions_Dictionary =  {
                                     "Bought": number;
                                     "Total Transactions": number;
                                 };
+
+type Heatmap_Dictionary =   {
+                                "Month Year": Month_Year;
+                            } & Numbered_Day_of_Week;
+
+type Numbered_Day_of_Week = {[Day in keyof Abbreviated_Day_of_Week_Alias]: number};
