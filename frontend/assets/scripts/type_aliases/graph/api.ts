@@ -14,3 +14,5 @@ export type Rest_API<X, Y, Coordinates, Ordinal, Skipping> =
     "Ordinal Domain": Ordinal;
     "Skip Key": Skipping;
 };
+
+export type X_Axis_Data<Key extends string, Value> = Record<Key, Value[]>;
