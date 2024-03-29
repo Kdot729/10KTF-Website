@@ -17,6 +17,6 @@ export type Rest_API<X extends Possbile_X_Axis, Y, Coordinates, Ordinal, Skippin
     "Skip Key": Skipping;
 };
 
-export type X_Axis_Data<Key extends string, Value> = Record<Key, Value[]>;
+export type Axis_Data<Key extends string, Value> = Record<Key, Value[]>;
 
 type Possbile_X_Axis = Scatter_X_Axis | Volume_X_Axis | Transactions_X_Axis | Heatmap_X_Axis;

@@ -1,5 +1,5 @@
 import { Abbreviated_Day_of_Week_Alias, Day_of_Week_ETH, Month_Year } from "../date";
-import { X_Axis_Data } from "./api";
+import { Axis_Data } from "./api";
 
 export type Stacked_Bars_Parameters = 
 {
@@ -29,8 +29,8 @@ type Heatmap_Dictionary =   {
 
 type Numbered_Day_of_Week = {[Day in keyof Abbreviated_Day_of_Week_Alias]: number};
 
-export type Volume_X_Axis = X_Axis_Data<"Month Year", Month_Year>;
+export type Volume_X_Axis = Axis_Data<"Month Year", Month_Year>;
 
-export type Transactions_X_Axis = X_Axis_Data<"Address", string>;
+export type Transactions_X_Axis = Axis_Data<"Address", string>;
 
-export type Heatmap_X_Axis = X_Axis_Data<"Month Year", Month_Year>;
+export type Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
