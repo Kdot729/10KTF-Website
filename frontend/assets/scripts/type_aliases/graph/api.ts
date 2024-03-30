@@ -4,6 +4,8 @@ import { Scatter_X_Axis } from "./scatter";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
+export type ETH = {"ETH": number};
+
 export type Graph_Values = string[] | number[] | Month_Year[];
 
 export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
