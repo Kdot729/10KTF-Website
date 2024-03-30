@@ -1,6 +1,6 @@
 import { Full_Day_of_Week, Month_Year } from "../date";
-import { Heatmap_Dictionary, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
-import { Data_Format_of_Basic_Scatter, Scatter_X_Axis } from "./scatter";
+import { Heatmap_Dictionary, Heatmap_Skipped_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Monthly_Volume_Skipped_Keys, Transactions_Dictionary, Transactions_X_Axis, Transctions_Skipped_Keys, Volume_and_Heatmap_X_Axis } from "./bar";
+import { Data_Format_of_Basic_Scatter, Scatter_Skip, Scatter_X_Axis } from "./scatter";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
@@ -20,16 +20,18 @@ type ETH_Values = Map_to_Array<ETH>;
 
 type Possible_Y_Axis = ETH_Key | keyof Pick<Transactions_Dictionary, "Total Transactions">;
 
+type Transaction_Y_Axis = Map_to_Array<Pick<Transactions_Dictionary, "Total Transactions">>
+
 type Generic_Map<Type, Value> = {
-                        [Property in keyof Type]: Value;
+                        [Property in Possible_Y_Axis]: Value;
                     };
 type Y_Values = Generic_Map<Possible_Y_Axis, number[]>;
 
 export type Rest_API<X extends Possbile_X_Axis, 
-                    Y extends Y_Values | Heatmap_Y_Axis, 
+                    Y extends ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis, 
                     Coordinates extends Coordinates_Data, 
                     Ordinal extends Ordinal_Domain, 
-                    Skipping> = 
+                    Skipping extends Skipped_Keys> = 
 {
     "X Axis": X;
     "Y Axis": Y;
@@ -47,3 +49,5 @@ export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number |
 type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions_X_Axis;
 
 type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
+
+type Skipped_Keys = Scatter_Skip | Heatmap_Skipped_Keys | Transctions_Skipped_Keys | Monthly_Volume_Skipped_Keys;
