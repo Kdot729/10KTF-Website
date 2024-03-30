@@ -11,7 +11,7 @@ export interface Data_Format_of_Basic_Scatter extends ETH
 export type Scatter_Columns_Names = keyof Data_Format_of_Basic_Scatter;
 
 type Scatter_X_Key = keyof Pick<Data_Format_of_Basic_Scatter, "Date">
-type Scatter_Y_Key = keyof Pick<Data_Format_of_Basic_Scatter, "ETH">
+type Scatter_Y_Key = keyof Pick<ETH, "ETH">
 
 export type Scatter_X_Axis = Axis_Data<Scatter_X_Key, Year_Month_Day>;
 
