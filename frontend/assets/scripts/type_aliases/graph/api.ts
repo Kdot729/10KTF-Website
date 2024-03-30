@@ -10,7 +10,7 @@ export type ETH_Key = keyof Pick<ETH, "ETH">;
 
 export type Graph_Values = string[] | number[] | Month_Year[];
 
-export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
+export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Full_Day_of_Week];
 
 type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
