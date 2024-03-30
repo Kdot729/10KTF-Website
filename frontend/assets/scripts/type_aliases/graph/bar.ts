@@ -34,4 +34,4 @@ export type Volume_and_Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
 export type Transactions_X_Axis = Axis_Data<"Address", string>;
 
 //Note The tuple is 8 to 1 because we actually subtract 1. The y tick will render 7 to 1
-type Heatmap_Y_Axis =  Axis_Data<"Day of Week Name", [8, 7, 6, 5, 4, 3, 2, 1]>;
+export type Heatmap_Y_Axis =  Axis_Data<"Day of Week Name", [8, 7, 6, 5, 4, 3, 2, 1]>;
