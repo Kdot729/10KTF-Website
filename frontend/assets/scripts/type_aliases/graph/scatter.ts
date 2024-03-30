@@ -1,10 +1,9 @@
 import { Year_Month_Day } from "../date";
-import { Axis_Data } from "./api";
-export interface Data_Format_of_Basic_Scatter
+import { Axis_Data, ETH } from "./api";
+export interface Data_Format_of_Basic_Scatter extends ETH
 {   
     "Date": Year_Month_Day;
     "Hash": string;
-    "ETH": number;
     "Seller": string;
     "Buyer": string;
 };
