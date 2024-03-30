@@ -1,5 +1,5 @@
 import { Full_Day_of_Week, Month_Year } from "../date";
-import { Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
+import { Heatmap_Y_Axis, Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
 import { Scatter_X_Axis } from "./scatter";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
@@ -25,7 +25,7 @@ type Generic_Map<Type, Value> = {
                     };
 type Y_Values = Generic_Map<Possible_Y_Axis, number[]>;
 
-export type Rest_API<X extends Possbile_X_Axis, Y, Coordinates, Ordinal, Skipping> = 
+export type Rest_API<X extends Possbile_X_Axis, Y extends Y_Values | Heatmap_Y_Axis, Coordinates, Ordinal, Skipping> = 
 {
     "X Axis": X;
     "Y Axis": Y;
