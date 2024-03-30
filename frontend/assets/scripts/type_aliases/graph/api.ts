@@ -25,7 +25,11 @@ type Generic_Map<Type, Value> = {
                     };
 type Y_Values = Generic_Map<Possible_Y_Axis, number[]>;
 
-export type Rest_API<X extends Possbile_X_Axis, Y extends Y_Values | Heatmap_Y_Axis, Coordinates extends Coordinates_Data, Ordinal extends Ordinal_Domain, Skipping> = 
+export type Rest_API<X extends Possbile_X_Axis, 
+                    Y extends Y_Values | Heatmap_Y_Axis, 
+                    Coordinates extends Coordinates_Data, 
+                    Ordinal extends Ordinal_Domain, 
+                    Skipping> = 
 {
     "X Axis": X;
     "Y Axis": Y;
