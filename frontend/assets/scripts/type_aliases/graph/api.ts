@@ -1,6 +1,6 @@
 import { Full_Day_of_Week, Month_Year } from "../date";
-import { Heatmap_Y_Axis, Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
-import { Scatter_X_Axis } from "./scatter";
+import { Heatmap_Dictionary, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
+import { Data_Format_of_Basic_Scatter, Scatter_X_Axis } from "./scatter";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
@@ -41,3 +41,5 @@ type Y_Key = "Total Transactions" | ETH_Key | "Day of Week Name";
 export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | [8, 7, 6, 5, 4, 3, 2, 1]> = Record<Key, Value[]>;
 
 type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions_X_Axis;
+
+type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
