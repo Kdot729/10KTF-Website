@@ -6,6 +6,8 @@ export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" |
 
 export type ETH = {"ETH": number};
 
+export type ETH_Key = keyof Pick<ETH, "ETH">;
+
 export type Graph_Values = string[] | number[] | Month_Year[];
 
 export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
@@ -21,7 +23,7 @@ export type Rest_API<X extends Possbile_X_Axis, Y, Coordinates, Ordinal, Skippin
 
 type X_Key = "Address" | "Date" | "Month Year";
 
-type Y_Key = "Total Transactions" | "ETH" | "Day of Week Name";
+type Y_Key = "Total Transactions" | ETH_Key | "Day of Week Name";
 
 export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | [8, 7, 6, 5, 4, 3, 2, 1]> = Record<Key, Value[]>;
 
