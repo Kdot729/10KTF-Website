@@ -21,6 +21,6 @@ type X_Key = "Address" | "Date" | "Month Year";
 
 type Y_Key = "Total Transactions" | "ETH" | "Day of Week Name";
 
-export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number> = Record<Key, Value[]>;
+export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | [8, 7, 6, 5, 4, 3, 2, 1]> = Record<Key, Value[]>;
 
 type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions_X_Axis;
