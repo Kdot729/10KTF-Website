@@ -12,6 +12,12 @@ export type Graph_Values = string[] | number[] | Month_Year[];
 
 export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
 
+type Map_to_Array<Type> =  {
+                            [Property in keyof Type]: Type[Property][];
+                        };
+
+type ETH_Values = Map_to_Array<ETH>
+
 export type Rest_API<X extends Possbile_X_Axis, Y, Coordinates, Ordinal, Skipping> = 
 {
     "X Axis": X;
