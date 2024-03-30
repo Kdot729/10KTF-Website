@@ -8,7 +8,7 @@ type Years_Since_Trading = typeof Years_Since_Trading[number];
 
 export type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
-let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+export let Full_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
 export type Full_Day_of_Week = typeof Full_Day_of_Week[number];
 
@@ -29,3 +29,5 @@ export type Abbreviated_Day_of_Week_Alias =
     6: "Sat", 
     7: "Sun"
 };
+
+export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;

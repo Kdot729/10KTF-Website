@@ -1,18 +1,15 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
-import { Month_Year } from "../type_aliases/date";
 import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
+import { Graph_Values } from "../type_aliases/graph/api";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
     let Domain_Name = window.location.hostname
     let response = await fetch(`http://${Domain_Name}/data/${Type}/${NFT}`);   
-
     return await response.json();
 };
 
-export type Values = string[] | number[] | Month_Year[];
-
-export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: Values): Values | unknown
+export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: Graph_Values): Graph_Values | unknown
 {
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 

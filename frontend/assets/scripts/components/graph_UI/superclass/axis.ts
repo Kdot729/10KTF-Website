@@ -1,8 +1,7 @@
 import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
-import { useFetch_Array_of_Values, Index_Dictionary } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
 import { Axis_Key_Alias } from "../../../type_aliases/graph/categories";
-
-type Axis_Dimension_Alias = Extract<Index_Dictionary, `${"X" | "Y"} Axis`>;
+import { Axis_Dimension_Alias } from "../../../type_aliases/graph/axis";
 
 export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension_Alias) =>
 {

@@ -7,7 +7,7 @@ class Heatmap(Query):
     Y_Axis_Key = "Day of Week Name"
     Day_of_Week_Total_ETH = "Day of Week Total ETH"
     Numbered_Day = "Numbered Day"
-    Skip_Key = [X_Axis_Key, Y_Axis_Key, Numbered_Day]
+    Skip_Key = [X_Axis_Key, Y_Axis_Key]
 
     def __init__(self, NFT): 
         super().__init__(NFT)
