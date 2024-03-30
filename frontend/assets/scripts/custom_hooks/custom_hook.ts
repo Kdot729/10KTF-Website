@@ -31,7 +31,7 @@ export function useFetch_Data()
     return [Data_Used_to_Build_Graph];
 };
 
-export function useFetch_Array_of_Values(Index_Dictionary: Index_Dictionary)
+export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionary): Type[][]
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
     let { Graph_Classification, NFT } = useParams<keyof URL_Params>() as unknown as URL_Params;
