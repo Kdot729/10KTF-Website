@@ -1,5 +1,5 @@
 import { Full_Day_of_Week, Month_Year } from "../date";
-import { Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
+import { Transactions_Dictionary, Transactions_X_Axis, Volume_and_Heatmap_X_Axis } from "./bar";
 import { Scatter_X_Axis } from "./scatter";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
@@ -16,7 +16,14 @@ type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
                         };
 
-type ETH_Values = Map_to_Array<ETH>
+type ETH_Values = Map_to_Array<ETH>;
+
+type Possible_Y_Axis = ETH_Key | keyof Pick<Transactions_Dictionary, "Total Transactions">;
+
+type Generic_Map<Type, Value> = {
+                        [Property in keyof Type]: Value;
+                    };
+type Y_Values = Generic_Map<Possible_Y_Axis, number[]>;
 
 export type Rest_API<X extends Possbile_X_Axis, Y, Coordinates, Ordinal, Skipping> = 
 {
