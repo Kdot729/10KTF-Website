@@ -16,7 +16,7 @@ export type Monthly_Volume_Dictionary =
     "Total Month Sum": number;
 }   & Day_of_Week_ETH;
 
-type Transactions_Dictionary =  {
+export type Transactions_Dictionary =  {
                                     "Address": string;
                                     "Sold": number;
                                     "Bought": number;
