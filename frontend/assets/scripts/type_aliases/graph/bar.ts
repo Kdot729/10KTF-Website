@@ -23,7 +23,7 @@ export type Transactions_Dictionary =  {
                                     "Total Transactions": number;
                                 };
 
-type Heatmap_Dictionary =   {
+export type Heatmap_Dictionary =   {
                                 "Month Year": Month_Year;
                             } & Numbered_Day_of_Week;
 
