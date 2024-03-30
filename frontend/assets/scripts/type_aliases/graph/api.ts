@@ -18,14 +18,7 @@ type Map_to_Array<Type> =  {
 
 type ETH_Values = Map_to_Array<ETH>;
 
-type Possible_Y_Axis = ETH_Key | keyof Pick<Transactions_Dictionary, "Total Transactions">;
-
 type Transaction_Y_Axis = Map_to_Array<Pick<Transactions_Dictionary, "Total Transactions">>
-
-type Generic_Map<Type, Value> = {
-                        [Property in Possible_Y_Axis]: Value;
-                    };
-type Y_Values = Generic_Map<Possible_Y_Axis, number[]>;
 
 export type Rest_API<X extends Possbile_X_Axis, 
                     Y extends ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis, 
