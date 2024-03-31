@@ -2,7 +2,7 @@ import { Axis_Info } from "../../custom_hooks/graph_context";
 import { Scale_Linear_Y_Axis } from "./axis/y_axis/scale_linear_y_axis";
 import { Setup_Axis } from "./superclass/setup_axis";
 import { Stacked_Rectangles } from "./shape/stacked_rectangles";
-import { Rectangles } from "./shape/rectangles";
+import { Rectangles } from "./shape/nonstacked_rectangles";
 import { Scale_Time_X_Axis, Scale_Band_X_Axis } from "./axis/x_axis/x_scale";
 
 export function Graph(): JSX.Element
