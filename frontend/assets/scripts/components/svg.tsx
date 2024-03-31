@@ -1,5 +1,4 @@
-import { Routes, Route } from "react-router-dom"
-import { Graph_Component } from "./graph_route/graph_component";
+import { Router } from "./router";
 import { Translate_Alias } from "../type_aliases/graph/categories";
 
 export let SVG_Component = (): JSX.Element =>
@@ -14,11 +13,7 @@ export let SVG_Component = (): JSX.Element =>
                 <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
                     <rect width={Width_of_SVG} height={innerHeight} fill={"pink"}/>
                     <g id={"transforming-svg-container"} transform={ Translating_Group_Element }>
-                    <Routes> 
-                        <Route path="scatter/:Graph_Classification/:NFT" element={<Graph_Component /> }/>
-                        <Route path="bar/:Graph_Classification/:NFT" element={<Graph_Component /> }/>
-                        <Route path="heatmap/:Graph_Classification/:NFT" element={ <Graph_Component /> }/>
-                    </Routes> 
+                    <Router />
                     </g>
                 </svg>         
             );
