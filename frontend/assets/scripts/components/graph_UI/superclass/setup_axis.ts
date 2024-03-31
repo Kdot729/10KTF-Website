@@ -1,8 +1,7 @@
-import { Generate_Scale_Band_X_Axis } from "../axis/x_axis/scale_band_x_axis";
 import { Generate_Scale_Linear_Y_Axis } from "../axis/y_axis/generate_y_axis";
 import { Returning_Graph_Classification_From_useParams } from "../../../custom_hooks/custom_hook";
-import { Generate_Scale_Time_X_Axis } from "../axis/x_axis/scale_time_x_axis";
 import { ScaleBand, ScaleTime } from "d3";
+import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "../axis/x_axis/generate_x_scale";
 
 export let Setup_Axis = () =>
 {
