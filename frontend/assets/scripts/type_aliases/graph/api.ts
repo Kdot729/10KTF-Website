@@ -10,7 +10,7 @@ export type ETH_Key = keyof Pick<ETH, "ETH">;
 
 export type Graph_Values = string[] | number[] | Month_Year[];
 
-export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Full_Day_of_Week;
+export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Full_Day_of_Week];
 
 type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
@@ -44,3 +44,5 @@ type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions
 type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
 
 type Skipped_Keys = Scatter_Skip | Heatmap_Skipped_Keys | Transctions_Skipped_Keys | Monthly_Volume_Skipped_Keys;
+
+export type Exclude_Scatter_Skip = Exclude<Skipped_Keys, Scatter_Skip>;
