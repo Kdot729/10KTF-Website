@@ -1,5 +1,5 @@
 import { scaleLinear, ScaleLinear } from "d3";
-import { Get_Axis_Key_and_Values } from "../axis";
+import { Get_Axis_Key_and_Values } from "../../superclass/axis";
 
 export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, never>
 {
