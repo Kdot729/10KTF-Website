@@ -52,16 +52,3 @@ export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionar
     return [Array_of_Values];
 };
 
-
-export function Returning_NFT_From_useParams(): Single_NFT_in_Category<"_">
-{
-    let { NFT } = useParams();
-    return NFT as Single_NFT_in_Category<"_">;
-};
-
-export function Returning_Graph_Classification_From_useParams(): Graph_Classification_Alias
-{
-    let { Graph_Classification } = useParams();
-    return Graph_Classification as Graph_Classification_Alias;
-};
-
