@@ -9,7 +9,7 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classificat
     return await response.json();
 };
 
-export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values)
+export function Slicing_if_Necessary(Array_of_Values)
 {
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 

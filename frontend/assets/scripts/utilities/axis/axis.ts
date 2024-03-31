@@ -1,4 +1,4 @@
-import { Determine_if_Data_Needs_to_be_Sliced } from "../data_functions";
+import { Slicing_if_Necessary } from "../data_functions";
 import { useFetch_Array_of_Values } from "../../hooks/custom_hook";
 import { Axis_Key_Alias } from "../../type_aliases/graph/categories";
 import { Axis_Dimension_Alias } from "../../type_aliases/graph/axis";
@@ -9,7 +9,7 @@ export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension_Alias) =>
     let [Axis_Values] = useFetch_Array_of_Values(Axis_Dimension) as any;
     let Key_of_Axis = Object.keys(Axis_Values)[0] as Axis_Key_Alias;
 
-    Axis_Values = Determine_if_Data_Needs_to_be_Sliced(Axis_Values[Key_of_Axis]);
+    Axis_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
 
     return  {Key_of_Axis, Axis_Values}
 };
