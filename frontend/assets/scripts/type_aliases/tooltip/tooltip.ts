@@ -3,9 +3,9 @@ import { Display_is_Flex, Display_is_Grid,
         Template_Column_and_Row, Specify_Vector_in_Pixels } from "../sidebar/grid_css";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
-        Format_of_Border, Outline_Border } from "../override_css/css";
+        Format_of_Border, Outline_Border } from "../css/css";
 import { CSSProperties } from "react";
-import { Hex_or_RGB } from "../override_css/color";
+import { Hex_or_RGB } from "../css/color";
 
 type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
 

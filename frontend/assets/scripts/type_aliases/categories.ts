@@ -1,4 +1,4 @@
-import { Possible_Stacked_Bar_Dictionary_Keys } from "./bar";
+import { All_Categories_Underscore_Delimiter } from "./nft";
 
 export type Graph_Classification_Alias = "basic" | "volume" | "transactions" | "heatmap";
 
@@ -10,6 +10,10 @@ export type Capitalized_Graph_Category = Capitalize<Graph_Category>;
 
 export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_Alias[]];
 
-export type Axis_Key_Alias = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Address" | "Total Transactions"> | "ETH" | "Day of Week Name";
+export type URL_Params = 
+{
+    readonly Graph_Classification: Graph_Classification_Alias;
+    readonly NFT: All_Categories_Underscore_Delimiter;
+};
 
-export type Translate_Alias = `translate(${number}, ${number})`;
+export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;

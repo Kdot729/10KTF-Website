@@ -1,4 +1,4 @@
-import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
+import { X_Tick_Alias } from "../../../../type_aliases/api/axis";
 
 export let Create_X_Tick = ({X_Tick_Value}: {X_Tick_Value: X_Tick_Alias}): JSX.Element =>
 {

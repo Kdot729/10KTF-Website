@@ -1,6 +1,6 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
-import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
-import { Graph_Values } from "../type_aliases/graph/api";
+import { Graph_Classification_Alias } from "../type_aliases/categories";
+import { Graph_Values } from "../type_aliases/api/api";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<any>
 {
@@ -9,7 +9,7 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classificat
     return await response.json();
 };
 
-export function Determine_if_Data_Needs_to_be_Sliced(Array_of_Values: Graph_Values): Graph_Values | unknown
+export function Slicing_if_Necessary(Array_of_Values)
 {
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 

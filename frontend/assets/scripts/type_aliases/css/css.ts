@@ -27,3 +27,5 @@ export type Background_is_Transparent =     Pick<CSSProperties, "backgroundColor
                                             {
                                                 backgroundColor: "transparent";
                                             };
+
+export type Translate_Alias = `translate(${number}, ${number})`;
