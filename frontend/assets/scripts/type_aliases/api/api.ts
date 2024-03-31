@@ -41,7 +41,7 @@ export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number |
 
 type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions_X_Axis;
 
-type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
+export type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
 
 type Skipped_Keys = Scatter_Skip | Heatmap_Skipped_Keys | Transctions_Skipped_Keys | Monthly_Volume_Skipped_Keys;
 
