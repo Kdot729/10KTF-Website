@@ -9,28 +9,28 @@ import { Rectangles } from "./scatter/rectangles";
 export function Graph_Component(): JSX.Element
 {
     let Axis_Context = Setup_Axis();
-    let { Graph_Classification } = Axis_Context;
+    let {Graph_Classification} = Axis_Context;
 
     var Axis_Scale: JSX.Element;
-    var Graph_Component: JSX.Element;
+    var Shape: JSX.Element;
 
     switch(Graph_Classification)
     {
         case "basic":
             Axis_Scale = <Scale_Time_X_Axis />;
-            Graph_Component = <Rectangles />;
+            Shape = <Rectangles />;
             break;
         default: 
             Axis_Scale = <Scale_Band_X_Axis />;
-            Graph_Component = <Stacked_Rectangles />;
+            Shape = <Stacked_Rectangles />;
             break;
     };
 
     return  (
             <Axis_Info.Provider value={Axis_Context}>
-                { Axis_Scale }
+                {Axis_Scale}
                 <Scale_Linear_Y_Axis />
-                { Graph_Component }
+                {Shape}
             </Axis_Info.Provider>
             );
 };
