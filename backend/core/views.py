@@ -9,7 +9,7 @@ def home(request):
 
 def route_graph(request, graph_category, graph_classification, nft):
     
-    return render(request, "graph/base_graph.html")
+    return render(request, "base_graph.html")
 
 class MyOwnView(APIView):
 
