@@ -6,7 +6,7 @@ import { Scale_Time_X_Axis } from "./superclass/x_axis/scale_time_x_axis";
 import { Stacked_Rectangles } from "./bar/stacked_rectangles";
 import { Rectangles } from "./scatter/rectangles";
 
-export function Graph_Component(): JSX.Element
+export function Graph(): JSX.Element
 {
     let Axis_Context = Setup_Axis();
     let {Graph_Classification} = Axis_Context;
