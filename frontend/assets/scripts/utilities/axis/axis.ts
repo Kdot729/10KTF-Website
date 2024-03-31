@@ -1,6 +1,6 @@
 import { Slicing_if_Necessary } from "../data";
 import { useFetch_Array_of_Values } from "../../hooks/custom_hook";
-import { Axis_Key_Alias } from "../../type_aliases/api/categories";
+import { Axis_Key_Alias } from "../../type_aliases/api/api";
 import { Axis_Dimension_Alias } from "../../type_aliases/api/axis";
 
 export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension_Alias) =>
