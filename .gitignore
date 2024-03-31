@@ -163,3 +163,4 @@ data/
 .vscode/
 node_modules/
 *.sql
+frontend/assets/scripts/components/tooltip

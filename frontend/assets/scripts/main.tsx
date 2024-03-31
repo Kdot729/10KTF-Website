@@ -1,7 +1,7 @@
 import Sidebar_Container from "./components/sidebar/sidebar"
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import "../styles/main.css"
-import { SVG_Component } from "./components/graph_route/svg"
+import { SVG_Component } from "./components/graph_UI/svg"
 import { useState, useEffect } from "react"
 export default function App()
 {
