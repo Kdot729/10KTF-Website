@@ -1,17 +1,25 @@
 import { Get_Axis_Context } from "../../../hooks/graph_context";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
-import { Get_Info_for_Stacked_Bars } from "../../../utilities/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/api/bar";
 import { Full_Day_of_Week } from "../../../type_aliases/date";
 import { ScaleBand, ScaleLinear } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
+import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
+import { Coordinates_Data, Exclude_Scatter_Skip } from "../../../type_aliases/api/api";
+import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
+import { Slicing_if_Necessary } from "../../../utilities/data";
 
 type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
 type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;
 
 export function Stacked_Rectangles(): JSX.Element
 {
-    let {Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis} = Get_Info_for_Stacked_Bars();
+    let [Stacked_Bar_Data] = useFetch_Array_of_Values<Coordinates_Data>("Data to Create Coordinates");
+    let [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
+    let [Skip_Key] = useFetch_Array_of_Values<Exclude_Scatter_Skip>("Skip Key");
+    let {Key_of_Axis} = Get_Axis_Key_and_Values("X Axis");
+    
+    let Data_for_Coordinates = Slicing_if_Necessary(Stacked_Bar_Data);
     let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
 
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
