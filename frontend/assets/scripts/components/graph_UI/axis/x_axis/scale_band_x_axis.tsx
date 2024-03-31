@@ -1,5 +1,5 @@
 import { Exclude_Certain_Keys, Get_Axis_Context, Axis_Info_With_Specified_X_Axis, Specifiy_X_Axis_Scale, Generic_Axis_Info_Alias } from "../../../../custom_hooks/graph_context";
-import { Create_X_Tick } from "../../superclass/x_axis/x_tick";
+import { Create_X_Tick } from "./x_tick";
 import { ScaleBand, ScaleLinear, ScaleTime, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Get_Axis_Key_and_Values } from "../../superclass/axis";
