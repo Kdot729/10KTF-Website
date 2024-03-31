@@ -1,4 +1,4 @@
-import { Generate_Scale_Linear_Y_Axis } from "../axis/y_axis/generate_y_axis";
+import { Generate_Scale_Linear_Y_Axis } from "../../../utilities/axis/generate_y_axis";
 import { Returning_Graph_Classification_From_useParams } from "../../../custom_hooks/custom_hook";
 import { ScaleBand, ScaleTime } from "d3";
 import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "../../../utilities/axis/generate_x_scale";
