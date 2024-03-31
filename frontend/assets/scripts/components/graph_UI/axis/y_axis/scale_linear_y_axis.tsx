@@ -1,8 +1,9 @@
 import { ScaleLinear } from "d3";
 import { Get_Axis_Context } from "../../../../hooks/graph_context";
 import { ETH_Logo } from "../eth_logo";
-import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/api/categories";
+import { Graph_Classification_Alias } from "../../../../type_aliases/api/categories";
 import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
+import { Translate_Alias } from "../../../../type_aliases/override_css/css";
 
 type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>;};
 

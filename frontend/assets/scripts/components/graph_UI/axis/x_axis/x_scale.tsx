@@ -1,7 +1,7 @@
 import { ScaleBand, ScaleLinear, ScaleTime, timeFormat } from "d3";
 import { Get_Axis_Context } from "../../../../hooks/graph_context";
 import { X_Tick_Alias } from "../../../../type_aliases/api/axis";
-import { Translate_Alias } from "../../../../type_aliases/api/categories";
+import { Translate_Alias } from "../../../../type_aliases/override_css/css";
 import { Create_X_Tick } from "./x_tick";
 
 export let Scale_Band_X_Axis = (): JSX.Element =>
