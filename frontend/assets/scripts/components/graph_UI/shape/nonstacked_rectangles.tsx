@@ -5,7 +5,7 @@ import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../custom_hooks/hover_effects";
 import { Determine_Color_Scale } from "../color_scale";
 
-export let Rectangles = (): JSX.Element =>
+export let Nonstacked_Rectangles = (): JSX.Element =>
 {
     let { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context<ScaleTime<number, number, never>, ScaleLinear<number, number, never>>()
 
