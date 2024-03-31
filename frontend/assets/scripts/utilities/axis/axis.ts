@@ -1,4 +1,4 @@
-import { Slicing_if_Necessary } from "../data_functions";
+import { Slicing_if_Necessary } from "../data";
 import { useFetch_Array_of_Values } from "../../hooks/custom_hook";
 import { Axis_Key_Alias } from "../../type_aliases/graph/categories";
 import { Axis_Dimension_Alias } from "../../type_aliases/graph/axis";
