@@ -1,7 +1,7 @@
 import { ScaleBand, scaleBand, ScaleTime, scaleTime } from "d3";
-import { Graph_Classification_Alias } from "../../../../type_aliases/graph/categories";
-import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
-import { Get_Axis_Key_and_Values } from "../axis";
+import { Graph_Classification_Alias } from "../../type_aliases/graph/categories";
+import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../components/graph_UI/ulitily";
+import { Get_Axis_Key_and_Values } from "../../components/graph_UI/axis/axis";
 
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
 {
