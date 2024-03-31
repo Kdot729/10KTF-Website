@@ -15,3 +15,5 @@ export type URL_Params =
     readonly Graph_Classification: Graph_Classification_Alias;
     readonly NFT: All_Categories_Underscore_Delimiter;
 };
+
+export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;
