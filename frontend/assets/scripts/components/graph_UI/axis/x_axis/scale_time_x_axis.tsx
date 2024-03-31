@@ -1,5 +1,5 @@
 import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
-import { Create_X_Tick } from "./x_tick";
+import { Create_X_Tick } from "../../superclass/x_axis/x_tick";
 import { ScaleLinear, ScaleTime, scaleTime, timeFormat } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
 import { Translate_Alias } from "../../../../type_aliases/graph/categories";
