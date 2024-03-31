@@ -1,5 +1,5 @@
 import { Router } from "../router";
-import { Translate_Alias } from "../../type_aliases/override_css/css";
+import { Translate_Alias } from "../../type_aliases/css/css";
 
 export let SVG_Component = (): JSX.Element =>
 {

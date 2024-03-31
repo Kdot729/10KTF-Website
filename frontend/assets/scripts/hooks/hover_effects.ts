@@ -1,6 +1,6 @@
 import { useState, SetStateAction, Dispatch } from "react";
-import { Background_Color } from "../type_aliases/override_css/css";
-import { Hex_or_RGB } from "../type_aliases/override_css/color";
+import { Background_Color } from "../type_aliases/css/css";
+import { Hex_or_RGB } from "../type_aliases/css/color";
 
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 

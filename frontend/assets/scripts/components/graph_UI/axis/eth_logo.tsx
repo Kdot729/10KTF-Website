@@ -1,4 +1,4 @@
-import { Translate_Alias } from "../../../type_aliases/override_css/css";
+import { Translate_Alias } from "../../../type_aliases/css/css";
 
 export let ETH_Logo = (): JSX.Element =>
 {
