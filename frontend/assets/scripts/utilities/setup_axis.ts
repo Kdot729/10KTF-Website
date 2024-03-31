@@ -2,11 +2,11 @@ import { Generate_Scale_Linear_Y_Axis } from "./axis/generate_y_axis";
 import { ScaleBand, ScaleTime } from "d3";
 import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "./axis/generate_x_scale";
 import { useParams } from "react-router-dom";
-import { Graph_Classification_Alias } from "../type_aliases/api/categories";
+import { Graph_Classification_Parmas } from "../type_aliases/api/categories";
 
 export let Setup_Axis = () =>
 {
-    let Graph_Classification = useParams<{Graph_Classification: Graph_Classification_Alias}>()["Graph_Classification"];
+    let Graph_Classification = useParams<Graph_Classification_Parmas>()["Graph_Classification"];
 
     var Function_of_X_Axis;
     let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();
@@ -26,5 +26,5 @@ export let Setup_Axis = () =>
             break;
     };
 
-    return { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right }
+    return {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right}
 };
