@@ -2,7 +2,7 @@ import { Generate_Scale_Linear_Y_Axis } from "./axis/generate_y_axis";
 import { ScaleBand, ScaleTime } from "d3";
 import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "./axis/generate_x_scale";
 import { useParams } from "react-router-dom";
-import { Graph_Classification_Parmas } from "../type_aliases/api/categories";
+import { Graph_Classification_Parmas } from "../type_aliases/categories";
 
 export let Setup_Axis = () =>
 {

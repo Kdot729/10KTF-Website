@@ -1,5 +1,5 @@
 import { ScaleBand, scaleBand, ScaleTime, scaleTime } from "d3";
-import { Graph_Classification_Alias } from "../../type_aliases/api/categories";
+import { Graph_Classification_Alias } from "../../type_aliases/categories";
 import { Get_Axis_Key_and_Values } from "./axis";
 
 //Note -100 because the sidebar is 100p

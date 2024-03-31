@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Flex_and_Background_Color_Grid, Flex_Inside_Grid } from "../../../type_aliases/sidebar/component_grid";
-import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/api/categories";
+import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {

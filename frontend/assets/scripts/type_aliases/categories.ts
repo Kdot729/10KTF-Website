@@ -1,4 +1,4 @@
-import { All_Categories_Underscore_Delimiter } from "../nft";
+import { All_Categories_Underscore_Delimiter } from "./nft";
 
 export type Graph_Classification_Alias = "basic" | "volume" | "transactions" | "heatmap";
 
