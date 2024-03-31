@@ -1,11 +1,12 @@
 import { Generate_Scale_Linear_Y_Axis } from "./axis/generate_y_axis";
-import { Returning_Graph_Classification_From_useParams } from "../hooks/custom_hook";
 import { ScaleBand, ScaleTime } from "d3";
 import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "./axis/generate_x_scale";
+import { useParams } from "react-router-dom";
+import { Graph_Classification_Alias } from "../type_aliases/api/categories";
 
 export let Setup_Axis = () =>
 {
-    let Graph_Classification = Returning_Graph_Classification_From_useParams();
+    let Graph_Classification = useParams<{Graph_Classification: Graph_Classification_Alias}>()["Graph_Classification"];
 
     var Function_of_X_Axis;
     let Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis();
