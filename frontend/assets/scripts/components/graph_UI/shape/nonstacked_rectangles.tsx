@@ -1,6 +1,6 @@
 import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
 import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/api/scatter";
-import { Get_Axis_Context } from "../../../hooks/graph_context";
+import { Get_Axis_Context } from "../../../hooks/context/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";

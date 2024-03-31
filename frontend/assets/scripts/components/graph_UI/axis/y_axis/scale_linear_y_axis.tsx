@@ -1,5 +1,5 @@
 import { ScaleLinear } from "d3";
-import { Get_Axis_Context } from "../../../../hooks/graph_context";
+import { Get_Axis_Context } from "../../../../hooks/context/graph_context";
 import { ETH_Logo } from "../eth_logo";
 import { Graph_Classification_Alias } from "../../../../type_aliases/api/categories";
 import { Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";

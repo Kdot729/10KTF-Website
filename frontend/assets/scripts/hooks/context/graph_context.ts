@@ -1,6 +1,6 @@
 
 import { useContext, createContext, Context } from "react";
-import { Capitalized_Graph_Classification_Alias, Graph_Classification_Alias } from "../type_aliases/api/categories";
+import { Capitalized_Graph_Classification_Alias, Graph_Classification_Alias } from "../../type_aliases/api/categories";
 
 export let Axis_Info = createContext(undefined);
 
