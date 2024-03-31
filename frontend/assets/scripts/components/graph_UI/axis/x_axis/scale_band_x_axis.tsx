@@ -2,7 +2,7 @@ import { Exclude_Certain_Keys, Get_Axis_Context, Axis_Info_With_Specified_X_Axis
 import { Create_X_Tick } from "./x_tick";
 import { ScaleBand, ScaleLinear, ScaleTime, scaleBand } from "d3";
 import { Determine_Width_of_SVG_Accounting_for_Sidebar } from "../../ulitily";
-import { Get_Axis_Key_and_Values } from "../../superclass/axis";
+import { Get_Axis_Key_and_Values } from "../axis";
 import { Graph_Classification_Alias, Translate_Alias } from "../../../../type_aliases/graph/categories";
 import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 
