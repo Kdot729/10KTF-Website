@@ -1,4 +1,4 @@
-import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft_context";
+import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../hooks/context/graph_context";

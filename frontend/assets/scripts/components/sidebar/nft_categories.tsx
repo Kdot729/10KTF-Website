@@ -1,6 +1,6 @@
 import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
-import { List_of_NFTs } from "../../hooks/context/nft_context";
+import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
 import { All_Categories_Underscore_Delimiter, Name_of_NFT_Categories } from "../../type_aliases/nft";
 
