@@ -11,11 +11,11 @@ type URL_Params =
     readonly NFT: All_Categories_Underscore_Delimiter;
 };
 
+const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
+
 export function useFetch_Data()
 {
     let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
-
-    let { Graph_Classification, NFT } = useParams<keyof URL_Params>() as unknown as URL_Params;
 
     useEffect(() => 
     {
@@ -34,8 +34,7 @@ export function useFetch_Data()
 export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionary): Type[][]
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
-    let { Graph_Classification, NFT } = useParams<keyof URL_Params>() as unknown as URL_Params;
-
+    
     useEffect(() => 
     {
         let Async_Function_to_Retrieve_Array_of_Values = 
