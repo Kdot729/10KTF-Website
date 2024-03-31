@@ -1,7 +1,7 @@
 import { Get_Axis_Context } from "../../../hooks/graph_context";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
 import { Get_Info_for_Stacked_Bars } from "../../../utilities/stacked_rectangles_info";
-import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
+import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/api/bar";
 import { Full_Day_of_Week } from "../../../type_aliases/date";
 import { ScaleBand, ScaleLinear } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";

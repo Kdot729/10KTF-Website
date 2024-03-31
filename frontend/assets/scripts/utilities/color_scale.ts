@@ -1,5 +1,5 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
-import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
+import { Graph_Classification_Alias } from "../type_aliases/api/categories";
 
 export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Alias, Ordinal_Domain: any): any =>
 {

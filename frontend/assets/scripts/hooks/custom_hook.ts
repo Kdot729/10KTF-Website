@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../utilities/data";
 import { All_Categories_Underscore_Delimiter, Single_NFT_in_Category } from "../type_aliases/nft";
-import { Graph_Classification_Alias } from "../type_aliases/graph/categories";
-import { Index_Dictionary } from "../type_aliases/graph/api";
+import { Graph_Classification_Alias } from "../type_aliases/api/categories";
+import { Index_Dictionary } from "../type_aliases/api/api";
 
 type URL_Params = 
 {
