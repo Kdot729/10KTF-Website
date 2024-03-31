@@ -1,7 +1,5 @@
 import { Get_Axis_Context } from "../../../hooks/graph_context";
-import { Tooltip_Info } from "../../../hooks/tooltip_context";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
-import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
 import { Full_Day_of_Week } from "../../../type_aliases/date";
@@ -13,10 +11,10 @@ type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys
 
 export function Stacked_Rectangles(): JSX.Element
 {
-    let { Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis } = Get_Info_for_Stacked_Bars();
-    let { Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right } = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
+    let {Data_for_Coordinates, Ordinal_Domain, Skip_Key, Key_of_Axis} = Get_Info_for_Stacked_Bars();
+    let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
 
-    let Minimum_Y_Tick_Value = Get_Minimum_Tick(Function_of_Y_Axis);
+    let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
     let Stacked_Bars: JSX.Element[] = [];
 
