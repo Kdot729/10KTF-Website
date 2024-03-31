@@ -1,4 +1,4 @@
-import { useFetch_Array_of_Values } from "../hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../hooks/fetch";
 import { Get_Axis_Key_and_Values } from "./axis/axis";
 import { Exclude_Scatter_Skip } from "../type_aliases/api/api";
 import { Slicing_if_Necessary } from "./data";

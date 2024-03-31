@@ -4,12 +4,11 @@ import { Retrieve_Data_from_Django_Rest_API } from "../utilities/data";
 import { Index_Dictionary } from "../type_aliases/api/api";
 import { URL_Params } from "../type_aliases/api/categories";
 
-const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
-
 export function useFetch_Data()
 {
     let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
-
+    const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
+    
     useEffect(() => 
     {
     let Async_Function_to_Retrieve_Data = 
@@ -27,6 +26,7 @@ export function useFetch_Data()
 export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionary): Type[][]
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
+    const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
 
     useEffect(() => 
     {

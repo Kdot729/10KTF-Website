@@ -1,4 +1,4 @@
-import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/api/scatter";
 import { Get_Axis_Context } from "../../../hooks/context/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
