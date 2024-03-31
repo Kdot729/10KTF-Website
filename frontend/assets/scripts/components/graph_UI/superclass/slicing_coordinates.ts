@@ -1,4 +1,4 @@
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
 
 export let Slicing_Coordinates = (): any[] =>
 {

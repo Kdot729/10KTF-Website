@@ -1,4 +1,4 @@
-import { Axis_Info } from "../../custom_hooks/graph_context";
+import { Axis_Info } from "../../hooks/graph_context";
 import { Scale_Linear_Y_Axis } from "./axis/y_axis/scale_linear_y_axis";
 import { Setup_Axis } from "./superclass/setup_axis";
 import { Stacked_Rectangles } from "./shape/stacked_rectangles";

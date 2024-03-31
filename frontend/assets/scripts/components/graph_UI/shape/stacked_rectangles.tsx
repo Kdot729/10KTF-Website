@@ -1,12 +1,12 @@
-import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
-import { Tooltip_Info } from "../../../custom_hooks/tooltip_context";
+import { Get_Axis_Context } from "../../../hooks/graph_context";
+import { Tooltip_Info } from "../../../hooks/tooltip_context";
 import { Determine_Color_Scale } from "../color_scale";
 import { Get_Minimum_Tick } from "../superclass/get_minimum_tick";
 import { Get_Info_for_Stacked_Bars } from "../superclass/stacked_rectangles_info";
 import { Stacked_Bars_Parameters, Possible_Stacked_Bar_Dictionary_Keys } from "../../../type_aliases/graph/bar";
 import { Full_Day_of_Week } from "../../../type_aliases/date";
 import { ScaleBand, ScaleLinear } from "d3";
-import { useGrid } from "../../../custom_hooks/hover_effects";
+import { useGrid } from "../../../hooks/hover_effects";
 
 type Color_Palette = Extract<Possible_Stacked_Bar_Dictionary_Keys, "Sold" | "Bought" | Full_Day_of_Week> | number; 
 type Color_Palette_Without_Number = Exclude<Possible_Stacked_Bar_Dictionary_Keys, "Month Year" | "Total Month Sum" | "Total Transactions" |"Address">;

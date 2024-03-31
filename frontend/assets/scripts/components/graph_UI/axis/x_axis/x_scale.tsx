@@ -1,5 +1,5 @@
 import { ScaleBand, ScaleLinear, ScaleTime, timeFormat } from "d3";
-import { Get_Axis_Context } from "../../../../custom_hooks/graph_context";
+import { Get_Axis_Context } from "../../../../hooks/graph_context";
 import { X_Tick_Alias } from "../../../../type_aliases/graph/axis";
 import { Translate_Alias } from "../../../../type_aliases/graph/categories";
 import { Create_X_Tick } from "./x_tick";

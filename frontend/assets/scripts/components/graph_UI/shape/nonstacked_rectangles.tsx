@@ -1,8 +1,8 @@
-import { useFetch_Array_of_Values } from "../../../custom_hooks/custom_hook";
+import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
 import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/graph/scatter";
-import { Get_Axis_Context } from "../../../custom_hooks/graph_context";
+import { Get_Axis_Context } from "../../../hooks/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
-import { useGrid } from "../../../custom_hooks/hover_effects";
+import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../color_scale";
 
 export let Nonstacked_Rectangles = (): JSX.Element =>
