@@ -1,4 +1,4 @@
-import { Get_Specific_NFT_in_Category } from "../../../hooks/nft_context";
+import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft_context";
 import { Single_NFT_in_Category_Underscore_Delimiter, Single_NFT_in_Category_Space_Delimiter } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element

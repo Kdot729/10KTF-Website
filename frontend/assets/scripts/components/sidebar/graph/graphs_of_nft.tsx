@@ -1,4 +1,4 @@
-import { Get_Specific_NFT_in_Category } from "../../../hooks/nft_context";
+import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft_context";
 import { Specific_Graph } from "./specific_graph";
 import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
 import { Visible_Template_Column_and_Auto_Row_Grid } from "../../../type_aliases/sidebar/component_grid";

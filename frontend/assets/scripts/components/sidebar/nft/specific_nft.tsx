@@ -1,4 +1,4 @@
-import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../hooks/nft_context";
+import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../hooks/context/nft_context";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Overflow_and_Z_Index_Grid, Overflow_Z_Index_and_Background_Color_Grid  } from "../../../type_aliases/sidebar/component_grid";
