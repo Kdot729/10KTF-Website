@@ -1,5 +1,5 @@
-import { Router } from "./router";
-import { Translate_Alias } from "../type_aliases/graph/categories";
+import { Router } from "../router";
+import { Translate_Alias } from "../../type_aliases/graph/categories";
 
 export let SVG_Component = (): JSX.Element =>
 {

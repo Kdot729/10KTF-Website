@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom"
-import { Graph_Component } from "./graph_component"
+import { Graph_Component } from "./graph_UI/graph_component"
 
 export let Router = (): JSX.Element =>
 {
