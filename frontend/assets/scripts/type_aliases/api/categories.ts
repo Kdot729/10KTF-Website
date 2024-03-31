@@ -9,5 +9,3 @@ type Graph_Category = "scatter" | "bar" | "heatmap";
 export type Capitalized_Graph_Category = Capitalize<Graph_Category>;
 
 export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_Alias[]];
-
-export type Translate_Alias = `translate(${number}, ${number})`;
