@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom"
-import { Graph_Component } from "./graph_component";
-import { Translate_Alias } from "../../type_aliases/graph/categories";
+import { Graph_Component } from "./graph_route/graph_component";
+import { Translate_Alias } from "../type_aliases/graph/categories";
 
 export let SVG_Component = (): JSX.Element =>
 {
