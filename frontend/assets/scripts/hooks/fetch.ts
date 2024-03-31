@@ -4,25 +4,6 @@ import { Retrieve_Data_from_Django_Rest_API } from "../utilities/data";
 import { Index_Dictionary } from "../type_aliases/api/api";
 import { URL_Params } from "../type_aliases/categories";
 
-export function useFetch_Data()
-{
-    let [Data_Used_to_Build_Graph, Set_Data_Used_to_Build_Graph] = useState([]);
-    const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
-
-    useEffect(() => 
-    {
-    let Async_Function_to_Retrieve_Data = 
-    async () => 
-    {
-        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Graph_Classification, NFT);
-        Set_Data_Used_to_Build_Graph(await Data_Used_to_Build_Graph);
-    };
-    Async_Function_to_Retrieve_Data();
-    }, []);
-
-    return [Data_Used_to_Build_Graph];
-};
-
 export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionary): Type[][]
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
@@ -33,10 +14,9 @@ export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionar
         let Async_Function_to_Retrieve_Array_of_Values = 
         async () => 
         {
-        let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Graph_Classification, NFT);
+            let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Graph_Classification, NFT);
         
-        Set_Array_of_Values(await Data_Used_to_Build_Graph[Index_Dictionary])
-
+            Set_Array_of_Values(await Data_Used_to_Build_Graph[Index_Dictionary])
         };
         Async_Function_to_Retrieve_Array_of_Values();
     }, []);
