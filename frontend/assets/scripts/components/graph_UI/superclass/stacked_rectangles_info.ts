@@ -1,7 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../hooks/custom_hook";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Exclude_Scatter_Skip } from "../../../type_aliases/graph/api";
-import { Determine_if_Data_Needs_to_be_Sliced } from "../../../data/data_functions";
+import { Determine_if_Data_Needs_to_be_Sliced } from "../../../utilities/data_functions";
 
 export let Get_Info_for_Stacked_Bars = () =>
 {
