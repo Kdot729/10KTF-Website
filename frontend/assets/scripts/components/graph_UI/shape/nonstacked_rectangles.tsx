@@ -3,7 +3,7 @@ import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/graph/scatte
 import { Get_Axis_Context } from "../../../hooks/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
-import { Determine_Color_Scale } from "../color_scale";
+import { Determine_Color_Scale } from "../../../utilities/color_scale";
 
 export let Nonstacked_Rectangles = (): JSX.Element =>
 {
