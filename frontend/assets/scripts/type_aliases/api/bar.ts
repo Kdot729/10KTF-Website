@@ -12,20 +12,25 @@ type Stacked_Bar_Dictionary = Monthly_Volume_Dictionary |  Transactions_Dictiona
 
 export type Monthly_Volume_Dictionary = 
 {
+    [key: string]: any;
     "Month Year": Month_Year;
     "Total Month Sum": number;
 }   & Day_of_Week_ETH;
 
-export type Transactions_Dictionary =  {
-                                    "Address": string;
-                                    "Sold": number;
-                                    "Bought": number;
-                                    "Total Transactions": number;
-                                };
+export type Transactions_Dictionary = 
+{
+    [key: string]: string | number;
+    "Address": string;
+    "Sold": number;
+    "Bought": number;
+    "Total Transactions": number;
+};
 
-export type Heatmap_Dictionary =   {
-                                "Month Year": Month_Year;
-                            } & Numbered_Day_of_Week;
+export type Heatmap_Dictionary =   
+{
+    [key: string | number]: Month_Year | number;
+    "Month Year": Month_Year;
+}   & Numbered_Day_of_Week;
 
 type Numbered_Day_of_Week = {[Day in keyof Abbreviated_Day_of_Week_Alias]: number};
 
