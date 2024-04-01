@@ -4,7 +4,7 @@ import { Data_Format_of_Basic_Scatter } from "./nonstacked_rectangles";
 
 export type Monthly_Volume_Dictionary = 
 {
-    [key: string]: any;
+    [key: string]: Month_Year | number;
     "Month Year": Month_Year;
     "Total Month Sum": number;
 }   & Day_of_Week_ETH;
