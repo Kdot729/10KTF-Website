@@ -49,4 +49,4 @@ export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data
 
 type Skipped_Keys = Scatter_Skip | Heatmap_Skipped_Keys | Transctions_Skipped_Keys | Monthly_Volume_Skipped_Keys;
 
-export type Exclude_Scatter_Skip = Exclude<Skipped_Keys, Scatter_Skip>;
+export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Scatter_Skip>;
