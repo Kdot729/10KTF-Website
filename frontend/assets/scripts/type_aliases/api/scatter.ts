@@ -1,12 +1,13 @@
 import { Year_Month_Day } from "../date";
 import { Axis_Data, ETH, ETH_Key } from "./api";
-export interface Data_Format_of_Basic_Scatter extends ETH
+
+export type Data_Format_of_Basic_Scatter =
 {   
     "Date": Year_Month_Day;
     "Hash": string;
     "Seller": string;
     "Buyer": string;
-};
+} & ETH;
 
 export type Scatter_Columns_Names = keyof Data_Format_of_Basic_Scatter;
 
