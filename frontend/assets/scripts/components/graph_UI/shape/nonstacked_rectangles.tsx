@@ -1,5 +1,5 @@
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
-import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/api/scatter";
+import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/api/nonstacked_rectangles";
 import { Get_Axis_Context } from "../../../hooks/context/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";

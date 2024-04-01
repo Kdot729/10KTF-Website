@@ -1,5 +1,5 @@
 import { useContext, createContext, Context } from "react";
-import { Scatter_Columns_Names } from "../../type_aliases/api/scatter";
+import { Scatter_Columns_Names } from "../../type_aliases/api/nonstacked_rectangles";
 interface Hover_Info_Attributes
 {
     Column_Name: Scatter_Columns_Names,

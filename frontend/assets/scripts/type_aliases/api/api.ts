@@ -1,6 +1,6 @@
 import { Full_Day_of_Week, Month_Year } from "../date";
 import { Heatmap_Dictionary, Heatmap_Skipped_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Monthly_Volume_Skipped_Keys, Transactions_Dictionary, Transactions_X_Axis, Transctions_Skipped_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
-import { Data_Format_of_Basic_Scatter, Scatter_Skip, Scatter_X_Axis } from "./scatter";
+import { Data_Format_of_Basic_Scatter, Scatter_Skip, Scatter_X_Axis } from "./nonstacked_rectangles";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 

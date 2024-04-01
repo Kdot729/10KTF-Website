@@ -1,5 +1,5 @@
 import { useContext, createContext, Context } from "react";
-import { Data_Format_of_Basic_Scatter } from "../api/scatter";
+import { Data_Format_of_Basic_Scatter } from "../api/nonstacked_rectangles";
 import { Graph_Classification_Alias } from "../categories";
 
 interface Data_Passed_to_Tooltip_Provider
