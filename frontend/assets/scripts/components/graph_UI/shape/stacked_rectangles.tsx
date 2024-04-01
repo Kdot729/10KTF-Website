@@ -19,7 +19,7 @@ export function Stacked_Rectangles(): JSX.Element
     let [Skip_Key] = useFetch_Array_of_Values<Exclude_Scatter_Skip>("Skip Key");
     let {Key_of_Axis} = Get_Axis_Key_and_Values("X Axis");
     
-    let Data_for_Coordinates = Slicing_if_Necessary(Stacked_Bar_Data);
+    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Coordinates_Data[];
     let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
 
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
@@ -76,11 +76,11 @@ export function Stacked_Rectangles(): JSX.Element
         return Individual_Bars;
     };
 
-    for (const index in Data_for_Coordinates)
+    for (const index in Sliced_Data)
     {
         Stacked_Bars.push(
-                            <g key={index} id={Data_for_Coordinates[index][Key_of_Axis]}>
-                                <Bars_in_Stacked_Bar Data={Data_for_Coordinates[index]} X_Axis_Key={Data_for_Coordinates[index][Key_of_Axis]} />
+                            <g key={index} id={Sliced_Data[index][Key_of_Axis]}>
+                                <Bars_in_Stacked_Bar Data={Sliced_Data[index]} X_Axis_Key={Sliced_Data[index][Key_of_Axis]} />
                             </g>
                             );
     };
