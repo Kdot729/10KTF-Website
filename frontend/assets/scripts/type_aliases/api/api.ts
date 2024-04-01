@@ -10,7 +10,7 @@ export type ETH_Key = keyof Pick<ETH, "ETH">;
 
 export type Graph_Values = string[] | number[] | Month_Year[];
 
-export type Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Full_Day_of_Week];
+export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Full_Day_of_Week];
 
 type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
@@ -23,7 +23,7 @@ type Transaction_Y_Axis = Map_to_Array<Pick<Transactions_Dictionary, "Total Tran
 export type Rest_API<X extends Possbile_X_Axis, 
                     Y extends ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis, 
                     Coordinates extends Coordinates_Data, 
-                    Ordinal extends Ordinal_Domain, 
+                    Ordinal extends Possible_Ordinal_Domain, 
                     Skipping extends Skipped_Keys> = 
 {
     "X Axis": X;
