@@ -48,7 +48,7 @@ export function Stacked_Rectangles(): JSX.Element
                         Key_for_Color_Palette = Data[Dictionary_Key];
                         break;
                     default:
-                        Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key])) || 0;
+                        Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key] as number)) || 0;
                         Key_for_Color_Palette = Dictionary_Key;
                         break;
                 };
@@ -74,9 +74,10 @@ export function Stacked_Rectangles(): JSX.Element
 
     for (const index in Sliced_Data)
     {
+        let Used_X_Key = Sliced_Data[index][Key_of_Axis] as Stacked_Rectangles_X_Keys;
         Stacked_Bars.push(
-                            <g key={index} id={Sliced_Data[index][Key_of_Axis]}>
-                                <Bars_in_Stacked_Bar Data={Sliced_Data[index]} X_Axis_Key={Sliced_Data[index][Key_of_Axis]} />
+                            <g key={Used_X_Key} id={Used_X_Key}>
+                                <Bars_in_Stacked_Bar Data={Sliced_Data[index]} X_Axis_Key={Used_X_Key} />
                             </g>
                             );
     };
