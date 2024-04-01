@@ -28,7 +28,7 @@ export function Stacked_Rectangles(): JSX.Element
 
     let Bars_in_Stacked_Bar = ({Data, X_Axis_Key}: any): JSX.Element[] => 
     {
-        let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
+        let [{Display_Grid, Hide_Grid}] = useGrid(false);
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
         let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
         let Individual_Bars: JSX.Element[] = [];
