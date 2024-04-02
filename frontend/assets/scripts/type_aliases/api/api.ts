@@ -1,5 +1,5 @@
 import { Non_Abbreviated_Day_of_Week, Month_Year } from "../date";
-import { Heatmap_Dictionary, Heatmap_Skipped_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Monthly_Volume_Skipped_Keys, Transactions_Dictionary, Transactions_X_Axis, Transctions_Skipped_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
+import { Heatmap_Dictionary, Heatmap_Skipped_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Monthly_Volume_Skipped_Keys, Transaction_Y_Axis, Transactions_Dictionary, Transactions_X_Axis, Transctions_Skipped_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
 import { Data_Format_of_Basic_Scatter, Scatter_Skip, Scatter_X_Axis } from "./nonstacked_rectangles";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
@@ -12,13 +12,11 @@ export type Graph_Values = string[] | number[] | Month_Year[];
 
 export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Non_Abbreviated_Day_of_Week];
 
-type Map_to_Array<Type> =  {
+export type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
                         };
 
 type ETH_Values = Map_to_Array<ETH>;
-
-type Transaction_Y_Axis = Map_to_Array<Pick<Transactions_Dictionary, "Total Transactions">>
 
 export type Rest_API<X extends Possbile_X_Axis, 
                     Y extends ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis, 
