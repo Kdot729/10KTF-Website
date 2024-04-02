@@ -1,6 +1,6 @@
 import { useFetch_Array_of_Values } from "../hooks/fetch";
+import { Stacked_Rectangles_Skipped_Keys } from "../type_aliases/api/stacked_rectangles";
 import { Get_Axis_Key_and_Values } from "./axis/axis";
-import { Stacked_Rectangles_Skipped_Keys } from "../type_aliases/api/api";
 import { Slicing_if_Necessary } from "./data";
 
 export let Get_Info_for_Stacked_Bars = () =>

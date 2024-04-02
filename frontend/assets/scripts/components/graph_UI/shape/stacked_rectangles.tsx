@@ -3,10 +3,10 @@ import { Determine_Color_Scale } from "../../../utilities/color_scale";
 import { ScaleBand, ScaleLinear } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
-import { Stacked_Rectangles_Skipped_Keys, Possible_Ordinal_Domain, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/api";
+import { Possible_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Stacked_Rectangles_Coordinates_Data } from "../../../type_aliases/api/stacked_rectangles";
+import { Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
 
 export function Stacked_Rectangles(): JSX.Element
 {
