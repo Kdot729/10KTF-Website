@@ -1,6 +1,6 @@
 import { Abbreviated_Day_of_Week_Alias, Day_of_Week_ETH, Month_Year } from "../date";
-import { Axis_Data, Coordinates_Data, Map_to_Array, X_Key } from "./api";
-import { Data_Format_of_Basic_Scatter } from "./nonstacked_rectangles";
+import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
+import { Data_Format_of_Basic_Scatter, Scatter_Skip } from "./nonstacked_rectangles";
 
 export type Monthly_Volume_Dictionary = 
 {
@@ -44,3 +44,5 @@ export type Transctions_Skipped_Keys = [keyof Pick<Transactions_Dictionary, "Add
 export type Monthly_Volume_Skipped_Keys = [keyof Pick<Monthly_Volume_Dictionary, "Month Year">];
 
 export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data_Format_of_Basic_Scatter>;
+
+export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Scatter_Skip>;
