@@ -20,14 +20,14 @@ export type Abbreviated_Day_of_Week = typeof Abbreviated_Day_of_Week[number];
 
 export type Abbreviated_Day_of_Week_Alias = 
 {
-    [key: number]: Abbreviated_Day_of_Week;
-    1: "Mon";
-    2: "Tues", 
-    3: "Wed", 
-    4: "Thurs", 
-    5: "Fri", 
-    6: "Sat", 
-    7: "Sun"
+    [key: string]: Abbreviated_Day_of_Week;
+    "1": "Mon";
+    "2": "Tues", 
+    "3": "Wed", 
+    "4": "Thurs", 
+    "5": "Fri", 
+    "6": "Sat", 
+    "7": "Sun"
 };
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
