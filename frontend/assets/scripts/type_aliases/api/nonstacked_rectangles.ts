@@ -15,4 +15,4 @@ type Scatter_X_Key = keyof Pick<Data_Format_of_Basic_Scatter, "Date">
 
 export type Scatter_X_Axis = Axis_Data<Scatter_X_Key, Year_Month_Day>;
 
-export type Scatter_Skip = [];
+export type Skipping_Scatter_Keys = [];
