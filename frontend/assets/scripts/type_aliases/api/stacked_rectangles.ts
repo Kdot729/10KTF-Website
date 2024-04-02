@@ -20,7 +20,7 @@ export type Transactions_Dictionary =
 
 export type Heatmap_Dictionary =   
 {
-    [key: string | number]: Month_Year | number;
+    [key: string]: Month_Year | number;
     "Month Year": Month_Year;
 }   & Numbered_Day_of_Week;
 
