@@ -41,7 +41,7 @@ export type Skipping_Heatmap_Keys = [keyof Pick<Heatmap_Dictionary, "Month Year"
 
 export type Skipping_Transctions_Keys = [keyof Pick<Transactions_Dictionary, "Address">, keyof Pick<Transactions_Dictionary, "Total Transactions">];
 
-export type Monthly_Volume_Skipped_Keys = [keyof Pick<Monthly_Volume_Dictionary, "Month Year">];
+export type Skipping_Monthly_Volume_Keys = [keyof Pick<Monthly_Volume_Dictionary, "Month Year">];
 
 export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data_Format_of_Basic_Scatter>;
 
