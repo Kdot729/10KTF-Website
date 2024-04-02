@@ -37,7 +37,7 @@ export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
 //Note The tuple is 8 to 1 because we actually subtract 1. The y tick will render 7 to 1
 export type Heatmap_Y_Axis =  Axis_Data<"Day of Week Name", [8, 7, 6, 5, 4, 3, 2, 1]>;
 
-export type Heatmap_Skipped_Keys = [keyof Pick<Heatmap_Dictionary, "Month Year">, keyof Pick<Heatmap_Y_Axis, "Day of Week Name">];
+export type Skipping_Heatmap_Keys = [keyof Pick<Heatmap_Dictionary, "Month Year">, keyof Pick<Heatmap_Y_Axis, "Day of Week Name">];
 
 export type Transctions_Skipped_Keys = [keyof Pick<Transactions_Dictionary, "Address">, keyof Pick<Transactions_Dictionary, "Total Transactions">];
 
