@@ -31,9 +31,7 @@ export type Rest_API<X extends Possbile_X_Axis,
     "Skip Key": Skipping;
 };
 
-type X_Key = "Address" | "Date" | "Month Year";
-
-export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
+export type X_Key = "Address" | "Date" | "Month Year";
 
 type Y_Key = "Total Transactions" | ETH_Key | "Day of Week Name";
 
