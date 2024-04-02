@@ -1,4 +1,4 @@
-import { Full_Day_of_Week, Month_Year } from "../date";
+import { Non_Abbreviated_Day_of_Week, Month_Year } from "../date";
 import { Heatmap_Dictionary, Heatmap_Skipped_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Monthly_Volume_Skipped_Keys, Transactions_Dictionary, Transactions_X_Axis, Transctions_Skipped_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
 import { Data_Format_of_Basic_Scatter, Scatter_Skip, Scatter_X_Axis } from "./nonstacked_rectangles";
 
@@ -10,7 +10,7 @@ export type ETH_Key = keyof Pick<ETH, "ETH">;
 
 export type Graph_Values = string[] | number[] | Month_Year[];
 
-export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Full_Day_of_Week];
+export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Non_Abbreviated_Day_of_Week];
 
 type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
