@@ -46,8 +46,6 @@ export function Stacked_Rectangles(): JSX.Element
             let Actually_Stacking = Object.entries(Each_Rectangle).map(
             (Tuple_Values: [Stacked_Rectangles_Coordinates_X_Keys, number]) =>
             {
-                //TODO Look at https://fettblog.eu/typescript-array-includes/
-                //TODO Could change the way the api works by nesting a dictioanry called "Keys to use" inside "Data to Create Coordinates", allowing us to avoid having an condition to check if array includes
                 if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
                 {
                     var Key_for_Color_Palette;
