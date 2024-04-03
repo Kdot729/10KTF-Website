@@ -22,7 +22,7 @@ export function Stacked_Rectangles(): JSX.Element
     
     let Stacked_Bars: JSX.Element[] = [];
 
-    let Stacking_Rectangles = ({Data}: {Data: Stacked_Rectangles_Coordinates_Data}): JSX.Element[] => 
+    let Stacking_Rectangles = ({Each_Rectangle}: {Each_Rectangle: Stacked_Rectangles_Coordinates_Data}): JSX.Element[] => 
     {
         let [{Display_Grid, Hide_Grid}] = useGrid(false);
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
@@ -30,13 +30,13 @@ export function Stacked_Rectangles(): JSX.Element
         let Individual_Bars: JSX.Element[] = [];
         let Dictionary_Key;
         let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
-        for (Dictionary_Key in Data)
+        for (Dictionary_Key in Each_Rectangle)
         {
             if (!Skip_Key.includes(Dictionary_Key))
             {
                 var Key_for_Color_Palette;
                 var Bar_Height: number;
-                let X_Coordinate: number = Function_of_X_Axis(Data[Key_of_Axis] as string) + Shift_to_the_Right || 0;
+                let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string) + Shift_to_the_Right || 0;
 
                 switch (Graph_Classification)
                 {
@@ -44,17 +44,17 @@ export function Stacked_Rectangles(): JSX.Element
                         //Note Grabbing the second index because the first index will result in a height of 0
                         let Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                         Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-                        Key_for_Color_Palette = Data[Dictionary_Key];
+                        Key_for_Color_Palette = Each_Rectangle[Dictionary_Key];
                         break;
                     default:
-                        Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Data[Dictionary_Key] as number)) || 0;
+                        Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Each_Rectangle[Dictionary_Key] as number)) || 0;
                         Key_for_Color_Palette = Dictionary_Key;
                         break;
                 };
 
                 Y_Coordinate -= Bar_Height;
 
-                let Unique_Key = `${Dictionary_Key}-${Data[Dictionary_Key]}`;
+                let Unique_Key = `${Dictionary_Key}-${Each_Rectangle[Dictionary_Key]}`;
 
                 Individual_Bars.push(
                                         <rect x={X_Coordinate} y={Y_Coordinate} key={Unique_Key}
@@ -76,7 +76,7 @@ export function Stacked_Rectangles(): JSX.Element
         let Used_X_Key = Sliced_Data[index][Key_of_Axis] as Stacked_Rectangles_X_Keys;
         Stacked_Bars.push(
                             <g key={Used_X_Key} id={Used_X_Key}>
-                                <Stacking_Rectangles Data={Sliced_Data[index]}/>
+                                <Stacking_Rectangles Each_Rectangle={Sliced_Data[index]}/>
                             </g>
                             );
     };
