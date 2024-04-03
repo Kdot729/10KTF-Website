@@ -32,12 +32,11 @@ export function Stacked_Rectangles(): JSX.Element
         let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
         for (Dictionary_Key in Data)
         {
-
             if (!Skip_Key.includes(Dictionary_Key))
             {
                 var Key_for_Color_Palette;
                 var Bar_Height: number;
-                let X_Coordinate: number = Function_of_X_Axis(Data[Key_of_Axis]) + Shift_to_the_Right || 0;
+                let X_Coordinate: number = Function_of_X_Axis(Data[Key_of_Axis] as string) + Shift_to_the_Right || 0;
 
                 switch (Graph_Classification)
                 {
