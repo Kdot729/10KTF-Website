@@ -23,26 +23,26 @@ export function Stacked_Rectangles(): JSX.Element
     let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
     let Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
 
-
     let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
+    //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
+    let Starting_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value);
+
     let Stacked_Rectangles = Reversed_Data.map(
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
-
-            //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-            let Y_Coordinate: number = Function_of_Y_Axis(Minimum_Y_Tick_Value) || 0;
+            let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;
             let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
-
-            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string) + Shift_to_the_Right || 0;
+            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string)
+            let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
+            
             let Actually_Stacking = Object.entries(Each_Rectangle).map(
             (Tuple_Values: any) =>
             {
                 if (!Skip_Key.includes(Tuple_Values[0]))
                 {
-                    console.log(Tuple_Values[0])
                     var Key_for_Color_Palette;
                     var Bar_Height: number;
                     switch (Graph_Classification)
@@ -54,17 +54,17 @@ export function Stacked_Rectangles(): JSX.Element
                             Key_for_Color_Palette = Tuple_Values[1]
                             break;
                         default:
-                            Bar_Height = (Function_of_Y_Axis(Minimum_Y_Tick_Value) - Function_of_Y_Axis(Tuple_Values[1] as number)) || 0;
+                            Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Tuple_Values[1] as number) || 0;
                             Key_for_Color_Palette = Tuple_Values[0];
                             break;
                     };
                 
-                    Y_Coordinate -= Bar_Height;
+                    Current_Y_Coordinate -= Bar_Height;
     
-                    let Unique_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
+                    let Element_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
 
                     return  (
-                                <rect x={X_Coordinate} y={Y_Coordinate} key={Unique_Key}
+                                <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
                                 width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
                                 fill={Color_Scale(Key_for_Color_Palette)}
                                 onMouseEnter={ Display_Grid }
