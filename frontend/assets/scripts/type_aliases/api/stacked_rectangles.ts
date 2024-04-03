@@ -2,27 +2,43 @@ import { Abbreviated_Day_of_Week_Alias, Day_of_Week_ETH, Month_Year } from "../d
 import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
 import { Data_Format_of_Basic_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
+type No_Index_Signature_Monthly_Volume =
+{
+    "Month Year": Month_Year;
+    "Total Month Sum": number;
+}   & Day_of_Week_ETH; 
+
+type Monthly_Volume = keyof No_Index_Signature_Monthly_Volume;
+
 export type Index_Signature_Monthly_Volume = 
 {
     readonly [key: string]: Month_Year | number;
-    "Month Year": Month_Year;
-    "Total Month Sum": number;
-}   & Day_of_Week_ETH;
+}   & Monthly_Volume;
 
-export type Index_Signature_Transactions = 
+type No_Index_Signature_Transactions = 
 {
-    readonly [key: string]: string | number;
     "Address": string;
     "Sold": number;
     "Bought": number;
     "Total Transactions": number;
 };
 
+export type Index_Signature_Transactions = 
+{
+    readonly [key: string]: string | number;
+
+}   & No_Index_Signature_Transactions;
+
+export type No_Index_Signature_Heatmap =   
+{
+    "Month Year": Month_Year;
+}   & Numbered_Day_of_Week;
+
+
 export type Index_Signature_Heatmap =   
 {
     readonly [key: string]: Month_Year | number;
-    "Month Year": Month_Year;
-}   & Numbered_Day_of_Week;
+}   & No_Index_Signature_Heatmap;
 
 export type Stacked_Rectangles_Coordinates_X_Keys = keyof Day_of_Week_ETH | "Month Year" | "Total Month Sum" | 
                                                     "Address" | "Sold" | "Bought" | "Total Transactions" |
