@@ -6,11 +6,11 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Possible_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Rectangle_Tuple, Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Coordinates_X_Keys, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
+import { Rectangle_Tuple, Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
 
-function Array_Includes<Superset_Array extends Subset_Array, Subset_Array>(Array: ReadonlyArray<Superset_Array>, Element_in_Array: Subset_Array): Element_in_Array is Superset_Array 
+function Array_Includes<Superset extends Subset, Subset>(Array: ReadonlyArray<Superset>, Element_in_Array: Subset): Element_in_Array is Superset
 {
-    return Array.includes(Element_in_Array as Superset_Array);
+    return Array.includes(Element_in_Array as Superset);
 };
 
 export function Stacked_Rectangles(): JSX.Element
