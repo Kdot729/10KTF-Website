@@ -20,7 +20,6 @@ export type Abbreviated_Day_of_Week = typeof Abbreviated_Day_of_Week[number];
 
 export type Abbreviated_Day_of_Week_Alias = 
 {
-    [key: string]: Abbreviated_Day_of_Week;
     "1": "Mon";
     "2": "Tues", 
     "3": "Wed", 
@@ -29,5 +28,12 @@ export type Abbreviated_Day_of_Week_Alias =
     "6": "Sat", 
     "7": "Sun"
 };
+
+export type Index_Signature_Abbreviated_Day_of_Week_Alias = 
+{
+    [key: string]: Abbreviated_Day_of_Week;
+}   & Abbreviated_Day_of_Week_Alias;
+
+
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
