@@ -95,17 +95,15 @@ export function Stacked_Rectangles(): JSX.Element
             let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
 
+            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string) + Shift_to_the_Right || 0;
             let Actually_Stacking = Object.entries(Each_Rectangle).map(
             (Tuple_Values: any) =>
             {
-
                 if (!Skip_Key.includes(Tuple_Values[0]))
                 {
-                    console.log(Tuple_Values[0], Tuple_Values[1])
+                    console.log(Tuple_Values[0])
                     var Key_for_Color_Palette;
                     var Bar_Height: number;
-                    let X_Coordinate: number = Function_of_X_Axis(Tuple_Values[1] as string) + Shift_to_the_Right || 0;
-                    console.log("X Coord", Function_of_X_Axis(Tuple_Values[0] as string))
                     switch (Graph_Classification)
                     {
                         case "heatmap":
