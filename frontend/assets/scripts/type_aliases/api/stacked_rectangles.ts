@@ -52,3 +52,5 @@ export type Skipping_Monthly_Volume_Keys = [keyof Pick<Monthly_Volume_Dictionary
 export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data_Format_of_Basic_Scatter>;
 
 export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Skipping_Scatter_Keys>;
+
+export type Rectangle_Tuple = [Key: Stacked_Rectangles_Coordinates_X_Keys, Value: number]
