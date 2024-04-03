@@ -22,7 +22,7 @@ export function Stacked_Rectangles(): JSX.Element
     
     let Stacked_Bars: JSX.Element[] = [];
 
-    let Stacking_Rectangles = ({Data, X_Axis_Key}: {Data: Stacked_Rectangles_Coordinates_Data, X_Axis_Key: Stacked_Rectangles_X_Keys}): JSX.Element[] => 
+    let Stacking_Rectangles = ({Data}: {Data: Stacked_Rectangles_Coordinates_Data}): JSX.Element[] => 
     {
         let [{Display_Grid, Hide_Grid}] = useGrid(false);
         //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
@@ -37,7 +37,7 @@ export function Stacked_Rectangles(): JSX.Element
             {
                 var Key_for_Color_Palette;
                 var Bar_Height: number;
-                let X_Coordinate: number = Function_of_X_Axis(X_Axis_Key) + Shift_to_the_Right || 0;
+                let X_Coordinate: number = Function_of_X_Axis(Data[Key_of_Axis]) + Shift_to_the_Right || 0;
 
                 switch (Graph_Classification)
                 {
@@ -77,7 +77,7 @@ export function Stacked_Rectangles(): JSX.Element
         let Used_X_Key = Sliced_Data[index][Key_of_Axis] as Stacked_Rectangles_X_Keys;
         Stacked_Bars.push(
                             <g key={Used_X_Key} id={Used_X_Key}>
-                                <Stacking_Rectangles Data={Sliced_Data[index]} X_Axis_Key={Used_X_Key} />
+                                <Stacking_Rectangles Data={Sliced_Data[index]}/>
                             </g>
                             );
     };
