@@ -43,7 +43,7 @@ export function Stacked_Rectangles(): JSX.Element
             let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
-            let Actually_Stacking = Object.entries(Each_Rectangle).map(
+            let Stacking = Object.entries(Each_Rectangle).map(
             (Tuple_Values: Rectangle_Tuple) =>
             {
                 if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
@@ -70,23 +70,19 @@ export function Stacked_Rectangles(): JSX.Element
 
                     return  (
                                 <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
-                                width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
-                                fill={Color_Scale(Key_for_Color_Palette)}
-                                onMouseEnter={ Display_Grid }
-                                onMouseLeave={Hide_Grid}>
-                            </rect> 
+                                    width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
+                                    fill={Color_Scale(Key_for_Color_Palette)}
+                                    onMouseEnter={ Display_Grid }
+                                    onMouseLeave={Hide_Grid}>
+                                </rect> 
                             )
                 }}
                 )
             
-            return  (
-                        <g key={index}>
-                            {Actually_Stacking}
-                        </g>
-                    );
+            return <g key={index}>{Stacking}</g>;
     
         });
 
-    let Class_Name = `${Graph_Classification}-stacked-bars`
+    let Class_Name = `${Graph_Classification}-stacked-bars`;
     return <g className={Class_Name}>{Stacked_Rectangles}</g>;
 };
