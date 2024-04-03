@@ -1,5 +1,5 @@
 import { Non_Abbreviated_Day_of_Week, Month_Year } from "../date";
-import { Heatmap_Dictionary, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Monthly_Volume_Dictionary, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Transactions_Dictionary, Transactions_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
+import { Index_Signature_Heatmap, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Index_Signature_Transactions, Transactions_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
 import { Data_Format_of_Basic_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis } from "./nonstacked_rectangles";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
@@ -39,6 +39,6 @@ export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number |
 
 type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transactions_X_Axis;
 
-export type Coordinates_Data = Data_Format_of_Basic_Scatter | Monthly_Volume_Dictionary | Transactions_Dictionary | Heatmap_Dictionary;
+export type Coordinates_Data = Data_Format_of_Basic_Scatter | Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
 
 export type Skipped_Keys = Skipping_Scatter_Keys | Skipping_Heatmap_Keys | Skipping_Transctions_Keys | Skipping_Monthly_Volume_Keys;
