@@ -15,9 +15,15 @@ export function Stacked_Rectangles(): JSX.Element
     let [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     let {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangles_X_Keys>("X Axis");
     
-    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
-    let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
 
+    //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
+    //Note This allow us to have the hover effect to the right of the bar
+    //Note Monday bar gets rendered first, meaning it gets overlapped by everything
+    //Note Sunday bar gets rendered last, meaning it will overlap everything
+    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data).reverse() as Stacked_Rectangles_Coordinates_Data[];
+
+
+    let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
     let Stacked_Bars: JSX.Element[] = [];
@@ -81,10 +87,6 @@ export function Stacked_Rectangles(): JSX.Element
                             );
     };
 
-    //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
-    //Note This allow us to have the hover effect to the right of the bar
-    //Note Monday bar gets rendered first, meaning it gets overlapped by everything
-    //Note Sunday bar gets rendered last, meaning it will overlap everything
     let Class_Name = `${Graph_Classification}-stacked-bars`
-    return <g className={Class_Name}>{Stacked_Bars.reverse()}</g>;
+    return <g className={Class_Name}>{Stacked_Bars}</g>;
 };
