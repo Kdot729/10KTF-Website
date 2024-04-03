@@ -1,7 +1,8 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
 import { Graph_Classification_Alias } from "../type_aliases/categories";
+import { ScaleSequential, ScaleOrdinal } from "d3";
 
-export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Alias, Ordinal_Domain: any): any =>
+export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_Alias, Ordinal_Domain: any): ScaleSequential<string, never> | ScaleOrdinal<string, unknown, never> =>
 {
     switch (Graph_Classification)
     {
