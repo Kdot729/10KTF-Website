@@ -6,13 +6,12 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Possible_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Coordinates_X_Keys, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
+import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Coordinates_X_Keys, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
 
-const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address"] as const;
-
-function Array_Includes<T extends U, U>(Array: ReadonlyArray<T>, Element_in_Array: U): Element_in_Array is T {
-    return Array.includes(Element_in_Array as T);
-}
+function Array_Includes<Superset_Array extends Subset_Array, Subset_Array>(Array: ReadonlyArray<Superset_Array>, Element_in_Array: Subset_Array): Element_in_Array is Superset_Array 
+{
+    return Array.includes(Element_in_Array as Superset_Array);
+};
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -41,7 +40,7 @@ export function Stacked_Rectangles(): JSX.Element
             let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;
             let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
-            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string)
+            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
             let Actually_Stacking = Object.entries(Each_Rectangle).map(
