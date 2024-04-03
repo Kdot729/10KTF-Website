@@ -8,7 +8,7 @@ import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
 import { Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Coordinates_X_Keys, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
 
-const Testing = ["Month Year", "Address"] as const;
+const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address"] as const;
 
 function Array_Includes<T extends U, U>(Array: ReadonlyArray<T>, Element_in_Array: U): Element_in_Array is T {
     return Array.includes(Element_in_Array as T);
@@ -49,7 +49,7 @@ export function Stacked_Rectangles(): JSX.Element
             {
                 //TODO Look at https://fettblog.eu/typescript-array-includes/
                 //TODO Could change the way the api works by nesting a dictioanry called "Keys to use" inside "Data to Create Coordinates", allowing us to avoid having an condition to check if array includes
-                if (!Array_Includes(Testing, Tuple_Values[0]))
+                if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
                 {
                     var Key_for_Color_Palette;
                     var Bar_Height: number;
@@ -62,7 +62,7 @@ export function Stacked_Rectangles(): JSX.Element
                             Key_for_Color_Palette = Tuple_Values[1]
                             break;
                         default:
-                            Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Tuple_Values[1] as number) || 0;
+                            Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Tuple_Values[1]) || 0;
                             Key_for_Color_Palette = Tuple_Values[0];
                             break;
                     };
