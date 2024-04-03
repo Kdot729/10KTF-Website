@@ -24,6 +24,10 @@ export type Heatmap_Dictionary =
     "Month Year": Month_Year;
 }   & Numbered_Day_of_Week;
 
+export type Stacked_Rectangles_Coordinates_X_Keys = keyof Day_of_Week_ETH | "Month Year" | "Total Month Sum" | 
+                                                    "Address" | "Sold" | "Bought" | "Total Transactions" |
+                                                    "1" | "2" | "3" | "4" | "5" | "6" | "7"
+
 type Numbered_Day_of_Week = {[Day in keyof Abbreviated_Day_of_Week_Alias]: number};
 
 export type Volume_and_Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
