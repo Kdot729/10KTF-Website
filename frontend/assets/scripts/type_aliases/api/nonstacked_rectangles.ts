@@ -3,7 +3,7 @@ import { Axis_Data, ETH } from "./api";
 
 export type Data_Format_of_Basic_Scatter =
 {   
-    [key: string]: Year_Month_Day | string | number;
+    readonly [key: string]: Year_Month_Day | string | number;
     "Date": Year_Month_Day;
     "Hash": string;
     "Seller": string;

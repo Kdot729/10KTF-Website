@@ -4,14 +4,14 @@ import { Data_Format_of_Basic_Scatter, Skipping_Scatter_Keys } from "./nonstacke
 
 export type Monthly_Volume_Dictionary = 
 {
-    [key: string]: Month_Year | number;
+    readonly [key: string]: Month_Year | number;
     "Month Year": Month_Year;
     "Total Month Sum": number;
 }   & Day_of_Week_ETH;
 
 export type Transactions_Dictionary = 
 {
-    [key: string]: string | number;
+    readonly [key: string]: string | number;
     "Address": string;
     "Sold": number;
     "Bought": number;
@@ -20,7 +20,7 @@ export type Transactions_Dictionary =
 
 export type Heatmap_Dictionary =   
 {
-    [key: string]: Month_Year | number;
+    readonly [key: string]: Month_Year | number;
     "Month Year": Month_Year;
 }   & Numbered_Day_of_Week;
 
