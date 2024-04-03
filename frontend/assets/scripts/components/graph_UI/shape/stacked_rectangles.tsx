@@ -20,13 +20,14 @@ export function Stacked_Rectangles(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data).reverse() as Stacked_Rectangles_Coordinates_Data[];
+    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
+    let Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
 
 
     let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
     let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
-    let Stacked_Rectangles = Sliced_Data.map(
+    let Stacked_Rectangles = Reversed_Data.map(
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
 
