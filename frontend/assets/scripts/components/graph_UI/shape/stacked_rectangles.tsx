@@ -6,14 +6,20 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Possible_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
+import { Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Coordinates_X_Keys, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
+
+const Testing = ["Month Year", "Address"] as const;
+
+function Array_Includes<T extends U, U>(Array: ReadonlyArray<T>, Element_in_Array: U): Element_in_Array is T {
+    return Array.includes(Element_in_Array as T);
+}
 
 export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
     let [Stacked_Bar_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
     let [Ordinal_Domain] = useFetch_Array_of_Values<Possible_Ordinal_Domain>("Ordinal Domain");
-    let [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
+    const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     let {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangles_X_Keys>("X Axis");
 
     //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
@@ -39,9 +45,11 @@ export function Stacked_Rectangles(): JSX.Element
             let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
             let Actually_Stacking = Object.entries(Each_Rectangle).map(
-            (Tuple_Values: any) =>
+            (Tuple_Values: [Stacked_Rectangles_Coordinates_X_Keys, number]) =>
             {
-                if (!Skip_Key.includes(Tuple_Values[0]))
+                //TODO Look at https://fettblog.eu/typescript-array-includes/
+                //TODO Could change the way the api works by nesting a dictioanry called "Keys to use" inside "Data to Create Coordinates", allowing us to avoid having an condition to check if array includes
+                if (!Array_Includes(Testing, Tuple_Values[0]))
                 {
                     var Key_for_Color_Palette;
                     var Bar_Height: number;
