@@ -1,5 +1,5 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Week } from "../date";
-import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
+import { Axis_Dictionary, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
 type No_Index_Signature_Monthly_Volume =
@@ -41,9 +41,9 @@ export type Index_Signature_Heatmap =
 
 export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
-export type Volume_and_Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
+export type Volume_and_Heatmap_X_Axis = Axis_Dictionary<"Month Year", Month_Year>;
 
-export type Transaction_X_Axis = Axis_Data<"Address", string>;
+export type Transaction_X_Axis = Axis_Dictionary<"Address", string>;
 
 export type Transaction_Y_Axis = Map_to_Array<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
@@ -52,7 +52,7 @@ export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
 
-export type Heatmap_Y_Axis =  Axis_Data<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
+export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
 
 export type Skipping_Heatmap_Keys = [keyof Pick<Index_Signature_Heatmap, "Month Year">];
 
