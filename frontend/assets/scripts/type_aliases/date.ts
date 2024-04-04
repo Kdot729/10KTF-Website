@@ -37,3 +37,5 @@ export type Index_Signature_Abbreviated_Day_of_Week_Alias =
 }   & Abbreviated_Day_of_Week_Alias;
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
+
+export type Month_Year_Dictionary = {"Month Year": Month_Year};
