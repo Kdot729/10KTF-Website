@@ -1,5 +1,5 @@
 import { Year_Month_Day } from "../date";
-import { Axis_Data, ETH } from "./api";
+import { Axis_Data, ETH_Dictionary } from "./api";
 
 export type No_Index_Signature_Scatter =
 {   
@@ -7,7 +7,7 @@ export type No_Index_Signature_Scatter =
     "Hash": string;
     "Seller": string;
     "Buyer": string;
-} & ETH;
+} & ETH_Dictionary;
 
 export type Scatter_Keys = keyof No_Index_Signature_Scatter;
 

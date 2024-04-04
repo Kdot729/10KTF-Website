@@ -4,9 +4,9 @@ import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
-export type ETH = {"ETH": number};
+export type ETH_Dictionary = {"ETH": number};
 
-export type ETH_Key = keyof Pick<ETH, "ETH">;
+export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
 
 export type Graph_Values = string[] | number[] | Month_Year[];
 
@@ -16,7 +16,7 @@ export type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
                         };
 
-type ETH_Values = Map_to_Array<ETH>;
+type ETH_Values = Map_to_Array<ETH_Dictionary>;
 
 export type Rest_API<X extends All_X_Axis_Keys, 
                     Y extends All_Y_Axis_Keys, 
