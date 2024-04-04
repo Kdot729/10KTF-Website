@@ -54,6 +54,8 @@ export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
 
 export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
 
+export type Transaction_Ordinal_Domain = [keyof Pick<No_Index_Signature_Transactions, "Sold">, keyof Pick<No_Index_Signature_Transactions, "Bought">];
+
 export type Skipping_Heatmap_Keys = [keyof Pick<Index_Signature_Heatmap, "Month Year">];
 
 export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address"] as const;
