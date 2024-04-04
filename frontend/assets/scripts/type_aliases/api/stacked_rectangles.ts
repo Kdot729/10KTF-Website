@@ -50,7 +50,7 @@ export type Transaction_Y_Axis = Map_to_Array<Pick<Index_Signature_Transactions,
 export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
 
 //Note The tuple is 8 to 1 because we actually subtract 1. The y tick will render 7 to 1
-export type Heatmap_Y_Axis =  Axis_Data<"Day of Week Name", [8, 7, 6, 5, 4, 3, 2, 1]>;
+export type Heatmap_Y_Axis =  Axis_Data<"Numbered Day of Week", [8, 7, 6, 5, 4, 3, 2, 1]>;
 
 export type Skipping_Heatmap_Keys = [keyof Pick<Index_Signature_Heatmap, "Month Year">];
 

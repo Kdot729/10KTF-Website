@@ -33,7 +33,7 @@ export type Rest_API<X extends Possbile_X_Axis,
 
 export type X_Key = Extract<Transaction_Keys, "Address"> | Extract<Scatter_Keys, "Date"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
 
-type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Day of Week Name";
+type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Numbered Day of Week";
 
 export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | [8, 7, 6, 5, 4, 3, 2, 1]> = Record<Key, Value[]>;
 

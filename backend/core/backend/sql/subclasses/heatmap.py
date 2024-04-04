@@ -4,7 +4,7 @@ from ..superclass import Query
 class Heatmap(Query):
 
     X_Axis_Key = "Month Year"
-    Y_Axis_Key = "Day of Week Name"
+    Y_Axis_Key = "Numbered Day of Week"
     Day_of_Week_Total_ETH = "Day of Week Total ETH"
     Numbered_Day = "Numbered Day"
     Skip_Key = [X_Axis_Key, Y_Axis_Key]
