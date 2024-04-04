@@ -1,4 +1,4 @@
-import { Index_Signature_Heatmap, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Index_Signature_Transactions, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values } from "./stacked_rectangles";
+import { Index_Signature_Heatmap, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Index_Signature_Transactions, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys } from "./nonstacked_rectangles";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 
@@ -8,7 +8,7 @@ export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
 
-export type All_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | Non_Abbreviated_Day_of_Week_Tuple;
+export type All_Ordinal_Domain = [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
 
 export type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
