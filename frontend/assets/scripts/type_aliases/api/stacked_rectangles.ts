@@ -1,4 +1,4 @@
-import { Abbreviated_Day_of_Week_Alias, Day_of_Week_ETH, Month_Year } from "../date";
+import { Day_of_Week_ETH, Month_Year, Numbered_Day_of_Week } from "../date";
 import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
 import { Data_Format_of_Basic_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
@@ -13,7 +13,7 @@ type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
 export type Index_Signature_Monthly_Volume = 
 {
     readonly [key: string]: Month_Year | number;
-}   & Monthly_Volume_Keys;
+}   & No_Index_Signature_Monthly_Volume;
 
 type No_Index_Signature_Transactions = 
 {
@@ -23,7 +23,7 @@ type No_Index_Signature_Transactions =
     "Total Transactions": number;
 };
 
-type Transactions_Keys = keyof No_Index_Signature_Transactions;
+type Transaction_Keys = keyof No_Index_Signature_Transactions;
 
 export type Index_Signature_Transactions = 
 {
@@ -43,11 +43,7 @@ export type Index_Signature_Heatmap =
     readonly [key: string]: Month_Year | number;
 }   & No_Index_Signature_Heatmap;
 
-export type Stacked_Rectangles_Coordinates_X_Keys = keyof Day_of_Week_ETH | "Month Year" | "Total Month Sum" | 
-                                                    "Address" | "Sold" | "Bought" | "Total Transactions" |
-                                                    "1" | "2" | "3" | "4" | "5" | "6" | "7"
-
-type Numbered_Day_of_Week = {[Day in keyof Abbreviated_Day_of_Week_Alias]: number};
+export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
 export type Volume_and_Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
 
@@ -72,4 +68,4 @@ export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data
 
 export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Skipping_Scatter_Keys>;
 
-export type Rectangle_Tuple = [Key: Stacked_Rectangles_Coordinates_X_Keys, Value: number]
+export type Rectangle_Tuple = [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]
