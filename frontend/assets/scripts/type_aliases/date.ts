@@ -10,12 +10,11 @@ export type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
 let Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
-export type Non_Abbreviated_Day_of_Week = typeof Non_Abbreviated_Day_of_Week[number];
+export type Non_Abbreviated_Day_of_Week_Union = typeof Non_Abbreviated_Day_of_Week[number];
 
 export type Non_Abbreviated_Day_of_Week_Tuple = typeof Non_Abbreviated_Day_of_Week;
 
-
-export type Day_of_Week_ETH = {[key in Non_Abbreviated_Day_of_Week]: number};
+export type Day_of_Week_ETH = {[key in Non_Abbreviated_Day_of_Week_Union]: number};
 
 let Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"] as const;
 
