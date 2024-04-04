@@ -35,7 +35,9 @@ type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Number
 
 type All_Axis_Keys = X_Key | Y_Key;
 
-export type Axis_Dictionary<Axis_Key extends All_Axis_Keys | Y_Key, Axis_Values extends string | number | Heatmap_Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
+type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
+
+export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
 
 type All_X_Axis_Keys = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
 
