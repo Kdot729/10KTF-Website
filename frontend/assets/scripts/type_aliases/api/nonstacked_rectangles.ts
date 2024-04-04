@@ -9,6 +9,8 @@ export type No_Index_Signature_Scatter =
     "Buyer": string;
 } & ETH;
 
+type Scatter_Keys = keyof No_Index_Signature_Scatter;
+
 export type Index_Signature_Scatter =
 {   
     readonly [key: string]: Year_Month_Day | string | number;
