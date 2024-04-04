@@ -3,7 +3,7 @@ import { Determine_Color_Scale } from "../../../utilities/color_scale";
 import { ScaleBand, ScaleLinear } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
-import { Possible_Ordinal_Domain } from "../../../type_aliases/api/api";
+import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
 import { Rectangle_Tuple, Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_X_Keys } from "../../../type_aliases/api/stacked_rectangles";
@@ -17,7 +17,7 @@ export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
     let [Stacked_Bar_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
-    let [Ordinal_Domain] = useFetch_Array_of_Values<Possible_Ordinal_Domain>("Ordinal Domain");
+    let [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     let {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangles_X_Keys>("X Axis");
 

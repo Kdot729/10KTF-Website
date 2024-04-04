@@ -8,7 +8,7 @@ export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
 
-export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Non_Abbreviated_Day_of_Week];
+export type All_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Non_Abbreviated_Day_of_Week];
 
 export type Map_to_Array<Type> =  {
                             [Property in keyof Type]: Type[Property][];
@@ -19,7 +19,7 @@ type ETH_Values = Map_to_Array<ETH_Dictionary>;
 export type Rest_API<X extends All_X_Axis_Keys, 
                     Y extends All_Y_Axis_Keys, 
                     Coordinates extends Coordinates_Data, 
-                    Ordinal extends Possible_Ordinal_Domain, 
+                    Ordinal extends All_Ordinal_Domain, 
                     Skipping extends Skipped_Keys> = 
 {
     "X Axis": X;
