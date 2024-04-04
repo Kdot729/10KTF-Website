@@ -1,6 +1,6 @@
 import { Non_Abbreviated_Day_of_Week, Month_Year } from "../date";
-import { Index_Signature_Heatmap, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Index_Signature_Transactions, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis } from "./stacked_rectangles";
-import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis } from "./nonstacked_rectangles";
+import { Index_Signature_Heatmap, Skipping_Heatmap_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Skipping_Monthly_Volume_Keys, Transaction_Y_Axis, Index_Signature_Transactions, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys } from "./stacked_rectangles";
+import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys } from "./nonstacked_rectangles";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
 
@@ -31,8 +31,7 @@ export type Rest_API<X extends Possbile_X_Axis,
     "Skip Key": Skipping;
 };
 
-//TODO Use Pick to ge the keys
-export type X_Key = "Address" | "Date" | "Month Year";
+export type X_Key = Extract<Transaction_Keys, "Address"> | Extract<Scatter_Keys, "Date"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
 
 type Y_Key = "Total Transactions" | ETH_Key | "Day of Week Name";
 
