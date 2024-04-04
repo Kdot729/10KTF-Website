@@ -8,8 +8,6 @@ export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
 
-export type Graph_Values = string[] | number[] | Month_Year[];
-
 export type Possible_Ordinal_Domain = [number, number] | ["Sold", "Bought"] | [Non_Abbreviated_Day_of_Week];
 
 export type Map_to_Array<Type> =  {
