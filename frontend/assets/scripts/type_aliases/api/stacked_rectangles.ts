@@ -8,7 +8,7 @@ type No_Index_Signature_Monthly_Volume =
     "Total Month Sum": number;
 }   & Day_of_Week_ETH; 
 
-type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
+export type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
 
 export type Index_Signature_Monthly_Volume = 
 {
@@ -23,7 +23,7 @@ type No_Index_Signature_Transactions =
     "Total Transactions": number;
 };
 
-type Transaction_Keys = keyof No_Index_Signature_Transactions;
+export type Transaction_Keys = keyof No_Index_Signature_Transactions;
 
 export type Index_Signature_Transactions = 
 {
@@ -36,7 +36,7 @@ export type No_Index_Signature_Heatmap =
     "Month Year": Month_Year;
 }   & Numbered_Day_of_Week;
 
-type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
+export type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
 
 export type Index_Signature_Heatmap =   
 {
