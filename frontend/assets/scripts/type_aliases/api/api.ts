@@ -35,7 +35,7 @@ export type X_Key = Extract<Transaction_Keys, "Address"> | Extract<Scatter_Keys,
 
 type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Numbered Day of Week";
 
-export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | Heatmap_Y_Axis_Values> = Record<Key, Value[]>;
+export type Axis_Data<Key extends X_Key | Y_Key, Axis_Values extends string | number | Heatmap_Y_Axis_Values> = Record<Key, Axis_Values[]>;
 
 type All_X_Axis_Keys = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
 
