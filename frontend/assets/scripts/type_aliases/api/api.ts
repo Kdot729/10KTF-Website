@@ -18,8 +18,8 @@ export type Map_to_Array<Type> =  {
 
 type ETH_Values = Map_to_Array<ETH>;
 
-export type Rest_API<X extends Possbile_X_Axis, 
-                    Y extends ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis, 
+export type Rest_API<X extends All_X_Axis_Keys, 
+                    Y extends All_Y_Axis_Keys, 
                     Coordinates extends Coordinates_Data, 
                     Ordinal extends Possible_Ordinal_Domain, 
                     Skipping extends Skipped_Keys> = 
@@ -37,7 +37,9 @@ type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Number
 
 export type Axis_Data<Key extends X_Key | Y_Key, Value extends string | number | [8, 7, 6, 5, 4, 3, 2, 1]> = Record<Key, Value[]>;
 
-type Possbile_X_Axis = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
+type All_X_Axis_Keys = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
+
+type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
 
 export type Coordinates_Data = Index_Signature_Scatter | Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
 
