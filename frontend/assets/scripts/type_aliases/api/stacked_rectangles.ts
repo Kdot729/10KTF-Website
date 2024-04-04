@@ -47,7 +47,7 @@ export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volu
 
 export type Volume_and_Heatmap_X_Axis = Axis_Data<"Month Year", Month_Year>;
 
-export type Transactions_X_Axis = Axis_Data<"Address", string>;
+export type Transaction_X_Axis = Axis_Data<"Address", string>;
 
 export type Transaction_Y_Axis = Map_to_Array<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
