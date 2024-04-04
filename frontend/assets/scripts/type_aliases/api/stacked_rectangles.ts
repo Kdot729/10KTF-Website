@@ -1,12 +1,11 @@
-import { Day_of_Week_ETH, Month_Year, Numbered_Day_of_Week } from "../date";
+import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Week } from "../date";
 import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
 type No_Index_Signature_Monthly_Volume =
 {
-    "Month Year": Month_Year;
     "Total Month Sum": number;
-}   & Day_of_Week_ETH; 
+}   & Day_of_Week_ETH & Month_Year_Dictionary; 
 
 export type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
 
@@ -31,10 +30,7 @@ export type Index_Signature_Transactions =
 
 }   & No_Index_Signature_Transactions;
 
-export type No_Index_Signature_Heatmap =   
-{
-    "Month Year": Month_Year;
-}   & Numbered_Day_of_Week;
+export type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
 
 export type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
 
