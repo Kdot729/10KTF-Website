@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Numbered_Day_of_Week } from "../date";
 import { Axis_Data, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
-import { Data_Format_of_Basic_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
+import { Index_Signature_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
 type No_Index_Signature_Monthly_Volume =
 {
@@ -64,7 +64,7 @@ export type Skipping_Transctions_Keys = [keyof Pick<Index_Signature_Transactions
 
 export type Skipping_Monthly_Volume_Keys = [keyof Pick<Index_Signature_Monthly_Volume, "Month Year">];
 
-export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Data_Format_of_Basic_Scatter>;
+export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Index_Signature_Scatter>;
 
 export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Skipping_Scatter_Keys>;
 

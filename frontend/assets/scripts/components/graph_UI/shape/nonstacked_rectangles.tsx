@@ -1,5 +1,5 @@
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
-import { Data_Format_of_Basic_Scatter } from "../../../type_aliases/api/nonstacked_rectangles";
+import { Index_Signature_Scatter } from "../../../type_aliases/api/nonstacked_rectangles";
 import { Get_Axis_Context } from "../../../hooks/context/graph_context";
 import { ScaleLinear, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
@@ -16,7 +16,7 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
     let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
     let Scatter_Coordinates = Scatter_Data.map(
-        (Dataset_of_Scatter: Data_Format_of_Basic_Scatter, index: number): JSX.Element => 
+        (Dataset_of_Scatter: Index_Signature_Scatter, index: number): JSX.Element => 
             {
 
                 let Key_for_Color_Palette = Dataset_of_Scatter.ETH;
