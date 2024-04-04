@@ -58,7 +58,7 @@ export type Transaction_Ordinal_Domain = [keyof Pick<No_Index_Signature_Transact
 
 export type Skipping_Heatmap_Keys = [keyof Pick<Index_Signature_Heatmap, "Month Year">];
 
-export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address"] as const;
+export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total Transactions"] as const;
 
 export type Skipping_Transctions_Keys = [keyof Pick<Index_Signature_Transactions, "Address">, keyof Pick<Index_Signature_Transactions, "Total Transactions">];
 
