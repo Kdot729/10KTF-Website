@@ -69,5 +69,3 @@ export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signatu
 
 export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volume_Keys | Skipping_Transctions_Keys;
 //#endregion
-
-export type Rectangle_Tuple = [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]

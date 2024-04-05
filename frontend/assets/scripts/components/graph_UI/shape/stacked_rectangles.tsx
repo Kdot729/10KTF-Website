@@ -6,7 +6,7 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Rectangle_Tuple, Skipped_Stacked_Rectangles_Key, Stacked_Rectangle_X_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
+import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangle_X_Keys, Stacked_Rectangles_Coordinate_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
 import { Array_Includes } from "../../../type_aliases/generic";
 
 export function Stacked_Rectangles(): JSX.Element
@@ -40,7 +40,7 @@ export function Stacked_Rectangles(): JSX.Element
             let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
             let Stacking = Object.entries(Each_Rectangle).map(
-            (Tuple_Values: Rectangle_Tuple) =>
+            (Tuple_Values: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
             {
                 if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
                 {
