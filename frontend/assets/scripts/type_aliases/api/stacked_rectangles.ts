@@ -31,26 +31,29 @@ export type Index_Signature_Monthly_Volume = Index_Sigature_Stacked_Rectangle<No
 type Index_Signature_Transactions = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Transactions>;
 
 type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Heatmap>;
-// #endregion
+//#endregion
 
-export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
-
-export type All_Stacked_Rectangles_X_Axis = Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
-
+//#region X Axis
 type Volume_and_Heatmap_X_Axis = Axis_Dictionary<"Month Year", Month_Year>;
 
 type Transaction_X_Axis = Axis_Dictionary<"Address", string>;
 
+export type All_Stacked_Rectangles_X_Axis = Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
+
 export type Stacked_Rectangle_X_Keys = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
 
+export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
+//#endregion
+
+//#region Y Axis
 export type Transaction_Y_Axis = Map_to_Array<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
-export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
+export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
-
-export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
+//#endregion
+export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
 export type Transaction_Ordinal_Domain = [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
 
