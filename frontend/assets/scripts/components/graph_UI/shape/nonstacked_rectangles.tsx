@@ -11,8 +11,8 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleTime<number, number, never>, ScaleLinear<number, number, never>>()
 
-    const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter>("Data to Create Coordinates");
-    const [Ordinal_Domain] = useFetch_Array_of_Values<[number, number]>("Ordinal Domain");
+    const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[][]>("Data to Create Coordinates");
+    const [Ordinal_Domain] = useFetch_Array_of_Values<[number, number][]>("Ordinal Domain");
     
     const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
