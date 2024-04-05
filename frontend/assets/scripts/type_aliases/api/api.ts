@@ -8,7 +8,7 @@ export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
 
-export type All_Ordinal_Domain = [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
+export type All_Ordinal_Domain = readonly [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
 
 export type Map_to_Array<Type> =  
 {
