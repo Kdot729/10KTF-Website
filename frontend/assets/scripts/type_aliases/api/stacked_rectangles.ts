@@ -41,8 +41,6 @@ type Transaction_X_Axis = Axis_Dictionary<"Address", string>;
 export type All_Stacked_Rectangles_X_Axis = Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
 
 export type Stacked_Rectangle_X_Keys = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
-
-export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;
 //#endregion
 
 //#region Y Axis
