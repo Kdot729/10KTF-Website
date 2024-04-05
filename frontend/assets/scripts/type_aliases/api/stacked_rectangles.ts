@@ -38,6 +38,8 @@ type Volume_and_Heatmap_X_Axis = Axis_Dictionary<"Month Year", Month_Year>;
 
 type Transaction_X_Axis = Axis_Dictionary<"Address", string>;
 
+export type Stacked_Rectangle_X_Keys = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
+
 export type Transaction_Y_Axis = Map_to_Array<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
 export type Stacked_Rectangles_X_Keys = Exclude<X_Key, "Date">;

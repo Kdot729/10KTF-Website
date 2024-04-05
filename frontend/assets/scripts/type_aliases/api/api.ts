@@ -1,4 +1,4 @@
-import { Heatmap_Y_Axis, Transaction_Y_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, All_Stacked_Rectangles_X_Axis } from "./stacked_rectangles";
+import { Heatmap_Y_Axis, Transaction_Y_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, All_Stacked_Rectangles_X_Axis, Stacked_Rectangle_X_Keys } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys } from "./nonstacked_rectangles";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 
@@ -30,7 +30,7 @@ export type Rest_API<X extends All_X_Axis_Keys,
     "Skip Key": Skipping;
 };
 
-export type X_Key = Extract<Transaction_Keys, "Address"> | Extract<Scatter_Keys, "Date"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
+export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Keys;
 
 type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Numbered Day of Week";
 
