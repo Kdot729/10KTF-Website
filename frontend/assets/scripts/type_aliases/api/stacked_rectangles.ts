@@ -1,7 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Week } from "../date";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle } from "../generic";
-import { Axis_Dictionary, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
-import { Index_Signature_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
+import { Getting_Key_of_Type_Alias, Index_Sigature_Stacked_Rectangle } from "../generic";
+import { Axis_Dictionary, Map_to_Array, X_Key } from "./api";
 
 type No_Index_Signature_Monthly_Volume =
 {
