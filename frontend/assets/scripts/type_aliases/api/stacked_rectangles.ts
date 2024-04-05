@@ -1,4 +1,5 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Week } from "../date";
+import { Getting_Key_of_Type_Alias } from "../generic";
 import { Axis_Dictionary, Coordinates_Data, Map_to_Array, Skipped_Keys, X_Key } from "./api";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys } from "./nonstacked_rectangles";
 
@@ -54,15 +55,13 @@ export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
 
 export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_Axis_Values>;
 
-export type Transaction_Ordinal_Domain = [keyof Pick<No_Index_Signature_Transactions, "Sold">, keyof Pick<No_Index_Signature_Transactions, "Bought">];
+export type Transaction_Ordinal_Domain = [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
 
-export type Skipping_Heatmap_Keys = [keyof Pick<Index_Signature_Heatmap, "Month Year">];
+export type Skipping_Heatmap_and_Monthly_Volume_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Heatmap, "Month Year"> & Getting_Key_of_Type_Alias<Index_Signature_Monthly_Volume, "Month Year">];
 
 export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total Transactions"] as const;
 
 export type Skipping_Transctions_Keys = [keyof Pick<Index_Signature_Transactions, "Address">, keyof Pick<Index_Signature_Transactions, "Total Transactions">];
-
-export type Skipping_Monthly_Volume_Keys = [keyof Pick<Index_Signature_Monthly_Volume, "Month Year">];
 
 export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Index_Signature_Scatter>;
 
