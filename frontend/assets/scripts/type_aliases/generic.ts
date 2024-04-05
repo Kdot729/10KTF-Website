@@ -4,3 +4,5 @@ export function Array_Includes<Superset extends Subset, Subset>(Array: ReadonlyA
 {
     return Array.includes(Element_in_Array as Superset);
 };
+
+export type Getting_Value_of_Type_Alias<Type_Alias> = Type_Alias[keyof Type_Alias];
