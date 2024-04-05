@@ -54,7 +54,7 @@ export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total T
 
 export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Address">, Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Total Transactions">];
 
-export type Stacked_Rectangles_Coordinates_Data = Exclude<Coordinates_Data, Index_Signature_Scatter>;
+export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
 
 export type Stacked_Rectangles_Skipped_Keys = Exclude<Skipped_Keys, Skipping_Scatter_Keys>;
 

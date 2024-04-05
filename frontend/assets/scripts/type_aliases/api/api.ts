@@ -1,4 +1,4 @@
-import { Index_Signature_Heatmap, Skipping_Heatmap_and_Monthly_Volume_Keys, Heatmap_Y_Axis, Index_Signature_Monthly_Volume, Transaction_Y_Axis, Index_Signature_Transactions, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain } from "./stacked_rectangles";
+import { Skipping_Heatmap_and_Monthly_Volume_Keys, Heatmap_Y_Axis, Transaction_Y_Axis, Transaction_X_Axis, Skipping_Transctions_Keys, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys } from "./nonstacked_rectangles";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 
@@ -44,6 +44,6 @@ type All_X_Axis_Keys = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_
 
 type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
 
-export type Coordinates_Data = Index_Signature_Scatter | Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
+export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coordinates_Data;
 
 export type Skipped_Keys = Skipping_Scatter_Keys | Skipping_Heatmap_and_Monthly_Volume_Keys | Skipping_Transctions_Keys;
