@@ -41,10 +41,5 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
                         );  
             });
             
-    return  (
-            //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-            <g id="coordinates-container">
-                {Non_Stacked_Rectangles}
-            </g>
-            );
+    return <g id="coordinates-container">{Non_Stacked_Rectangles}</g>;
 };
