@@ -11,23 +11,23 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleTime<number, number, never>, ScaleLinear<number, number, never>>()
 
-    const [Scatter_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
+    const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values("Ordinal Domain");
     
     const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
-    const Scatter_Coordinates = Scatter_Data.map(
-        (Dataset_of_Scatter: Index_Signature_Scatter, index: number): JSX.Element => 
+    const Non_Stacked_Rectangles = Non_Stacked_Rectangle_Data.map(
+        (Each_Rectangle: Index_Signature_Scatter, index: number): JSX.Element => 
             {
 
-                const Key_for_Color_Palette = Dataset_of_Scatter["ETH"];
-                const Converted_to_Date = new Date(Dataset_of_Scatter["Date"]);  
+                const Key_for_Color_Palette = Each_Rectangle["ETH"];
+                const Converted_to_Date = new Date(Each_Rectangle["Date"]);  
                 
                 //Note If falsey, use 0 as default
                 const X_Coordinate = Function_of_X_Axis(Converted_to_Date) + Shift_to_the_Right|| 0;
-                const Y_Coordinate = Function_of_Y_Axis(Dataset_of_Scatter.ETH) || 0;
+                const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle["ETH"]) || 0;
 
-                const Key_of_Coordinates = `${index}, ${Dataset_of_Scatter.Hash}`;
+                const Key_of_Coordinates = `${index}, ${Each_Rectangle["Hash"]}`;
                 
                 return  (
                         <g key={Key_of_Coordinates}>
@@ -44,7 +44,7 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
     return  (
             //Delete? ID for g doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <g id="coordinates-container">
-                { Scatter_Coordinates }
+                {Non_Stacked_Rectangles}
             </g>
             );
 };

@@ -12,7 +12,7 @@ import { Array_Includes } from "../../../type_aliases/generic";
 export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
-    const [Stacked_Bar_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
+    const [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     const {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Keys>("X Axis");
@@ -21,7 +21,7 @@ export function Stacked_Rectangles(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    const Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
+    const Sliced_Data = Slicing_if_Necessary(Stacked_Rectangle_Data) as Stacked_Rectangles_Coordinates_Data[];
     const Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
