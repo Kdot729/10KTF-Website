@@ -1,4 +1,5 @@
 import { Year_Month_Day } from "../date";
+import { Getting_Key_of_Type_Alias } from "../generic";
 import { Axis_Dictionary, ETH_Dictionary } from "./api";
 
 export type No_Index_Signature_Scatter =
@@ -16,7 +17,7 @@ export type Index_Signature_Scatter =
     readonly [key: string]: Year_Month_Day | string | number;
 } & No_Index_Signature_Scatter;
 
-type Scatter_X_Key = keyof Pick<No_Index_Signature_Scatter, "Date">
+type Scatter_X_Key = Getting_Key_of_Type_Alias<No_Index_Signature_Scatter, "Date">;
 
 export type Scatter_X_Axis = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
 
