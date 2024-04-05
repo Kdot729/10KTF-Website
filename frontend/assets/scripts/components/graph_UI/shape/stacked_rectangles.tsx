@@ -12,34 +12,34 @@ import { Array_Includes } from "../../../type_aliases/generic";
 export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
-    let [Stacked_Bar_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
-    let [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
+    const [Stacked_Bar_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
+    const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
-    let {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Keys>("X Axis");
+    const {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Keys>("X Axis");
 
     //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    let Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
-    let Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
+    const Sliced_Data = Slicing_if_Necessary(Stacked_Bar_Data) as Stacked_Rectangles_Coordinates_Data[];
+    const Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
 
-    let {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
-    let Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
+    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
+    const Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
     //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
-    let Starting_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value);
+    const Starting_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value);
 
-    let Stacked_Rectangles = Reversed_Data.map(
+    const Stacked_Rectangles = Reversed_Data.map(
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
             let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;
-            let Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
+            const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
 
-            let X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
-            let Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
+            const X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
+            const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
-            let Stacking = Object.entries(Each_Rectangle).map(
+            const Stacking = Object.entries(Each_Rectangle).map(
             (Tuple_Values: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
             {
                 if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
@@ -50,7 +50,7 @@ export function Stacked_Rectangles(): JSX.Element
                     {
                         case "heatmap":
                             //Note Grabbing the second index because the first index will result in a height of 0
-                            let Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
+                            const Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                             Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
                             Key_for_Color_Palette = Tuple_Values[1]
                             break;
@@ -62,7 +62,7 @@ export function Stacked_Rectangles(): JSX.Element
                 
                     Current_Y_Coordinate -= Bar_Height;
     
-                    let Element_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
+                    const Element_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
 
                     return  (
                                 <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
@@ -79,6 +79,6 @@ export function Stacked_Rectangles(): JSX.Element
     
         });
 
-    let Class_Name = `${Graph_Classification}-stacked-bars`;
+    const Class_Name = `${Graph_Classification}-stacked-bars`;
     return <g className={Class_Name}>{Stacked_Rectangles}</g>;
 };
