@@ -32,6 +32,8 @@ export type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_
 
 export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
+export type All_Stacked_Rectangles_X_Axis = Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
+
 export type Volume_and_Heatmap_X_Axis = Axis_Dictionary<"Month Year", Month_Year>;
 
 export type Transaction_X_Axis = Axis_Dictionary<"Address", string>;

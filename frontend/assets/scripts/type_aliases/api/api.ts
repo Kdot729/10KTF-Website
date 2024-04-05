@@ -1,4 +1,4 @@
-import { Heatmap_Y_Axis, Transaction_Y_Axis, Transaction_X_Axis, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys } from "./stacked_rectangles";
+import { Heatmap_Y_Axis, Transaction_Y_Axis, Transaction_X_Axis, Volume_and_Heatmap_X_Axis, Heatmap_Keys, Monthly_Volume_Keys, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, All_Stacked_Rectangles_X_Axis } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys } from "./nonstacked_rectangles";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 
@@ -40,7 +40,7 @@ type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
 
 export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
 
-type All_X_Axis_Keys = Scatter_X_Axis | Volume_and_Heatmap_X_Axis | Transaction_X_Axis;
+type All_X_Axis_Keys = Scatter_X_Axis | All_Stacked_Rectangles_X_Axis;
 
 type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
 
