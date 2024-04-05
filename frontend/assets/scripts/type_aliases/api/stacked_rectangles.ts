@@ -8,7 +8,7 @@ type No_Index_Signature_Monthly_Volume =
 }   & Day_of_Week_ETH & Month_Year_Dictionary; 
 
 
-export type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
+type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
 
 export type Index_Signature_Monthly_Volume = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Monthly_Volume>;
 
@@ -26,7 +26,7 @@ type Index_Signature_Transactions = Index_Sigature_Stacked_Rectangle<No_Index_Si
 
 type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
 
-export type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
+type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
 
 type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Heatmap>;
 
