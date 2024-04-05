@@ -1,0 +1,1 @@
+export type Getting_Key_of_Type_Alias<Type, Key_in_Type extends keyof Type> = keyof Pick<Type, Key_in_Type>;
