@@ -21,10 +21,10 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
             {
 
                 const Key_for_Color_Palette = Each_Rectangle["ETH"];
-                const Converted_to_Date = new Date(Each_Rectangle["Date"]);  
+                const Date_Object = new Date(Each_Rectangle["Date"]);  
                 
                 //Note If falsey, use 0 as default
-                const X_Coordinate = Function_of_X_Axis(Converted_to_Date) + Shift_to_the_Right|| 0;
+                const X_Coordinate = Function_of_X_Axis(Date_Object) + Shift_to_the_Right|| 0;
                 const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle["ETH"]) || 0;
 
                 const Key_of_Coordinates = `${index}, ${Each_Rectangle["Hash"]}`;
@@ -34,7 +34,7 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
                             <rect x={X_Coordinate} y={Y_Coordinate}
                                 width={5} height={5} 
                                 fill={Color_Scale(Key_for_Color_Palette)}
-                                onMouseEnter={ Display_Grid }
+                                onMouseEnter={Display_Grid}
                                 onMouseLeave={Hide_Grid}>
                             </rect> 
                         </g>
