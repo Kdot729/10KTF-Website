@@ -26,11 +26,9 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
                 //Note If falsey, use 0 as default
                 const X_Coordinate = Function_of_X_Axis(Date_Object) + Shift_to_the_Right|| 0;
                 const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle["ETH"]) || 0;
-
-                const Key_of_Coordinates = `${index}, ${Each_Rectangle["Hash"]}`;
                 
                 return  (
-                        <g key={Key_of_Coordinates}>
+                        <g key={index}>
                             <rect x={X_Coordinate} y={Y_Coordinate}
                                 width={5} height={5} 
                                 fill={Color_Scale(Key_for_Color_Palette)}
