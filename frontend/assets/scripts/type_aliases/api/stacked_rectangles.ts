@@ -2,15 +2,11 @@ import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Wee
 import { Getting_Key_of_Type_Alias, Index_Sigature_Stacked_Rectangle } from "../generic";
 import { Axis_Dictionary, Map_to_Array, X_Key } from "./api";
 
+//#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
 {
     "Total Month Sum": number;
 }   & Day_of_Week_ETH & Month_Year_Dictionary; 
-
-
-type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
-
-export type Index_Signature_Monthly_Volume = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Monthly_Volume>;
 
 type No_Index_Signature_Transactions = 
 {
@@ -20,15 +16,22 @@ type No_Index_Signature_Transactions =
     "Total Transactions": number;
 };
 
+type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
+// #endregion
+
+//#region Key of No Index Signature
+type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
 export type Transaction_Keys = keyof No_Index_Signature_Transactions;
+type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
+// #endregion
+
+//#region Index Signature
+export type Index_Signature_Monthly_Volume = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Monthly_Volume>;
 
 type Index_Signature_Transactions = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Transactions>;
 
-type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
-
-type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
-
 type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Heatmap>;
+// #endregion
 
 export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
