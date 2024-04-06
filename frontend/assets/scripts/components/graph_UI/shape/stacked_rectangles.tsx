@@ -44,7 +44,7 @@ export function Stacked_Rectangles(): JSX.Element
             {
                 if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
                 {
-                    var Key_for_Color_Palette;
+                    var Key_for_Color_Palette: unknown;
                     var Bar_Height: number;
                     switch (Graph_Classification)
                     {
@@ -52,7 +52,7 @@ export function Stacked_Rectangles(): JSX.Element
                             //Note Grabbing the second index because the first index will result in a height of 0
                             const Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                             Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-                            Key_for_Color_Palette = Tuple_Values[1]
+                            Key_for_Color_Palette = Tuple_Values[1];
                             break;
                         default:
                             Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Tuple_Values[1]) || 0;
@@ -64,11 +64,14 @@ export function Stacked_Rectangles(): JSX.Element
     
                     const Element_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
 
+                    //Note Have to type assert "Key_for_Color_Palette" as never because in heatmap it's a number and the default it's a string. Itersection of string and number isn't possible, so it's never
+                    const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as never) as string;
+
                     return  (
                                 <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
                                     width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
-                                    fill={Color_Scale(Key_for_Color_Palette)}
-                                    onMouseEnter={ Display_Grid }
+                                    fill={Fill_Rectangle}
+                                    onMouseEnter={Display_Grid}
                                     onMouseLeave={Hide_Grid}>
                                 </rect> 
                             )
@@ -76,7 +79,6 @@ export function Stacked_Rectangles(): JSX.Element
                 )
             
             return <g key={index}>{Stacking}</g>;
-    
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
