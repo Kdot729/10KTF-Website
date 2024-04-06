@@ -39,10 +39,12 @@ export function Stacked_Rectangles(): JSX.Element
             const X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
-            const Stacking = Object.entries(Each_Rectangle).map(
-            (Tuple_Values: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
+            const Rectangle = Object.entries(Each_Rectangle).map(
+            (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
             {
-                if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Tuple_Values[0]))
+                const [Coordinate_Key, Coordinate_Value] = Coordinate_Tuple;
+
+                if (!Array_Includes(Skipped_Stacked_Rectangles_Key, Coordinate_Key))
                 {
                     var Key_for_Color_Palette: unknown;
                     var Bar_Height: number;
@@ -52,17 +54,17 @@ export function Stacked_Rectangles(): JSX.Element
                             //Note Grabbing the second index because the first index will result in a height of 0
                             const Number_for_Bar_Height: number = Function_of_Y_Axis.domain()[1] || 0;
                             Bar_Height = Function_of_Y_Axis(Number_for_Bar_Height) || 0;
-                            Key_for_Color_Palette = Tuple_Values[1];
+                            Key_for_Color_Palette = Coordinate_Value;
                             break;
                         default:
-                            Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Tuple_Values[1]) || 0;
-                            Key_for_Color_Palette = Tuple_Values[0];
+                            Bar_Height = Starting_Y_Coordinate - Function_of_Y_Axis(Coordinate_Value) || 0;
+                            Key_for_Color_Palette = Coordinate_Key;
                             break;
                     };
                 
                     Current_Y_Coordinate -= Bar_Height;
     
-                    const Element_Key = `${Tuple_Values[0]}-${Tuple_Values[1]}`;
+                    const Element_Key = `${Coordinate_Key}-${Coordinate_Value}`;
 
                     //Note Have to type assert "Key_for_Color_Palette" as never because in heatmap it's a number and the default it's a string. Itersection of string and number isn't possible, so it's never
                     const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as never) as string;
@@ -78,7 +80,7 @@ export function Stacked_Rectangles(): JSX.Element
                 }}
                 )
             
-            return <g key={index}>{Stacking}</g>;
+            return <g key={index}>{Rectangle}</g>;
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
