@@ -1,7 +1,7 @@
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Index_Signature_Scatter } from "../../../type_aliases/api/nonstacked_rectangles";
 import { Get_Axis_Context } from "../../../hooks/context/graph_context";
-import { ScaleLinear, ScaleTime } from "d3";
+import { ScaleLinear, ScaleSequential, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
 
@@ -13,14 +13,14 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
 
     const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[][]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<[number, number][]>("Ordinal Domain");
-    
-    const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
+
+    const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain) as ScaleSequential<string, never>;
 
     const Non_Stacked_Rectangles = Non_Stacked_Rectangle_Data.map(
         (Each_Rectangle: Index_Signature_Scatter, index: number): JSX.Element => 
             {
 
-                const Key_for_Color_Palette = Each_Rectangle["ETH"];
+                const Key_for_Color_Palette: number = Each_Rectangle["ETH"];
                 const Date_Object = new Date(Each_Rectangle["Date"]);  
                 
                 //Note If falsey, use 0 as default
