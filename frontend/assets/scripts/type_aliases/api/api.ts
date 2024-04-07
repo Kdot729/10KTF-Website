@@ -37,7 +37,7 @@ export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Keys;
 
 type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Numbered Day of Week";
 
-type All_Axis_Keys = X_Key | Y_Key;
+export type All_Axis_Keys = X_Key | Y_Key;
 
 type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
 
@@ -49,7 +49,7 @@ export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Ge
 
 type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
 
-export type All_Axises = All_X_Axis_Keys | All_Y_Axis_Keys;
+export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
 
 export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coordinates_Data;
 
