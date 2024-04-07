@@ -11,3 +11,8 @@ export type Index_Sigature_Stacked_Rectangle<Dictionary> =
 {
     readonly [key: string]: Getting_Value_of_Type_Alias<Dictionary>;
 }   & Dictionary;
+
+export type Map_to_Array<Type> =  
+{
+    [Property in keyof Type]: Type[Property][];
+};
