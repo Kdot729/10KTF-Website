@@ -12,9 +12,9 @@ import { Array_Includes } from "../../../type_aliases/generic";
 export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
-    const [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[][], Stacked_Rectangles_Coordinates_Data>("Data to Create Coordinates");
-    const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain[], All_Ordinal_Domain>("Ordinal Domain");
-    const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys, Stacked_Rectangles_Skipped_Keys>("Skip Key");
+    const [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
+    const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
+    const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     const {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Keys>("X Axis");
 
     //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
