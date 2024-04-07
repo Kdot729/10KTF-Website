@@ -51,6 +51,8 @@ type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
 
 export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
 
+export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
+
 export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coordinates_Data;
 
 export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Keys;
