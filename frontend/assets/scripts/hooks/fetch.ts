@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import { Retrieve_Data_from_Django_Rest_API } from "../utilities/data";
 import { URL_Params } from "../type_aliases/categories";
-import { JSON_Keys } from "../type_aliases/api/nonstacked_rectangles";
+import { JSON_Keys } from "../type_aliases/api/api";
 
 export function useFetch_Array_of_Values<Type>(Which_Key: JSON_Keys): Type
 {
