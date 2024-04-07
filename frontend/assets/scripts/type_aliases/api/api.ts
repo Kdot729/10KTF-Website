@@ -3,8 +3,6 @@ import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 import { Getting_Value_of_Type_Alias } from "../generic";
 
-export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
-
 export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = keyof Pick<ETH_Dictionary, "ETH">;
