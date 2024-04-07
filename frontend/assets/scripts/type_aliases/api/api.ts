@@ -15,7 +15,7 @@ export type Map_to_Array<Type> =
     [Property in keyof Type]: Type[Property][];
 };
 
-type ETH_Values = Map_to_Array<ETH_Dictionary>;
+export type ETH_Values = Map_to_Array<ETH_Dictionary>;
 
 export type Rest_API<X extends All_X_Axis_Keys, 
                     Y extends All_Y_Axis_Keys, 
