@@ -40,7 +40,7 @@ export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangl
 
 export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
 
-export type Axis_Dimension_Alias = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X Axis" | "Y Axis">;
+export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X Axis" | "Y Axis">;
 
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
