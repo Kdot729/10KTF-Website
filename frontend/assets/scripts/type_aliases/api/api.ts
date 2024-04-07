@@ -57,4 +57,6 @@ export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Ke
 
 export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangle_JSON_Keys;
 
-export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON
+export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
+
+export type Axis_Dimension_Alias = keyof Pick<Index_Signature_JSON, "X Axis" | "Y Axis">;
