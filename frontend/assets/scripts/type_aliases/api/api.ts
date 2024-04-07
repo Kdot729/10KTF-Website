@@ -12,19 +12,6 @@ export type ETH_Y_Axis = Map_to_Array<ETH_Dictionary>;
 
 export type All_Ordinal_Domain = readonly [number, number] | Stacked_Rectangle_Ordinal_Domiain;
 
-export type Rest_API<X extends All_X_Axis_Keys, 
-                    Y extends All_Y_Axis_Keys, 
-                    Coordinates extends Coordinates_Data, 
-                    Ordinal extends All_Ordinal_Domain, 
-                    Skipping extends Skipped_Keys> = 
-{
-    "X Axis": X;
-    "Y Axis": Y;
-    "Data to Create Coordinates": Coordinates;
-    "Ordinal Domain": Ordinal;
-    "Skip Key": Skipping;
-};
-
 export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
 
 export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Keys;
@@ -34,8 +21,6 @@ type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Nu
 export type All_Axis_Keys = X_Key | Y_Key;
 
 type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
-
-export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
 
 type All_X_Axis_Keys = Scatter_X_Axis | All_Stacked_Rectangles_X_Axis;
 
@@ -56,3 +41,20 @@ export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangl
 export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
 
 export type Axis_Dimension_Alias = keyof Pick<Index_Signature_JSON, "X Axis" | "Y Axis">;
+
+//#region Generic
+export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
+
+export type Rest_API<X extends All_X_Axis_Keys, 
+                    Y extends All_Y_Axis_Keys, 
+                    Coordinates extends Coordinates_Data, 
+                    Ordinal extends All_Ordinal_Domain, 
+                    Skipping extends Skipped_Keys> = 
+{
+    "X Axis": X;
+    "Y Axis": Y;
+    "Data to Create Coordinates": Coordinates;
+    "Ordinal Domain": Ordinal;
+    "Skip Key": Skipping;
+};
+//#endregion
