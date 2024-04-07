@@ -16,7 +16,7 @@ export function useFetch_Array_of_Values<Type>(Index_Dictionary: Index_Dictionar
         {
             let Data_Used_to_Build_Graph = await Retrieve_Data_from_Django_Rest_API(Graph_Classification, NFT);
         
-            Set_Array_of_Values(await Data_Used_to_Build_Graph[Index_Dictionary])
+            Set_Array_of_Values(Data_Used_to_Build_Graph[Index_Dictionary])
         };
         Async_Function_to_Retrieve_Array_of_Values();
     }, []);
