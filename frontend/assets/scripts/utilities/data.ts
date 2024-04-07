@@ -22,8 +22,4 @@ export function Slicing_if_Necessary(Array_of_Values)
     {
         return Array_of_Values;
     }
-    else if (!Array.isArray(Array_of_Values))
-    {
-        return Array_of_Values ? Object.fromEntries(Object.entries(Array_of_Values).slice(0, 20)) : [""]
-    }
 };
