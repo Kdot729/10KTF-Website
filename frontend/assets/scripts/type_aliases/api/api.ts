@@ -3,13 +3,15 @@ import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_to_Array } from "../generic";
 
+//#region ETH
 export type ETH_Dictionary = {"ETH": number};
 
 export type ETH_Key = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
-export type All_Ordinal_Domain = readonly [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
-
 export type ETH_Values = Map_to_Array<ETH_Dictionary>;
+//#endregion
+
+export type All_Ordinal_Domain = readonly [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
 
 export type Rest_API<X extends All_X_Axis_Keys, 
                     Y extends All_Y_Axis_Keys, 
