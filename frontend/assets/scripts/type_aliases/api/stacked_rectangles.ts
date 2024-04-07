@@ -58,7 +58,11 @@ export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volu
 export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
 //#endregion
 
-export type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
+//#region Ordinal
+type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
+
+export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple
+//#endregion
 
 //#region Skip Keys
 export type Skipping_Heatmap_and_Monthly_Volume_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Heatmap, "Month Year"> & Getting_Key_of_Type_Alias<Index_Signature_Monthly_Volume, "Month Year">];
