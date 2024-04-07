@@ -1,6 +1,6 @@
-import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Numbered_Day_of_Week } from "../date";
+import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
 import { Getting_Key_of_Type_Alias, Index_Sigature_Stacked_Rectangle } from "../generic";
-import { Axis_Dictionary, Map_to_Array, X_Key } from "./api";
+import { Axis_Dictionary, ETH_Values, Map_to_Array, Rest_API, X_Key } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -69,3 +69,10 @@ export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signatu
 
 export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volume_Keys | Skipping_Transctions_Keys;
 //#endregion
+
+//#region No Index Signature JSON
+type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Axis, ETH_Values, No_Index_Signature_Monthly_Volume, Non_Abbreviated_Day_of_Week_Tuple, Skipping_Heatmap_and_Monthly_Volume_Keys>;
+
+type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Axis, Transaction_Y_Axis, No_Index_Signature_Transactions, Transaction_Ordinal_Domain, Skipping_Transctions_Keys>;
+
+type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Axis, Heatmap_Y_Axis, No_Index_Signature_Heatmap, [number, number], Skipping_Heatmap_and_Monthly_Volume_Keys>;
