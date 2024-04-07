@@ -6,9 +6,9 @@ import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_to_Array } 
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
 
-export type ETH_Key = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
+type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
-export type ETH_Values = Map_to_Array<ETH_Dictionary>;
+export type ETH_Y_Axis = Map_to_Array<ETH_Dictionary>;
 //#endregion
 
 export type All_Ordinal_Domain = readonly [number, number] | Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple;
@@ -30,7 +30,7 @@ export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]
 
 export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Keys;
 
-type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Key | "Numbered Day of Week";
+type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
 
 export type All_Axis_Keys = X_Key | Y_Key;
 
@@ -40,9 +40,9 @@ export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends 
 
 type All_X_Axis_Keys = Scatter_X_Axis | All_Stacked_Rectangles_X_Axis;
 
-export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Values> | Stacked_Rectangle_Axis_Values;
+export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Axis> | Stacked_Rectangle_Axis_Values;
 
-type All_Y_Axis_Keys = ETH_Values | Heatmap_Y_Axis | Transaction_Y_Axis;
+type All_Y_Axis_Keys = ETH_Y_Axis | Heatmap_Y_Axis | Transaction_Y_Axis;
 
 export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
 
