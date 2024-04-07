@@ -1,5 +1,5 @@
-import { Heatmap_Y_Axis, Transaction_Y_Axis, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, All_Stacked_Rectangles_X_Axis, Stacked_Rectangle_X_Keys, Stacked_Rectangle_JSON_Keys } from "./stacked_rectangles";
-import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
+import { Heatmap_Y_Axis, Transaction_Y_Axis, Transaction_Keys, Heatmap_Y_Axis_Values, Transaction_Ordinal_Domain, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, All_Stacked_Rectangles_X_Axis, Stacked_Rectangle_X_Keys, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON } from "./stacked_rectangles";
+import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON, Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../date";
 
 export type Index_Dictionary = "Data to Create Coordinates" | "Ordinal Domain" | "Skip Key" | `${"X" | "Y"} Axis`;
@@ -51,3 +51,5 @@ export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coor
 export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Keys;
 
 export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangle_JSON_Keys;
+
+export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON
