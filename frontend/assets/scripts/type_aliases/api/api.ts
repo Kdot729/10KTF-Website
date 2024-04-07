@@ -30,7 +30,7 @@ export type Rest_API<X extends All_X_Axis_Keys,
     "Skip Key": Skipping;
 };
 
-export type Index_Signature_REST_API<API> = API & {[key: string]: any};
+export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
 
 export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Keys;
 
