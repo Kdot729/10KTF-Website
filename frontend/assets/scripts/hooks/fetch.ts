@@ -6,7 +6,6 @@ import { JSON_Keys } from "../type_aliases/api/nonstacked_rectangles";
 
 export function useFetch_Array_of_Values<Type>(Which_Key: JSON_Keys): Type
 {
-    //TODO NEed to fix useState or Data_Used_to_Build_Graph[Which_Key]
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
     const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
 
