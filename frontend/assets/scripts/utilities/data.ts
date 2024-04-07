@@ -1,7 +1,8 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
 import { Graph_Classification_Alias } from "../type_aliases/categories";
+import { Index_Signature_Scatter_JSON, Scatter_JSON} from "../type_aliases/api/nonstacked_rectangles";
 
-export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<any>
+export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<Index_Signature_Scatter_JSON>
 {
     let Domain_Name = window.location.hostname
     let response = await fetch(`http://${Domain_Name}/data/${Type}/${NFT}`);   
