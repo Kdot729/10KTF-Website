@@ -1,6 +1,6 @@
 import { Year_Month_Day } from "../date";
 import { Getting_Key_of_Type_Alias } from "../generic";
-import { Axis_Dictionary, ETH_Dictionary } from "./api";
+import { Axis_Dictionary, ETH_Dictionary, ETH_Values, Index_Signature_REST_API, Rest_API } from "./api";
 
 export type No_Index_Signature_Scatter =
 {   
@@ -22,3 +22,9 @@ type Scatter_X_Key = Getting_Key_of_Type_Alias<No_Index_Signature_Scatter, "Date
 export type Scatter_X_Axis = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
 
 export type Skipping_Scatter_Keys = [];
+
+export type Scatter_JSON = Rest_API<Scatter_X_Axis, ETH_Values, Index_Signature_Scatter, [number, number], Skipping_Scatter_Keys>;
+
+export type JSON_Keys = keyof Scatter_JSON;
+
+export type Index_Signature_Scatter_JSON = Index_Signature_REST_API<Scatter_JSON>;
