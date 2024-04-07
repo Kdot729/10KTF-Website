@@ -4,7 +4,7 @@ import { Retrieve_Data_from_Django_Rest_API } from "../utilities/data";
 import { URL_Params } from "../type_aliases/categories";
 import { JSON_Keys } from "../type_aliases/api/api";
 
-export function useFetch_Array_of_Values<Type>(Which_Key: JSON_Keys): Type
+export function useFetch_Array_of_Values<Return_Type>(Which_Key: JSON_Keys): Return_Type
 {
     let [Array_of_Values, Set_Array_of_Values] = useState([]);
     const {Graph_Classification, NFT} = useParams<keyof URL_Params>() as unknown as URL_Params;
@@ -21,6 +21,6 @@ export function useFetch_Array_of_Values<Type>(Which_Key: JSON_Keys): Type
         Async_Function_to_Retrieve_Array_of_Values();
     }, []);
 
-    return [Array_of_Values] as Type;
+    return [Array_of_Values] as Return_Type;
 };
 
