@@ -32,7 +32,7 @@ export type XY_Literals = X_Literals | Y_Literals;
 
 export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Stacked_Rectangle_Axis_Values;
 
-export type All_Axises = (X_Dictionary | Y_Dictionary)[];
+export type XY_Dictionary = X_Dictionary | Y_Dictionary;
 //#endregion
 
 //#region Ordinal
@@ -51,7 +51,7 @@ export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangl
 export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
 //#endregion
 
-export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data[];
+export type Slicing_Values = XY_Dictionary[] | Stacked_Rectangles_Coordinates_Data[];
 
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends XY_Literals, Axis_Values extends XY_Values> = Record<Axis_Key, Axis_Values[]>;
