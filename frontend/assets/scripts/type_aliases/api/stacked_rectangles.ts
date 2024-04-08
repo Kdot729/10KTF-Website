@@ -50,6 +50,12 @@ export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
+
+type All_Stacked_Rectangles_Y_Axis = Transaction_Y_Axis | Heatmap_Y_Axis | ETH_Y_Axis;
+//#endregion
+
+//#region Axis
+export type Stacked_Rectangle_Axis = All_Stacked_Rectangles_X_Axis | All_Stacked_Rectangles_Y_Axis;
 //#endregion
 
 //#region Coordinates
