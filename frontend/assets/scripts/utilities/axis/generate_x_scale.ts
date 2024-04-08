@@ -7,10 +7,10 @@ const SVG_Width = innerWidth - 100;
 
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
 {
-    let {Axis_Values} = Get_Axis_Key_and_Values("X Axis");
+    let {Sliced_Values} = Get_Axis_Key_and_Values("X Axis");
 
     let Scale_Band = scaleBand()
-                    .domain(Axis_Values ?? [0])
+                    .domain(Sliced_Values ?? [0])
                     .range([0, SVG_Width])
                     .paddingInner(0.01);
     switch (Graph_Classification)
