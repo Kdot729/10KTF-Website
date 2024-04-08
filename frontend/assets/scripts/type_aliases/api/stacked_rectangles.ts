@@ -38,7 +38,7 @@ type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<"Month Year", Month_Year>
 
 type Transaction_X_Dictionary = Axis_Dictionary<"Address", string>;
 
-export type All_Stacked_Rectangles_X_Axis = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
+export type Stacked_Rectangles_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
 
 export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
 //#endregion
@@ -55,7 +55,7 @@ type All_Stacked_Rectangles_Y_Axis = Transaction_Y_Axis | Heatmap_Y_Axis | ETH_Y
 //#endregion
 
 //#region Axis
-export type Stacked_Rectangle_Axis = All_Stacked_Rectangles_X_Axis | All_Stacked_Rectangles_Y_Axis;
+export type Stacked_Rectangle_Axis = Stacked_Rectangles_X_Dictionary | All_Stacked_Rectangles_Y_Axis;
 //#endregion
 
 //#region Coordinates
