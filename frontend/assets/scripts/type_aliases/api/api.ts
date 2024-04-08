@@ -1,4 +1,4 @@
-import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Heatmap_Y_Dictionary_Values, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain } from "./stacked_rectangles";
+import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Heatmap_Y_Axis_Values, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON, Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_to_Array } from "../generic";
 
@@ -21,13 +21,13 @@ type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal 
 
 type Y_Dictionary = ETH_Y_Dictionary | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
-type Y_Axis_Values = string | number | Heatmap_Y_Dictionary_Values;
+type XY_Values = string | number | Heatmap_Y_Axis_Values;
 //#endregion
 
 //#region Axis
 export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X Axis" | "Y Axis">;
 
-export type All_Axis_Keys = X_Literals | Y_Literals;
+export type XY_Literals = X_Literals | Y_Literals;
 
 export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Stacked_Rectangle_Axis_Values;
 
@@ -53,7 +53,7 @@ export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signatur
 export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data[];
 
 //#region Generic
-export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
+export type Axis_Dictionary<Axis_Key extends XY_Literals, Axis_Values extends XY_Values> = Record<Axis_Key, Axis_Values[]>;
 
 export type Rest_API<X extends X_Dictionary, 
                     Y extends Y_Dictionary, 
