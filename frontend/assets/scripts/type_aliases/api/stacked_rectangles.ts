@@ -59,7 +59,7 @@ export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume
 //#endregion
 
 //#region Ordinal
-type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
+export type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
 
 export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple
 //#endregion
