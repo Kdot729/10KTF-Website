@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_to_Array } from "../generic";
-import { Axis_Dictionary, ETH_Y_Axis, Rest_API, Sequential_Scale } from "./api";
+import { Axis_Dictionary, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -51,7 +51,7 @@ export type Heatmap_Y_Axis =  Axis_Dictionary<"Numbered Day of Week", Heatmap_Y_
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
 
-type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Axis | Heatmap_Y_Axis | ETH_Y_Axis;
+type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Axis | Heatmap_Y_Axis | ETH_Y_Dictionary;
 //#endregion
 
 //#region Axis
@@ -81,7 +81,7 @@ export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volum
 //#endregion
 
 //#region No Index Signature JSON
-type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, ETH_Y_Axis, No_Index_Signature_Monthly_Volume, Non_Abbreviated_Day_of_Week_Tuple, Skipping_Heatmap_and_Monthly_Volume_Keys>;
+type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, ETH_Y_Dictionary, No_Index_Signature_Monthly_Volume, Non_Abbreviated_Day_of_Week_Tuple, Skipping_Heatmap_and_Monthly_Volume_Keys>;
 
 type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, Transaction_Y_Axis, No_Index_Signature_Transactions, Transaction_Ordinal_Domain, Skipping_Transctions_Keys>;
 

@@ -7,7 +7,7 @@ export type ETH_Dictionary = {"ETH": number};
 
 type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
-export type ETH_Y_Axis = Map_to_Array<ETH_Dictionary>;
+export type ETH_Y_Dictionary = Map_to_Array<ETH_Dictionary>;
 //#endregion
 
 //#region X Axis
@@ -19,7 +19,7 @@ type X_Dictionary = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
 //#region Y Axis
 type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
 
-type Y_Dictionary = ETH_Y_Axis | Heatmap_Y_Axis | Transaction_Y_Axis;
+type Y_Dictionary = ETH_Y_Dictionary | Heatmap_Y_Axis | Transaction_Y_Axis;
 
 type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
 //#endregion
@@ -29,7 +29,7 @@ export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X A
 
 export type All_Axis_Keys = X_Literals | Y_Literals;
 
-export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Axis> | Stacked_Rectangle_Axis_Values;
+export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Stacked_Rectangle_Axis_Values;
 
 export type All_Axises = (X_Dictionary | Y_Dictionary)[];
 //#endregion
