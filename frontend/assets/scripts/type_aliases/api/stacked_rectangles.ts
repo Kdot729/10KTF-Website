@@ -40,7 +40,7 @@ type Transaction_X_Dictionary = Axis_Dictionary<"Address", string>;
 
 export type Stacked_Rectangle_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
 
-type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
+export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
 
 export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
 //#endregion
