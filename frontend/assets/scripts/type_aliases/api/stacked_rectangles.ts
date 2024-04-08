@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Map_to_Array } from "../generic";
-import { Axis_Dictionary, ETH_Y_Axis, Index_Signature_REST_API, Rest_API } from "./api";
+import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_to_Array } from "../generic";
+import { Axis_Dictionary, ETH_Y_Axis, Rest_API } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =

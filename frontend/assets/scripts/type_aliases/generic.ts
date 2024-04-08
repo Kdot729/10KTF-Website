@@ -16,3 +16,5 @@ export type Map_to_Array<Type> =
 {
     [Property in keyof Type]: Type[Property][];
 };
+
+export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};

@@ -36,8 +36,6 @@ export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]:
 
 export type All_Ordinal_Domain = readonly [number, number] | Stacked_Rectangle_Ordinal_Domiain;
 
-export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
-
 export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
 
 export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coordinates_Data;
