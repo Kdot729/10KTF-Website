@@ -13,13 +13,13 @@ export type ETH_Y_Axis = Map_to_Array<ETH_Dictionary>;
 //#region X Axis
 export type X_Key = Extract<Scatter_Keys, "Date"> | Stacked_Rectangle_X_Literals;
 
-type All_X_Axis_Keys = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
+type X_Dictionary = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
 //#endregion
 
 //#region Y Axis
 type Y_Key = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
 
-type All_Y_Axis_Keys = ETH_Y_Axis | Heatmap_Y_Axis | Transaction_Y_Axis;
+type Y_Dictionary = ETH_Y_Axis | Heatmap_Y_Axis | Transaction_Y_Axis;
 
 type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
 //#endregion
@@ -31,7 +31,7 @@ export type All_Axis_Keys = X_Key | Y_Key;
 
 export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Axis> | Stacked_Rectangle_Axis_Values;
 
-export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[];
+export type All_Axises = (X_Dictionary | Y_Dictionary)[];
 //#endregion
 
 //#region Ordinal
@@ -55,8 +55,8 @@ export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data[];
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
 
-export type Rest_API<X extends All_X_Axis_Keys, 
-                    Y extends All_Y_Axis_Keys, 
+export type Rest_API<X extends X_Dictionary, 
+                    Y extends Y_Dictionary, 
                     Coordinates extends Coordinates_Data, 
                     Ordinal extends All_Ordinal_Domain, 
                     Skipping extends Skipped_Keys> = 
