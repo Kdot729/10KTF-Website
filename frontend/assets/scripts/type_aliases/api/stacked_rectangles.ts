@@ -48,7 +48,7 @@ export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> 
 //#region Y Axis
 export type Transaction_Y_Dictionary = Map_to_Array<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
-export type Heatmap_Y_Dictionary =  Axis_Dictionary<"Numbered Day of Week", typeof Heatmap_Y_Axis_Values>;
+export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Axis_Values}
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
