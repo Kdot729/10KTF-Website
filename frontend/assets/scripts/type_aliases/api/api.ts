@@ -24,15 +24,19 @@ type All_Y_Axis_Keys = ETH_Y_Axis | Heatmap_Y_Axis | Transaction_Y_Axis;
 type Y_Axis_Values = string | number | Heatmap_Y_Axis_Values;
 //#endregion
 
-export type All_Ordinal_Domain = readonly [number, number] | Stacked_Rectangle_Ordinal_Domiain;
-
-export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
+//#region Axis
+export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X Axis" | "Y Axis">;
 
 export type All_Axis_Keys = X_Key | Y_Key;
 
 export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Axis> | Stacked_Rectangle_Axis_Values;
 
 export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
+//#endregion
+
+export type All_Ordinal_Domain = readonly [number, number] | Stacked_Rectangle_Ordinal_Domiain;
+
+export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
 
 export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
 
@@ -43,8 +47,6 @@ export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Ke
 export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangle_JSON_Keys;
 
 export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
-
-export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X Axis" | "Y Axis">;
 
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
