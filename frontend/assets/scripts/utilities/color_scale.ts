@@ -1,7 +1,7 @@
 import { interpolatePuBu, scaleOrdinal, scaleSequential } from "d3";
 import { Graph_Classification_Alias } from "../type_aliases/categories";
 import { ScaleSequential, ScaleOrdinal } from "d3";
-import { All_Ordinal_Domain } from "../type_aliases/api/api";
+import { All_Ordinal_Domain, Sequential_Scale } from "../type_aliases/api/api";
 import { Non_Abbreviated_Day_of_Week_Tuple } from "../type_aliases/date";
 import { Transaction_Ordinal_Domain } from "../type_aliases/api/stacked_rectangles";
 
@@ -13,7 +13,7 @@ export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_A
         case "basic":
             return scaleSequential()
             .interpolator(interpolatePuBu)
-            .domain(Ordinal_Domain as [number, number]);
+            .domain(Ordinal_Domain as Sequential_Scale);
         case "volume":
             let Color_Scale = [interpolatePuBu(0.1), interpolatePuBu(0.2), interpolatePuBu(0.3), interpolatePuBu(0.4), interpolatePuBu(0.5), interpolatePuBu(0.6), interpolatePuBu(0.7)];
         

@@ -4,6 +4,7 @@ import { Get_Axis_Context } from "../../../hooks/context/graph_context";
 import { ScaleLinear, ScaleSequential, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
+import { Sequential_Scale } from "../../../type_aliases/api/api";
 
 export let Nonstacked_Rectangles = (): JSX.Element =>
 {
@@ -12,7 +13,7 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleTime<number, number, never>, ScaleLinear<number, number, never>>()
 
     const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[]>("Data to Create Coordinates");
-    const [Ordinal_Domain] = useFetch_Array_of_Values<[number, number]>("Ordinal Domain");
+    const [Ordinal_Domain] = useFetch_Array_of_Values<Sequential_Scale>("Ordinal Domain");
 
     const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain) as ScaleSequential<string, never>;
 

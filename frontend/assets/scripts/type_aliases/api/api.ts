@@ -34,7 +34,9 @@ export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Ge
 export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
 //#endregion
 
-export type All_Ordinal_Domain = readonly [number, number] | Stacked_Rectangle_Ordinal_Domiain;
+export type Sequential_Scale = readonly [number, number];
+
+export type All_Ordinal_Domain = Sequential_Scale | Stacked_Rectangle_Ordinal_Domiain;
 
 export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
 
