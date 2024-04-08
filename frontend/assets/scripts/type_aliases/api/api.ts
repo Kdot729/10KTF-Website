@@ -34,19 +34,23 @@ export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Ge
 export type All_Axises = (All_X_Axis_Keys | All_Y_Axis_Keys)[] & {[key: string]: any};
 //#endregion
 
+//#region Ordinal
 export type Sequential_Scale = readonly [number, number];
 
 export type All_Ordinal_Domain = Sequential_Scale | Stacked_Rectangle_Ordinal_Domiain;
-
-export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
+//#endregion
 
 export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coordinates_Data;
 
 export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Keys;
 
+//#region JSON
 export type JSON_Keys = keyof No_Index_Signature_Scatter_JSON | Stacked_Rectangle_JSON_Keys;
 
 export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signature_Stacked_Rectangles_JSON;
+//#endregion
+
+export type Slicing_Values = All_Axises | Stacked_Rectangles_Coordinates_Data;
 
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends All_Axis_Keys, Axis_Values extends Y_Axis_Values> = Record<Axis_Key, Axis_Values[]>;
