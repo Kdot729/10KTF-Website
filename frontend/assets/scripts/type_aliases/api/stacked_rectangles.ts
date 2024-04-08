@@ -1,4 +1,4 @@
-import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
+import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week, Year_Month_Day } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_to_Array } from "../generic";
 import { Axis_Dictionary, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
 
@@ -52,6 +52,8 @@ export type Heatmap_Y_Dictionary =  Axis_Dictionary<"Numbered Day of Week", Heat
 export type Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1];
 
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Y_Dictionary;
+
+export type Stacked_Rectangle_Y_Values = Heatmap_Y_Axis_Values | Month_Year;
 //#endregion
 
 //#region Axis
