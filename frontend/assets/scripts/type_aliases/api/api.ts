@@ -1,6 +1,7 @@
-import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Heatmap_Y_Axis_Values, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain } from "./stacked_rectangles";
+import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain, Stacked_Rectangle_Y_Values } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON, Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_to_Array } from "../generic";
+import { Year_Month_Day } from "../date";
 
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
@@ -21,7 +22,7 @@ type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal 
 
 type Y_Dictionary = ETH_Y_Dictionary | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
-type XY_Values = string | number | Heatmap_Y_Axis_Values;
+type XY_Values = string | Year_Month_Day | Stacked_Rectangle_Y_Values;
 //#endregion
 
 //#region Axis
