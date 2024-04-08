@@ -6,9 +6,8 @@ import { Getting_Value_of_Type_Alias } from "../../type_aliases/generic";
 
 export let Get_Axis_Key_and_Values = <Key, Dict>(Axis: Axis_Literals) =>
 {
-    let [Axis_Values] = useFetch_Array_of_Values<Dict>(Axis);
-    let Key_of_Axis = Object.keys(Axis_Values)[0] as Key;
-
+    const [Axis_Values] = useFetch_Array_of_Values<Dict>(Axis);
+    const Key_of_Axis = Object.keys(Axis_Values)[0] as Key;
     const Sliced_Values = Slicing_if_Necessary<Getting_Value_of_Type_Alias<Dict>>(Axis_Values[Key_of_Axis]);
 
     return  {Key_of_Axis, Sliced_Values}
