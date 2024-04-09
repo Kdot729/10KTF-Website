@@ -12,7 +12,7 @@ export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classificat
     let {Sliced_Values} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary>("X Axis");
 
     let Scale_Band = scaleBand()
-                    .domain(Sliced_Values ?? [""])
+                    .domain(Sliced_Values as string[] ?? [""])
                     .range([0, SVG_Width])
                     .paddingInner(0.01);
     switch (Graph_Classification)
