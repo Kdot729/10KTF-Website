@@ -17,4 +17,9 @@ export type Map_to_Array<Type> =
     [Property in keyof Type]: Type[Property][];
 };
 
+export type Map_Y_Tuple<Type> =  
+{
+    [Property in keyof Type]: [0, number, number, number, number, number, number, number];
+};
+
 export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
