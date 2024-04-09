@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week, Year_Month_Day } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Map_to_Array } from "../generic";
-import { Axis_Dictionary, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
+import { Axis_Dictionary, ETH_Tuple, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -48,12 +48,12 @@ export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> 
 //#region Y Axis
 export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
-export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Axis_Values}
-
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
-type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Y_Dictionary;
+export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Axis_Values}
+
+type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Tuple;
 
 //Note Y axis will always start at 0 unless it's heatmap
 export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | [0, number, number, number, number, number, number, number];

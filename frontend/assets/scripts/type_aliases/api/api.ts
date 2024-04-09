@@ -1,7 +1,6 @@
 import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain, Stacked_Rectangle_Y_Values, Heatmap_Y_Axis_Values } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON, Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_to_Array } from "../generic";
-import { Month_Year, Year_Month_Day } from "../date";
+import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_Y_Tuple, Map_to_Array } from "../generic";
 
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
@@ -9,6 +8,8 @@ export type ETH_Dictionary = {"ETH": number};
 type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
 export type ETH_Y_Dictionary = Map_to_Array<ETH_Dictionary>;
+
+export type ETH_Tuple = Map_Y_Tuple<ETH_Dictionary>
 //#endregion
 
 //#region X Axis
@@ -20,7 +21,7 @@ type X_Dictionary = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
 //#region Y Axis
 type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
 
-export type Y_Dictionary = {ETH: [0, number, number, number, number, number, number, number]} | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
+export type Y_Dictionary = ETH_Tuple | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
 type XY_Values = string | Stacked_Rectangle_Y_Values;
 //#endregion
