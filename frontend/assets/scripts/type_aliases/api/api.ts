@@ -22,8 +22,6 @@ type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal 
 
 export type Y_Dictionary = ETH_Y_Dictionary | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
-export type Y_Values = Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<Transaction_Y_Dictionary>;
-
 type XY_Values = string | Stacked_Rectangle_Y_Values;
 //#endregion
 
