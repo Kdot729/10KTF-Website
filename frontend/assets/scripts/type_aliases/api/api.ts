@@ -20,7 +20,7 @@ type X_Dictionary = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
 //#region Y Axis
 type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
 
-export type Y_Dictionary = {ETH: [0, number, number, number, number, number, number, number]} | Heatmap_Y_Dictionary | {"Total Transactions": [0, number, number, number, number, number, number, number]};
+export type Y_Dictionary = {ETH: [0, number, number, number, number, number, number, number]} | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
 type XY_Values = string | Stacked_Rectangle_Y_Values;
 //#endregion
