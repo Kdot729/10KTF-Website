@@ -24,7 +24,7 @@ export type Y_Dictionary = ETH_Y_Dictionary | Heatmap_Y_Dictionary | Transaction
 
 export type Y_Values = Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<Transaction_Y_Dictionary>;
 
-type XY_Values = string | Year_Month_Day | Stacked_Rectangle_Y_Values;
+type XY_Values = string | Stacked_Rectangle_Y_Values;
 //#endregion
 
 //#region Axis
