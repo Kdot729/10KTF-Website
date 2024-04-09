@@ -23,6 +23,6 @@ export type Scatter_X_Axis = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
 
 export type Skipping_Scatter_Keys = [];
 
-export type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Axis, ETH_Y_Dictionary, No_Index_Signature_Scatter, Sequential_Scale, Skipping_Scatter_Keys>;
+export type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Axis, {ETH: [0, number, number, number, number, number, number, number]}, No_Index_Signature_Scatter, Sequential_Scale, Skipping_Scatter_Keys>;
 
 export type Index_Signature_Scatter_JSON = Index_Signature_REST_API<No_Index_Signature_Scatter_JSON>;
