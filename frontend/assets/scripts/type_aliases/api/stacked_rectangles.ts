@@ -55,7 +55,8 @@ export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Y_Dictionary;
 
-export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | Month_Year;
+//Note Y axis will always start at 0 unless it's heatmap
+export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | [0, number, number, number, number, number, number, number];
 
 export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary>;
 //#endregion
