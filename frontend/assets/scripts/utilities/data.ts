@@ -1,6 +1,7 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
 import { Graph_Classification_Alias } from "../type_aliases/categories";
 import { Index_Signature_JSON, Slicing_Values } from "../type_aliases/api/api";
+import { Stacked_Rectangles_Coordinates_Data } from "../type_aliases/api/stacked_rectangles";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<Index_Signature_JSON>
 {
@@ -9,7 +10,7 @@ export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classificat
     return await response.json();
 };
 
-export function Slicing_if_Necessary<Type extends {length: number}>(Array_of_Values: Type)
+export function Slicing_if_Necessary<Type extends {length: number}>(Array_of_Values: Type): (string | number | Stacked_Rectangles_Coordinates_Data)[]
 {
     let Length_of_Data = Array_of_Values ? Array_of_Values.length : 0;
 
