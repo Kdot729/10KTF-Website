@@ -60,9 +60,6 @@ export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": Typeof_Heatmap_Y_Ax
 
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Tuple;
 
-
-export type Stacked_Rectangle_Y_Values = Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<Transaction_Y_Dictionary>;
-
 export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | 
                                         Getting_Value_of_Type_Alias<ETH_Tuple>;
