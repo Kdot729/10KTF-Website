@@ -17,7 +17,7 @@ type X_Dictionary = Scatter_X_Axis | Stacked_Rectangle_X_Dictionary;
 //#endregion
 
 //#region Y Axis
-type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | "Numbered Day of Week";
+type Y_Literals = Extract<Transaction_Keys, "Total Transactions"> | ETH_Literal | Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
 
 export type Y_Dictionary = ETH_Tuple | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
