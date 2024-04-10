@@ -1,5 +1,5 @@
 import { Year_Month_Day } from "../date";
-import { Getting_Key_of_Type_Alias, Index_Signature_REST_API } from "../generic";
+import { Getting_Key_of_Type_Alias, Index_Signature_REST_API, Index_Signature_Rectangle } from "../generic";
 import { Axis_Dictionary, ETH_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
 
 export type No_Index_Signature_Scatter =
@@ -16,6 +16,8 @@ type Scatter_Keys = keyof No_Index_Signature_Scatter;
 type Scatter_X_Literal = Extract<Scatter_Keys, "Date">;
 
 export type Non_Stacked_Rectangle_X_Literals = Scatter_X_Literal;
+
+export type Scatter_X_Dictionary = Axis_Dictionary<"Date", Year_Month_Day>;
 //#endregion
 
 //#region Y Axis
@@ -24,12 +26,9 @@ type Scatter_Y_Literal = Extract<Scatter_Keys, "ETH">;
 export type Non_Stacked_Rectangle_Y_Literals = Scatter_Y_Literal;
 //#endregion
 
-export type Index_Signature_Scatter =
-{   
-    readonly [key: string]: Year_Month_Day | string | number;
-} & No_Index_Signature_Scatter;
-
-export type Scatter_X_Dictionary = Axis_Dictionary<"Date", Year_Month_Day>;
+//#region Index Signature
+export type Index_Signature_Scatter = Index_Signature_Rectangle<No_Index_Signature_Scatter>;
+//#endregion
 
 export type Skipping_Scatter_Keys = [];
 
