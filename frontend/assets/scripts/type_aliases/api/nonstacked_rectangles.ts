@@ -21,11 +21,11 @@ export type Index_Signature_Scatter =
 
 type Scatter_X_Key = Getting_Key_of_Type_Alias<No_Index_Signature_Scatter, "Date">;
 
-export type Scatter_X_Axis = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
+export type Scatter_X_Dictionary = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
 
 export type Skipping_Scatter_Keys = [];
 
-export type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Axis, 
+export type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Dictionary, 
                                                     ETH_Tuple, 
                                                     No_Index_Signature_Scatter, 
                                                     Sequential_Scale, 
