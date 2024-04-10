@@ -5,8 +5,6 @@ import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_Y_Tuple, Y_
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
 
-type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
-
 export type ETH_Tuple = Map_Y_Tuple<ETH_Dictionary>
 //#endregion
 
