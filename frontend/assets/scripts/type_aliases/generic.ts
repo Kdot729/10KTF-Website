@@ -17,6 +17,7 @@ export type Map_to_Array<Type> =
     [Property in keyof Type]: Type[Property][];
 };
 
+//Note Y axis will always start at 0 unless it's heatmap
 export type Y_Tuple = readonly [0, number, number, number, number, number, number, number];
 
 export type Map_Y_Tuple<Type> =  
