@@ -58,7 +58,7 @@ type Transction_Y_Literal = Extract<Transaction_Keys, "Total Transactions">;
 
 type Heatmap_Y_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
 
-type Stacked_Rectangle_Y_Literals = Volume_Y_Literal | Transction_Y_Literal | Heatmap_Y_Literal;
+export type Stacked_Rectangle_Y_Literals = Volume_Y_Literal | Transction_Y_Literal | Heatmap_Y_Literal;
 
 export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
