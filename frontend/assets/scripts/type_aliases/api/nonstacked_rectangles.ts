@@ -19,9 +19,7 @@ export type Index_Signature_Scatter =
     readonly [key: string]: Year_Month_Day | string | number;
 } & No_Index_Signature_Scatter;
 
-type Scatter_X_Key = Getting_Key_of_Type_Alias<No_Index_Signature_Scatter, "Date">;
-
-export type Scatter_X_Dictionary = Axis_Dictionary<Scatter_X_Key, Year_Month_Day>;
+export type Scatter_X_Dictionary = Axis_Dictionary<"Date", Year_Month_Day>;
 
 export type Skipping_Scatter_Keys = [];
 
