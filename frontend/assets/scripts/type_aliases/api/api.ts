@@ -1,6 +1,6 @@
 import { Heatmap_Y_Dictionary, Transaction_Y_Dictionary, Transaction_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangle_JSON_Keys, Index_Signature_Stacked_Rectangles_JSON, Stacked_Rectangle_Axis_Values, Stacked_Rectangle_Ordinal_Domiain, Stacked_Rectangle_Y_Values, Heatmap_Y_Axis_Values } from "./stacked_rectangles";
 import { Index_Signature_Scatter, Skipping_Scatter_Keys, Scatter_X_Axis, Scatter_Keys, No_Index_Signature_Scatter_JSON, Index_Signature_Scatter_JSON } from "./nonstacked_rectangles";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_Y_Tuple, Map_to_Array } from "../generic";
+import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Map_Y_Tuple, Map_to_Array, Y_Tuple } from "../generic";
 
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
@@ -33,7 +33,7 @@ export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Ge
 
 export type XY_Dictionary = X_Dictionary | Y_Dictionary;
 
-export type Index_Signature_XY_Dictionary = XY_Dictionary & {[key: string]: (string | number)[] | typeof Heatmap_Y_Axis_Values};
+export type Index_Signature_XY_Dictionary = XY_Dictionary & {[key: string]: (string | number)[] | typeof Heatmap_Y_Axis_Values | Y_Tuple};
 //#endregion
 
 //#region Ordinal
