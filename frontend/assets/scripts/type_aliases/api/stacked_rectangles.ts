@@ -54,12 +54,14 @@ export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transact
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
-export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Axis_Values}
+export type Typeof_Heatmap_Y_Axis = typeof Heatmap_Y_Axis_Values;
+
+export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": Typeof_Heatmap_Y_Axis}
 
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Tuple;
 
 //Note Y axis will always start at 0 unless it's heatmap
-export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | Y_Tuple;
+export type Stacked_Rectangle_Y_Values = Typeof_Heatmap_Y_Axis | Y_Tuple;
 
 export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | 
