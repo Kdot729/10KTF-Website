@@ -17,7 +17,7 @@ type No_Index_Signature_Transactions =
 };
 
 type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
-// #endregion
+//#endregion
 
 //#region Key of No Index Signature
 type Monthly_Volume_Keys = keyof No_Index_Signature_Monthly_Volume;
