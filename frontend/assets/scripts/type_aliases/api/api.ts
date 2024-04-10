@@ -7,8 +7,6 @@ export type ETH_Dictionary = {"ETH": number};
 
 type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
-export type ETH_Y_Dictionary = Map_to_Array<ETH_Dictionary>;
-
 export type ETH_Tuple = Map_Y_Tuple<ETH_Dictionary>
 //#endregion
 
@@ -31,7 +29,7 @@ export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X A
 
 export type XY_Literals = X_Literals | Y_Literals;
 
-export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary> | Stacked_Rectangle_Axis_Values;
+export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Axis> | Getting_Value_of_Type_Alias<ETH_Tuple> | Stacked_Rectangle_Axis_Values;
 
 export type XY_Dictionary = X_Dictionary | Y_Dictionary;
 
