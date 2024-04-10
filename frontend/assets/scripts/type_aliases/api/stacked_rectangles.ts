@@ -1,5 +1,5 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
+import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Signature_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
 import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
 
 //#region No Index Signature
@@ -26,11 +26,11 @@ type Heatmap_Keys = keyof No_Index_Signature_Heatmap;
 //#endregion
 
 //#region Index Signature
-export type Index_Signature_Monthly_Volume = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Monthly_Volume>;
+export type Index_Signature_Monthly_Volume = Index_Signature_Rectangle<No_Index_Signature_Monthly_Volume>;
 
-type Index_Signature_Transactions = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Transactions>;
+type Index_Signature_Transactions = Index_Signature_Rectangle<No_Index_Signature_Transactions>;
 
-type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_Signature_Heatmap>;
+type Index_Signature_Heatmap = Index_Signature_Rectangle<No_Index_Signature_Heatmap>;
 //#endregion
 
 //#region X Axis

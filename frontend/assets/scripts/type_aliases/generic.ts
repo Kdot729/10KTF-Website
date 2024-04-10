@@ -7,7 +7,7 @@ export function Array_Includes<Superset extends Subset, Subset>(Array: ReadonlyA
 
 export type Getting_Value_of_Type_Alias<Type_Alias> = Type_Alias[keyof Type_Alias];
 
-export type Index_Sigature_Stacked_Rectangle<Dictionary> = 
+export type Index_Signature_Rectangle<Dictionary> = 
 {
     readonly [key: string]: Getting_Value_of_Type_Alias<Dictionary>;
 }   & Dictionary;
