@@ -40,9 +40,12 @@ type Transaction_X_Dictionary = Axis_Dictionary<"Address", string>;
 
 export type Stacked_Rectangle_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
 
-export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
+export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
+                                        Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
 
-export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> | Extract<Heatmap_Keys, "Month Year"> & Extract<Monthly_Volume_Keys, "Month Year">;
+export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> | 
+                                            Extract<Heatmap_Keys, "Month Year"> & 
+                                            Extract<Monthly_Volume_Keys, "Month Year">;
 //#endregion
 
 //#region Y Axis
@@ -56,9 +59,12 @@ export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Ax
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Tuple;
 
 //Note Y axis will always start at 0 unless it's heatmap
-export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | [0, number, number, number, number, number, number, number];
+export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | 
+                                            [0, number, number, number, number, number, number, number];
 
-export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<ETH_Tuple>;
+export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | 
+                                        Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | 
+                                        Getting_Value_of_Type_Alias<ETH_Tuple>;
 //#endregion
 
 //#region Axis
@@ -70,38 +76,53 @@ export type Stacked_Rectangle_XY_Array = Stacked_Rectangle_X_Array | Stacked_Rec
 //#region Coordinates
 export type Stacked_Rectangles_Coordinate_Keys = Transaction_Keys | Monthly_Volume_Keys | Heatmap_Keys;
 
-export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume | Index_Signature_Transactions | Index_Signature_Heatmap;
+export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume | 
+                                                    Index_Signature_Transactions | 
+                                                    Index_Signature_Heatmap;
 //#endregion
 
 //#region Ordinal
-export type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
+export type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, 
+                                                    Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
 
 export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple
 //#endregion
 
 //#region Skip Keys
-export type Skipping_Heatmap_and_Monthly_Volume_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Heatmap, "Month Year"> & Getting_Key_of_Type_Alias<Index_Signature_Monthly_Volume, "Month Year">];
+export type Skipping_Heatmap_and_Monthly_Volume_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Heatmap, "Month Year"> & 
+                                                        Getting_Key_of_Type_Alias<Index_Signature_Monthly_Volume, "Month Year">];
 
 export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total Transactions"] as const;
 
-export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Address">, Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Total Transactions">];
+export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Address">, 
+                                        Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Total Transactions">];
 
 export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volume_Keys | Skipping_Transctions_Keys;
 //#endregion
 
 //#region No Index Signature JSON
 type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, 
-                                                    ETH_Tuple, 
-                                                    No_Index_Signature_Monthly_Volume, 
-                                                    Non_Abbreviated_Day_of_Week_Tuple, 
-                                                    Skipping_Heatmap_and_Monthly_Volume_Keys>;
+                                                        ETH_Tuple, 
+                                                        No_Index_Signature_Monthly_Volume, 
+                                                        Non_Abbreviated_Day_of_Week_Tuple, 
+                                                        Skipping_Heatmap_and_Monthly_Volume_Keys>;
 
-type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, {"Total Transactions": [0, number, number, number, number, number, number, number]}, No_Index_Signature_Transactions, Transaction_Ordinal_Domain, Skipping_Transctions_Keys>;
+type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, 
+                                                    {"Total Transactions": [0, number, number, number, number, number, number, number]}, 
+                                                    No_Index_Signature_Transactions, 
+                                                    Transaction_Ordinal_Domain, 
+                                                    Skipping_Transctions_Keys>;
 
-type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, Heatmap_Y_Dictionary, No_Index_Signature_Heatmap, Sequential_Scale, Skipping_Heatmap_and_Monthly_Volume_Keys>;
+type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, 
+                                                Heatmap_Y_Dictionary, 
+                                                No_Index_Signature_Heatmap, 
+                                                Sequential_Scale, 
+                                                Skipping_Heatmap_and_Monthly_Volume_Keys>;
 //#endregion
 
-export type Stacked_Rectangle_JSON_Keys = keyof No_Index_Signature_Monthly_Volume_JSON & keyof No_Index_Signature_Transaction_JSON & keyof No_Index_Signature_Heatmap_JSON;
+export type Stacked_Rectangle_JSON_Keys = keyof No_Index_Signature_Monthly_Volume_JSON & 
+                                            keyof No_Index_Signature_Transaction_JSON & 
+                                            keyof No_Index_Signature_Heatmap_JSON;
 
 //#region Index Signature JSON
 type Index_Signature_Monthly_Volume_JSON = Index_Signature_REST_API<No_Index_Signature_Monthly_Volume_JSON>;
@@ -110,7 +131,12 @@ type Index_Signature_Transaction_JSON = Index_Signature_REST_API<No_Index_Signat
 
 type Index_Signature_Heatmap_JSON = Index_Signature_REST_API<No_Index_Signature_Heatmap_JSON>;
 
-export type Index_Signature_Stacked_Rectangles_JSON = Index_Signature_Monthly_Volume_JSON | Index_Signature_Transaction_JSON | Index_Signature_Heatmap_JSON; 
+export type Index_Signature_Stacked_Rectangles_JSON = Index_Signature_Monthly_Volume_JSON | 
+                                                        Index_Signature_Transaction_JSON | 
+                                                        Index_Signature_Heatmap_JSON; 
 //#endregion
 
-export type Stacked_Rectangle_Axis_Values = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | Getting_Value_of_Type_Alias<Transaction_X_Dictionary> | Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary>;
+export type Stacked_Rectangle_Axis_Values = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
+                                            Getting_Value_of_Type_Alias<Transaction_X_Dictionary> | 
+                                            Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | 
+                                            Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary>;
