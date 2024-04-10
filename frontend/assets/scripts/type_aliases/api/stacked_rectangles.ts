@@ -37,20 +37,18 @@ type Index_Signature_Heatmap = Index_Sigature_Stacked_Rectangle<No_Index_Signatu
 type Volume_and_Heatmap_X_Literal = Extract<Heatmap_Keys, "Month Year"> & 
                                     Extract<Monthly_Volume_Keys, "Month Year">;
 
-type Transaction_Literal = Extract<Transaction_Keys, "Address">;
+type Transaction_X_Literal = Extract<Transaction_Keys, "Address">;
 
-type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<"Month Year", Month_Year>;
+type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Literal, Month_Year>;
 
-type Transaction_X_Dictionary = Axis_Dictionary<"Address", string>;
+type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string>;
 
 export type Stacked_Rectangle_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
 
 export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
 
-export type Stacked_Rectangle_X_Literals = Extract<Transaction_Keys, "Address"> | 
-                                            Extract<Heatmap_Keys, "Month Year"> & 
-                                            Extract<Monthly_Volume_Keys, "Month Year">;
+export type Stacked_Rectangle_X_Literals = Volume_and_Heatmap_X_Literal | Transaction_X_Literal;
 //#endregion
 
 //#region Y Axis
