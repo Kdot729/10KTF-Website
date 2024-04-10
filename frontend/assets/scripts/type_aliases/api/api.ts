@@ -21,7 +21,7 @@ type Y_Literals = Non_Stacked_Rectangle_Y_Literals | Stacked_Rectangle_Y_Literal
 
 export type Y_Dictionary = ETH_Tuple | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 
-type XY_Values = string | Stacked_Rectangle_XY_Array;
+type XY_Array = string | Stacked_Rectangle_XY_Array;
 //#endregion
 
 //#region Axis
@@ -55,7 +55,7 @@ export type Index_Signature_JSON = Index_Signature_Scatter_JSON | Index_Signatur
 export type Slicing_Values = XY_Dictionary[] | Stacked_Rectangles_Coordinates_Data[];
 
 //#region Generic
-export type Axis_Dictionary<Axis_Key extends XY_Literals, Axis_Values extends XY_Values> = Record<Axis_Key, Axis_Values[]>;
+export type Axis_Dictionary<Axis_Key extends XY_Literals, Axis_Values extends XY_Array> = Record<Axis_Key, Axis_Values[]>;
 
 export type Rest_API<X extends X_Dictionary, 
                     Y extends Y_Dictionary, 
