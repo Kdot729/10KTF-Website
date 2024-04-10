@@ -1,6 +1,6 @@
 import { Year_Month_Day } from "../date";
-import { Getting_Key_of_Type_Alias, Index_Signature_REST_API, Map_Y_Tuple } from "../generic";
-import { Axis_Dictionary, ETH_Dictionary, ETH_Tuple, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
+import { Getting_Key_of_Type_Alias, Index_Signature_REST_API } from "../generic";
+import { Axis_Dictionary, ETH_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
 
 export type No_Index_Signature_Scatter =
 {   
