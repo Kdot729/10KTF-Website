@@ -77,7 +77,7 @@ export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_
 //#endregion
 
 //#region Axis
-export type Stacked_Rectangle_Axis = Stacked_Rectangle_X_Dictionary | Stacked_Rectangle_Y_Dictionary;
+export type Stacked_Rectangle_XY_Dictionary = Stacked_Rectangle_X_Dictionary | Stacked_Rectangle_Y_Dictionary;
 
 export type Stacked_Rectangle_XY_Array = Stacked_Rectangle_X_Array | Stacked_Rectangle_Y_Array;
 //#endregion
