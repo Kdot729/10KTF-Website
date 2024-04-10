@@ -10,7 +10,9 @@ export type No_Index_Signature_Scatter =
     "Buyer": string;
 } & ETH_Dictionary;
 
-export type Scatter_Keys = keyof No_Index_Signature_Scatter;
+type Scatter_Keys = keyof No_Index_Signature_Scatter;
+
+export type Non_Stacked_Rectangle_X_Literals = Extract<Scatter_Keys, "Date">;
 
 export type Index_Signature_Scatter =
 {   
