@@ -12,7 +12,17 @@ export type No_Index_Signature_Scatter =
 
 type Scatter_Keys = keyof No_Index_Signature_Scatter;
 
-export type Non_Stacked_Rectangle_X_Literals = Extract<Scatter_Keys, "Date">;
+//#region X Axis
+type Scatter_X_Literal = Extract<Scatter_Keys, "Date">;
+
+export type Non_Stacked_Rectangle_X_Literals = Scatter_X_Literal;
+//#endregion
+
+//#region Y Axis
+type Scatter_Y_Literal = Extract<Scatter_Keys, "ETH">;
+
+export type Non_Stacked_Rectangle_Y_Literals = Scatter_Y_Literal;
+//#endregion
 
 export type Index_Signature_Scatter =
 {   
@@ -20,12 +30,6 @@ export type Index_Signature_Scatter =
 } & No_Index_Signature_Scatter;
 
 export type Scatter_X_Dictionary = Axis_Dictionary<"Date", Year_Month_Day>;
-
-//#region Y Axis
-type Scatter_Y_Literal = Extract<Scatter_Keys, "ETH">;
-
-export type Non_Stacked_Rectangle_Y_Literals = Scatter_Y_Literal;
-//#endregion
 
 export type Skipping_Scatter_Keys = [];
 
