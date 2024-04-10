@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week, Year_Month_Day } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Map_to_Array } from "../generic";
-import { Axis_Dictionary, ETH_Tuple, ETH_Y_Dictionary, Rest_API, Sequential_Scale } from "./api";
+import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -58,7 +58,7 @@ type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dicti
 //Note Y axis will always start at 0 unless it's heatmap
 export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | [0, number, number, number, number, number, number, number];
 
-export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<ETH_Y_Dictionary>;
+export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | Getting_Value_of_Type_Alias<ETH_Tuple>;
 //#endregion
 
 //#region Axis
