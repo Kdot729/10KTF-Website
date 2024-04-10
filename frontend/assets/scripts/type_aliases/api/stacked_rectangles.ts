@@ -52,6 +52,14 @@ export type Stacked_Rectangle_X_Literals = Volume_and_Heatmap_X_Literal | Transa
 //#endregion
 
 //#region Y Axis
+type Volume_Y_Literal = Extract<Monthly_Volume_Keys, "ETH">;
+
+type Transction_Y_Literal = Extract<Transaction_Keys, "Total Transactions">;
+
+type Heatmap_Y_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
+
+type Stacked_Rectangle_Y_Literals = Volume_Y_Literal | Transction_Y_Literal | Heatmap_Y_Literal;
+
 export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
