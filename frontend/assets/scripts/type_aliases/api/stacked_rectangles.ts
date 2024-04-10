@@ -90,7 +90,11 @@ export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volum
 //#endregion
 
 //#region No Index Signature JSON
-type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, {ETH: [0, number, number, number, number, number, number, number]}, No_Index_Signature_Monthly_Volume, Non_Abbreviated_Day_of_Week_Tuple, Skipping_Heatmap_and_Monthly_Volume_Keys>;
+type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, 
+                                                    ETH_Tuple, 
+                                                    No_Index_Signature_Monthly_Volume, 
+                                                    Non_Abbreviated_Day_of_Week_Tuple, 
+                                                    Skipping_Heatmap_and_Monthly_Volume_Keys>;
 
 type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, {"Total Transactions": [0, number, number, number, number, number, number, number]}, No_Index_Signature_Transactions, Transaction_Ordinal_Domain, Skipping_Transctions_Keys>;
 
