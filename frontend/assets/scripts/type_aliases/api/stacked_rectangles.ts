@@ -1,5 +1,5 @@
-import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week, Year_Month_Day } from "../date";
-import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Map_to_Array } from "../generic";
+import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
+import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Sigature_Stacked_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
 import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
 
 //#region No Index Signature
@@ -59,8 +59,7 @@ export type Heatmap_Y_Dictionary  = {"Numbered Day of Week": typeof Heatmap_Y_Ax
 type Stacked_Rectangle_Y_Dictionary = Transaction_Y_Dictionary | Heatmap_Y_Dictionary | ETH_Tuple;
 
 //Note Y axis will always start at 0 unless it's heatmap
-export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | 
-                                            [0, number, number, number, number, number, number, number];
+export type Stacked_Rectangle_Y_Values = typeof Heatmap_Y_Axis_Values | Y_Tuple;
 
 export type Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<Transaction_Y_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Heatmap_Y_Dictionary> | 
@@ -108,7 +107,7 @@ type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dict
                                                         Skipping_Heatmap_and_Monthly_Volume_Keys>;
 
 type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, 
-                                                    {"Total Transactions": [0, number, number, number, number, number, number, number]}, 
+                                                    Transaction_Y_Dictionary, 
                                                     No_Index_Signature_Transactions, 
                                                     Transaction_Ordinal_Domain, 
                                                     Skipping_Transctions_Keys>;
