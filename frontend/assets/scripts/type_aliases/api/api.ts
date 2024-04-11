@@ -15,7 +15,7 @@ type X_Dictionary = Scatter_X_Dictionary | Stacked_Rectangle_X_Dictionary;
 //#endregion
 
 //#region Y Axis
-type Y_Literals = Non_Stacked_Rectangle_Y_Literals | Stacked_Rectangle_Y_Literals;
+export type Y_Literals = Non_Stacked_Rectangle_Y_Literals | Stacked_Rectangle_Y_Literals;
 
 export type Y_Dictionary = ETH_Tuple | Heatmap_Y_Dictionary | Transaction_Y_Dictionary;
 //#endregion
