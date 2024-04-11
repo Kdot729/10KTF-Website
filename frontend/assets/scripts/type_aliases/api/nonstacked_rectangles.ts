@@ -54,7 +54,7 @@ type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Dictionary,
                                                 Skipping_Scatter_Keys>;
 //#endregion
 
-export type Non_Stacked_Rectangle_JSON_Keys = keyof No_Index_Signature_Scatter_JSON;
+export type Non_Stacked_Rectangle_JSON_Literals = keyof No_Index_Signature_Scatter_JSON;
 
 //#region Index Signature JSON
 type Index_Signature_Scatter_JSON = Index_Signature_REST_API<No_Index_Signature_Scatter_JSON>;

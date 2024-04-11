@@ -129,7 +129,7 @@ type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary,
                                                 Skipping_Heatmap_and_Monthly_Volume_Literals>;
 //#endregion
 
-export type Stacked_Rectangle_JSON_Keys = keyof No_Index_Signature_Monthly_Volume_JSON & 
+export type Stacked_Rectangle_JSON_Literals = keyof No_Index_Signature_Monthly_Volume_JSON & 
                                             keyof No_Index_Signature_Transaction_JSON & 
                                             keyof No_Index_Signature_Heatmap_JSON;
 
