@@ -27,11 +27,11 @@ export type Axis_Literals = Getting_Key_of_Type_Alias<Index_Signature_JSON, "X A
 
 export type XY_Literals = X_Literals | Y_Literals;
 
-export type Axis_Values_Alias = Getting_Value_of_Type_Alias<Scatter_X_Dictionary> | Getting_Value_of_Type_Alias<ETH_Tuple> | Stacked_Rectangle_Axis_Values;
+export type XY_Values = Getting_Value_of_Type_Alias<Scatter_X_Dictionary> | Getting_Value_of_Type_Alias<ETH_Tuple> | Stacked_Rectangle_Axis_Values;
 
 export type XY_Dictionary = X_Dictionary | Y_Dictionary;
 
-export type Index_Signature_XY_Dictionary = XY_Dictionary & {[key: string]: (string | number)[] | Typeof_Heatmap_Y_Axis | Y_Tuple};
+export type Index_Signature_XY_Dictionary = XY_Dictionary & {[key: string]: XY_Values};
 //#endregion
 
 //#region Ordinal
