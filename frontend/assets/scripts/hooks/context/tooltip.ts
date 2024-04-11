@@ -1,12 +1,12 @@
 import { useContext, createContext, Context } from "react";
-import { Data_Format_of_Basic_Scatter } from "../../type_aliases/api/scatter";
+import { Index_Signature_Scatter } from "../../type_aliases/api/nonstacked_rectangles";
 import { Graph_Classification_Alias } from "../../type_aliases/categories";
 
 interface Data_Passed_to_Tooltip_Provider
 {
     X_Coordinate: number;
     Y_Coordinate: number;
-    Dataset_of_Scatter: Data_Format_of_Basic_Scatter;
+    Dataset_of_Scatter: Index_Signature_Scatter;
     Amount_of_Rows_for_Tooltip: number;
     Graph_Classification: Graph_Classification_Alias;
 };

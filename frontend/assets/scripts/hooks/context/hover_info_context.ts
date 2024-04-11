@@ -1,8 +1,7 @@
 import { useContext, createContext, Context } from "react";
-import { Scatter_Columns_Names } from "../../type_aliases/api/scatter";
 interface Hover_Info_Attributes
 {
-    Column_Name: Scatter_Columns_Names,
+    Column_Name: any,
     Value_of_Column: string | number,
 };
 

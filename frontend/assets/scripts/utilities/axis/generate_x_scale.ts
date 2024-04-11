@@ -1,16 +1,18 @@
 import { ScaleBand, scaleBand, ScaleTime, scaleTime } from "d3";
 import { Graph_Classification_Alias } from "../../type_aliases/categories";
 import { Get_Axis_Key_and_Values } from "./axis";
+import { Stacked_Rectangle_X_Dictionary } from "../../type_aliases/api/stacked_rectangles";
+import { Month_Year } from "../../type_aliases/date";
 
 //Note -100 because the sidebar is 100p
 const SVG_Width = innerWidth - 100;
 
-export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string> =>
+export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string | Month_Year> =>
 {
-    let {Axis_Values} = Get_Axis_Key_and_Values("X Axis");
+    let {Sliced_Values} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary>("X Axis");
 
     let Scale_Band = scaleBand()
-                    .domain(Axis_Values ?? [0])
+                    .domain(Sliced_Values as string[] ?? [""])
                     .range([0, SVG_Width])
                     .paddingInner(0.01);
     switch (Graph_Classification)

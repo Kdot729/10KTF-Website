@@ -1,15 +1,16 @@
 import { scaleLinear, ScaleLinear } from "d3";
 import { Get_Axis_Key_and_Values } from "./axis";
+import { Y_Dictionary } from "../../type_aliases/api/api";
 
 export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, never>
 {
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
-    let { Axis_Values } = Get_Axis_Key_and_Values("Y Axis");
+    let {Sliced_Values} = Get_Axis_Key_and_Values<Y_Dictionary>("Y Axis");
 
     return scaleLinear()
 
             //Note Added an array with 0 for when we're still waiting for the data
-            .domain(Axis_Values ?? [0])
+            .domain(Sliced_Values as number[] ?? [0])
 
             //Note Range equation is y = -2.47x + 865.5168 when innerHeight is 960 (zoom level 150%), max range is 123.5056
             //Note Range equation is y = -3.84x + 1344 when innerHeight is 1441 (zoom level 100%), max range is 192

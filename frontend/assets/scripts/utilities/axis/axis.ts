@@ -1,15 +1,12 @@
 import { Slicing_if_Necessary } from "../data";
 import { useFetch_Array_of_Values } from "../../hooks/fetch";
-import { Axis_Key_Alias } from "../../type_aliases/api/api";
-import { Axis_Dimension_Alias } from "../../type_aliases/api/axis";
+import { Axis_Literals, Index_Signature_XY_Dictionary, XY_Literals } from "../../type_aliases/api/api";
 
-export let Get_Axis_Key_and_Values = (Axis_Dimension: Axis_Dimension_Alias) =>
+export let Get_Axis_Key_and_Values = <Dict extends Index_Signature_XY_Dictionary>(Axis: Axis_Literals) =>
 {
-    //Note As any will get rid of the errors
-    let [Axis_Values] = useFetch_Array_of_Values(Axis_Dimension) as any;
-    let Key_of_Axis = Object.keys(Axis_Values)[0] as Axis_Key_Alias;
+    const [Axis_Values] = useFetch_Array_of_Values(Axis) as Dict[];
+    const Key_of_Axis = Object.keys(Axis_Values)[0] as XY_Literals;
+    const Sliced_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
 
-    Axis_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
-
-    return  {Key_of_Axis, Axis_Values}
+    return  {Key_of_Axis, Sliced_Values}
 };
