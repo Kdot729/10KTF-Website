@@ -6,7 +6,7 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinate_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
+import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinate_Literals, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
 import { Array_Includes } from "../../../type_aliases/generic";
 
 export function Stacked_Rectangles(): JSX.Element
@@ -40,7 +40,7 @@ export function Stacked_Rectangles(): JSX.Element
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
             const Rectangle = Object.entries(Each_Rectangle).map(
-            (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
+            (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Literals, Value: number]) =>
             {
                 const [Coordinate_Key, Coordinate_Value] = Coordinate_Tuple;
 

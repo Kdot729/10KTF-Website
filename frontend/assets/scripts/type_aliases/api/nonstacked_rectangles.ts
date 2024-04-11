@@ -12,7 +12,7 @@ export type No_Index_Signature_Scatter =
 } & ETH_Dictionary;
 //#endregion
 
-//#region Key of No Index Signature
+//#region Keyof No Index Signature
 type Scatter_Keys = keyof No_Index_Signature_Scatter;
 //#endregion
 
