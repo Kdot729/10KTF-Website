@@ -39,9 +39,9 @@ type Volume_and_Heatmap_X_Literal = Extract<Heatmap_Keys, "Month Year"> &
 
 type Transaction_X_Literal = Extract<Transaction_Keys, "Address">;
 
-type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Literal, Month_Year>;
+type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Literal, Month_Year[]>;
 
-type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string>;
+type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string[]>;
 
 export type Stacked_Rectangle_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
 
