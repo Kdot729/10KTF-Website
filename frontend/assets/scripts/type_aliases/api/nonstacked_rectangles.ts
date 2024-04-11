@@ -47,11 +47,11 @@ export type Index_Signature_Scatter = Index_Signature_Rectangle<No_Index_Signatu
 export type Skipping_Scatter_Keys = [];
 
 //#region No Index Signature JSON
-export type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Dictionary, 
-                                                    ETH_Tuple, 
-                                                    No_Index_Signature_Scatter, 
-                                                    Sequential_Scale, 
-                                                    Skipping_Scatter_Keys>;
+type No_Index_Signature_Scatter_JSON = Rest_API<Scatter_X_Dictionary, 
+                                                ETH_Tuple, 
+                                                No_Index_Signature_Scatter, 
+                                                Sequential_Scale, 
+                                                Skipping_Scatter_Keys>;
 //#endregion
 
 export type Non_Stacked_Rectangle_JSON_Keys = keyof No_Index_Signature_Scatter_JSON;
