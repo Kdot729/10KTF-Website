@@ -29,11 +29,13 @@ class Transactions(Query):
         
         Counting_SQL = ""
         On_SQL = ""
+        Coalesce_SQL = ""
         Numbers_of_Columns = len(Column_Names)
         Last_Column = Column_Names[Numbers_of_Columns - 1]
         for Column_Array in Column_Names:
 
             Address_Hash_Type, New_Column_Name, Old_Column_Name = Column_Array[0], Column_Array[1], Column_Array[2]
+            Coalesce_SQL += f"""COALESCE({Old_Column_Name}."{New_Column_Name}", 0) as "{New_Column_Name}", """
             Testing_SQL = f"""
                         (SELECT "{Address_Hash_Type}", 
                                 COUNT("{Address_Hash_Type}")::smallint as "{New_Column_Name}" 
@@ -50,7 +52,7 @@ class Transactions(Query):
 
         Inner_SQL = Counting_SQL + On_SQL
         self.Query_Statement = f"{self.Query_Statement} {Inner_SQL}"
-
+        print(Coalesce_SQL)
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
 
