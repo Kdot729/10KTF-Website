@@ -43,7 +43,7 @@ export type Coordinates_Data = Index_Signature_Scatter | Stacked_Rectangles_Coor
 export type Skipped_Keys = Skipping_Scatter_Keys | Stacked_Rectangles_Skipped_Keys;
 
 //#region JSON
-export type JSON_Keys = Non_Stacked_Rectangle_JSON_Literals & Stacked_Rectangle_JSON_Literals;
+export type JSON_Literals = Non_Stacked_Rectangle_JSON_Literals & Stacked_Rectangle_JSON_Literals;
 
 export type Index_Signature_JSON = Index_Signature_Non_Stacked_Rectangles_JSON | Index_Signature_Stacked_Rectangles_JSON;
 //#endregion
