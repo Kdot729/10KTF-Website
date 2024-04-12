@@ -6,7 +6,7 @@ import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
 import { Slicing_if_Necessary } from "../../../utilities/data";
-import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangles_Coordinate_Keys, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
+import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangles_Coordinate_Literals, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
 import { Array_Includes } from "../../../type_aliases/generic";
 
 type Stacked_Bar_X_Axis = "Month Year" | "Address";
@@ -22,7 +22,7 @@ export function Stacked_Rectangles(): JSX.Element
     const [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
-    const {Key_of_Axis} = Get_Axis_Key_and_Values("X Axis");
+    const {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals>("X Axis");
 
     //Important Reversing the array because we want to change the rendering ordering of the bars since svg doesn't have a "z-index"
     //Note This allow us to have the hover effect to the right of the bar
@@ -47,7 +47,7 @@ export function Stacked_Rectangles(): JSX.Element
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
             const Rectangle = Object.entries(Each_Rectangle).map(
-            (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Keys, Value: number]) =>
+            (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Literals, Value: number]) =>
             {
                 const [Coordinate_Key, Coordinate_Value] = Coordinate_Tuple;
 

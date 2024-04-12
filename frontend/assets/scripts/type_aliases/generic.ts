@@ -18,6 +18,7 @@ export type Map_to_Array<Type> =
 };
 
 //Note Y axis will always start at 0 unless it's heatmap
+//Note It will have have 8 elements because of the function "Create_Linear_Y_Axis_Values"
 export type Y_Tuple = readonly [0, number, number, number, number, number, number, number];
 
 export type Map_Y_Tuple<Type> =  
