@@ -10,5 +10,6 @@ def Querying(Graph_Specificity, NFT):
     Picked_Graph.Retrieve_Query_Statement()
     Picked_Graph.Execute_Query()
     Picked_Graph.Format_Data_for_Frontend()
+    Picked_Graph.Frontend_Data = Picked_Graph.Creating_Data_for_Graph()
     return Picked_Graph.Get_Frontend_Data
 

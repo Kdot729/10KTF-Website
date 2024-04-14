@@ -49,6 +49,6 @@ class Transactions(Query):
 
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
-
+    
     def Format_Data_for_Frontend(self):
-        self.Frontend_Data = self.Creating_Data_for_Graph() 
+        pass
