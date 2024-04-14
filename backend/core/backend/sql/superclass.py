@@ -18,7 +18,7 @@ class Query(ABC):
     
     def __init__(self, NFT):
         self.NFT = NFT
-        self._frontend_Data = None
+        self._Frontend_Data = None
 
     def Fetch_All_as_Dictionary(self):
 
@@ -130,12 +130,12 @@ class Query(ABC):
         pass
         
     @property
-    def frontend_Data(self):
-        return self._frontend_Data  
+    def Frontend_Data(self):
+        return self._Frontend_Data  
     
-    @frontend_Data.setter
-    def frontend_Data(self, Data_Function):
-        self._frontend_Data = Data_Function
+    @Frontend_Data.setter
+    def Frontend_Data(self, Data_Function):
+        self._Frontend_Data = Data_Function
     
     def Creating_Data_for_Graph(self):
         Data_to_Create_Graph =  {
