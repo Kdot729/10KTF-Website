@@ -1,3 +1,4 @@
+import math
 from ..superclass import Query
 class Transactions(Query):
     
@@ -46,6 +47,10 @@ class Transactions(Query):
                             COALESCE({Sells}."{Sold}", 0) + COALESCE({Buys}."{Bought}", 0) as "{self.Y_Axis_Key}"
                             FROM {Inner_SQL}"""
         
+    #Note Y axis for transactions only has 20 address so need to render the y axis based off those 20 addresses because we can't fit all the addresses on the x aixs
+    def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
+        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key][0:19].max())
+        return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
 
     def Create_X_Axis_Values(self):
         return self.Dataframe[self.X_Axis_Key].values.tolist()
