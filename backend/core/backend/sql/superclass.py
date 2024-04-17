@@ -152,8 +152,11 @@ class Query(ABC):
 
         return Data_to_Create_Graph
 
+    def Determine_Y(self):
+        return self.Dataframe[self.Y_Axis_Key]
+    
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
-        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
+        Maximum_ETH = math.ceil(self.Determine_Y().max())
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
     
     def Create_Linear_Y_Axis_Values(self):
