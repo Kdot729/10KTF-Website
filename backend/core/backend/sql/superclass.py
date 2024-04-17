@@ -18,7 +18,6 @@ class Query(ABC):
     
     def __init__(self, NFT):
         self.NFT = NFT
-        self._Frontend_Data = None
 
     def Fetch_All_as_Dictionary(self):
 
