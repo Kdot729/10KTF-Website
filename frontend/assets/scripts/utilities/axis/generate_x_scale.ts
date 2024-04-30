@@ -11,10 +11,10 @@ const SVG_Width = innerWidth - 100;
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string | Month_Year> =>
 {
     let {Key_of_Axis, Axis_Values} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals>("X Axis");
-    const Sliced_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
+    const Sliced_Values = Slicing_if_Necessary<string[] | Month_Year[]>(Axis_Values[Key_of_Axis]);
 
     let Scale_Band = scaleBand()
-                    .domain(Sliced_Values as string[] ?? [""])
+                    .domain(Sliced_Values ?? [""])
                     .range([0, SVG_Width])
                     .paddingInner(0.01);
     switch (Graph_Classification)
