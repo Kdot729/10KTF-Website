@@ -89,5 +89,4 @@ class Heatmap(Query):
     def Format_Data_for_Frontend(self):
         self.Sort_Columns_Values()
         self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph()
 

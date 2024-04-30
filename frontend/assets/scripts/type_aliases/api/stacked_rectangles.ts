@@ -43,7 +43,7 @@ type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Lite
 
 type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string[]>;
 
-export type Stacked_Rectangle_X_Dictionary = Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary;
+export type Stacked_Rectangle_X_Dictionary = (Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary) & {[key: string]: (string | Month_Year)[]};
 
 export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;

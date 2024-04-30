@@ -43,4 +43,3 @@ class Default_Scatter(Query):
 
     def Format_Data_for_Frontend(self):
         self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph()

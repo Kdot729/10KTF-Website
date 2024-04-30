@@ -129,8 +129,12 @@ class Query(ABC):
         pass
         
     @property
-    def Get_Frontend_Data(self):
-        return self.Frontend_Data  
+    def Frontend_Data(self):
+        return self._Frontend_Data  
+    
+    @Frontend_Data.setter
+    def Frontend_Data(self, Data_Function):
+        self._Frontend_Data = Data_Function
     
     def Creating_Data_for_Graph(self):
         Data_to_Create_Graph =  {
@@ -148,8 +152,11 @@ class Query(ABC):
 
         return Data_to_Create_Graph
 
+    def Determine_Y(self):
+        return self.Dataframe[self.Y_Axis_Key]
+    
     def Calculate_Spread_Between_Axis_Values(self, Exact_Number_of_Ticks):
-        Maximum_ETH = math.ceil(self.Dataframe[self.Y_Axis_Key].max())
+        Maximum_ETH = math.ceil(self.Determine_Y().max())
         return math.ceil(Maximum_ETH / Exact_Number_of_Ticks)
     
     def Create_Linear_Y_Axis_Values(self):

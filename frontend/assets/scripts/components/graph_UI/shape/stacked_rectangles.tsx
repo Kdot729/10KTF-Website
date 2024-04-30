@@ -19,7 +19,7 @@ interface Stacked_Bars_Parameters
 export function Stacked_Rectangles(): JSX.Element
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
-    const [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
+    let [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
     const {Key_of_Axis} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals>("X Axis");
@@ -28,8 +28,8 @@ export function Stacked_Rectangles(): JSX.Element
     //Note This allow us to have the hover effect to the right of the bar
     //Note Monday bar gets rendered first, meaning it gets overlapped by everything
     //Note Sunday bar gets rendered last, meaning it will overlap everything
-    const Sliced_Data = Slicing_if_Necessary(Stacked_Rectangle_Data) as Stacked_Rectangles_Coordinates_Data[];
-    const Reversed_Data: Stacked_Rectangles_Coordinates_Data[] = Sliced_Data.reverse()
+    Stacked_Rectangle_Data = Slicing_if_Necessary<Stacked_Rectangles_Coordinates_Data[]>(Stacked_Rectangle_Data);
+    Stacked_Rectangle_Data = Stacked_Rectangle_Data.reverse()
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Get_Axis_Context<ScaleBand<string>, ScaleLinear<number, number, never>>();
     const Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
@@ -37,7 +37,7 @@ export function Stacked_Rectangles(): JSX.Element
     //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
     const Starting_Y_Coordinate = Function_of_Y_Axis(Minimum_Y_Tick_Value);
 
-    const Stacked_Rectangles = Reversed_Data.map(
+    const Stacked_Rectangles = Stacked_Rectangle_Data.map(
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
             let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;

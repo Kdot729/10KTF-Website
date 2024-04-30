@@ -95,6 +95,5 @@ class Monthly_Volume(Query):
         self.Change_Columns_Name()
         self.Use_Xarray_for_Coordinates_Data()
         self.Create_Sequential_Values()
-        self.Frontend_Data = self.Creating_Data_for_Graph() 
     
 
