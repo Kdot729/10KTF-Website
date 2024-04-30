@@ -3,13 +3,15 @@ import { Graph_Classification_Alias } from "../../type_aliases/categories";
 import { Get_Axis_Key_and_Values } from "./axis";
 import { Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals } from "../../type_aliases/api/stacked_rectangles";
 import { Month_Year } from "../../type_aliases/date";
+import { Slicing_if_Necessary } from "../data";
 
 //Note -100 because the sidebar is 100p
 const SVG_Width = innerWidth - 100;
 
 export let Generate_Scale_Band_X_Axis = (Graph_Classification: Graph_Classification_Alias): ScaleBand<string | Month_Year> =>
 {
-    let {Sliced_Values} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals>("X Axis");
+    let {Key_of_Axis, Axis_Values} = Get_Axis_Key_and_Values<Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals>("X Axis");
+    const Sliced_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
 
     let Scale_Band = scaleBand()
                     .domain(Sliced_Values as string[] ?? [""])

@@ -1,11 +1,13 @@
 import { scaleLinear, ScaleLinear } from "d3";
 import { Get_Axis_Key_and_Values } from "./axis";
 import { Y_Dictionary, Y_Literals } from "../../type_aliases/api/api";
+import { Slicing_if_Necessary } from "../data";
 
 export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, never>
 {
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
-    let {Sliced_Values} = Get_Axis_Key_and_Values<Y_Dictionary, Y_Literals>("Y Axis");
+    let {Key_of_Axis, Axis_Values} = Get_Axis_Key_and_Values<Y_Dictionary, Y_Literals>("Y Axis");
+    const Sliced_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
 
     return scaleLinear()
 
