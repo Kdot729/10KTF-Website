@@ -2,12 +2,14 @@ import { scaleLinear, ScaleLinear } from "d3";
 import { Get_Axis_Key_and_Values } from "./axis";
 import { Y_Dictionary, Y_Literals } from "../../type_aliases/api/api";
 import { Slicing_if_Necessary } from "../data";
+import { Y_Tuple } from "../../type_aliases/generic";
+import { Typeof_Heatmap_Y_Axis } from "../../type_aliases/api/stacked_rectangles";
 
 export function Generate_Scale_Linear_Y_Axis(): ScaleLinear<number, number, never>
 {
     let Upper_Bound = (innerHeight * 0.1424) - 6.1984;
     let {Key_of_Axis, Axis_Values} = Get_Axis_Key_and_Values<Y_Dictionary, Y_Literals>("Y Axis");
-    const Sliced_Values = Slicing_if_Necessary(Axis_Values[Key_of_Axis]);
+    const Sliced_Values = Slicing_if_Necessary<Y_Tuple | Typeof_Heatmap_Y_Axis>(Axis_Values[Key_of_Axis]);
 
     return scaleLinear()
 
