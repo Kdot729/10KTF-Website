@@ -48,8 +48,6 @@ export type JSON_Literals = Non_Stacked_Rectangle_JSON_Literals & Stacked_Rectan
 export type Index_Signature_JSON = Index_Signature_Non_Stacked_Rectangles_JSON | Index_Signature_Stacked_Rectangles_JSON;
 //#endregion
 
-export type Sliced = (string | number | Stacked_Rectangles_Coordinates_Data)[];
-
 //#region Generic
 export type Axis_Dictionary<Axis_Key extends XY_Literals, Axis_Values extends XY_Array> = Record<Axis_Key, Axis_Values>;
 

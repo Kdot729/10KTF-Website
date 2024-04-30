@@ -1,6 +1,6 @@
 import { All_Categories_Underscore_Delimiter } from "../type_aliases/nft";
 import { Graph_Classification_Alias } from "../type_aliases/categories";
-import { Index_Signature_JSON, Sliced } from "../type_aliases/api/api";
+import { Index_Signature_JSON } from "../type_aliases/api/api";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Categories_Underscore_Delimiter): Promise<Index_Signature_JSON>
 {
