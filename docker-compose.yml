@@ -15,9 +15,11 @@ services:
     ports:
       - "5432:5432"
     restart: on-failure
+    extra_hosts:
+      - host.docker.internal:${Docker_IP}
     networks:
       app_net:
-        ipv4_address: 192.168.0.2  
+        ipv4_address: 192.168.0.2
 
   pgadmin:
     container_name: pgadmin
