@@ -15,8 +15,8 @@ export let Determine_Color_Scale = (Graph_Classification: Graph_Classification_A
             .interpolator(interpolatePuBu)
             .domain(Ordinal_Domain as Sequential_Scale);
         case "volume":
-            let Color_Scale = [interpolatePuBu(0.1), interpolatePuBu(0.2), interpolatePuBu(0.3), interpolatePuBu(0.4), interpolatePuBu(0.5), interpolatePuBu(0.6), interpolatePuBu(0.7)];
-        
+            let Color_Scale = ["#b30000", "#7c1158", "#4421af", "#1a53ff", "#0d88e6", "#00b7c7", "#5ad45a"]
+    
             return scaleOrdinal()
             .domain(Ordinal_Domain as Non_Abbreviated_Day_of_Week_Tuple)
             .range(Color_Scale);
