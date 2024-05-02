@@ -19,10 +19,12 @@ type No_Index_Signature_Transactions =
 type No_Index_Signature_Heatmap = Numbered_Day_of_Week & Month_Year_Dictionary;
 //#endregion
 
-//#region Keyof No Index Signature
+//#region Literals
 type Monthly_Volume_Literals = keyof No_Index_Signature_Monthly_Volume;
 export type Transaction_Literals = keyof No_Index_Signature_Transactions;
 type Heatmap_Literals = keyof No_Index_Signature_Heatmap;
+
+type Address_Literal = Extract<Transaction_Literals, "Address">
 //#endregion
 
 //#region Index Signature
@@ -37,7 +39,7 @@ type Index_Signature_Heatmap = Index_Signature_Rectangle<No_Index_Signature_Heat
 type Volume_and_Heatmap_X_Literal = Extract<Heatmap_Literals, "Month Year"> & 
                                     Extract<Monthly_Volume_Literals, "Month Year">;
 
-type Transaction_X_Literal = Extract<Transaction_Literals, "Address">;
+type Transaction_X_Literal = Extract<Transaction_Literals, Address_Literal>;
 
 type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Literal, Month_Year[]>;
 
@@ -103,7 +105,7 @@ export type Skipping_Heatmap_and_Monthly_Volume_Literals = [Getting_Key_of_Type_
 
 export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total Transactions"] as const;
 
-export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Address">, 
+export type Skipping_Transctions_Keys = [Getting_Key_of_Type_Alias<Index_Signature_Transactions, Address_Literal>, 
                                         Getting_Key_of_Type_Alias<Index_Signature_Transactions, "Total Transactions">];
 
 export type Stacked_Rectangles_Skipped_Keys = Skipping_Heatmap_and_Monthly_Volume_Literals | Skipping_Transctions_Keys;
