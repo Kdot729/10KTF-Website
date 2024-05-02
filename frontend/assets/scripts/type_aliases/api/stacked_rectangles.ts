@@ -30,6 +30,8 @@ type Total_Transaction_Literal = Extract<Transaction_Literals, "Total Transactio
 
 type Month_Year_Literal = Extract<Heatmap_Literals, "Month Year"> & 
                             Extract<Monthly_Volume_Literals, "Month Year">;
+
+type Numbered_Day_of_Week_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
 //#endregion
 
 //#region Index Signature
@@ -56,9 +58,7 @@ export type Stacked_Rectangle_X_Literals = Month_Year_Literal | Transaction_X_Li
 //#endregion
 
 //#region Y Axis
-type Heatmap_Y_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
-
-export type Stacked_Rectangle_Y_Literals = ETH_Literal | Total_Transaction_Literal | Heatmap_Y_Literal;
+export type Stacked_Rectangle_Y_Literals = ETH_Literal | Total_Transaction_Literal | Numbered_Day_of_Week_Literal;
 
 export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, Total_Transaction_Literal>>;
 
