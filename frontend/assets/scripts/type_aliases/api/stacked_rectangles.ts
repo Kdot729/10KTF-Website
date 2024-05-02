@@ -25,7 +25,11 @@ export type Transaction_Literals = keyof No_Index_Signature_Transactions;
 type Heatmap_Literals = keyof No_Index_Signature_Heatmap;
 
 type Address_Literal = Extract<Transaction_Literals, "Address">
+
 type Total_Transaction_Literal = Extract<Transaction_Literals, "Total Transactions">
+
+type Month_Year_Literal = Extract<Heatmap_Literals, "Month Year"> & 
+                            Extract<Monthly_Volume_Literals, "Month Year">;
 //#endregion
 
 //#region Index Signature
@@ -37,12 +41,9 @@ type Index_Signature_Heatmap = Index_Signature_Rectangle<No_Index_Signature_Heat
 //#endregion
 
 //#region X Axis
-type Volume_and_Heatmap_X_Literal = Extract<Heatmap_Literals, "Month Year"> & 
-                                    Extract<Monthly_Volume_Literals, "Month Year">;
-
 type Transaction_X_Literal = Extract<Transaction_Literals, Address_Literal>;
 
-type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Literal, Month_Year[]>;
+type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Month_Year_Literal, Month_Year[]>;
 
 type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string[]>;
 
@@ -51,7 +52,7 @@ export type Stacked_Rectangle_X_Dictionary = (Volume_and_Heatmap_X_Dictionary | 
 export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
 
-export type Stacked_Rectangle_X_Literals = Volume_and_Heatmap_X_Literal | Transaction_X_Literal;
+export type Stacked_Rectangle_X_Literals = Month_Year_Literal | Transaction_X_Literal;
 //#endregion
 
 //#region Y Axis
@@ -102,7 +103,7 @@ export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total T
 
 export type Skipping_Transctions_Keys = [Address_Literal, Total_Transaction_Literal];
 
-export type Stacked_Rectangles_Skipped_Keys = Volume_and_Heatmap_X_Literal | Skipping_Transctions_Keys;
+export type Stacked_Rectangles_Skipped_Keys = Month_Year_Literal | Skipping_Transctions_Keys;
 //#endregion
 
 //#region No Index Signature JSON
@@ -110,7 +111,7 @@ type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dict
                                                         ETH_Tuple, 
                                                         No_Index_Signature_Monthly_Volume, 
                                                         Non_Abbreviated_Day_of_Week_Tuple, 
-                                                        Volume_and_Heatmap_X_Literal>;
+                                                        Month_Year_Literal>;
 
 type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, 
                                                     Transaction_Y_Dictionary, 
@@ -122,7 +123,7 @@ type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary,
                                                 Heatmap_Y_Dictionary, 
                                                 No_Index_Signature_Heatmap, 
                                                 Sequential_Scale, 
-                                                Volume_and_Heatmap_X_Literal>;
+                                                Month_Year_Literal>;
 //#endregion
 
 export type Stacked_Rectangle_JSON_Literals = keyof No_Index_Signature_Monthly_Volume_JSON & 
