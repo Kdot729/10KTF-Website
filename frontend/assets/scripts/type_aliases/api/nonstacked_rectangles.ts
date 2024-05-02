@@ -27,10 +27,6 @@ export type Non_Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Scatter_
 //#endregion
 
 //#region Y Axis
-type Scatter_Y_Literal = Extract<Scatter_Keys, "ETH">;
-
-export type Non_Stacked_Rectangle_Y_Literals = Scatter_Y_Literal;
-
 type Non_Stacked_Rectangle_Y_Array = Getting_Value_of_Type_Alias<ETH_Tuple>;
 //#endregion
 
