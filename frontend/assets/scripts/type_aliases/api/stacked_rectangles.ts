@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Signature_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
-import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale } from "./api";
+import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale, X_Scale_Band } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -43,7 +43,7 @@ type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Volume_and_Heatmap_X_Lite
 
 type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string[]>;
 
-export type Stacked_Rectangle_X_Dictionary = (Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary) & {[key: string]: (string | Month_Year)[]};
+export type Stacked_Rectangle_X_Dictionary = (Volume_and_Heatmap_X_Dictionary | Transaction_X_Dictionary) & {[key: string]: X_Scale_Band[]};
 
 export type Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Volume_and_Heatmap_X_Dictionary> | 
                                         Getting_Value_of_Type_Alias<Transaction_X_Dictionary>;
