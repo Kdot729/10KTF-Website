@@ -60,7 +60,7 @@ type Heatmap_Y_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Number
 
 export type Stacked_Rectangle_Y_Literals = ETH_Literal | Total_Transaction_Literal | Heatmap_Y_Literal;
 
-export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, "Total Transactions">>;
+export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, Total_Transaction_Literal>>;
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
