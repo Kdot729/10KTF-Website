@@ -33,9 +33,9 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: ${pgAdmin_Email}
       PGADMIN_DEFAULT_PASSWORD: ${pgAdmin_Password}
-      PGADMIN_LISTEN_PORT: 5050
+      PGADMIN_LISTEN_PORT: 81
     ports:
-      - "5050:5050"
+      - "5050:81"
     networks:
       app_net:
         ipv4_address: 192.168.0.5
