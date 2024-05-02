@@ -22,7 +22,7 @@ services:
         ipv4_address: 192.168.0.2
 
   pgadmin:
-    container_name: pgadmin
+    container_name: 10ktf_pgadmin
     restart: on-failure
     image: dpage/pgadmin4
     volumes:
