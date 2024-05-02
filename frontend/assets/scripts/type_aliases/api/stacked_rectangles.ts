@@ -25,6 +25,7 @@ export type Transaction_Literals = keyof No_Index_Signature_Transactions;
 type Heatmap_Literals = keyof No_Index_Signature_Heatmap;
 
 type Address_Literal = Extract<Transaction_Literals, "Address">
+type Total_Transaction_Literal = Extract<Transaction_Literals, "Total Transactions">
 //#endregion
 
 //#region Index Signature
@@ -54,11 +55,9 @@ export type Stacked_Rectangle_X_Literals = Volume_and_Heatmap_X_Literal | Transa
 //#endregion
 
 //#region Y Axis
-type Transction_Y_Literal = Extract<Transaction_Literals, "Total Transactions">;
-
 type Heatmap_Y_Literal = Getting_Key_of_Type_Alias<Heatmap_Y_Dictionary, "Numbered Day of Week">;
 
-export type Stacked_Rectangle_Y_Literals = ETH_Literal | Transction_Y_Literal | Heatmap_Y_Literal;
+export type Stacked_Rectangle_Y_Literals = ETH_Literal | Total_Transaction_Literal | Heatmap_Y_Literal;
 
 export type Transaction_Y_Dictionary = Map_Y_Tuple<Pick<Index_Signature_Transactions, "Total Transactions">>;
 
@@ -101,7 +100,7 @@ export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain_Tuple
 //#region Skip Keys
 export const Skipped_Stacked_Rectangles_Key = ["Month Year", "Address", "Total Transactions"] as const;
 
-export type Skipping_Transctions_Keys = [Address_Literal, Transction_Y_Literal];
+export type Skipping_Transctions_Keys = [Address_Literal, Total_Transaction_Literal];
 
 export type Stacked_Rectangles_Skipped_Keys = Volume_and_Heatmap_X_Literal | Skipping_Transctions_Keys;
 //#endregion
