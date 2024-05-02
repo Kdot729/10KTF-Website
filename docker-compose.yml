@@ -29,6 +29,7 @@ services:
       - ./volumes/pgadmin:/var/lib/pgadmin
     env_file:
       - ./.env
+    user: '$UID:$GID'
     environment:
       PGADMIN_DEFAULT_EMAIL: ${pgAdmin_Email}
       PGADMIN_DEFAULT_PASSWORD: ${pgAdmin_Password}
