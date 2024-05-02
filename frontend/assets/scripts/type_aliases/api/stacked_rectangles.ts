@@ -93,10 +93,11 @@ export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume
 //#endregion
 
 //#region Ordinal
-export type Transaction_Ordinal_Domain = readonly [Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Sold">, 
-                                                    Getting_Key_of_Type_Alias<No_Index_Signature_Transactions, "Bought">];
+let Transaction_Ordinal_Domain = ["Sold", "Bought"] as const;
 
-export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain | Non_Abbreviated_Day_of_Week_Tuple
+export type Transaction_Ordinal_Domain_Tuple = typeof Transaction_Ordinal_Domain;
+
+export type Stacked_Rectangle_Ordinal_Domiain = Transaction_Ordinal_Domain_Tuple | Non_Abbreviated_Day_of_Week_Tuple
 //#endregion
 
 //#region Skip Keys
@@ -121,7 +122,7 @@ type No_Index_Signature_Monthly_Volume_JSON = Rest_API<Volume_and_Heatmap_X_Dict
 type No_Index_Signature_Transaction_JSON = Rest_API<Transaction_X_Dictionary, 
                                                     Transaction_Y_Dictionary, 
                                                     No_Index_Signature_Transactions, 
-                                                    Transaction_Ordinal_Domain, 
+                                                    Transaction_Ordinal_Domain_Tuple, 
                                                     Skipping_Transctions_Keys>;
 
 type No_Index_Signature_Heatmap_JSON = Rest_API<Volume_and_Heatmap_X_Dictionary, 
