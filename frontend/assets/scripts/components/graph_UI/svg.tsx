@@ -11,7 +11,7 @@ export let SVG_Component = (): JSX.Element =>
 
     return  (
                 <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
-                    <rect width={Width_of_SVG} height={innerHeight} fill={"pink"}/>
+                    <rect width={Width_of_SVG} height={innerHeight} fill={"#e4ece8"}/>
                     <g id={"transforming-svg-container"} transform={ Translating_Group_Element }>
                     <Router />
                     </g>
