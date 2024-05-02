@@ -1,4 +1,4 @@
-import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
+import { Day_of_Week_ETH, Month_Year_Format, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Signature_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
 import { Axis_Dictionary, ETH_Dictionary, ETH_Literal, ETH_Tuple, Rest_API, Sequential_Scale, X_Scale_Band } from "./api";
 
@@ -43,7 +43,7 @@ type Index_Signature_Heatmap = Index_Signature_Rectangle<No_Index_Signature_Heat
 //#region X Axis
 type Transaction_X_Literal = Extract<Transaction_Literals, Address_Literal>;
 
-type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Month_Year_Literal, Month_Year[]>;
+type Volume_and_Heatmap_X_Dictionary = Axis_Dictionary<Month_Year_Literal, Month_Year_Format[]>;
 
 type Transaction_X_Dictionary = Axis_Dictionary<Transaction_X_Literal, string[]>;
 

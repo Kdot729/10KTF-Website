@@ -6,7 +6,7 @@ let Years_Since_Trading = [2021, 2022, 2023, 2024] as const;
 
 type Years_Since_Trading = typeof Years_Since_Trading[number];
 
-export type Month_Year = `${Abbreviated_Months}-${Years_Since_Trading}`;
+export type Month_Year_Format = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
 let Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
@@ -40,4 +40,4 @@ export type Index_Signature_Abbreviated_Day_of_Week_Alias =
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
 
-export type Month_Year_Dictionary = {"Month Year": Month_Year};
+export type Month_Year_Dictionary = {"Month Year": Month_Year_Format};

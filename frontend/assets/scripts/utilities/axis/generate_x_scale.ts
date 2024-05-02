@@ -2,7 +2,6 @@ import { ScaleBand, scaleBand, ScaleTime, scaleTime } from "d3";
 import { Graph_Classification_Alias } from "../../type_aliases/categories";
 import { Get_Axis_Key_and_Values } from "./axis";
 import { Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals } from "../../type_aliases/api/stacked_rectangles";
-import { Month_Year } from "../../type_aliases/date";
 import { Slicing_if_Necessary } from "../data";
 import { X_Scale_Band } from "../../type_aliases/api/api";
 
