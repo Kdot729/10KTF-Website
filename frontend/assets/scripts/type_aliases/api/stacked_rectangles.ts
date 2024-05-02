@@ -1,6 +1,6 @@
 import { Day_of_Week_ETH, Month_Year, Month_Year_Dictionary, Non_Abbreviated_Day_of_Week_Tuple, Numbered_Day_of_Week } from "../date";
 import { Getting_Key_of_Type_Alias, Getting_Value_of_Type_Alias, Index_Signature_Rectangle, Index_Signature_REST_API, Map_Y_Tuple, Y_Tuple } from "../generic";
-import { Axis_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale, X_Scale_Band } from "./api";
+import { Axis_Dictionary, ETH_Dictionary, ETH_Tuple, Rest_API, Sequential_Scale, X_Scale_Band } from "./api";
 
 //#region No Index Signature
 type No_Index_Signature_Monthly_Volume =
@@ -54,7 +54,7 @@ export type Stacked_Rectangle_X_Literals = Volume_and_Heatmap_X_Literal | Transa
 //#endregion
 
 //#region Y Axis
-type Volume_Y_Literal = Extract<Monthly_Volume_Literals, "ETH">;
+type Volume_Y_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 
 type Transction_Y_Literal = Extract<Transaction_Literals, "Total Transactions">;
 
