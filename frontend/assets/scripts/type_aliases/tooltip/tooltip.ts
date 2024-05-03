@@ -28,9 +28,9 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
                                                         & 
                                                         { 
                                                         gridColumn: Specify_Vector_and_Amount_Spanning,
-                                                        gridTemplateColumns:    `${number}px repeat(${number}, ${number}px)` | 
-                                                                                `${number}px ${number}px` | 
-                                                                                `${number}px`
+                                                        gridTemplateColumns: `${Using_Pixels} ${Templating_in_Pixels}` | 
+                                                                                `${Using_Pixels} ${Using_Pixels}` | 
+                                                                                `${Using_Pixels}`
                                                         };
 
 export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
