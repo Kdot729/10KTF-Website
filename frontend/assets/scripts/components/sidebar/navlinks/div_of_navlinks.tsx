@@ -1,6 +1,6 @@
 import { useGrid } from "../../../hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Repeating_Vectors_and_Overflow_Grid } from "../../../type_aliases/sidebar/component_grid";
+import { Repeating_Vectors_and_Overflow_Grid } from "../../../type_aliases/css/component_grid";
 
 export function Div_of_Navlinks(properties: any): JSX.Element
 {
