@@ -1,6 +1,6 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
-        Template_Column_and_Row, Specify_Vector_in_Pixels } from "../sidebar/grid_css";
+        Template_Column_and_Row, Specify_Vector_in_Pixels } from "../css/grid_css";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
         Format_of_Border, Outline_Border } from "../css/css";
