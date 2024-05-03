@@ -12,14 +12,10 @@ import { Hex_or_RGB } from "../css/color";
 
 type Spanning_Amount_of_Columns = Override_Picked_CSS<"gridColumn", Specify_Vector_and_Amount_Spanning>
 
-type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
-
-export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_Border &
-                                {
-                                    gridTemplateColumns: Using_Pixels;
-                                    gridTemplateRows: Templating_in_Pixels;
-                                    border: Format_of_Border;
-                                };
+export type Single_Column_Repeat_Rows_with_Border = Template_Column_and_Row & Border_Radius & 
+                                                    Override_Picked_CSS<"border", Format_of_Border> &
+                                                    Override_Picked_CSS<"gridTemplateColumns", Using_Pixels> & 
+                                                    Override_Picked_CSS<"gridTemplateRows", Templating_in_Pixels>
 
 export type Display_Grid_with_Auto_Rows = Grid_Display & 
                                             Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
