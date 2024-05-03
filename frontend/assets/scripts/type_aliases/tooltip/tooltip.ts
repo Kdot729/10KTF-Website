@@ -1,7 +1,8 @@
 import { Flex_Literal, Grid_Literal,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
         Template_Column_and_Row, Specify_Vector_in_Pixels, 
-        Templating_in_Pixels} from "../css/grid";
+        Templating_in_Pixels,
+        Override_Picked_CSS} from "../css/grid";
 import { Using_Pixels, Background_Color, 
         Border_Radius,
         Format_of_Border, Outline_Border } from "../css/css";
@@ -17,12 +18,8 @@ export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_B
                                     border: Format_of_Border;
                                 };
 
-export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
-                                            &
-                                            {
-                                                display: Grid_Literal,
-                                                gridAutoRows: Specify_Vector_in_Pixels
-                                            };
+export type Display_Grid_with_Auto_Rows = Override_Picked_CSS<"display", Grid_Literal> & 
+                                            Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
 
 export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
                                                         & 
