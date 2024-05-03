@@ -28,6 +28,10 @@ export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Colu
 
 type Override_Picked_CSS<CSS extends keyof CSSProperties, Value> ={[Property in keyof Pick<CSSProperties, CSS>]-?: Value};
 
+type Templating_Columns = Override_Picked_CSS<"gridTemplateColumns", Format_of_Templates>
+
+type Templating_Rows = Override_Picked_CSS<"gridTemplateRows", Format_of_Templates>
+
 export type Template_Column_and_Row =   Base_Grid &
                                         Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
                                         {
