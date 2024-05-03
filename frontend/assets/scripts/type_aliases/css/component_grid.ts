@@ -19,11 +19,10 @@ export type Overflow_and_Z_Index_Grid = Overflow_Grid & Z_Index;
 
 export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
 
-export type Double_Pixel_Column_and_Single_Pixel_Row_Grid = Template_Column_and_Row &
-{ 
-    gridTemplateColumns: Two_Columns_in_Pixels;
-    gridTemplateRows: Using_Pixels;
-};
+export type Double_Pixel_Column_and_Single_Pixel_Row_Grid = Template_Column_and_Row & Templating_Rows_in_Pixels &
+                                                            { 
+                                                                gridTemplateColumns: Two_Columns_in_Pixels;
+                                                            };
 
 export type Visible_Template_Column_and_Auto_Row_Grid = Template_Column_and_Auto_Row & Override_Root_CSS_Overflow_to_Visible;
 
