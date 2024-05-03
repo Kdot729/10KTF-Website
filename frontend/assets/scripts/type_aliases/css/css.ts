@@ -18,6 +18,7 @@ export type Outline_Border = Pick<CSSProperties, "outline"> &
                                 outline: Format_of_Border;
                             };
 
+type backgroundColor = Pick<CSSProperties, "backgroundColor">
 export interface Background_Color extends Pick<CSSProperties, "backgroundColor"> 
 {
     backgroundColor: Hex_or_RGB;
