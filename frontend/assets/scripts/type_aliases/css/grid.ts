@@ -13,12 +13,13 @@ export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
+type Spanning = `span ${number}`
 
-type Vector = `${number} / span ${number}` | `span ${number}` | Using_Pixels | `${number}`;
+type Vector = `${number} / ${Spanning}` | Spanning | Using_Pixels | `${number}`;
 
 export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
 
-export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / span ${number}`>;
+export type Specify_Vector_and_Amount_Spanning = Extract<Vector, `${number} / ${Spanning}`>;
 
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
