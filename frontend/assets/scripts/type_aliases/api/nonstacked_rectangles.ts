@@ -21,7 +21,7 @@ type Scatter_X_Literal = Extract<Scatter_Keys, "Date">;
 
 export type Non_Stacked_Rectangle_X_Literals = Scatter_X_Literal;
 
-export type Scatter_X_Dictionary = Axis_Dictionary<"Date", Year_Month_Day[]>;
+export type Scatter_X_Dictionary = Axis_Dictionary<Scatter_X_Literal, Year_Month_Day[]>;
 
 export type Non_Stacked_Rectangle_X_Array = Getting_Value_of_Type_Alias<Scatter_X_Dictionary>;
 //#endregion
