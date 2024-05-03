@@ -1,14 +1,9 @@
 import { CSSProperties } from "react";
 import { Background_Color, Using_Pixels } from "./css";
 
-export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">
-                        &
-                        {
-                            display: Grid_Literal;
-                            gridColumn: Vector;
-                            gridRow: Vector;
-                        };
-                        
+export type Base_Grid = Override_Picked_CSS<"display", Grid_Literal> & Override_Picked_CSS<"gridColumn", Vector> &
+                        Override_Picked_CSS<"gridRow", Vector>
+
 export type Grid_Literal = "grid";
 export type Flex_Literal = "flex";
 
