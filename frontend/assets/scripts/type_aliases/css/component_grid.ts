@@ -12,10 +12,10 @@ import { Background_Color } from "./css";
 type Templating_Columns_in_Pixels = Override_Picked_CSS<"gridTemplateColumns", Using_Pixels>
 type Templating_Rows_in_Pixels = Override_Picked_CSS<"gridTemplateRows", Using_Pixels>
 
-type Template_Column_and_Row_with_Rows_in_Pixels = Template_Column_and_Row & Templating_Rows_in_Pixels
+type Template_Column_and_Row_with_Rows_in_Pixels = Omit<Template_Column_and_Row, "gridTemplateRows"> & Templating_Rows_in_Pixels
 
-export type Overflow_Grid = Template_Column_and_Row_with_Rows_in_Pixels & Visible_Overflow & 
-                            Templating_Columns_in_Pixels
+export type Overflow_Grid = Omit<Template_Column_and_Row_with_Rows_in_Pixels, "gridTemplateColumns"> & 
+                            Visible_Overflow & Templating_Columns_in_Pixels
 
 export type Overflow_and_Z_Index_Grid = Overflow_Grid & Z_Index;
 
