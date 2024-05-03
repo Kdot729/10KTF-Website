@@ -24,13 +24,12 @@ export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_B
 export type Display_Grid_with_Auto_Rows = Grid_Display & 
                                             Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
 
-export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
+export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, "gridTemplateColumns">
                                                         & 
-                                                        { 
-                                                        gridColumn: Specify_Vector_and_Amount_Spanning,
+                                                        {
                                                         gridTemplateColumns: `${Using_Pixels} ${Templating_in_Pixels}` | 
                                                                                 Two_Columns_in_Pixels | Using_Pixels
-                                                        };
+                                                        } & Spanning_Amount_of_Columns;
 
 export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
                                                                 Display_Grid_with_Auto_Rows & 
@@ -43,7 +42,7 @@ export type Thirty_by_Thirty_Logo = Override_Picked_CSS<"height", "30px"> & Over
 export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     | "alignItems" | "marginLeft"
                                     | "textDecoration" |
-                                    "gridColumn" | "gridAutoRows">
+                                    "gridAutoRows">
                                     & 
                                     { 
                                         color: Hex_or_RGB,
@@ -51,6 +50,5 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                         alignItems: "center",
                                         marginLeft: Using_Pixels,
                                         textDecoration: "none",
-                                        gridColumn: Specify_Vector_and_Amount_Spanning,
                                         gridAutoRows: Specify_Vector_and_Amount_Spanning
-                                    };
+                                    } & Spanning_Amount_of_Columns;
