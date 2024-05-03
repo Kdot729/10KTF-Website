@@ -1,7 +1,8 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
         Template_Column_and_Row, Specify_Vector_in_Pixels, 
-        Templating_in_Pixels} from "../css/grid";
+        Templating_in_Pixels,
+        Format_of_Templates} from "../css/grid";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
         Format_of_Border, Outline_Border } from "../css/css";
@@ -29,8 +30,7 @@ export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "g
                                                         { 
                                                         gridColumn: Specify_Vector_and_Amount_Spanning,
                                                         gridTemplateColumns: `${Using_Pixels} ${Templating_in_Pixels}` | 
-                                                                                `${Using_Pixels} ${Using_Pixels}` | 
-                                                                                `${Using_Pixels}`
+                                                                                Two_Columns_in_Pixels | Using_Pixels
                                                         };
 
 export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
