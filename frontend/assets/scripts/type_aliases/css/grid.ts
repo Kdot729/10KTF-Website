@@ -32,19 +32,10 @@ type Templating_Columns = Override_Picked_CSS<"gridTemplateColumns", Format_of_T
 
 type Templating_Rows = Override_Picked_CSS<"gridTemplateRows", Format_of_Templates>
 
-export type Template_Column_and_Row =   Base_Grid &
-                                        Pick<CSSProperties, "gridTemplateRows" | "gridTemplateColumns"> &
-                                        {
-                                            gridTemplateColumns: Format_of_Templates;
-                                            gridTemplateRows: Format_of_Templates;
-                                        };
+export type Template_Column_and_Row = Base_Grid & Templating_Columns & Templating_Rows
 
-export type Template_Column_and_Auto_Row =  Base_Grid &
-                                            Pick<CSSProperties, "gridAutoRows" | "gridTemplateColumns"> &
-                                            {
-                                                gridTemplateColumns: Format_of_Templates;
-                                                gridAutoRows: Using_Pixels;
-                                            };
+export type Template_Column_and_Auto_Row =  Base_Grid & Templating_Columns & 
+                                            Override_Picked_CSS<"gridAutoRows", Using_Pixels>
 
 export type Grid_with_Background_Color = Template_Column_and_Row & Background_Color;
 
