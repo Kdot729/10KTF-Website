@@ -12,6 +12,8 @@ export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow"
 export type Display_is_Grid = "grid";
 export type Display_is_Flex = "flex";
 
+export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
+
 type Vector = `${number} / span ${number}` | `span ${number}` | Using_Pixels | `${number}`;
 
 export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
