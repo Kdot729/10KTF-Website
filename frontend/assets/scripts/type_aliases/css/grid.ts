@@ -26,7 +26,7 @@ export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Columns_in_Pixels;
 
-type Override_Picked_CSS<CSS extends keyof CSSProperties, Value> ={[Property in keyof Pick<CSSProperties, CSS>]-?: Value};
+export type Override_Picked_CSS<CSS extends keyof CSSProperties, Value> ={[Property in keyof Pick<CSSProperties, CSS>]-?: Value};
 
 type Templating_Columns = Override_Picked_CSS<"gridTemplateColumns", Format_of_Templates>
 
