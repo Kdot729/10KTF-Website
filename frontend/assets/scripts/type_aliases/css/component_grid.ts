@@ -3,11 +3,13 @@ import { Template_Column_and_Row,
         Template_Column_and_Auto_Row, 
         Two_Columns_in_Pixels, Display_is_Flex,
         Base_Grid, 
-        Templating_in_Pixels} from "./grid";
+        Templating_in_Pixels,
+        Override_Picked_CSS} from "./grid";
 import { Override_Root_CSS_Overflow_to_Visible } from "./overflow_css";
 import { Z_Index, Using_Pixels } from "./css";
 import { Background_Color } from "./css";
 
+type Templating_Row_in_Pixels = Override_Picked_CSS<"gridTemplateRows", Using_Pixels>
 export interface Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
 {
     gridTemplateColumns: Using_Pixels;
