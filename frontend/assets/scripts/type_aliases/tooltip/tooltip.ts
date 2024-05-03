@@ -35,7 +35,7 @@ export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color
                                                                 Specifing_Columns_and_Templates_Columns &
                                                                 Outline_Border;
 
-export type Logo_Dimensions = Override_Picked_CSS<"height", "30px"> & Override_Picked_CSS<"width", "30px">
+export type Thirty_by_Thirty_Logo = Override_Picked_CSS<"height", "30px"> & Override_Picked_CSS<"width", "30px">
 
 //TODO Need to short code for Picked_Types_for_Span
 export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
