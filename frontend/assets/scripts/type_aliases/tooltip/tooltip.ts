@@ -1,10 +1,9 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
         Template_Column_and_Row, Specify_Vector_in_Pixels, 
-        Templating_in_Pixels,
-        Format_of_Templates} from "../css/grid";
+        Templating_in_Pixels} from "../css/grid";
 import { Using_Pixels, Background_Color, 
-        Background_is_Transparent, Border_Radius,
+        Border_Radius,
         Format_of_Border, Outline_Border } from "../css/css";
 import { CSSProperties } from "react";
 import { Hex_or_RGB } from "../css/color";

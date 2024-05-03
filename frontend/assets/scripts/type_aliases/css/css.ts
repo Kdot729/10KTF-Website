@@ -15,6 +15,4 @@ type backgroundColor = Pick<CSSProperties, "backgroundColor">
 
 export type Background_Color = backgroundColor & {backgroundColor: Hex_or_RGB}
 
-export type Background_is_Transparent = backgroundColor & {backgroundColor: "transparent"}
-
 export type Translate_Alias = `translate(${number}, ${number})`
