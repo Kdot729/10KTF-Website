@@ -19,14 +19,9 @@ export type Outline_Border = Pick<CSSProperties, "outline"> &
                             };
 
 type backgroundColor = Pick<CSSProperties, "backgroundColor">
-export interface Background_Color extends Pick<CSSProperties, "backgroundColor"> 
-{
-    backgroundColor: Hex_or_RGB;
-};
 
-export type Background_is_Transparent =     Pick<CSSProperties, "backgroundColor"> &
-                                            {
-                                                backgroundColor: "transparent";
-                                            };
+export type Background_Color = backgroundColor & {backgroundColor: Hex_or_RGB};
+
+export type Background_is_Transparent = backgroundColor & {backgroundColor: "transparent"};
 
 export type Translate_Alias = `translate(${number}, ${number})`;
