@@ -1,7 +1,7 @@
 import { Template_Column_and_Row, 
         Grid_with_Background_Color, 
         Template_Column_and_Auto_Row, 
-        Two_Columns_in_Pixels, Display_is_Flex,
+        Two_Columns_in_Pixels, Flex_Literal,
         Base_Grid, 
         Templating_in_Pixels,
         Override_Picked_CSS} from "./grid";
@@ -37,6 +37,6 @@ export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and
 };
 
 export type Flex_Inside_Grid =  Omit<Base_Grid, "display"> & 
-                                { "display": Display_is_Flex; };
+                                { "display": Flex_Literal; };
 
 export type Flex_and_Background_Color_Grid = Flex_Inside_Grid & Background_Color;

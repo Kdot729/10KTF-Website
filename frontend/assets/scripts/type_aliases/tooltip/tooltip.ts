@@ -1,4 +1,4 @@
-import { Display_is_Flex, Display_is_Grid,
+import { Flex_Literal, Grid_Literal,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
         Template_Column_and_Row, Specify_Vector_in_Pixels, 
         Templating_in_Pixels} from "../css/grid";
@@ -20,7 +20,7 @@ export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_B
 export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
                                             &
                                             {
-                                                display: Display_is_Grid,
+                                                display: Grid_Literal,
                                                 gridAutoRows: Specify_Vector_in_Pixels
                                             };
 
@@ -51,7 +51,7 @@ export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
                                     & 
                                     { 
                                         color: Hex_or_RGB,
-                                        display: Display_is_Flex
+                                        display: Flex_Literal
                                         alignItems: "center",
                                         marginLeft: Using_Pixels,
                                         textDecoration: "none",

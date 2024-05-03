@@ -4,13 +4,13 @@ import { Background_Color, Using_Pixels } from "./css";
 export type Base_Grid = Pick<CSSProperties, "display" | "gridColumn" | "gridRow">
                         &
                         {
-                            display: Display_is_Grid;
+                            display: Grid_Literal;
                             gridColumn: Vector;
                             gridRow: Vector;
                         };
                         
-export type Display_is_Grid = "grid";
-export type Display_is_Flex = "flex";
+export type Grid_Literal = "grid";
+export type Flex_Literal = "flex";
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning = `span ${number}`
