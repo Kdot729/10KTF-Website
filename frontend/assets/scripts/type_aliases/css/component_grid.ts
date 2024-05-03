@@ -5,7 +5,7 @@ import { Template_Column_and_Row,
         Base_Grid, 
         Templating_in_Pixels,
         Override_Picked_CSS} from "./grid";
-import { Override_Root_CSS_Overflow_to_Visible } from "./overflow";
+import { Visible_Overflow } from "./overflow";
 import { Z_Index, Using_Pixels } from "./css";
 import { Background_Color } from "./css";
 
@@ -14,7 +14,7 @@ type Templating_Rows_in_Pixels = Override_Picked_CSS<"gridTemplateRows", Using_P
 
 type Template_Column_and_Row_with_Rows_in_Pixels = Template_Column_and_Row & Templating_Rows_in_Pixels
 
-export type Overflow_Grid = Template_Column_and_Row_with_Rows_in_Pixels & Override_Root_CSS_Overflow_to_Visible & 
+export type Overflow_Grid = Template_Column_and_Row_with_Rows_in_Pixels & Visible_Overflow & 
                             Templating_Columns_in_Pixels
 
 export type Overflow_and_Z_Index_Grid = Overflow_Grid & Z_Index;
@@ -26,11 +26,11 @@ export type Double_Pixel_Column_and_Single_Pixel_Row_Grid = Template_Column_and_
                                                                 gridTemplateColumns: Two_Columns_in_Pixels;
                                                             };
 
-export type Visible_Template_Column_and_Auto_Row_Grid = Template_Column_and_Auto_Row & Override_Root_CSS_Overflow_to_Visible;
+export type Visible_Template_Column_and_Auto_Row_Grid = Template_Column_and_Auto_Row & Visible_Overflow;
 
-export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Override_Root_CSS_Overflow_to_Visible;
+export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Visible_Overflow;
 
-export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
+export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and_Row, Visible_Overflow
 {
     gridTemplateColumns: Templating_in_Pixels;
     gridTemplateRows: Templating_in_Pixels;
