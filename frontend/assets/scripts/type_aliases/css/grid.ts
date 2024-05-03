@@ -3,7 +3,7 @@ import { Background_Color, Using_Pixels } from "./css";
 
 export type Grid_Display = Override_Picked_CSS<"display", Grid_Literal>
 
-export type Base_Grid = Override_Picked_CSS<"display", Grid_Literal> & Override_Picked_CSS<"gridColumn", Vector> &
+export type Base_Grid = Grid_Display & Override_Picked_CSS<"gridColumn", Vector> &
                         Override_Picked_CSS<"gridRow", Vector>
 
 export type Grid_Literal = "grid";
