@@ -20,12 +20,8 @@ export type Single_Column_Repeat_Rows_with_Border = Template_Column_and_Row & Bo
 export type Display_Grid_with_Auto_Rows = Grid_Display & 
                                             Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
 
-export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, "gridTemplateColumns">
-                                                        & 
-                                                        {
-                                                        gridTemplateColumns: `${Using_Pixels} ${Templating_in_Pixels}` | 
-                                                                                Two_Columns_in_Pixels | Using_Pixels
-                                                        } & Spanning_Amount_of_Columns;
+export type Specifing_Columns_and_Templates_Columns = Override_Picked_CSS<"gridTemplateColumns", `${Using_Pixels} ${Templating_in_Pixels}` | Two_Columns_in_Pixels | Using_Pixels> & 
+                                                        Spanning_Amount_of_Columns;
 
 export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
                                                                 Display_Grid_with_Auto_Rows & 
