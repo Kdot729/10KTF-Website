@@ -2,7 +2,8 @@ import { Template_Column_and_Row,
         Grid_with_Background_Color, 
         Template_Column_and_Auto_Row, 
         Two_Columns_in_Pixels, Display_is_Flex,
-        Base_Grid } from "./grid";
+        Base_Grid, 
+        Templating_in_Pixels} from "./grid";
 import { Override_Root_CSS_Overflow_to_Visible } from "./overflow_css";
 import { Z_Index, Using_Pixels } from "./css";
 import { Background_Color } from "./css";
@@ -28,8 +29,8 @@ export type Background_Color_and_Visible_Grid = Grid_with_Background_Color & Ove
 
 export interface Repeating_Vectors_and_Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
 {
-    gridTemplateColumns: `repeat(${number}, ${Using_Pixels})`;
-    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
+    gridTemplateColumns: Templating_in_Pixels;
+    gridTemplateRows: Templating_in_Pixels;
 };
 
 export type Flex_Inside_Grid =  Omit<Base_Grid, "display"> & 

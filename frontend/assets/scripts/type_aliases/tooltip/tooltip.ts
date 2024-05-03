@@ -1,6 +1,7 @@
 import { Display_is_Flex, Display_is_Grid,
         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
-        Template_Column_and_Row, Specify_Vector_in_Pixels } from "../css/grid";
+        Template_Column_and_Row, Specify_Vector_in_Pixels, 
+        Templating_in_Pixels} from "../css/grid";
 import { Using_Pixels, Background_Color, 
         Background_is_Transparent, Border_Radius,
         Format_of_Border, Outline_Border } from "../css/css";
@@ -12,7 +13,7 @@ type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius
 export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_Border &
                                 {
                                     gridTemplateColumns: Using_Pixels;
-                                    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
+                                    gridTemplateRows: Templating_in_Pixels;
                                     border: Format_of_Border;
                                 };
 
