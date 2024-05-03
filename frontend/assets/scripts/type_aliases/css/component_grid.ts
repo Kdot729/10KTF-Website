@@ -9,12 +9,12 @@ import { Override_Root_CSS_Overflow_to_Visible } from "./overflow_css";
 import { Z_Index, Using_Pixels } from "./css";
 import { Background_Color } from "./css";
 
-type Templating_Row_in_Pixels = Override_Picked_CSS<"gridTemplateRows", Using_Pixels>
-export interface Overflow_Grid extends Template_Column_and_Row, Override_Root_CSS_Overflow_to_Visible
-{
-    gridTemplateColumns: Using_Pixels;
-    gridTemplateRows: Using_Pixels;
-};
+type Templating_Columns_in_Pixels = Override_Picked_CSS<"gridTemplateColumns", Using_Pixels>
+type Templating_Rows_in_Pixels = Override_Picked_CSS<"gridTemplateRows", Using_Pixels>
+
+export type Overflow_Grid = Template_Column_and_Row & Override_Root_CSS_Overflow_to_Visible & 
+                            Templating_Rows_in_Pixels & Templating_Columns_in_Pixels
+
 export type Overflow_and_Z_Index_Grid = Overflow_Grid & Z_Index;
 
 export type Overflow_Z_Index_and_Background_Color_Grid = Overflow_and_Z_Index_Grid & Background_Color;
