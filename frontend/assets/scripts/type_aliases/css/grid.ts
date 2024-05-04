@@ -34,15 +34,15 @@ export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CS
 
 type Visible_Grid = Base_Grid & Visible_Overflow
 
-type Pixel_Template_Column = Record<"gridTemplateColumns", Pixel_Number>
+type Pixel_Template_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
 
-type Pixel_Template_Row = Record<"gridTemplateRows", Pixel_Number>
+type Pixel_Template_Row = Override_CSSProperties<"gridTemplateRows", Pixel_Number>
 
-type Repeat_Template_Column = Record<"gridTemplateColumns", Repeat_Pixel_Vector>
+type Repeat_Template_Column = Override_CSSProperties<"gridTemplateColumns", Repeat_Pixel_Vector>
 
-type Repeat_Template_Row = Record<"gridTemplateRows", Repeat_Pixel_Vector>
+type Repeat_Template_Row = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel_Vector>
 
-type Two_Columns_in_Pixels = Record<"gridTemplateColumns", Double_Pixel_Vectors>
+type Two_Columns_in_Pixels = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
 
 export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Pixel_Template_Column, Pixel_Template_Row>
 
