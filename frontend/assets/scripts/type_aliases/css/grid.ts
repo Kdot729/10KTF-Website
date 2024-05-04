@@ -23,7 +23,7 @@ export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Colu
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
-export type Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
+export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
                     Override_CSSProperties<"gridRow", Spanning_From>
 
-export type Flex = Omit<Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
+export type Flex = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
