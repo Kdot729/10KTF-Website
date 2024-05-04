@@ -35,4 +35,6 @@ type Pixel_Template_Column = Record<"gridTemplateColumns", Using_Pixels>
 
 type Pixel_Template_Row = Record<"gridTemplateRows", Using_Pixels>
 
+type Two_Columns_in_Pixels = Record<"gridTemplateColumns", Two_Vectors_in_Pixels>
+
 export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Pixel_Template_Column, Pixel_Template_Row>
