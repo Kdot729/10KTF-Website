@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { Background_Color, Using_Pixels, Z_Index } from "./css";
+import { Background_Color, Pixel_Number, Z_Index } from "./css";
 import { Visible_Overflow } from "./overflow";
 
 //#region Literals
@@ -17,12 +17,12 @@ type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Row
 type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
 type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
 
-export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
+export type Templating_in_Pixels = `repeat(${number}, ${Pixel_Number})`
 type Spanning_From = `${number} / span ${number}`
 
-type Vector = Spanning_From | Using_Pixels | Two_Vectors_in_Pixels | Templating_in_Pixels;
+type Vector = Spanning_From | Pixel_Number | Two_Vectors_in_Pixels | Templating_in_Pixels;
 
-export type Two_Vectors_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
+export type Two_Vectors_in_Pixels = `${Pixel_Number} ${Pixel_Number}`;
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
@@ -33,9 +33,9 @@ export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CS
 
 type Visible_Grid = Base_Grid & Visible_Overflow
 
-type Pixel_Template_Column = Record<"gridTemplateColumns", Using_Pixels>
+type Pixel_Template_Column = Record<"gridTemplateColumns", Pixel_Number>
 
-type Pixel_Template_Row = Record<"gridTemplateRows", Using_Pixels>
+type Pixel_Template_Row = Record<"gridTemplateRows", Pixel_Number>
 
 type Repeat_Template_Column = Record<"gridTemplateColumns", Templating_in_Pixels>
 

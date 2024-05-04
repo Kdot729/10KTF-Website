@@ -2,13 +2,13 @@ import { CSSProperties } from "react";
 import { Hex_or_RGB } from "./color";
 import { Override_CSSProperties } from "./grid";
 
-export type Using_Pixels = `${number}px`
+export type Pixel_Number = `${number}px`
 
 export type Z_Index = Override_CSSProperties<"zIndex", `${number}`>
 
-export type Border_Radius = Override_CSSProperties<"borderRadius", Using_Pixels>
+export type Border_Radius = Override_CSSProperties<"borderRadius", Pixel_Number>
 
-export type Format_of_Border = `${Using_Pixels} solid ${Hex_or_RGB}`
+export type Format_of_Border = `${Pixel_Number} solid ${Hex_or_RGB}`
 
 export type Outline_Border = Override_CSSProperties<"outline", Format_of_Border>
 
