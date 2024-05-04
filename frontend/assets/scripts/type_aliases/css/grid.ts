@@ -32,7 +32,7 @@ export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
                     Override_CSSProperties<"gridRow", Spanning_From>
 
-export type Flex = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
+export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
 
 type Visible_Grid = Base_Grid & Visible_Overflow
 

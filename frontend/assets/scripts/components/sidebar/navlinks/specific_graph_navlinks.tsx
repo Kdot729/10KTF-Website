@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
-import { Flex } from "../../../type_aliases/css/grid";
+import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
@@ -21,7 +21,7 @@ export function Specific_Graph_Navlinks(properties: any): JSX.Element
         //Note Increment index because column start at 1, not 0
         let Flex_and_Vectors = Specify_Column_in_Grid(++index);
 
-        let All_Specific_Graph_Navlinks_Styles: Flex & Background_Color = {...Flex_and_Vectors, ...Background_Color};
+        let All_Specific_Graph_Navlinks_Styles: Flex_Column_and_Row & Background_Color = {...Flex_and_Vectors, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
@@ -31,7 +31,7 @@ export function Specific_Graph_Navlinks(properties: any): JSX.Element
     });
 };
 
-function Specify_Column_in_Grid(Column_Number: number): Flex
+function Specify_Column_in_Grid(Column_Number: number): Flex_Column_and_Row
 {
     return  {
                 display: "flex",
