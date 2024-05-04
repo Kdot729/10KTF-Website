@@ -35,3 +35,7 @@ export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Span
 export type Flex = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
 
 type Visible_Grid = Base_Grid & Visible_Overflow
+
+type Pixel_Template_Column = Record<"gridTemplateColumns", Using_Pixels>
+
+type Pixel_Template_Row = Record<"gridTemplateRows", Using_Pixels>
