@@ -24,7 +24,7 @@ type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_C
 //#region Generic
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
-type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
+type Specify_Vector<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
 //#endregion
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
@@ -46,10 +46,10 @@ type Repeat_Pixel_Rows = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel
 
 type Double_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
 
-export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Single_Pixel_Column, Single_Pixel_Row>
+export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Vector<Single_Pixel_Column, Single_Pixel_Row>
 
 export type Z_Index_Template_Dimensions_Visible_Grid = Template_Dimensions_Visible_Grid & Z_Index
 
-export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Grid_Dimensions<Double_Pixel_Column, Single_Pixel_Row>
+export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
 
-export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Repeat_Pixel_Columns, Repeat_Pixel_Rows>
+export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Vector<Repeat_Pixel_Columns, Repeat_Pixel_Rows>
