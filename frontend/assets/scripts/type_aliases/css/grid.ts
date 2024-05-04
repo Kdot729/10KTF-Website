@@ -16,7 +16,7 @@ type Display_Literal = "display"
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning_From = `${number} / span ${number}`
 
-type Vector = Spanning_From | Using_Pixels | Two_Vectors_in_Pixels;
+type Vector = Spanning_From | Using_Pixels | Two_Vectors_in_Pixels | Templating_in_Pixels;
 
 export type Two_Vectors_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
@@ -33,8 +33,14 @@ type Pixel_Template_Column = Record<"gridTemplateColumns", Using_Pixels>
 
 type Pixel_Template_Row = Record<"gridTemplateRows", Using_Pixels>
 
+type Repeat_Template_Column = Record<"gridTemplateColumns", Templating_in_Pixels>
+
+type Repeat_Template_Row = Record<"gridTemplateRows", Templating_in_Pixels>
+
 type Two_Columns_in_Pixels = Record<"gridTemplateColumns", Two_Vectors_in_Pixels>
 
 export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Pixel_Template_Column, Pixel_Template_Row>
 
 export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Grid_Dimensions<Two_Columns_in_Pixels, Pixel_Template_Row>
+
+export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Repeat_Template_Column, Repeat_Template_Row>
