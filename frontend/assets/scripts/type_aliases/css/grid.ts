@@ -5,6 +5,7 @@ export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Valu
 
 export type Grid_Literal = "grid";
 export type Flex_Literal = "flex";
+type Display_Literal = "display"
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning = `span ${number}`
@@ -20,9 +21,9 @@ export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Columns_in_Pixels;
 
-export type Grid_Display = Override_CSSProperties<"display", Grid_Literal>
+export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
 export type Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
                     Override_CSSProperties<"gridRow", Spanning_From>
 
-export type Flex = Omit<Grid, "display"> & Override_CSSProperties<"display", Flex_Literal>
+export type Flex = Omit<Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
