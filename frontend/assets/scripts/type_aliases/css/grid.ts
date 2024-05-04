@@ -16,7 +16,7 @@ type Display_Literal = "display"
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning_From = `${number} / span ${number}`
 
-type Vector = Spanning_From | Using_Pixels;
+type Vector = Spanning_From | Using_Pixels | Two_Vectors_in_Pixels;
 
 export type Two_Vectors_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
