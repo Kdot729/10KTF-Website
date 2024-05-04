@@ -1,5 +1,6 @@
 import { CSSProperties } from "react";
 import { Background_Color, Using_Pixels } from "./css";
+import { Visible_Overflow } from "./overflow";
 
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
@@ -27,3 +28,5 @@ export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Span
                     Override_CSSProperties<"gridRow", Spanning_From>
 
 export type Flex = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
+
+type Visible_Grid = Base_Grid & Visible_Overflow
