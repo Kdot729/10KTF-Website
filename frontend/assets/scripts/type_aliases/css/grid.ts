@@ -8,12 +8,14 @@ export type Flex_Literal = "flex";
 type Display_Literal = "display"
 //#endregion
 
+//#region Generic
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
+
+type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
+//#endregion
 
 type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
 type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
-
-type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning_From = `${number} / span ${number}`
