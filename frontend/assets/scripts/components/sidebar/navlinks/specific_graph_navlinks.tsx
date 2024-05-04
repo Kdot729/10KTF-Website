@@ -1,8 +1,8 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Flex_and_Background_Color_Grid, Flex_Inside_Grid } from "../../../type_aliases/css/component_grid";
 import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
+import { Flex } from "../../../type_aliases/css/grid";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {
@@ -30,7 +30,7 @@ export function Specific_Graph_Navlinks(properties: any): JSX.Element
     });
 };
 
-function Specify_Column_in_Grid(Column_Number: number): Flex_Inside_Grid
+function Specify_Column_in_Grid(Column_Number: number): Flex
 {
     return  {
                 display: "flex",
