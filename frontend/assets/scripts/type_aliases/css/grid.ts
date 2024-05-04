@@ -18,10 +18,6 @@ type Spanning_From = `${number} / span ${number}`
 
 type Vector = Spanning_From | Using_Pixels;
 
-export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
-
-export type Specify_Vector_and_Amount_Spanning = Extract<Vector, Spanning_From>;
-
 export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Columns_in_Pixels;
