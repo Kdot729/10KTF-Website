@@ -2,16 +2,18 @@ import { CSSProperties } from "react";
 import { Background_Color, Using_Pixels, Z_Index } from "./css";
 import { Visible_Overflow } from "./overflow";
 
+//#region Literals
+export type Grid_Literal = "grid";
+export type Flex_Literal = "flex";
+type Display_Literal = "display"
+//#endregion
+
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
 type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
 type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
 
 type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
-
-export type Grid_Literal = "grid";
-export type Flex_Literal = "flex";
-type Display_Literal = "display"
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
 type Spanning_From = `${number} / span ${number}`
