@@ -18,9 +18,9 @@ type Spanning_From = `${number} / span ${number}`
 
 type Vector = Spanning_From | Using_Pixels;
 
-export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
+export type Two_Vectors_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
-export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Columns_in_Pixels;
+export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Vectors_in_Pixels;
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
