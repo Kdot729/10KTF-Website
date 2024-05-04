@@ -14,10 +14,9 @@ export type Flex_Literal = "flex";
 type Display_Literal = "display"
 
 export type Templating_in_Pixels = `repeat(${number}, ${Using_Pixels})`
-type Spanning = `span ${number}`
-type Spanning_From = `${number} / ${Spanning}`
+type Spanning_From = `${number} / span ${number}`
 
-type Vector = Spanning_From | Spanning | Using_Pixels | `${number}`;
+type Vector = Spanning_From | Using_Pixels;
 
 export type Specify_Vector_in_Pixels = Extract<Vector, Using_Pixels>;
 
