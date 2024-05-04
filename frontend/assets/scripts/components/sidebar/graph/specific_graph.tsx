@@ -2,9 +2,9 @@ import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
-import { Background_Color_and_Visible_Grid, Overflow_Grid } from "../../../type_aliases/css/component_grid";
 import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
+import { Template_Dimensions_Visible_Grid } from "../../../type_aliases/css/grid";
 
 export function Specific_Graph(): JSX.Element[]
 {
@@ -42,7 +42,7 @@ export function Specific_Graph(): JSX.Element[]
     });
 };
 
-function Create_Grid_for_Specific_Graph(Row_Number: number): Overflow_Grid
+function Create_Grid_for_Specific_Graph(Row_Number: number): Template_Dimensions_Visible_Grid
 {
     return  {
                 display: "grid",
