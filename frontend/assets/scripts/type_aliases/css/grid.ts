@@ -34,20 +34,20 @@ export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CS
 
 type Visible_Grid = Base_Grid & Visible_Overflow
 
-type Pixel_Template_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
+type Single_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
 
-type Pixel_Template_Row = Override_CSSProperties<"gridTemplateRows", Pixel_Number>
+type Single_Pixel_Row = Override_CSSProperties<"gridTemplateRows", Pixel_Number>
 
-type Repeat_Template_Column = Override_CSSProperties<"gridTemplateColumns", Repeat_Pixel_Vector>
+type Repeat_Pixel_Columns = Override_CSSProperties<"gridTemplateColumns", Repeat_Pixel_Vector>
 
-type Repeat_Template_Row = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel_Vector>
+type Repeat_Pixel_Rows = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel_Vector>
 
-type Two_Columns_in_Pixels = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
+type Double_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
 
-export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Pixel_Template_Column, Pixel_Template_Row>
+export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Single_Pixel_Column, Single_Pixel_Row>
 
 export type Z_Index_Template_Dimensions_Visible_Grid = Template_Dimensions_Visible_Grid & Z_Index
 
-export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Grid_Dimensions<Two_Columns_in_Pixels, Pixel_Template_Row>
+export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Grid_Dimensions<Double_Pixel_Column, Single_Pixel_Row>
 
-export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Repeat_Template_Column, Repeat_Template_Row>
+export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Grid_Dimensions<Repeat_Pixel_Columns, Repeat_Pixel_Rows>
