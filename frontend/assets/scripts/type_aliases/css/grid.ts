@@ -8,6 +8,12 @@ export type Flex_Literal = "flex";
 type Display_Literal = "display"
 //#endregion
 
+//#region Template Literals
+export type Repeat_Pixel_Vector = `repeat(${number}, ${Pixel_Number})`
+type Span_Amount = `${number} / span ${number}`
+type Double_Pixel_Vectors = `${Pixel_Number} ${Pixel_Number}`;
+
+//#endregion
 //#region Generic
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
@@ -17,12 +23,7 @@ type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Row
 type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
 type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
 
-export type Repeat_Pixel_Vector = `repeat(${number}, ${Pixel_Number})`
-type Span_Amount = `${number} / span ${number}`
-
 type Vector = Span_Amount | Pixel_Number | Double_Pixel_Vectors | Repeat_Pixel_Vector;
-
-type Double_Pixel_Vectors = `${Pixel_Number} ${Pixel_Number}`;
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
