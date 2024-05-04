@@ -12,18 +12,20 @@ type Display_Literal = "display"
 export type Repeat_Pixel_Vector = `repeat(${number}, ${Pixel_Number})`
 type Span_Amount = `${number} / span ${number}`
 type Double_Pixel_Vectors = `${Pixel_Number} ${Pixel_Number}`;
-
 //#endregion
+
+//#region Extending in Generic
+type Vector = Span_Amount | Pixel_Number | Double_Pixel_Vectors | Repeat_Pixel_Vector;
+
+type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
+type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
+//#endregion
+
 //#region Generic
 export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
 type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
 //#endregion
-
-type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
-type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
-
-type Vector = Span_Amount | Pixel_Number | Double_Pixel_Vectors | Repeat_Pixel_Vector;
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
 
