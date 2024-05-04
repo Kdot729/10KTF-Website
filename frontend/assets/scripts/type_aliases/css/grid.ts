@@ -24,3 +24,5 @@ export type Grid_Display = Override_CSSProperties<"display", Grid_Literal>
 
 export type Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
                     Override_CSSProperties<"gridRow", Spanning_From>
+
+export type Flex = Omit<Grid, "display"> & Override_CSSProperties<"display", Flex_Literal>
