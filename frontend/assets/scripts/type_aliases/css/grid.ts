@@ -17,10 +17,10 @@ type Specify_Grid_Dimensions<Columns extends Grid_Columns, Rows extends Grid_Row
 type Grid_Columns = Override_CSSProperties<"gridTemplateColumns", Vector>
 type Grid_Rows = Override_CSSProperties<"gridTemplateRows", Vector> | Override_CSSProperties<"gridAutoRows", Vector>
 
-export type Templating_in_Pixels = `repeat(${number}, ${Pixel_Number})`
+export type Repeat_Pixel_Vector = `repeat(${number}, ${Pixel_Number})`
 type Spanning_From = `${number} / span ${number}`
 
-type Vector = Spanning_From | Pixel_Number | Two_Vectors_in_Pixels | Templating_in_Pixels;
+type Vector = Spanning_From | Pixel_Number | Two_Vectors_in_Pixels | Repeat_Pixel_Vector;
 
 export type Two_Vectors_in_Pixels = `${Pixel_Number} ${Pixel_Number}`;
 
@@ -37,9 +37,9 @@ type Pixel_Template_Column = Record<"gridTemplateColumns", Pixel_Number>
 
 type Pixel_Template_Row = Record<"gridTemplateRows", Pixel_Number>
 
-type Repeat_Template_Column = Record<"gridTemplateColumns", Templating_in_Pixels>
+type Repeat_Template_Column = Record<"gridTemplateColumns", Repeat_Pixel_Vector>
 
-type Repeat_Template_Row = Record<"gridTemplateRows", Templating_in_Pixels>
+type Repeat_Template_Row = Record<"gridTemplateRows", Repeat_Pixel_Vector>
 
 type Two_Columns_in_Pixels = Record<"gridTemplateColumns", Two_Vectors_in_Pixels>
 

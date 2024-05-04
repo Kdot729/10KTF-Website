@@ -1,7 +1,7 @@
 // import { Flex_Literal,
 //         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
 //         Template_Column_and_Row, Specify_Vector_in_Pixels, 
-//         Templating_in_Pixels,
+//         Repeat_Pixel_Vector,
 //         Override_Picked_CSS,
 //         Grid_Display} from "../css/grid";
 // import { Pixel_Number, Background_Color, 
@@ -15,12 +15,12 @@
 // export type Single_Column_Repeat_Rows_with_Border = Template_Column_and_Row & Border_Radius & 
 //                                                     Override_Picked_CSS<"border", Format_of_Border> &
 //                                                     Override_Picked_CSS<"gridTemplateColumns", Pixel_Number> & 
-//                                                     Override_Picked_CSS<"gridTemplateRows", Templating_in_Pixels>
+//                                                     Override_Picked_CSS<"gridTemplateRows", Repeat_Pixel_Vector>
 
 // export type Display_Grid_with_Auto_Rows = Grid_Display & 
 //                                             Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
 
-// export type Specifing_Columns_and_Templates_Columns = Override_Picked_CSS<"gridTemplateColumns", `${Pixel_Number} ${Templating_in_Pixels}` | Two_Columns_in_Pixels | Pixel_Number> & 
+// export type Specifing_Columns_and_Templates_Columns = Override_Picked_CSS<"gridTemplateColumns", `${Pixel_Number} ${Repeat_Pixel_Vector}` | Two_Columns_in_Pixels | Pixel_Number> & 
 //                                                         Spanning_Amount_of_Columns;
 
 // export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
