@@ -1,10 +1,7 @@
 import { CSSProperties } from "react";
 import { Background_Color, Using_Pixels } from "./css";
 
-export type Grid_Display = Override_CSSProperties<"display", Grid_Literal>
-
-export type Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
-                        Override_CSSProperties<"gridRow", Spanning_From>
+export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
 
 export type Grid_Literal = "grid";
 export type Flex_Literal = "flex";
@@ -23,5 +20,7 @@ export type Two_Columns_in_Pixels = `${Using_Pixels} ${Using_Pixels}`;
 
 export type Format_of_Templates = Using_Pixels | Templating_in_Pixels | Two_Columns_in_Pixels;
 
-export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Value extends string> = Record<CSS_Key, CSS_Value>
+export type Grid_Display = Override_CSSProperties<"display", Grid_Literal>
 
+export type Grid = Grid_Display & Override_CSSProperties<"gridColumn", Spanning_From> &
+                    Override_CSSProperties<"gridRow", Spanning_From>
