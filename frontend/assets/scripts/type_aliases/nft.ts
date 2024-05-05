@@ -17,3 +17,4 @@ export type Underscore_NFT = Single_NFT_in_Category<Underscore>;
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<Underscore>[];
 export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<Space>;
 
+type Collection_and_NFTs<Collection extends Name_of_NFT_Categories, NFTs extends Underscore_NFT> = Record<Collection, NFTs>
