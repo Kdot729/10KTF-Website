@@ -28,6 +28,7 @@ export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = 
 //#region Lowercase
 export type Underscore_Lowercase_NFT = Lowercase<Capitalized_Individual_NFT<Underscore>>;
 
+type Lowercase_Tools = Lowercase<Tools>
 type Underscore_Lowercase_Collection_1 = Lowercase<Collection_1<Underscore>>
 type Underscore_Lowercase_Collection_2 = Lowercase<Collection_2<Underscore>>
 type Underscore_Lowercase_Collection_3 = Lowercase<Collection_3<Underscore>>
@@ -40,10 +41,10 @@ export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
 
-export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase<Tools>[]> & 
-                                Collection_and_NFTs<"Collection 1", Lowercase<Collection_1<Underscore>>[]> &
-                                Collection_and_NFTs<"Collection 2", Lowercase<Collection_2<Underscore>>[]> &
-                                Collection_and_NFTs<"Collection 3", Lowercase<Collection_3<Underscore>>[]> &
-                                Collection_and_NFTs<"Misc", Lowercase<Misc<Underscore>>[]>
+export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase_Tools[]> & 
+                                Collection_and_NFTs<"Collection 1", Underscore_Lowercase_Collection_1[]> &
+                                Collection_and_NFTs<"Collection 2", Underscore_Lowercase_Collection_2[]> &
+                                Collection_and_NFTs<"Collection 3", Underscore_Lowercase_Collection_3[]> &
+                                Collection_and_NFTs<"Misc", Underscore_Lowercase_Misc[]>
 
 export type Category_ID_Alias = `${Lowercase<Dash_NFT_Categories>}-category`
