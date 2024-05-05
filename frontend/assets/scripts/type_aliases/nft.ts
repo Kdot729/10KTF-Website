@@ -1,6 +1,8 @@
 type Underscore = "_"
 type Space = " "
+type Dash = "-"
 type NFT_Delimiters = Underscore | Space
+type NFT_Category_Delimiters = Underscore | Dash
 
 type Tools = 'thimble' | 'scissor'| 'tape';
 type Collection_1<Delimiter extends NFT_Delimiters> = 'daypack' | `high${Delimiter}tops`;
