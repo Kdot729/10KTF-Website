@@ -14,6 +14,6 @@ export type Single_NFT_in_Category<Delimiter extends Possible_Delimiters> = Tool
 export type All_Categories<Delimiter extends Possible_Delimiters> = Single_NFT_in_Category<Delimiter>[];
 
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<Underscore>[];
-export type Single_NFT_in_Category_Underscore_Delimiter = Single_NFT_in_Category<Underscore>;
+export type Underscore_NFT = Single_NFT_in_Category<Underscore>;
 export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<Space>;
 
