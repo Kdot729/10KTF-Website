@@ -34,7 +34,9 @@ type Underscore_Lowercase_Collection_2 = Lowercase<Collection_2<Underscore>>[]
 type Underscore_Lowercase_Collection_3 = Lowercase<Collection_3<Underscore>>[]
 type Underscore_Lowercase_Misc = Lowercase<Misc<Underscore>>[]
 
-export type Multiple_Lowercase_NFTs = Underscore_Lowercase_NFT[];
+export type Multiple_Lowercase_NFTs = Lowercase_Tools | Underscore_Lowercase_Collection_1 |
+                                        Underscore_Lowercase_Collection_2 | Underscore_Lowercase_Collection_3 |
+                                        Underscore_Lowercase_Misc;
 //#endregion
 
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
