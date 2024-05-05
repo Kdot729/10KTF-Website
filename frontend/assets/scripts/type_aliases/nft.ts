@@ -11,9 +11,9 @@ type Misc<Delimiter extends Possible_Delimiters> = `g${Delimiter}tag`;
 export type Name_of_NFT_Categories = "Tools" | "Collection 1" | "Collection 2" | "Collection 3" | "Misc";
 
 export type Single_NFT_in_Category<Delimiter extends Possible_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
-export type All_Categories<Delimiter extends Possible_Delimiters> = Single_NFT_in_Category<Delimiter>[];
+
+export type Underscore_NFT = Single_NFT_in_Category<Underscore>;
 
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<Underscore>[];
-export type Underscore_NFT = Single_NFT_in_Category<Underscore>;
 export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<Space>;
 
