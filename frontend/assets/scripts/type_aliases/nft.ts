@@ -20,7 +20,7 @@ type Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Del
 export type Underscore_NFT = Lowercase<Individual_NFT<Underscore>>;
 
 export type Multiple_NFTs = Underscore_NFT[];
-export type Single_NFT_in_Category_Space_Delimiter = Individual_NFT<Space>;
+export type Space_Capitalized_Individual_NFT = Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
 
