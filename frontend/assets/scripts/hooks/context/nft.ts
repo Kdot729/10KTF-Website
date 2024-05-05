@@ -1,9 +1,9 @@
 import { useContext, createContext } from "react";
-import { Underscore_Lowercase_NFT, Multiple_Lowercase_NFTs } from "../../type_aliases/nft";
+import { Underscore_Lowercase_NFT, Lowercase_NFTs_in_Category } from "../../type_aliases/nft";
 
 export let List_of_NFTs = createContext([]);
 
-export function Get_NFTs_in_Category(): Multiple_Lowercase_NFTs 
+export function Get_NFTs_in_Category(): Lowercase_NFTs_in_Category
 {
     return useContext(List_of_NFTs);
 };

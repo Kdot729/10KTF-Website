@@ -2,7 +2,7 @@ import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
-import { Multiple_Lowercase_NFTs, Category_ID_Alias, Dash_NFT_Categories, Space_NFT_Categories } from "../../type_aliases/nft";
+import { Lowercase_NFTs_in_Category, Category_ID_Alias, Dash_NFT_Categories, Space_NFT_Categories } from "../../type_aliases/nft";
 import { NFT_Categories } from "../../type_aliases/nft";
 
 export function NFT_Categories(): JSX.Element[]
@@ -15,7 +15,7 @@ export function NFT_Categories(): JSX.Element[]
                                             "Misc": ["g_tag"]
                                         };
 
-    let Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, Multiple_Lowercase_NFTs][];
+    let Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, Lowercase_NFTs_in_Category][];
 
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 
@@ -41,7 +41,7 @@ export function NFT_Categories(): JSX.Element[]
 
 let NFT_Context_Provider = (properties: any): JSX.Element => 
 {
-    let { NFTs_in_Category }: {NFTs_in_Category: Multiple_Lowercase_NFTs} = properties;
+    let { NFTs_in_Category }: {NFTs_in_Category: Lowercase_NFTs_in_Category} = properties;
 
     return  (
             <List_of_NFTs.Provider value={ NFTs_in_Category }>
