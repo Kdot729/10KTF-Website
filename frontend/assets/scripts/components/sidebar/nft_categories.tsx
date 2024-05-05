@@ -3,16 +3,16 @@ import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
 import { All_Categories_Underscore_Delimiter, Name_of_NFT_Categories } from "../../type_aliases/nft";
-
+import { NFT_Categories } from "../../type_aliases/nft";
 export function NFT_Categories(): JSX.Element[]
 {
-    let Categories: Record<Name_of_NFT_Categories, All_Categories_Underscore_Delimiter> =  {
-                                                                                "Tools": ["thimble", "scissor", "tape"],
-                                                                                "Collection 1": ["daypack", "high_tops"] as All_Categories_Underscore_Delimiter,
-                                                                                "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"] as All_Categories_Underscore_Delimiter,
-                                                                                "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"] as All_Categories_Underscore_Delimiter,
-                                                                                "Misc": ["g_tag"] as unknown as All_Categories_Underscore_Delimiter 
-                                                                            };
+    let Categories: NFT_Categories =    {
+                                            "Tools": ["thimble", "scissor", "tape"],
+                                            "Collection 1": ["daypack", "high_tops"],
+                                            "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
+                                            "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
+                                            "Misc": ["g_tag"]
+                                        };
 
     let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories_Underscore_Delimiter][];
 
