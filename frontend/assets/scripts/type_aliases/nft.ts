@@ -17,4 +17,11 @@ export type Underscore_NFT = Single_NFT_in_Category<Underscore>;
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<Underscore>[];
 export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<Space>;
 
-type Collection_and_NFTs<Collection extends Name_of_NFT_Categories, NFTs extends Underscore_NFT> = Record<Collection, NFTs>
+type Collection_and_NFTs<Collection extends Name_of_NFT_Categories, NFTs extends Underscore_NFT[]> = Record<Collection, NFTs>
+
+export type NFT_Categories = Collection_and_NFTs<"Tools", Tools[]> & 
+                                Collection_and_NFTs<"Collection 1", Collection_1<Underscore>[]> &
+                                Collection_and_NFTs<"Collection 2", Collection_2<Underscore>[]> &
+                                Collection_and_NFTs<"Collection 3", Collection_3<Underscore>[]> &
+                                Collection_and_NFTs<"Misc", Misc<Underscore>[]>
+
