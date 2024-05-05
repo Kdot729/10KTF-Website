@@ -2,8 +2,9 @@ import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
-import { All_Categories_Underscore_Delimiter, Name_of_NFT_Categories } from "../../type_aliases/nft";
+import { All_Categories_Underscore_Delimiter, Space_NFT_Categories } from "../../type_aliases/nft";
 import { NFT_Categories } from "../../type_aliases/nft";
+
 export function NFT_Categories(): JSX.Element[]
 {
     let Categories: NFT_Categories =    {
@@ -14,7 +15,7 @@ export function NFT_Categories(): JSX.Element[]
                                             "Misc": ["g_tag"]
                                         };
 
-    let Annotating_Categories_Type = Object.entries(Categories) as [Name_of_NFT_Categories, All_Categories_Underscore_Delimiter][];
+    let Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, All_Categories_Underscore_Delimiter][];
 
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 
