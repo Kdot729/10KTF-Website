@@ -1,6 +1,6 @@
-import { X_Tick_Alias } from "../../../../type_aliases/api/axis";
+import { X_Scale_Band } from "../../../../type_aliases/api/api";
 
-export let Create_X_Tick = ({X_Tick_Value}: {X_Tick_Value: X_Tick_Alias}): JSX.Element =>
+export let Create_X_Tick = ({X_Tick_Value}: {X_Tick_Value: X_Scale_Band}): JSX.Element =>
 {
     let Ending_Tick_Position: number = innerHeight - 105;
     let Starting_Tick_Position: number = Ending_Tick_Position - 11;

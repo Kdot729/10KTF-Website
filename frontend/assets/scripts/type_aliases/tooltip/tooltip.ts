@@ -1,60 +1,46 @@
-import { Display_is_Flex, Display_is_Grid,
-        Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
-        Template_Column_and_Row, Specify_Vector_in_Pixels } from "../sidebar/grid_css";
-import { Using_Pixels, Background_Color, 
-        Background_is_Transparent, Border_Radius,
-        Format_of_Border, Outline_Border } from "../css/css";
-import { CSSProperties } from "react";
-import { Hex_or_RGB } from "../css/color";
+// import { Flex_Literal,
+//         Two_Columns_in_Pixels, Specify_Vector_and_Amount_Spanning,
+//         Template_Column_and_Row, Specify_Vector_in_Pixels, 
+//         Repeat_Pixel_Vector,
+//         Override_Picked_CSS,
+//         Grid_Display} from "../css/grid";
+// import { Pixel_Number, Background_Color, 
+//         Border_Radius,
+//         Format_of_Border, Outline_Border } from "../css/css";
+// import { CSSProperties } from "react";
+// import { Hex_or_RGB } from "../css/color";
 
-type Grid_Vector_Templates_with_Border = Template_Column_and_Row & Border_Radius & Pick<CSSProperties, "border">;
+// type Spanning_Amount_of_Columns = Override_Picked_CSS<"gridColumn", Specify_Vector_and_Amount_Spanning>
 
-export type Single_Column_Repeat_Rows_with_Border = Grid_Vector_Templates_with_Border &
-                                {
-                                    gridTemplateColumns: Using_Pixels;
-                                    gridTemplateRows: `repeat(${number}, ${Using_Pixels})`;
-                                    border: Format_of_Border;
-                                };
+// export type Single_Column_Repeat_Rows_with_Border = Template_Column_and_Row & Border_Radius & 
+//                                                     Override_Picked_CSS<"border", Format_of_Border> &
+//                                                     Override_Picked_CSS<"gridTemplateColumns", Pixel_Number> & 
+//                                                     Override_Picked_CSS<"gridTemplateRows", Repeat_Pixel_Vector>
 
-export type Display_Grid_with_Auto_Rows =   Pick<CSSProperties, "display" | "gridAutoRows">
-                                            &
-                                            {
-                                                display: Display_is_Grid,
-                                                gridAutoRows: Specify_Vector_in_Pixels
-                                            };
+// export type Display_Grid_with_Auto_Rows = Grid_Display & 
+//                                             Override_Picked_CSS<"gridAutoRows", Specify_Vector_in_Pixels>
 
-export type Specifing_Columns_and_Templates_Columns =   Pick<CSSProperties, | "gridColumn" | "gridTemplateColumns">
-                                                        & 
-                                                        { 
-                                                        gridColumn: Specify_Vector_and_Amount_Spanning,
-                                                        gridTemplateColumns:    `${number}px repeat(${number}, ${number}px)` | 
-                                                                                `${number}px ${number}px` | 
-                                                                                `${number}px`
-                                                        };
+// export type Specifing_Columns_and_Templates_Columns = Override_Picked_CSS<"gridTemplateColumns", `${Pixel_Number} ${Repeat_Pixel_Vector}` | Two_Columns_in_Pixels | Pixel_Number> & 
+//                                                         Spanning_Amount_of_Columns;
 
-export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
-                                                                Display_Grid_with_Auto_Rows & 
-                                                                Specifing_Columns_and_Templates_Columns &
-                                                                Outline_Border;
+// export type Background_Color_Auto_Rows_and_Template_Columns =   Background_Color & 
+//                                                                 Display_Grid_with_Auto_Rows & 
+//                                                                 Specifing_Columns_and_Templates_Columns &
+//                                                                 Outline_Border;
 
-export type Logo_Dimensions =   Pick<CSSProperties, "height" | "width"> & 
-                                { 
-                                    height: "30px", 
-                                    width: "30px"
-                                };
+// export type Thirty_by_Thirty_Logo = Override_Picked_CSS<"height", "30px"> & Override_Picked_CSS<"width", "30px">
 
-//TODO Need to short code for Picked_Types_for_Span
-export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
-                                    | "alignItems" | "marginLeft"
-                                    | "textDecoration" |
-                                    "gridColumn" | "gridAutoRows">
-                                    & 
-                                    { 
-                                        color: Hex_or_RGB,
-                                        display: Display_is_Flex
-                                        alignItems: "center",
-                                        marginLeft: Using_Pixels,
-                                        textDecoration: "none",
-                                        gridColumn: Specify_Vector_and_Amount_Spanning,
-                                        gridAutoRows: Specify_Vector_and_Amount_Spanning
-                                    };
+// //TODO Need to short code for Picked_Types_for_Span
+// export type Picked_Types_for_Span = Pick<CSSProperties, | "color" | "display"
+//                                     | "alignItems" | "marginLeft"
+//                                     | "textDecoration" |
+//                                     "gridAutoRows">
+//                                     & 
+//                                     { 
+//                                         color: Hex_or_RGB,
+//                                         display: Flex_Literal
+//                                         alignItems: "center",
+//                                         marginLeft: Pixel_Number,
+//                                         textDecoration: "none",
+//                                         gridAutoRows: Specify_Vector_and_Amount_Spanning
+//                                     } & Spanning_Amount_of_Columns;
