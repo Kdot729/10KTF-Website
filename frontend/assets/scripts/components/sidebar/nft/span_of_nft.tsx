@@ -1,5 +1,5 @@
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Underscore_NFT, Space_Capitalized_Individual_NFT } from "../../../type_aliases/nft";
+import { Underscore_Lowercase_NFT, Space_Capitalized_Individual_NFT } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element
 {
@@ -14,7 +14,7 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_NFT): Record<string, string>
+function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): Record<string, string>
 {
     //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
     //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
@@ -26,7 +26,7 @@ function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_NFT): Record<string,
 
     return { Value_of_ID, Capitalized_and_Spaced_Word};
 }
-function Capitalize_First_Letter_and_Space_Word(word: Underscore_NFT): Space_Capitalized_Individual_NFT
+function Capitalize_First_Letter_and_Space_Word(word: Underscore_Lowercase_NFT): Space_Capitalized_Individual_NFT
 {
     //Note The NFT that is passed still has "_". Not "-"
     let Word_is_Spaced = word.replaceAll('_', ' ') as Space_Capitalized_Individual_NFT;

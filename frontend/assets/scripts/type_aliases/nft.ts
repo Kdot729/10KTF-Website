@@ -17,14 +17,14 @@ export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = 
 
 type Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
 
-export type Underscore_NFT = Lowercase<Individual_NFT<Underscore>>;
+export type Underscore_Lowercase_NFT = Lowercase<Individual_NFT<Underscore>>;
 
-export type Multiple_NFTs = Underscore_NFT[];
+export type Multiple_NFTs = Underscore_Lowercase_NFT[];
 export type Space_Capitalized_Individual_NFT = Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
 
-type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends Underscore_NFT[]> = Record<Collection, NFTs>
+type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends Underscore_Lowercase_NFT[]> = Record<Collection, NFTs>
 
 export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase<Tools>[]> & 
                                 Collection_and_NFTs<"Collection 1", Lowercase<Collection_1<Underscore>>[]> &
