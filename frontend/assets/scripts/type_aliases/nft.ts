@@ -25,10 +25,17 @@ export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = 
                                                                                 `Collection${Delimiter}3` | 
                                                                                 "Misc";
 
-
+//#region Lowercase
 export type Underscore_Lowercase_NFT = Lowercase<Capitalized_Individual_NFT<Underscore>>;
 
+type Underscore_Lowercase_Collection_1 = Lowercase<Collection_1<Underscore>>
+type Underscore_Lowercase_Collection_2 = Lowercase<Collection_2<Underscore>>
+type Underscore_Lowercase_Collection_3 = Lowercase<Collection_3<Underscore>>
+type Underscore_Lowercase_Misc = Lowercase<Misc<Underscore>>
+
 export type Multiple_Lowercase_NFTs = Underscore_Lowercase_NFT[];
+//#endregion
+
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
