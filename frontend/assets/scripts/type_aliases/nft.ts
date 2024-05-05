@@ -15,12 +15,12 @@ export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = 
                                                                                 `Collection${Delimiter}3` | 
                                                                                 "Misc";
 
-export type Single_NFT_in_Category<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
+type Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
 
-export type Underscore_NFT = Lowercase<Single_NFT_in_Category<Underscore>>;
+export type Underscore_NFT = Lowercase<Individual_NFT<Underscore>>;
 
-export type All_Categories_Underscore_Delimiter = Lowercase<Single_NFT_in_Category<Underscore>>[];
-export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<Space>;
+export type All_Categories_Underscore_Delimiter = Lowercase<Individual_NFT<Underscore>>[];
+export type Single_NFT_in_Category_Space_Delimiter = Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
 
