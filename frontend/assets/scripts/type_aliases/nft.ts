@@ -4,11 +4,11 @@ type Dash = "-"
 type NFT_Delimiters = Underscore | Space
 type NFT_Category_Delimiters = Space | Dash
 
-type Tools = 'thimble' | 'scissor'| 'tape';
-type Collection_1<Delimiter extends NFT_Delimiters> = 'daypack' | `high${Delimiter}tops`;
-type Collection_2<Delimiter extends NFT_Delimiters> = 'socks' | 'snapback' | `five${Delimiter}panel`| `comfy${Delimiter}hoodie` | `cat_ear${Delimiter}hoodie`;
-type Collection_3<Delimiter extends NFT_Delimiters> = `combat${Delimiter}helmet` | `kevlar${Delimiter}vest` | `pilot${Delimiter}helmet` | `sock${Delimiter}full${Delimiter}of${Delimiter}doorknobs` | `fomo${Delimiter}sword` | 'flamethrower' | `combat${Delimiter}boots`;
-type Misc<Delimiter extends NFT_Delimiters> = `g${Delimiter}tag`;
+type Tools = 'Thimble' | 'Scissor'| 'Tape';
+type Collection_1<Delimiter extends NFT_Delimiters> = 'Daypack' | `High${Delimiter}Tops`;
+type Collection_2<Delimiter extends NFT_Delimiters> = 'Socks' | 'Snapback' | `Five${Delimiter}panel`| `Comfy${Delimiter}Hoodie` | `Cat${Delimiter}Ear${Delimiter}Hoodie`;
+type Collection_3<Delimiter extends NFT_Delimiters> = `Combat${Delimiter}Helmet` | `Kevlar${Delimiter}Vest` | `Pilot${Delimiter}Helmet` | `Sock${Delimiter}Full${Delimiter}Of${Delimiter}Doorknobs` | `Fomo${Delimiter}Sword` | 'Flamethrower' | `Combat${Delimiter}Boots`;
+type Misc<Delimiter extends NFT_Delimiters> = `G${Delimiter}Tag`;
 
 export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = "Tools" | `Collection${Delimiter}1` | 
                                                                                 `Collection${Delimiter}2` | 
