@@ -1,21 +1,30 @@
+//#region Delimiter
 type Underscore = "_"
 type Space = " "
 type Dash = "-"
 type NFT_Delimiters = Underscore | Space
 type NFT_Category_Delimiters = Space | Dash
+//#endregion
 
+//#region NFT
 type Tools = 'Thimble' | 'Scissor'| 'Tape';
 type Collection_1<Delimiter extends NFT_Delimiters> = 'Daypack' | `High${Delimiter}Tops`;
 type Collection_2<Delimiter extends NFT_Delimiters> = 'Socks' | 'Snapback' | `Five${Delimiter}panel`| `Comfy${Delimiter}Hoodie` | `Cat${Delimiter}Ear${Delimiter}Hoodie`;
 type Collection_3<Delimiter extends NFT_Delimiters> = `Combat${Delimiter}Helmet` | `Kevlar${Delimiter}Vest` | `Pilot${Delimiter}Helmet` | `Sock${Delimiter}Full${Delimiter}Of${Delimiter}Doorknobs` | `Fomo${Delimiter}Sword` | 'Flamethrower' | `Combat${Delimiter}Boots`;
 type Misc<Delimiter extends NFT_Delimiters> = `G${Delimiter}Tag`;
+//#endregion
+
+//#region Generic
+type Capitalized_Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
+
+type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends Underscore_Lowercase_NFT[]> = Record<Collection, NFTs>
+//#endregion
 
 export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = "Tools" | `Collection${Delimiter}1` | 
                                                                                 `Collection${Delimiter}2` | 
                                                                                 `Collection${Delimiter}3` | 
                                                                                 "Misc";
 
-type Capitalized_Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
 
 export type Underscore_Lowercase_NFT = Lowercase<Capitalized_Individual_NFT<Underscore>>;
 
@@ -23,8 +32,6 @@ export type Multiple_Lowercase_NFTs = Underscore_Lowercase_NFT[];
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
-
-type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends Underscore_Lowercase_NFT[]> = Record<Collection, NFTs>
 
 export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase<Tools>[]> & 
                                 Collection_and_NFTs<"Collection 1", Lowercase<Collection_1<Underscore>>[]> &
