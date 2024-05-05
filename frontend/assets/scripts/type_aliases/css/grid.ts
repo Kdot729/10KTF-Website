@@ -37,6 +37,8 @@ type Repeat_Pixel_Columns = Override_CSSProperties<"gridTemplateColumns", Repeat
 type Repeat_Pixel_Rows = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel_Vector>
 
 type Double_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
+
+type Auto_Rows = Override_CSSProperties<"gridAutoRows", Pixel_Number>
 //#endregion
 
 export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
@@ -55,3 +57,7 @@ export type Z_Index_Single_Column_and_Row_Visible_Grid = Single_Column_and_Row_V
 export type Double_Column_and_Single_Row_Grid = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
 
 export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Vector<Repeat_Pixel_Columns, Repeat_Pixel_Rows>
+
+export type Auto_Rows_Visible_Grid = Omit<Visible_Grid, "gridRow"> & 
+                                    Override_CSSProperties<"gridRow", `${number}`> & 
+                                    Single_Pixel_Column & Auto_Rows
