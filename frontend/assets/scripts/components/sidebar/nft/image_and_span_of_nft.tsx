@@ -1,13 +1,13 @@
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Two_Columns_with_Template_Rows } from "../../../type_aliases/css/grid";
+import { Double_Column_and_Single_Row_Grid } from "../../../type_aliases/css/grid";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
     let Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let Grid_of_Image_and_Span_of_NFT: Two_Columns_with_Template_Rows = {
+    let Grid_of_Image_and_Span_of_NFT: Double_Column_and_Single_Row_Grid = {
                                                                             display: "grid",
                                                                             gridColumn: `1 / span 1`,
                                                                             gridRow: "1 / span 1",

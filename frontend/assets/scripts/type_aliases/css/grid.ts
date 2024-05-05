@@ -52,6 +52,6 @@ export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Vector<Sin
 
 export type Z_Index_Template_Dimensions_Visible_Grid = Template_Dimensions_Visible_Grid & Z_Index
 
-export type Two_Columns_with_Template_Rows = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
+export type Double_Column_and_Single_Row_Grid = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
 
 export type Repeat_Vectors_Visible_Grid = Visible_Grid & Specify_Vector<Repeat_Pixel_Columns, Repeat_Pixel_Rows>
