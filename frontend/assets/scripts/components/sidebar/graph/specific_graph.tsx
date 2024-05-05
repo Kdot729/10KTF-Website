@@ -4,7 +4,7 @@ import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
 import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
-import { Template_Dimensions_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 
 export function Specific_Graph(): JSX.Element[]
@@ -30,7 +30,7 @@ export function Specific_Graph(): JSX.Element[]
                             <Specific_Graph_Navlinks graph_navlinks={Graph_Group[1]} graph_type={ Graph_Group[0] }/>  
                         </Div_of_Navlinks>;
 
-        let All_Specific_Graph_Styles: Template_Dimensions_Visible_Grid & Background_Color = {...Grid_of_Specific_Graph, ...Background_Color};
+        let All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_of_Specific_Graph, ...Background_Color};
 
         return  (
                 <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
@@ -43,7 +43,7 @@ export function Specific_Graph(): JSX.Element[]
     });
 };
 
-function Create_Grid_for_Specific_Graph(Row_Number: number): Template_Dimensions_Visible_Grid
+function Create_Grid_for_Specific_Graph(Row_Number: number): Single_Column_and_Row_Visible_Grid
 {
     return  {
                 display: "grid",

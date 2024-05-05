@@ -48,9 +48,9 @@ export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CS
 
 type Visible_Grid = Base_Grid & Visible_Overflow
 
-export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Vector<Single_Pixel_Column, Single_Pixel_Row>
+export type Single_Column_and_Row_Visible_Grid = Visible_Grid & Specify_Vector<Single_Pixel_Column, Single_Pixel_Row>
 
-export type Z_Index_Template_Dimensions_Visible_Grid = Template_Dimensions_Visible_Grid & Z_Index
+export type Z_Index_Template_Dimensions_Visible_Grid = Single_Column_and_Row_Visible_Grid & Z_Index
 
 export type Double_Column_and_Single_Row_Grid = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
 
