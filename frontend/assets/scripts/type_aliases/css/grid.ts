@@ -27,15 +27,7 @@ export type Override_CSSProperties<CSS_Key extends keyof CSSProperties, CSS_Valu
 type Specify_Vector<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base_Grid & Columns & Rows
 //#endregion
 
-export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
-
-export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Span_Amount> &
-                    Override_CSSProperties<"gridRow", Span_Amount>
-
-export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
-
-type Visible_Grid = Base_Grid & Visible_Overflow
-
+//#region Columns/Rows
 type Single_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
 
 type Single_Pixel_Row = Override_CSSProperties<"gridTemplateRows", Pixel_Number>
@@ -45,6 +37,16 @@ type Repeat_Pixel_Columns = Override_CSSProperties<"gridTemplateColumns", Repeat
 type Repeat_Pixel_Rows = Override_CSSProperties<"gridTemplateRows", Repeat_Pixel_Vector>
 
 type Double_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Double_Pixel_Vectors>
+//#endregion
+
+export type Grid_Display = Override_CSSProperties<Display_Literal, Grid_Literal>
+
+export type Base_Grid = Grid_Display & Override_CSSProperties<"gridColumn", Span_Amount> &
+                    Override_CSSProperties<"gridRow", Span_Amount>
+
+export type Flex_Column_and_Row = Omit<Base_Grid, Display_Literal> & Override_CSSProperties<Display_Literal, Flex_Literal>
+
+type Visible_Grid = Base_Grid & Visible_Overflow
 
 export type Template_Dimensions_Visible_Grid = Visible_Grid & Specify_Vector<Single_Pixel_Column, Single_Pixel_Row>
 
