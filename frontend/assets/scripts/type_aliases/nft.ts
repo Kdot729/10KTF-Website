@@ -1,3 +1,7 @@
+type Underscore = "_"
+type Space = " "
+type Possible_Delimiters = Underscore | Space
+
 type Tools = 'thimble' | 'scissor'| 'tape';
 type Collection_1<Delimiter extends string> = 'daypack' | `high${Delimiter}tops`;
 type Collection_2<Delimiter extends string> = 'socks' | 'snapback' | `five${Delimiter}panel`| `comfy${Delimiter}hoodie` | `cat_ear${Delimiter}hoodie`;
@@ -12,3 +16,4 @@ export type All_Categories<Delimiter extends string> = Single_NFT_in_Category<De
 export type All_Categories_Underscore_Delimiter = Single_NFT_in_Category<"_">[];
 export type Single_NFT_in_Category_Underscore_Delimiter = Single_NFT_in_Category<"_">;
 export type Single_NFT_in_Category_Space_Delimiter = Single_NFT_in_Category<" ">;
+
