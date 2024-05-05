@@ -1,9 +1,9 @@
 import { useContext, createContext } from "react";
-import { Underscore_NFT, All_Categories_Underscore_Delimiter } from "../../type_aliases/nft";
+import { Underscore_NFT, Multiple_NFTs } from "../../type_aliases/nft";
 
 export let List_of_NFTs = createContext([]);
 
-export function Get_NFTs_in_Category(): All_Categories_Underscore_Delimiter 
+export function Get_NFTs_in_Category(): Multiple_NFTs 
 {
     return useContext(List_of_NFTs);
 };
