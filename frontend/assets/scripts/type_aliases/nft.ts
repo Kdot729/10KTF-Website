@@ -19,7 +19,7 @@ type Capitalized_Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Coll
 
 export type Underscore_Lowercase_NFT = Lowercase<Capitalized_Individual_NFT<Underscore>>;
 
-export type Multiple_NFTs = Underscore_Lowercase_NFT[];
+export type Multiple_Lowercase_NFTs = Underscore_Lowercase_NFT[];
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
