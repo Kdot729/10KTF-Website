@@ -3,7 +3,7 @@ import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_aliases/nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
-import { Z_Index_Template_Dimensions_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 
 export function Specific_NFT(): JSX.Element[]
@@ -23,7 +23,7 @@ export function Specific_NFT(): JSX.Element[]
 
             let ID_of_NFT_Div = `${Specific_NFT}-nft`;
 
-            let All_Specific_NFT_Styles: Z_Index_Template_Dimensions_Visible_Grid & Background_Color  = {...Grid_of_Specific_NFT, ...Background_Color};
+            let All_Specific_NFT_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_of_Specific_NFT, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
@@ -39,7 +39,7 @@ export function Specific_NFT(): JSX.Element[]
         });
 };
 
-function Create_Grid_for_Specific_NFT(index: number): Z_Index_Template_Dimensions_Visible_Grid
+function Create_Grid_for_Specific_NFT(index: number): Z_Index_Single_Column_and_Row_Visible_Grid
 {
     return  {
                 display: "grid",
