@@ -1,5 +1,5 @@
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Underscore_NFT, Single_NFT_in_Category_Space_Delimiter } from "../../../type_aliases/nft";
+import { Underscore_NFT, Space_Capitalized_Individual_NFT } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element
 {
@@ -26,17 +26,18 @@ function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_NFT): Record<string,
 
     return { Value_of_ID, Capitalized_and_Spaced_Word};
 }
-function Capitalize_First_Letter_and_Space_Word(word: Underscore_NFT): string
+function Capitalize_First_Letter_and_Space_Word(word: Underscore_NFT): Space_Capitalized_Individual_NFT
 {
     //Note The NFT that is passed still has "_". Not "-"
-    let Word_is_Spaced = word.replaceAll('_', ' ') as Single_NFT_in_Category_Space_Delimiter;
+    let Word_is_Spaced = word.replaceAll('_', ' ') as Space_Capitalized_Individual_NFT;
     let Array_of_Word = Word_is_Spaced.split(" ");
 
     let Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
                                                         { 
+                                                            console.log(Current_Word)
                                                             return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
                                                         })
-                                                        .join(" ");
+                                                        .join(" ") as Space_Capitalized_Individual_NFT;
 
     return Capitalized_and_Spaced_Word;
 
