@@ -18,12 +18,13 @@ type Misc<Delimiter extends NFT_Delimiters> = `G${Delimiter}Tag`;
 type Capitalized_Individual_NFT<Delimiter extends NFT_Delimiters> = Tools | Collection_1<Delimiter> | Collection_2<Delimiter> | Collection_3<Delimiter> | Misc<Delimiter>;
 
 type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends Underscore_Lowercase_NFT[]> = Record<Collection, NFTs>
-//#endregion
 
 export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = "Tools" | `Collection${Delimiter}1` | 
                                                                                 `Collection${Delimiter}2` | 
                                                                                 `Collection${Delimiter}3` | 
                                                                                 "Misc";
+//#endregion
+
 
 //#region Lowercase
 export type Underscore_Lowercase_NFT = Lowercase<Capitalized_Individual_NFT<Underscore>>;
