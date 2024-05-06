@@ -2,7 +2,7 @@
 type Underscore = "_"
 type Space = " "
 type Dash = "-"
-type NFT_Delimiters = Underscore | Space
+type NFT_Delimiters = Underscore | Space | Dash
 type NFT_Category_Delimiters = Space | Dash
 //#endregion
 
