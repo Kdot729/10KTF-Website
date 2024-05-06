@@ -2,7 +2,7 @@ import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
-import { Lowercase_NFTs_in_Category, Category_ID_Alias, Dash_NFT_Categories, Space_NFT_Categories } from "../../type_aliases/nft";
+import { Lowercase_NFTs_in_Category, Dash_NFT_Categories, Space_NFT_Categories, Append_Literals } from "../../type_aliases/nft";
 import { NFT_Categories } from "../../type_aliases/nft";
 
 export function NFT_Categories(): JSX.Element[]
@@ -23,7 +23,7 @@ export function NFT_Categories(): JSX.Element[]
             let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
             let Dash_Category_Name = Category_Name.toLowerCase().replace(" ","-") as Lowercase<Dash_NFT_Categories>
-            let Category_ID: Category_ID_Alias = `${Dash_Category_Name}-category`;
+            let Category_ID: Append_Literals<Lowercase<Dash_NFT_Categories>, "category"> = `${Dash_Category_Name}-category`;
 
             let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
 
