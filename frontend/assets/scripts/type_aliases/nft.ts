@@ -40,6 +40,8 @@ type Underscore_Lowercase_Misc = Lowercase<Misc<Underscore>>[]
 export type Lowercase_NFTs_in_Category = Lowercase_Tools | Underscore_Lowercase_Collection_1 |
                                             Underscore_Lowercase_Collection_2 | Underscore_Lowercase_Collection_3 |
                                             Underscore_Lowercase_Misc;
+
+export type Dash_Lowercase_NFT_Categories = Lowercase<Dash_NFT_Categories>                                      
 //#endregion
 
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
@@ -52,4 +54,4 @@ export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase_Tools> &
                                 Collection_and_NFTs<"Collection 3", Underscore_Lowercase_Collection_3> &
                                 Collection_and_NFTs<"Misc", Underscore_Lowercase_Misc>
 
-export type Category_ID_Alias = Append_Literals<Lowercase<Dash_NFT_Categories>, "category">
+export type Category_ID_Alias = Append_Literals<Dash_Lowercase_NFT_Categories, "category">
