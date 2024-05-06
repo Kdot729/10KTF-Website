@@ -16,8 +16,7 @@ export function Span_of_NFT(): JSX.Element
 
 function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Value_of_ID: Value_ID_Alias, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
 {
-    //Note Want the "alt" to have a "-" to be consistent with syntax because everything in html has a "-" instead of "_" when there's space
-    //Note Remember when indexing "Images_URL" there's a "_". Not a "-"
+    //Note Want "id" attribute to have a "-" to be consistent with syntax in html
     let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
     
     let Value_of_ID = `${Value_of_Alternate_Text}-text` as Value_ID_Alias
