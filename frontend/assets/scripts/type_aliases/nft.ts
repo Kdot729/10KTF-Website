@@ -45,6 +45,7 @@ export type Dash_Lowercase_NFT_Categories = Lowercase<Dash_NFT_Categories>
 //#endregion
 
 export type Space_Capitalized_Individual_NFT = Capitalized_Individual_NFT<Space>;
+type Lowercase_Dash_NFT = Lowercase<Capitalized_Individual_NFT<"-">>
 export type Space_NFT_Categories = Name_of_NFT_Categories<Space>
 export type Dash_NFT_Categories = Name_of_NFT_Categories<Dash>
 
@@ -55,3 +56,5 @@ export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase_Tools> &
                                 Collection_and_NFTs<"Misc", Underscore_Lowercase_Misc>
 
 export type Category_ID_Alias = Append_Literals<Dash_Lowercase_NFT_Categories, "category">
+
+export type Value_ID_Alias = Append_Literals<Lowercase_Dash_NFT, "text">
