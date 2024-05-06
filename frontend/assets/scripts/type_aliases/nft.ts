@@ -22,7 +22,9 @@ type Collection_and_NFTs<Collection extends Space_NFT_Categories, NFTs extends U
 export type Name_of_NFT_Categories<Delimiter extends NFT_Category_Delimiters> = "Tools" | `Collection${Delimiter}1` | 
                                                                                 `Collection${Delimiter}2` | 
                                                                                 `Collection${Delimiter}3` | 
-                                                                                "Misc";
+                                                                                "Misc"; 
+
+export type Append_Literals<Type_Alias extends string, Appended_String extends string> = `${Type_Alias}-${Appended_String}`
 //#endregion
 
 
@@ -50,4 +52,4 @@ export type NFT_Categories = Collection_and_NFTs<"Tools", Lowercase_Tools> &
                                 Collection_and_NFTs<"Collection 3", Underscore_Lowercase_Collection_3> &
                                 Collection_and_NFTs<"Misc", Underscore_Lowercase_Misc>
 
-export type Category_ID_Alias = `${Lowercase<Dash_NFT_Categories>}-category`
+export type Category_ID_Alias = Append_Literals<Lowercase<Dash_NFT_Categories>, "category">
