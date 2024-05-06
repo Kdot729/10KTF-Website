@@ -7,7 +7,7 @@ import { NFT_Categories } from "../../type_aliases/nft";
 
 export function NFT_Categories(): JSX.Element[]
 {
-    let Categories: NFT_Categories =    {
+    const Categories: NFT_Categories =    {
                                             "Tools": ["thimble", "scissor", "tape"],
                                             "Collection 1": ["daypack", "high_tops"],
                                             "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
@@ -15,17 +15,17 @@ export function NFT_Categories(): JSX.Element[]
                                             "Misc": ["g_tag"]
                                         };
 
-    let Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, Lowercase_NFTs_in_Category][];
+    const Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, Lowercase_NFTs_in_Category][];
 
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 
         { 
-            let [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
+            const [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
-            let Dash_Category_Name = Category_Name.toLowerCase().replace(" ","-") as Dash_Lowercase_NFT_Categories
-            let Category_ID: Append_Literals<Dash_Lowercase_NFT_Categories, "category"> = `${Dash_Category_Name}-category`;
+            const Dash_Category_Name = Category_Name.toLowerCase().replace(" ","-") as Dash_Lowercase_NFT_Categories
+            const Category_ID: Append_Literals<Dash_Lowercase_NFT_Categories, "category"> = `${Dash_Category_Name}-category`;
 
-            let Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
+            const Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
 
             //CSS Search up div[id$="category"] to see CSS affecting the div
             return  <div id={ Category_ID } key={ Category_Name }
@@ -41,7 +41,7 @@ export function NFT_Categories(): JSX.Element[]
 
 let NFT_Context_Provider = (properties: any): JSX.Element => 
 {
-    let { NFTs_in_Category }: {NFTs_in_Category: Lowercase_NFTs_in_Category} = properties;
+    const { NFTs_in_Category }: {NFTs_in_Category: Lowercase_NFTs_in_Category} = properties;
 
     return  (
             <List_of_NFTs.Provider value={ NFTs_in_Category }>
