@@ -8,11 +8,11 @@ import { NFT_Categories } from "../../type_aliases/nft";
 export function NFT_Categories(): JSX.Element[]
 {
     const Categories: NFT_Categories =    {
-                                            "Tools": ["thimble", "scissor", "tape"],
-                                            "Collection 1": ["daypack", "high_tops"],
-                                            "Collection 2": ["socks", "snapback", "five_panel", "comfy_hoodie", "cat_ear_hoodie"],
-                                            "Collection 3": ["combat_helmet", "kevlar_vest", "pilot_helmet", "sock_full_of_doorknobs", "fomo_sword", "flamethrower", "combat_boots"],
-                                            "Misc": ["g_tag"]
+                                            "Tools": ["Thimble", "Scissor", "Tape"],
+                                            "Collection-1": ["Daypack", "High_Tops"],
+                                            "Collection-2": ["Socks", "Snapback", "Five_Panel", "Comfy_Hoodie", "Cat_Ear_Hoodie"],
+                                            "Collection-3": ["Combat_Helmet", "Kevlar_Vest", "Pilot_Helmet", "Sock_Full_Of_Doorknobs", "Fomo_Sword", "Flamethrower", "Combat_Boots"],
+                                            "Misc": ["G_Tag"]
                                         };
 
     const Annotating_Categories_Type = Object.entries(Categories) as [Space_NFT_Categories, Lowercase_NFTs_in_Category][];
