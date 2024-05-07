@@ -1,7 +1,7 @@
 import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
-import { Single_NFT_in_Category_Underscore_Delimiter } from "../../../type_aliases/nft";
+import { Underscore_Lowercase_NFT } from "../../../type_aliases/nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
@@ -11,7 +11,7 @@ export function Specific_NFT(): JSX.Element[]
     let NFTs_in_Category = Get_NFTs_in_Category();
     
     return NFTs_in_Category.map(
-        (Specific_NFT: Single_NFT_in_Category_Underscore_Delimiter, index: number) =>
+        (Specific_NFT: Underscore_Lowercase_NFT, index: number) =>
         {
             let {   values: { Boolean_of_Display, Background_Color }, 
                     actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
