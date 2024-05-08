@@ -5,16 +5,16 @@ type JPEG_Extension = "jpeg"
 type SVG_Extension = "svg"
 type File_Extensions = JPEG_Extension | SVG_Extension
 
-type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
+type Base_Path_to_Bundled_Images = `http://127.0.0.1:8000/static/`;
 
 export interface Emtpy_Dictionary 
 {
     [key: string]: string;
 };
 
-type NFT_Images = {[Property in Lowercase_All_NFTs]: `http://127.0.0.1:8000/static/${Property}.jpeg`}
+type NFT_Images = {[Property in Lowercase_All_NFTs]: `${Base_Path_to_Bundled_Images}${Property}.jpeg`}
 
-type Website_SVG = {[Property in Available_NFT_Websites]: `http://127.0.0.1:8000/static/${Property}.svg`;}
+type Website_SVG = {[Property in Available_NFT_Websites]: `${Base_Path_to_Bundled_Images}${Property}.svg`;}
 
 export function Generate_Images(File_Extension_of_Image: File_Extensions): NFT_Images | Website_SVG
 {
