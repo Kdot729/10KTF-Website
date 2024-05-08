@@ -6,7 +6,7 @@ import { NFTs_Per_Category, Alter_NFT_Literals, NFT_Categories, Lowercase_NFT_Ca
 
 export function NFT_Categories(): JSX.Element[]
 {
-    const Categories = Alter_NFT_Literals("_", "")
+    const Categories = Alter_NFT_Literals("_")
 
     const Annotating_Categories_Type = Object.entries(Categories) as [NFT_Categories, NFTs_Per_Category][];
 
