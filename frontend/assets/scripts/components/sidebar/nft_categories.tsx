@@ -2,13 +2,13 @@ import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { List_of_NFTs } from "../../hooks/context/nft";
 import { Specific_NFT } from "./nft/specific_nft";
-import { NFTs_Per_Category, Alter_NFT_Literals, NFT_Categories, Lowercase_NFT_Categories, HTML_Category_ID } from "../../type_aliases/nft";
+import { Underscore_NFTs_Per_Category, Alter_NFT_Literals, NFT_Categories, Lowercase_NFT_Categories, HTML_Category_ID } from "../../type_aliases/nft";
 
 export function NFT_Categories(): JSX.Element[]
 {
     const Categories = Alter_NFT_Literals("_")
 
-    const Annotating_Categories_Type = Object.entries(Categories) as [NFT_Categories, NFTs_Per_Category][];
+    const Annotating_Categories_Type = Object.entries(Categories) as [NFT_Categories, Underscore_NFTs_Per_Category][];
 
     return Annotating_Categories_Type.map(
         ([Category_Name, NFTs_in_Category]): JSX.Element => 

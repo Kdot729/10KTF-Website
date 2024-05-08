@@ -15,15 +15,15 @@ export type NFT_Categories = keyof ReturnType<typeof Alter_NFT_Literals<Undersco
 //#endregion
 
 //#region typeof
-type Tool_NFTs = Get_Category_NFTs<"Tools">
-type Collection_1_NFTs = Get_Category_NFTs<"Collection-1">
-type Collection_2_NFTs = Get_Category_NFTs<"Collection-2">
-type Collection_3_NFTs = Get_Category_NFTs<"Collection-3">
-type Misc_NFTs = Get_Category_NFTs<"Misc">
+type Tool_Underscore_NFTs = Get_Category_NFTs<"Tools">
+type Collection_1_Underscore_NFTs = Get_Category_NFTs<"Collection-1">
+type Collection_2_Underscore_NFTs = Get_Category_NFTs<"Collection-2">
+type Collection_3_Underscore_NFTs = Get_Category_NFTs<"Collection-3">
+type Misc_Underscore_NFTs = Get_Category_NFTs<"Misc">
 
-export type NFTs_Per_Category = Tool_NFTs | Collection_1_NFTs | Collection_2_NFTs | Collection_3_NFTs | Misc_NFTs
+export type Underscore_NFTs_Per_Category = Tool_Underscore_NFTs | Collection_1_Underscore_NFTs | Collection_2_Underscore_NFTs | Collection_3_Underscore_NFTs | Misc_Underscore_NFTs
 
-export type All_NFTs = NFTs_Per_Category[number]
+export type All_Underscore_NFTs = Underscore_NFTs_Per_Category[number]
 //#endregion
 
 //#region Delimiter
@@ -46,7 +46,7 @@ export type Append_Literals<Type_Alias extends Lowercase_All_NFTs | Lowercase_NF
 
 //#region Lowercase
 export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>
-export type Lowercase_All_NFTs = Lowercase<All_NFTs>       
+export type Lowercase_All_NFTs = Lowercase<All_Underscore_NFTs>       
 //#endregion
 
 //#region HTML attributes
