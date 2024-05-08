@@ -16,8 +16,8 @@ export interface Emtpy_Dictionary
     [key: string]: string;
 };
 
-type NFT_Images = Map_Images_Path<All_Lowercase_Underscore_NFTs, JPEG_Extension>
-type Website_SVG = Map_Images_Path<Available_NFT_Websites, SVG_Extension>
+type NFT_Images = Map_Images_Path<Base_Path_to_Bundled_Images, All_Lowercase_Underscore_NFTs, JPEG_Extension>
+type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_Websites, SVG_Extension>
 
 export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Extension_of_Image: File_Extensions): Images =>
 {
