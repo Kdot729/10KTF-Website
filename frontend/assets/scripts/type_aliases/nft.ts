@@ -21,7 +21,7 @@ type Collection_2_NFTs = Get_Category_NFTs<"Collection-2">
 type Collection_3_NFTs = Get_Category_NFTs<"Collection-3">
 type Misc_NFTs = Get_Category_NFTs<"Misc">
 
-export type All_NFTs = Tool_NFTs | Collection_1_NFTs | Collection_2_NFTs | Collection_3_NFTs | Misc_NFTs
+export type NFTs_Per_Category = Tool_NFTs | Collection_1_NFTs | Collection_2_NFTs | Collection_3_NFTs | Misc_NFTs
 //#endregion
 
 //#region Delimiter
