@@ -9,6 +9,13 @@ export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(D
             } as const
 }
 
+//#region typeof
+type Underscore_NFTs = ReturnType<typeof Alter_NFT_Literals<Underscore>>
+type Space_NFTs = ReturnType<typeof Alter_NFT_Literals<Space>>
+type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
+//#endregion
+
+
 //#region keyof
 export type NFT_Categories = keyof ReturnType<typeof Alter_NFT_Literals<Underscore>>
 
