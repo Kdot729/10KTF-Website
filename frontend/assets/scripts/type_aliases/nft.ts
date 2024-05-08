@@ -22,17 +22,8 @@ export type NFT_Categories = keyof Underscore_NFTs
 
 //#endregion
 
-//#region Underscore
-type Tool_Underscore_NFTs = Get_Category_NFTs<"Tools">
-type Collection_1_Underscore_NFTs = Get_Category_NFTs<"Collection-1">
-type Collection_2_Underscore_NFTs = Get_Category_NFTs<"Collection-2">
-type Collection_3_Underscore_NFTs = Get_Category_NFTs<"Collection-3">
-type Misc_Underscore_NFTs = Get_Category_NFTs<"Misc">
-
-export type Underscore_NFTs_Per_Category = Tool_Underscore_NFTs | Collection_1_Underscore_NFTs | Collection_2_Underscore_NFTs | Collection_3_Underscore_NFTs | Misc_Underscore_NFTs
-
 export type All_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
-//#endregion
+
 
 //#region Delimiter
 type Underscore = "_"
@@ -46,9 +37,6 @@ type NFT_Delimiters = Underscore | Space | Dash
 //#endregion
 
 //#region Generic
-//Note Doesn't matter what we pass into the generic because we only want the dictionary keys
-type Get_Category_NFTs<Category extends NFT_Categories> = ReturnType<typeof Alter_NFT_Literals<Underscore>>[Category]
-
 export type Append_Literals<Type_Alias extends All_Lowercase_Underscore_NFTs | Lowercase_NFT_Categories, Appended_String extends string> = `${Type_Alias}${Appended_String}`
 //#endregion
 
