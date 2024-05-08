@@ -11,31 +11,25 @@ export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(D
             } as const
 }
 
-//#region typeof
+//#region NFTs
 type Underscore_NFTs = ReturnType<typeof Alter_NFT_Literals<Underscore>>
 type Space_NFTs = ReturnType<typeof Alter_NFT_Literals<Space>>
 type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
-//#endregion
-
-//#region keyof
-export type NFT_Categories = keyof Underscore_NFTs
-
-//#endregion
 
 export type All_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
 export type All_Space_NFTs = Getting_Value_of_Type_Alias<Space_NFTs>[number]
 export type All_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[number]
+//#endregion
 
+//#region keyof
+export type NFT_Categories = keyof Underscore_NFTs
+//#endregion
 
 //#region Delimiter
 type Underscore = "_"
 type Space = " "
 type Dash = "-"
 type NFT_Delimiters = Underscore | Space | Dash
-//#endregion
-
-//#region NFT
-
 //#endregion
 
 //#region Generic
