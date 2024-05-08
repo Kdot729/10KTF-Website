@@ -15,7 +15,7 @@ export function NFT_Categories(): JSX.Element[]
         { 
             const [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
 
-            const Dash_Category_Name = Category_Name.toLowerCase().replace(" ","-") as Dash_Lowercase_NFT_Categories
+            const Dash_Category_Name = Category_Name.toLowerCase() as Dash_Lowercase_NFT_Categories
             const Category_ID: Append_Literals<Dash_Lowercase_NFT_Categories, "category"> = `${Dash_Category_Name}-category`;
 
             const Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
