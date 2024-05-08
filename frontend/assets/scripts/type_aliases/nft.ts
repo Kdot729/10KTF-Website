@@ -1,11 +1,11 @@
-export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(Delimiter: Delimiter_Parameter, Append: string) =>
+export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(Delimiter: Delimiter_Parameter) =>
 {
     return  {
-                "Tools": [`Thimble${Append}`, `Scissor${Append}`, `Tape${Append}`],
-                "Collection-1": [`Daypack${Append}`, `High${Delimiter}Tops${Append}`],
-                "Collection-2": [`Socks${Append}`, `Snapback${Append}`, `Five${Delimiter}Panel${Append}`, `Comfy${Delimiter}Hoodie${Append}`, `Cat${Delimiter}Ear${Delimiter}Hoodie${Append}`],
-                "Collection-3": [`Combat${Delimiter}Helmet${Append}`, `Kevlar${Delimiter}Vest${Append}`, `Pilot${Delimiter}Helmet${Append}`, `Sock${Delimiter}Full${Delimiter}Of${Delimiter}Doorknobs${Append}`, `Fomo${Delimiter}Sword${Append}`, `Flamethrower${Append}`, `Combat${Delimiter}Boots${Append}`],
-                "Misc": [`G${Delimiter}Tag${Append}`]
+                "Tools": [`Thimble`, `Scissor`, `Tape`],
+                "Collection-1": [`Daypack`, `High${Delimiter}Tops`],
+                "Collection-2": [`Socks`, `Snapback`, `Five${Delimiter}Panel`, `Comfy${Delimiter}Hoodie`, `Cat${Delimiter}Ear${Delimiter}Hoodie`],
+                "Collection-3": [`Combat${Delimiter}Helmet`, `Kevlar${Delimiter}Vest`, `Pilot${Delimiter}Helmet`, `Sock${Delimiter}Full${Delimiter}Of${Delimiter}Doorknobs`, `Fomo${Delimiter}Sword`, `Flamethrower`, `Combat${Delimiter}Boots`],
+                "Misc": [`G${Delimiter}Tag`]
             } as const
 }
 
