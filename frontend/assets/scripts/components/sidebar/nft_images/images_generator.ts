@@ -23,6 +23,10 @@ type NFT_Images_Key = keyof NFT_Images
 type Website_SVG_Key = keyof Website_SVG
 type Images_Key = NFT_Images_Key | Website_SVG_Key
 
+type NFT_Images_URL = NFT_Images[keyof NFT_Images]
+type Website_SVG_URL = Website_SVG[keyof Website_SVG]
+type URLs = NFT_Images_URL | Website_SVG_URL
+
 export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
@@ -50,7 +54,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Ex
                                 //Note Create the key and value pairs
                                 //Note Image_Name_without_File_Extension is the key
                                 //Note Webpack_Image_Function(Relative_Image_Path) is the url
-                                Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
+                                Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
 
                             });
         return Images_URL as Images;
