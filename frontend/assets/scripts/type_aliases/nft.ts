@@ -38,7 +38,8 @@ export type Append_Literals<Type_Alias extends All_Lowercase_Underscore_NFTs | L
 
 //#region Lowercase
 export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>
-export type All_Lowercase_Underscore_NFTs = Lowercase<All_Underscore_NFTs>       
+export type All_Lowercase_Underscore_NFTs = Lowercase<All_Underscore_NFTs>
+export type All_Lowercase_Space_NFTs = Lowercase<All_Space_NFTs>
 //#endregion
 
 //#region HTML attributes
