@@ -18,7 +18,7 @@ export interface Emtpy_Dictionary
 type NFT_Images = Map_Images_Path<Lowercase_All_NFTs, JPEG_Literal>
 type Website_SVG = Map_Images_Path<Available_NFT_Websites, SVG_Literal>
 
-export const Generate_Images = (File_Extension_of_Image: File_Extensions): NFT_Images | Website_SVG =>
+export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == "jpeg")
@@ -48,5 +48,5 @@ export const Generate_Images = (File_Extension_of_Image: File_Extensions): NFT_I
                                 Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
 
                             });
-        return Images_URL as (NFT_Images | Website_SVG);
+        return Images_URL as Images;
 };
