@@ -41,7 +41,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Ex
 
                                 //Note If it's spaced, Replace all spaces with a dash
                                 //Example "kevlar vest" would be "kevlar_vest"
-                                const Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
+                                const Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_") as keyof Images extends string ? keyof Images : never 
 
                                 //Note Create the key and value pairs
                                 //Note Image_Name_without_File_Extension is the key
