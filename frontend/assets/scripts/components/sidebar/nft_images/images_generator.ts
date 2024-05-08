@@ -15,9 +15,8 @@ export interface Emtpy_Dictionary
     [key: string]: string;
 };
 
-type NFT_Images = {[Property in Lowercase_All_NFTs]: `${Base_Path_to_Bundled_Images}${Property}.jpeg`}
-
-type Website_SVG = {[Property in Available_NFT_Websites]: `${Base_Path_to_Bundled_Images}${Property}.svg`;}
+type NFT_Images = Map_Images_Path<Lowercase_All_NFTs, JPEG_Extension>
+type Website_SVG = Map_Images_Path<Available_NFT_Websites, SVG_Extension>
 
 export function Generate_Images(File_Extension_of_Image: File_Extensions): NFT_Images | Website_SVG
 {
