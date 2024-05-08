@@ -7,6 +7,9 @@ type File_Extensions = JPEG_Extension | SVG_Extension
 
 type Base_Path_to_Bundled_Images = `http://127.0.0.1:8000/static/`;
 
+type Map_Images_Path<Image extends Lowercase_All_NFTs | Available_NFT_Websites, 
+    Extension extends File_Extensions> =  {[Property in Image]: `${Base_Path_to_Bundled_Images}${Image}.${Extension}`}
+
 export interface Emtpy_Dictionary 
 {
     [key: string]: string;
