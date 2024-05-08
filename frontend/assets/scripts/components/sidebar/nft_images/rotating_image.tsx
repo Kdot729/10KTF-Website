@@ -1,12 +1,14 @@
 import { Generate_Images } from "./images_generator"
 import { useEffect, useState } from "react";
 import { Get_NFTs_in_Category } from "../../../hooks/context/nft";
+import { All_NFTs, Lowercase_All_NFTs } from "../../../type_aliases/nft";
 
 export function Rotating_Image()
 {
 	let NFTs_in_Category = Get_NFTs_in_Category();
 
-    NFTs_in_Category.map(NFT => NFT.toLowerCase())
+    NFTs_in_Category.map((NFT: All_NFTs): Lowercase_All_NFTs => NFT.toLowerCase() as Lowercase_All_NFTs)
+
 	let [ Current_Index, Set_Current_Index ] = useState(0);
 
 	let Images_URL = Generate_Images("jpeg");
