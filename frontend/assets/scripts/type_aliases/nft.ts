@@ -41,9 +41,8 @@ type NFT_Delimiters = Underscore | Space | Dash
 //Note Doesn't matter what we pass into the generic because we only want the dictionary keys
 type Get_Category_NFTs<Category extends NFT_Categories> = ReturnType<typeof Alter_NFT_Literals<Underscore>>[Category]
 
-export type Append_Literals<Type_Alias extends All_NFTs | NFT_Categories, Appended_String extends string> = `${Type_Alias}${Appended_String}`
+export type Append_Literals<Type_Alias extends All_NFTs | Lowercase_NFT_Categories, Appended_String extends string> = `${Type_Alias}${Appended_String}`
 //#endregion
-
 
 //#region Lowercase
 export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>          
