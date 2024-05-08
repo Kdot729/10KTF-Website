@@ -24,7 +24,6 @@ type Misc_NFTs = Get_Category_NFTs<"Misc">
 export type NFTs_Per_Category = Tool_NFTs | Collection_1_NFTs | Collection_2_NFTs | Collection_3_NFTs | Misc_NFTs
 
 export type All_NFTs = NFTs_Per_Category[number]
-export type Lowercase_All_NFTs = Lowercase<All_NFTs>
 //#endregion
 
 //#region Delimiter
@@ -46,7 +45,8 @@ export type Append_Literals<Type_Alias extends Lowercase_All_NFTs | Lowercase_NF
 //#endregion
 
 //#region Lowercase
-export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>          
+export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>
+export type Lowercase_All_NFTs = Lowercase<All_NFTs>       
 //#endregion
 
 //#region HTML attributes
