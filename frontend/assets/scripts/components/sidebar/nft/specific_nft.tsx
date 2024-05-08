@@ -1,17 +1,17 @@
 import { Get_NFTs_in_Category, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
-import { Underscore_Lowercase_NFT } from "../../../type_aliases/nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
+import { Lowercase_All_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_NFT(): JSX.Element[]
 {
     const NFTs_in_Category = Get_NFTs_in_Category();
     
     return NFTs_in_Category.map(
-        (Specific_NFT: Underscore_Lowercase_NFT, index: number) =>
+        (Specific_NFT: Lowercase_All_NFTs, index: number) =>
         {
             const Lowercase_Specific_NFT = Specific_NFT.toLowerCase()
             const { values: { Boolean_of_Display, Background_Color }, 
