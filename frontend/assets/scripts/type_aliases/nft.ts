@@ -1,4 +1,4 @@
-const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(Delimiter: Delimiter_Parameter, Append: string) =>
+export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(Delimiter: Delimiter_Parameter, Append: string) =>
 {
     return  {
                 "Tools": [`Thimble${Append}`, `Scissor${Append}`, `Tape${Append}`],
