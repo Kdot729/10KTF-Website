@@ -1,4 +1,5 @@
 import { Lowercase_All_NFTs } from "../../../type_aliases/nft";
+import { Available_NFT_Websites } from "../../../type_aliases/tooltip/website";
 
 type JPEG_Extension = "jpeg"
 type SVG_Extension = "svg"
@@ -13,16 +14,9 @@ export interface Emtpy_Dictionary
     [key: string]: string;
 };
 
-type NFT_Images = {[Property in Lowercase_All_NFTs]: `http://127.0.0.1:8000/static/${Property}.jpeg`;}
+type NFT_Images = {[Property in Lowercase_All_NFTs]: `http://127.0.0.1:8000/static/${Property}.jpeg`}
 
-interface Website_SVG
-{
-    [Website_Key: string]: Path_to_Website_Icons;
-    etherscan: Path_to_Website_Icons;
-    opensea: Path_to_Website_Icons;
-    nftgo: Path_to_Website_Icons;
-    flip: Path_to_Website_Icons;
-};
+type Website_SVG = {[Property in Available_NFT_Websites]: `http://127.0.0.1:8000/static/${Property}.svg`;}
 
 type Available_File_Extension_of_Image = "jpeg" | "svg";
 
