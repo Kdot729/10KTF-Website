@@ -1,7 +1,7 @@
-import { Generate_Images } from "./images_generator"
 import { useEffect, useState } from "react";
 import { Get_NFTs_in_Category } from "../../../hooks/context/nft";
 import { All_NFTs, Lowercase_All_NFTs } from "../../../type_aliases/nft";
+import { Images_URL } from "./images_generator";
 
 export function Rotating_Image()
 {
@@ -11,7 +11,6 @@ export function Rotating_Image()
 
 	let [ Current_Index, Set_Current_Index ] = useState(0);
 
-	let Images_URL = Generate_Images("jpeg");
 	useEffect(() => 
 	{
 		let Timer_Until_Image_Changes = setInterval(() => 
