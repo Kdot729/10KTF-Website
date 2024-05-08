@@ -18,9 +18,7 @@ type NFT_Images = {[Property in Lowercase_All_NFTs]: `http://127.0.0.1:8000/stat
 
 type Website_SVG = {[Property in Available_NFT_Websites]: `http://127.0.0.1:8000/static/${Property}.svg`;}
 
-type Available_File_Extension_of_Image = "jpeg" | "svg";
-
-export function Generate_Images(File_Extension_of_Image: Available_File_Extension_of_Image): NFT_Images | Website_SVG
+export function Generate_Images(File_Extension_of_Image: File_Extensions): NFT_Images | Website_SVG
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == "jpeg")
