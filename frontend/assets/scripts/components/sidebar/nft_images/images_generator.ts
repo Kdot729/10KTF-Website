@@ -6,8 +6,6 @@ type SVG_Extension = "svg"
 type File_Extensions = JPEG_Extension | SVG_Extension
 
 type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
-type Path_to_NFT_Images = `${Base_Path_to_Images_Bundled}.jpeg`
-type Path_to_Website_Icons = `${Base_Path_to_Images_Bundled}.svg`
 
 export interface Emtpy_Dictionary 
 {
