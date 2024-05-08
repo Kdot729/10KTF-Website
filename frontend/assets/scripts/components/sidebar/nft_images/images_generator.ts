@@ -49,4 +49,6 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Ex
 
                             });
         return Images_URL as Images;
-};
+};  
+
+export const Images_URL = Generate_Images<NFT_Images>("jpeg");
