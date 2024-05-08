@@ -32,15 +32,15 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Ex
         Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
 
-    let Images_URL: Emtpy_Dictionary = {};
+    const Images_URL: Emtpy_Dictionary = {};
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: string) => 
                             { 
-                                let Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1];
+                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1];
 
                                 //Note If it's spaced, Replace all spaces with a dash
                                 //Example "kevlar vest" would be "kevlar_vest"
-                                let Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
+                                const Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
 
                                 //Note Create the key and value pairs
                                 //Note Image_Name_without_File_Extension is the key
