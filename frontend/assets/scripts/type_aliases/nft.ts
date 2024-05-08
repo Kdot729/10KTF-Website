@@ -17,7 +17,7 @@ type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
 
 
 //#region keyof
-export type NFT_Categories = keyof ReturnType<typeof Alter_NFT_Literals<Underscore>>
+export type NFT_Categories = keyof Underscore_NFTs
 
 //#endregion
 
