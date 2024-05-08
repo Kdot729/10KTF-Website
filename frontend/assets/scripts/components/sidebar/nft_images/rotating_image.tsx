@@ -6,6 +6,7 @@ export function Rotating_Image()
 {
 	let NFTs_in_Category = Get_NFTs_in_Category();
 
+    NFTs_in_Category.map(NFT => NFT.toLowerCase())
 	let [ Current_Index, Set_Current_Index ] = useState(0);
 
 	let Images_URL = Generate_Images("jpeg");
