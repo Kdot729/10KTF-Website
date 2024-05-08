@@ -1,4 +1,4 @@
-import { Lowercase_All_NFTs } from "../../../type_aliases/nft";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 import { Available_NFT_Websites } from "../../../type_aliases/tooltip/website";
 
 type JPEG_Literal = "jpeg"
@@ -7,7 +7,7 @@ type File_Extensions = JPEG_Literal | SVG_Literal
 
 type Base_Path_to_Bundled_Images = `http://127.0.0.1:8000/static/`;
 
-type Map_Images_Path<Image extends Lowercase_All_NFTs | Available_NFT_Websites, 
+type Map_Images_Path<Image extends All_Lowercase_Underscore_NFTs | Available_NFT_Websites, 
     Extension extends File_Extensions> =  {[Property in Image]: `${Base_Path_to_Bundled_Images}${Image}.${Extension}`}
 
 export interface Emtpy_Dictionary 
@@ -15,7 +15,7 @@ export interface Emtpy_Dictionary
     [key: string]: string;
 };
 
-type NFT_Images = Map_Images_Path<Lowercase_All_NFTs, JPEG_Literal>
+type NFT_Images = Map_Images_Path<All_Lowercase_Underscore_NFTs, JPEG_Literal>
 type Website_SVG = Map_Images_Path<Available_NFT_Websites, SVG_Literal>
 
 export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Extension_of_Image: File_Extensions): Images =>

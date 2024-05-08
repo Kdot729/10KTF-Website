@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Get_NFTs_in_Category } from "../../../hooks/context/nft";
-import {  All_Underscore_NFTs, Lowercase_All_NFTs } from "../../../type_aliases/nft";
+import {  All_Underscore_NFTs, All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 import { Images_URL } from "./images_generator";
 
 export function Rotating_Image()
 {
 	let NFTs_in_Category = Get_NFTs_in_Category();
 
-    NFTs_in_Category.map((NFT:  All_Underscore_NFTs): Lowercase_All_NFTs => NFT.toLowerCase() as Lowercase_All_NFTs)
+    NFTs_in_Category.map((NFT:  All_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
 
 	let [ Current_Index, Set_Current_Index ] = useState(0);
 
