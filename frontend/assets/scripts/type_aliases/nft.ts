@@ -47,3 +47,7 @@ export type Append_Literals<Type_Alias extends All_NFTs | Lowercase_NFT_Categori
 //#region Lowercase
 export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>          
 //#endregion
+
+//#region HTML attributes
+export type HTML_Category_ID = Append_Literals<Lowercase_NFT_Categories, "-category">
+//#endregion
