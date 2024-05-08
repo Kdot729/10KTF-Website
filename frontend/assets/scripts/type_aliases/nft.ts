@@ -1,3 +1,5 @@
+import { Getting_Value_of_Type_Alias } from "./generic"
+
 export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(Delimiter: Delimiter_Parameter) =>
 {
     return  {
@@ -15,7 +17,6 @@ type Space_NFTs = ReturnType<typeof Alter_NFT_Literals<Space>>
 type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
 //#endregion
 
-
 //#region keyof
 export type NFT_Categories = keyof Underscore_NFTs
 
@@ -30,7 +31,7 @@ type Misc_Underscore_NFTs = Get_Category_NFTs<"Misc">
 
 export type Underscore_NFTs_Per_Category = Tool_Underscore_NFTs | Collection_1_Underscore_NFTs | Collection_2_Underscore_NFTs | Collection_3_Underscore_NFTs | Misc_Underscore_NFTs
 
-export type All_Underscore_NFTs = Underscore_NFTs_Per_Category[number]
+export type All_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
 //#endregion
 
 //#region Delimiter
