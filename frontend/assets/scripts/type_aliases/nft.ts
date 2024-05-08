@@ -9,6 +9,11 @@ export const Alter_NFT_Literals = <Delimiter_Parameter extends NFT_Delimiters>(D
             } as const
 }
 
+//#region keyof
+export type NFT_Categories = keyof ReturnType<typeof Alter_NFT_Literals<Underscore>>
+
+//#endregion
+
 //#region Delimiter
 type Underscore = "_"
 type Space = " "
