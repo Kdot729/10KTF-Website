@@ -22,13 +22,13 @@ type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_We
 export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
-    if (File_Extension_of_Image == "jpeg")
+    if (File_Extension_of_Image == ".jpeg")
     {
         //Note ? means zero or one occurrences of the preceding element
         //Example jpg or jpeg
         Webpack_Image_Function= require.context('../../../../images/stockroom/', true, /\.(png|jpe?g)$/);
     }
-    else if (File_Extension_of_Image == "svg")
+    else if (File_Extension_of_Image == ".svg")
     {
         Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
@@ -52,4 +52,4 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG>(File_Ex
         return Images_URL as Images;
 };  
 
-export const Images_URL = Generate_Images<NFT_Images>("jpeg");
+export const Images_URL = Generate_Images<NFT_Images>(".jpeg");
