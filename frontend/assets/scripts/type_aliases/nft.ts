@@ -23,6 +23,8 @@ export type NFT_Categories = keyof Underscore_NFTs
 //#endregion
 
 export type All_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
+export type All_Space_NFTs = Getting_Value_of_Type_Alias<Space_NFTs>[number]
+export type All_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[number]
 
 
 //#region Delimiter
