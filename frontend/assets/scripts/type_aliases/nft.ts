@@ -14,7 +14,7 @@ export type NFT_Categories = keyof ReturnType<typeof Alter_NFT_Literals<Undersco
 
 //#endregion
 
-//#region typeof
+//#region Underscore
 type Tool_Underscore_NFTs = Get_Category_NFTs<"Tools">
 type Collection_1_Underscore_NFTs = Get_Category_NFTs<"Collection-1">
 type Collection_2_Underscore_NFTs = Get_Category_NFTs<"Collection-2">
