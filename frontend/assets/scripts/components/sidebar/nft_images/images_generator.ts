@@ -1,3 +1,5 @@
+import { Lowercase_All_NFTs } from "../../../type_aliases/nft";
+
 type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
 type Path_to_NFT_Images = `${Base_Path_to_Images_Bundled}.jpeg`
 type Path_to_Website_Icons = `${Base_Path_to_Images_Bundled}.svg`
@@ -6,27 +8,8 @@ export interface Emtpy_Dictionary
 {
     [key: string]: string;
 };
-interface NFT_Images
-{
-    [NFT_Key: string]: Path_to_NFT_Images;
-    cat_ear_hoodie: Path_to_NFT_Images;
-    combat_boots: Path_to_NFT_Images;
-    combat_helmet: Path_to_NFT_Images;
-    comfy_hoodie: Path_to_NFT_Images;
-    daypack: Path_to_NFT_Images
-    flamethrower: Path_to_NFT_Images;
-    fomo_sword: Path_to_NFT_Images;
-    g_tag: Path_to_NFT_Images;
-    high_tops: Path_to_NFT_Images;
-    kevlar_vest: Path_to_NFT_Images;
-    pilot_helmet: Path_to_NFT_Images;
-    scissor: Path_to_NFT_Images;
-    snapback: Path_to_NFT_Images;
-    sock_full_of_doorknobs: Path_to_NFT_Images;
-    socks: Path_to_NFT_Images;
-    tape: Path_to_NFT_Images;
-    thimble: Path_to_NFT_Images;
-};
+
+type NFT_Images = {[Property in Lowercase_All_NFTs]: `http://127.0.0.1:8000/static/${Property}.jpeg`;}
 
 interface Website_SVG
 {
