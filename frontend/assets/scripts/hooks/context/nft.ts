@@ -1,9 +1,9 @@
 import { useContext, createContext } from "react";
-import { Underscore_Lowercase_NFT, Lowercase_NFTs_in_Category, All_Lowercase_Underscore_NFTs } from "../../type_aliases/nft";
+import { All_Lowercase_Underscore_NFTs, Underscore_NFTs_Per_Category, All_Capitalized_Underscore_NFTs } from "../../type_aliases/nft";
 
 export let List_of_NFTs = createContext([]);
 
-export function Get_NFTs_in_Category(): Lowercase_NFTs_in_Category
+export function Get_NFTs_in_Category(): Underscore_NFTs_Per_Category extends All_Capitalized_Underscore_NFTs[] ? Underscore_NFTs_Per_Category : any[]
 {
     return useContext(List_of_NFTs);
 };
