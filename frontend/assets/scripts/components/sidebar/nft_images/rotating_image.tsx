@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
 import { Get_NFTs_in_Category } from "../../../hooks/context/nft";
-import {  All_Underscore_NFTs, All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
+import {  All_Capitalized_Underscore_NFTs, All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 import { NFT_Images_URL } from "./images_generator";
 
 export function Rotating_Image()
 {
-	let NFTs_in_Category = Get_NFTs_in_Category();
+	const NFTs_in_Category = Get_NFTs_in_Category();
 
-    NFTs_in_Category.map((NFT:  All_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
+    const Lowercased_NFTs_in_Category = NFTs_in_Category.map((NFT: All_Capitalized_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
 
-	let [ Current_Index, Set_Current_Index ] = useState(0);
+	const [ Current_Index, Set_Current_Index ] = useState(0);
 
 	useEffect(() => 
 	{
-		let Timer_Until_Image_Changes = setInterval(() => 
+		const Timer_Until_Image_Changes = setInterval(() => 
 		{
-			let Length_of_Array = NFTs_in_Category.length - 1;
+			const Length_of_Array = Lowercased_NFTs_in_Category.length - 1;
 
-			let Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
+			const Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
 
 			Set_Current_Index(Conditional_Statement);
 		}, 10000);
@@ -31,8 +31,8 @@ export function Rotating_Image()
 	}, []);
 
 
-	let Current_NFT_in_Rotation = NFTs_in_Category[Current_Index];
-	let Rendered_Image = NFT_Images_URL[Current_NFT_in_Rotation];
+	const Current_NFT_in_Rotation = Lowercased_NFTs_in_Category[Current_Index];
+	const Rendered_Image = NFT_Images_URL[Current_NFT_in_Rotation];
 
 	return <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 }

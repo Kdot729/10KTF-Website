@@ -16,9 +16,11 @@ type Underscore_NFTs = ReturnType<typeof Alter_NFT_Literals<Underscore>>
 type Space_NFTs = ReturnType<typeof Alter_NFT_Literals<Space>>
 type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
 
-export type All_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
-export type All_Space_NFTs = Getting_Value_of_Type_Alias<Space_NFTs>[number]
-export type All_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[number]
+export type Underscore_NFTs_Per_Category = Getting_Value_of_Type_Alias<Underscore_NFTs>
+
+export type All_Capitalized_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
+export type All_Capitalized_Space_NFTs = Getting_Value_of_Type_Alias<Space_NFTs>[number]
+export type All_Capitalized_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[number]
 //#endregion
 
 //#region keyof
@@ -38,10 +40,13 @@ export type Append_Literals<Type_Alias extends All_Lowercase_Underscore_NFTs | L
 
 //#region Lowercase
 export type Lowercase_NFT_Categories = Lowercase<NFT_Categories>
-export type All_Lowercase_Underscore_NFTs = Lowercase<All_Underscore_NFTs>
-export type All_Lowercase_Space_NFTs = Lowercase<All_Space_NFTs>
+export type All_Lowercase_Underscore_NFTs = Lowercase<All_Capitalized_Underscore_NFTs>
+export type All_Lowercase_Space_NFTs = Lowercase<All_Capitalized_Space_NFTs>
+export type All_Lowercase_Dash_NFTs = Lowercase<All_Capitalized_Dash_NFTs>
 //#endregion
 
 //#region HTML attributes
 export type HTML_Category_ID = Append_Literals<Lowercase_NFT_Categories, "-category">
+
+export type HTML_NFT_Span_ID = `${All_Lowercase_Dash_NFTs}-text`
 //#endregion

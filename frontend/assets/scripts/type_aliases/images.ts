@@ -12,7 +12,8 @@ type Bundled_Images_Path = `http://127.0.0.1:8000/static/`
 type All_Images_Name = All_Lowercase_Underscore_NFTs | Available_NFT_Websites
 
 type Map_Images_Path<Image_Name extends All_Images_Name, 
-    Extension extends File_Extensions> = {[Property in Image_Name]: `${Bundled_Images_Path}${Property}${Extension}`}
+    Extension extends File_Extensions> = {[Property in Image_Name]: `${Bundled_Images_Path}${Property}${Extension}`} & 
+    {[key: string]: `${Bundled_Images_Path}${Image_Name}${Extension}`}
 
 export type Dictionary_Index_Signature = {[key: string]: string}
 

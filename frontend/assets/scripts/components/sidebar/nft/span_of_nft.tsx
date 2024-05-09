@@ -1,11 +1,11 @@
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Underscore_Lowercase_NFT, Space_Capitalized_Individual_NFT, Value_ID_Alias } from "../../../type_aliases/nft";
+import { All_Lowercase_Underscore_NFTs, All_Capitalized_Space_NFTs, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element
 {
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    const Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
+    const { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
 
     return  (
                 <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID }>
@@ -14,30 +14,28 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Value_of_ID: Value_ID_Alias, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
+function Modify_NFT_Text_for_CSS_Attributes(NFT: All_Lowercase_Underscore_NFTs): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: All_Capitalized_Space_NFTs}
 {
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
-    let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
+    const Value_of_Alternate_Text = NFT.replaceAll('_', '-') as All_Lowercase_Dash_NFTs
     
-    let Value_of_ID = `${Value_of_Alternate_Text}-text` as Value_ID_Alias
+    const Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
 
-    let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
+    const Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-    return { Value_of_ID, Capitalized_and_Spaced_Word};
+    return {Value_of_ID, Capitalized_and_Spaced_Word};
 }
 
-function Capitalize_First_Letter_and_Space_Word(word: Underscore_Lowercase_NFT): Space_Capitalized_Individual_NFT
+function Capitalize_First_Letter_and_Space_Word(word: All_Lowercase_Underscore_NFTs): All_Capitalized_Space_NFTs
 {
-    //Note The NFT that is passed still has "_". Not "-"
-    let Word_is_Spaced = word.replaceAll('_', ' ') as Space_Capitalized_Individual_NFT;
-    let Array_of_Word = Word_is_Spaced.split(" ");
+    const Word_is_Spaced = word.replaceAll('_', ' ') as All_Lowercase_Space_NFTs
+    
+    const Array_of_Word = Word_is_Spaced.split(" ");
 
-    let Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
+    const Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
                                                         { 
                                                             return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
                                                         })
-                                                        .join(" ") as Space_Capitalized_Individual_NFT;
-
+                                                        .join(" ") as All_Capitalized_Space_NFTs;
     return Capitalized_and_Spaced_Word;
-
 }
