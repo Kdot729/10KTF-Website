@@ -16,6 +16,8 @@ type Underscore_NFTs = ReturnType<typeof Alter_NFT_Literals<Underscore>>
 type Space_NFTs = ReturnType<typeof Alter_NFT_Literals<Space>>
 type Dash_NFTs = ReturnType<typeof Alter_NFT_Literals<Dash>>
 
+export type NFTs_Per_Category = Getting_Value_of_Type_Alias<Underscore_NFTs>
+
 export type All_Capitalized_Underscore_NFTs = Getting_Value_of_Type_Alias<Underscore_NFTs>[number]
 export type All_Capitalized_Space_NFTs = Getting_Value_of_Type_Alias<Space_NFTs>[number]
 export type All_Capitalized_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[number]
