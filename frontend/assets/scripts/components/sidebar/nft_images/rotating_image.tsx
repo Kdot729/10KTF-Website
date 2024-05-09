@@ -7,7 +7,7 @@ export function Rotating_Image()
 {
 	let NFTs_in_Category = Get_NFTs_in_Category();
 
-    NFTs_in_Category.map((NFT:  All_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
+    NFTs_in_Category = NFTs_in_Category.map((NFT: All_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
 
 	let [ Current_Index, Set_Current_Index ] = useState(0);
 
