@@ -30,9 +30,7 @@ type NFT_Images_URL = NFT_Images[keyof NFT_Images]
 type Website_SVG_URL = Website_SVG[keyof Website_SVG]
 type URLs = NFT_Images_URL | Website_SVG_URL
 
-export const Generate_Images = <Images extends NFT_Images | Website_SVG, 
-Filename extends NFT_File_Name | Website_File_Name, 
-Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Extension_of_Image: File_Extensions): Images =>
+export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filename extends NFT_File_Name | Website_File_Name, Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == ".jpeg")
