@@ -1,73 +1,36 @@
-type Base_Path_to_Images_Bundled = `http://127.0.0.1:8000/static/${string}`;
-type Path_to_NFT_Images = `${Base_Path_to_Images_Bundled}.jpeg`
-type Path_to_Website_Icons = `${Base_Path_to_Images_Bundled}.svg`
+import { Images_Dictionary, File_Names, All_Spaced_Words, All_Relative_Paths, Dictionary_Index_Signature, NFT_Images, NFT_File_Name, NFT_Relative_Path, File_Extensions, Images_Key, URLs } from "../../../type_aliases/images";
+import { All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
 
-export interface Emtpy_Dictionary 
-{
-    [key: string]: string;
-};
-interface NFT_Images
-{
-    [NFT_Key: string]: Path_to_NFT_Images;
-    cat_ear_hoodie: Path_to_NFT_Images;
-    combat_boots: Path_to_NFT_Images;
-    combat_helmet: Path_to_NFT_Images;
-    comfy_hoodie: Path_to_NFT_Images;
-    daypack: Path_to_NFT_Images
-    flamethrower: Path_to_NFT_Images;
-    fomo_sword: Path_to_NFT_Images;
-    g_tag: Path_to_NFT_Images;
-    high_tops: Path_to_NFT_Images;
-    kevlar_vest: Path_to_NFT_Images;
-    pilot_helmet: Path_to_NFT_Images;
-    scissor: Path_to_NFT_Images;
-    snapback: Path_to_NFT_Images;
-    sock_full_of_doorknobs: Path_to_NFT_Images;
-    socks: Path_to_NFT_Images;
-    tape: Path_to_NFT_Images;
-    thimble: Path_to_NFT_Images;
-};
-
-interface Website_SVG
-{
-    [Website_Key: string]: Path_to_Website_Icons;
-    etherscan: Path_to_Website_Icons;
-    opensea: Path_to_Website_Icons;
-    nftgo: Path_to_Website_Icons;
-    flip: Path_to_Website_Icons;
-};
-
-type Available_File_Extension_of_Image = "jpeg" | "svg";
-
-export function Generate_Images(File_Extension_of_Image: Available_File_Extension_of_Image): NFT_Images | Website_SVG
+export const Generate_Images = <Images extends Images_Dictionary, Filename extends File_Names, Spaced_Word extends All_Spaced_Words, Relative_Path extends All_Relative_Paths>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
-    if (File_Extension_of_Image == "jpeg")
+    if (File_Extension_of_Image == ".jpeg")
     {
         //Note ? means zero or one occurrences of the preceding element
         //Example jpg or jpeg
         Webpack_Image_Function= require.context('../../../../images/stockroom/', true, /\.(png|jpe?g)$/);
     }
-    else if (File_Extension_of_Image == "svg")
+    else if (File_Extension_of_Image == ".svg")
     {
         Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
 
-    let Images_URL: Emtpy_Dictionary = {};
+    const Images_URL: Dictionary_Index_Signature = {};
     Webpack_Image_Function.keys()
-                            .map((Relative_Image_Path: string) => 
+                            .map((Relative_Image_Path: Relative_Path) => 
                             { 
-                                let Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1];
+                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename;
 
-                                //Note If it's spaced, Replace all spaces with a dash
-                                //Example "kevlar vest" would be "kevlar_vest"
-                                let Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_");
+                                const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
 
-                                //Note Create the key and value pairs
-                                //Note Image_Name_without_File_Extension is the key
-                                //Note Webpack_Image_Function(Relative_Image_Path) is the url
-                                Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path); 
+                                const Underscore_Image_Name = Space_Image_Name.replace(/\s+/g,"_") as keyof Images extends Images_Key ? keyof Images : never 
+
+                                const URL = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
+                                
+                                Images_URL[Underscore_Image_Name] = URL
 
                             });
-        return Images_URL as (NFT_Images | Website_SVG);
-};
+        return Images_URL as Images;
+};  
+
+export const NFT_Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs, NFT_Relative_Path>(".jpeg");
