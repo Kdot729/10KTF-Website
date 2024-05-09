@@ -20,9 +20,11 @@ export interface Emtpy_Dictionary
 
 type NFT_Images = Map_Images_Path<Base_Path_to_Bundled_Images, All_Lowercase_Underscore_NFTs, JPEG_Extension>
 type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_Websites, SVG_Extension>
+type Images_Dictionary = NFT_Images | Website_SVG
 
 type NFT_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, JPEG_Extension>
 type Website_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, SVG_Extension>
+type File_Names = NFT_File_Name | Website_File_Name
 
 type NFT_Relative_Path = Map_Images_Path<Current_Dictionary, All_Lowercase_Space_NFTs, JPEG_Extension>
 type Website_Relative_Path = Map_Images_Path<Current_Dictionary, Available_NFT_Websites, SVG_Extension>
@@ -36,7 +38,9 @@ type NFT_Images_URL = NFT_Images[keyof NFT_Images]
 type Website_SVG_URL = Website_SVG[keyof Website_SVG]
 type URLs = NFT_Images_URL | Website_SVG_URL
 
-export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filename extends NFT_File_Name | Website_File_Name, Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites, Relative_Path extends All_Relative_Paths>(File_Extension_of_Image: File_Extensions): Images =>
+type All_Spaced_Words = All_Lowercase_Space_NFTs | Available_NFT_Websites
+
+export const Generate_Images = <Images extends Images_Dictionary, Filename extends File_Names, Spaced_Word extends All_Spaced_Words, Relative_Path extends All_Relative_Paths>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == ".jpeg")
@@ -54,7 +58,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
                             { 
-                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends NFT_File_Name | Website_File_Name ? string : never;
+                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends File_Names ? string : never;
 
                                 const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
 
