@@ -1,3 +1,6 @@
+import { Images_Dictionary, File_Names, All_Spaced_Words, All_Relative_Paths, Dictionary_Index_Signature, NFT_Images, NFT_File_Name, NFT_Relative_Path, File_Extensions, Images_Key, URLs } from "../../../type_aliases/images";
+import { All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
+
 export const Generate_Images = <Images extends Images_Dictionary, Filename extends File_Names, Spaced_Word extends All_Spaced_Words, Relative_Path extends All_Relative_Paths>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
