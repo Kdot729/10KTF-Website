@@ -60,7 +60,8 @@ Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Exte
                                 //Note Create the key and value pairs
                                 //Note Underscore_Image_Name is the key
                                 //Note Webpack_Image_Function(Relative_Image_Path) is the url
-                                Images_URL[Underscore_Image_Name] = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
+                                const URL = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
+                                Images_URL[Underscore_Image_Name] = URL
 
                             });
         return Images_URL as Images;
