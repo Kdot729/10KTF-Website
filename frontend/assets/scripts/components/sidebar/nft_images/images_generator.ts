@@ -26,8 +26,8 @@ type NFT_File_Name = `${All_Lowercase_Space_NFTs}${JPEG_Extension}`
 type Website_File_Name = `${Available_NFT_Websites}${SVG_Extension}`
 type File_Names = NFT_File_Name | Website_File_Name
 
-type NFT_Relative_Path = Map_Images_Path<Current_Directory, All_Lowercase_Space_NFTs, JPEG_Extension>
-type Website_Relative_Path = Map_Images_Path<Current_Directory, Available_NFT_Websites, SVG_Extension>
+type NFT_Relative_Path = `${Current_Directory}${NFT_File_Name}`
+type Website_Relative_Path = `${Current_Directory}${Website_File_Name}`
 type All_Relative_Paths = NFT_Relative_Path | Website_Relative_Path
 
 type Images_Key = All_Lowercase_Underscore_NFTs | Available_NFT_Websites
