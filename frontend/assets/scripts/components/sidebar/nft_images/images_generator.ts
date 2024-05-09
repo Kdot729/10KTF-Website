@@ -36,7 +36,7 @@ type NFT_Images_URL = NFT_Images[keyof NFT_Images]
 type Website_SVG_URL = Website_SVG[keyof Website_SVG]
 type URLs = NFT_Images_URL | Website_SVG_URL
 
-export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filename extends NFT_File_Name | Website_File_Name, Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Extension_of_Image: File_Extensions): Images =>
+export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filename extends NFT_File_Name | Website_File_Name, Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites, Relative_Path extends All_Relative_Paths>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == ".jpeg")
@@ -52,7 +52,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
 
     const Images_URL: Emtpy_Dictionary = {};
     Webpack_Image_Function.keys()
-                            .map((Relative_Image_Path: string) => 
+                            .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
                             { 
                                 const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends string ? string : never;
 
@@ -68,4 +68,4 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
         return Images_URL as Images;
 };  
 
-export const NFT_Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs>(".jpeg");
+export const NFT_Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs, NFT_Relative_Path>(".jpeg");
