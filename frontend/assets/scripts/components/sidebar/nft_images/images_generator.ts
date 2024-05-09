@@ -5,21 +5,18 @@ type JPEG_Extension = ".jpeg"
 type SVG_Extension = ".svg"
 type File_Extensions = JPEG_Extension | SVG_Extension
 type Current_Directory = "./"
-type Empty_String = ""
 
-type Bundled_Images_Path = `http://127.0.0.1:8000/static/`;
+type Bundled_Images_Path = `http://127.0.0.1:8000/static/`
 
-type All_Images_Name = All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs
-type All_Starting_Path = Bundled_Images_Path | Empty_String | Current_Directory
+type All_Images_Name = All_Lowercase_Underscore_NFTs | Available_NFT_Websites
 
-type Map_Images_Path<Starting_Path extends All_Starting_Path, 
-    Image_Name extends All_Images_Name, 
-    Extension extends File_Extensions> = {[Property in Image_Name]: `${Starting_Path}${Image_Name}${Extension}`}
+type Map_Images_Path<Image_Name extends All_Images_Name, 
+    Extension extends File_Extensions> = {[Property in Image_Name]: `${Bundled_Images_Path}${Image_Name}${Extension}`}
 
 type Dictionary_Index_Signature = {[key: string]: string}
 
-type NFT_Images = Map_Images_Path<Bundled_Images_Path, All_Lowercase_Underscore_NFTs, JPEG_Extension>
-type Website_SVG = Map_Images_Path<Bundled_Images_Path, Available_NFT_Websites, SVG_Extension>
+type NFT_Images = Map_Images_Path<All_Lowercase_Underscore_NFTs, JPEG_Extension>
+type Website_SVG = Map_Images_Path<Available_NFT_Websites, SVG_Extension>
 type Images_Dictionary = NFT_Images | Website_SVG
 
 type NFT_File_Name = `${All_Lowercase_Space_NFTs}${JPEG_Extension}`
