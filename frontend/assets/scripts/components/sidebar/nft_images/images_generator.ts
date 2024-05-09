@@ -9,9 +9,12 @@ type Empty_String = ""
 
 type Bundled_Images_Path = `http://127.0.0.1:8000/static/`;
 
-type Map_Images_Path<Starting_Path extends Bundled_Images_Path | Empty_String | Current_Dictionary, 
-    Image extends All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs, 
-    Extension extends File_Extensions> =  {[Property in Image]: `${Starting_Path}${Image}${Extension}`}
+type All_Images_Name = All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs
+type All_Starting_Path = Bundled_Images_Path | Empty_String | Current_Dictionary
+
+type Map_Images_Path<Starting_Path extends All_Starting_Path, 
+    Image_Name extends All_Images_Name, 
+    Extension extends File_Extensions> = {[Property in Image_Name]: `${Starting_Path}${Image_Name}${Extension}`}
 
 type Dictionary_Index_Signature = {[key: string]: string}
 
