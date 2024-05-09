@@ -4,13 +4,13 @@ import { Available_NFT_Websites } from "../../../type_aliases/tooltip/website";
 type JPEG_Extension = ".jpeg"
 type SVG_Extension = ".svg"
 type File_Extensions = JPEG_Extension | SVG_Extension
-type Current_Dictionary = "./"
+type Current_Directory = "./"
 type Empty_String = ""
 
 type Bundled_Images_Path = `http://127.0.0.1:8000/static/`;
 
 type All_Images_Name = All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs
-type All_Starting_Path = Bundled_Images_Path | Empty_String | Current_Dictionary
+type All_Starting_Path = Bundled_Images_Path | Empty_String | Current_Directory
 
 type Map_Images_Path<Starting_Path extends All_Starting_Path, 
     Image_Name extends All_Images_Name, 
@@ -26,8 +26,8 @@ type NFT_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, JPE
 type Website_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, SVG_Extension>
 type File_Names = NFT_File_Name | Website_File_Name
 
-type NFT_Relative_Path = Map_Images_Path<Current_Dictionary, All_Lowercase_Space_NFTs, JPEG_Extension>
-type Website_Relative_Path = Map_Images_Path<Current_Dictionary, Available_NFT_Websites, SVG_Extension>
+type NFT_Relative_Path = Map_Images_Path<Current_Directory, All_Lowercase_Space_NFTs, JPEG_Extension>
+type Website_Relative_Path = Map_Images_Path<Current_Directory, Available_NFT_Websites, SVG_Extension>
 type All_Relative_Paths = NFT_Relative_Path | Website_Relative_Path
 
 type Images_Key = All_Lowercase_Underscore_NFTs | Available_NFT_Websites
