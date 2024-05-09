@@ -27,7 +27,7 @@ export type NFT_Relative_Path = `${Current_Directory}${NFT_File_Name}`
 type Website_Relative_Path = `${Current_Directory}${Website_File_Name}`
 export type All_Relative_Paths = NFT_Relative_Path | Website_Relative_Path
 
-export type Images_Key = All_Lowercase_Underscore_NFTs | Available_NFT_Websites
+export type Images_Key = keyof NFT_Images | keyof Website_SVG
 
 type NFT_Images_URL = NFT_Images[keyof NFT_Images]
 type Website_SVG_URL = Website_SVG[keyof Website_SVG]
