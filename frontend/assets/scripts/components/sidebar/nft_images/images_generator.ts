@@ -54,7 +54,7 @@ export const Generate_Images = <Images extends Images_Dictionary, Filename exten
 
     const Images_URL: Dictionary_Index_Signature = {};
     Webpack_Image_Function.keys()
-                            .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
+                            .map((Relative_Image_Path: Relative_Path) => 
                             { 
                                 const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename;
 
