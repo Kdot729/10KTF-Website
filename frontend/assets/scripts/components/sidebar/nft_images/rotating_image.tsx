@@ -5,7 +5,7 @@ import { NFT_Images_URL } from "./images_generator";
 
 export function Rotating_Image()
 {
-	let NFTs_in_Category = Get_NFTs_in_Category();
+	const NFTs_in_Category = Get_NFTs_in_Category();
 
     const Lowercased_NFTs_in_Category = NFTs_in_Category.map((NFT: All_Capitalized_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
 
