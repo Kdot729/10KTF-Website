@@ -1,5 +1,5 @@
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { All_Lowercase_Underscore_NFTs, Space_Capitalized_Individual_NFT, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
+import { All_Lowercase_Underscore_NFTs, All_Space_NFTs, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element
 {
@@ -14,7 +14,7 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(NFT: All_Lowercase_Underscore_NFTs): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
+function Modify_NFT_Text_for_CSS_Attributes(NFT: All_Lowercase_Underscore_NFTs): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: All_Space_NFTs}
 {
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
     const Value_of_Alternate_Text = NFT.replaceAll('_', '-') as All_Lowercase_Dash_NFTs
@@ -26,7 +26,7 @@ function Modify_NFT_Text_for_CSS_Attributes(NFT: All_Lowercase_Underscore_NFTs):
     return {Value_of_ID, Capitalized_and_Spaced_Word};
 }
 
-function Capitalize_First_Letter_and_Space_Word(word: All_Lowercase_Underscore_NFTs): Space_Capitalized_Individual_NFT
+function Capitalize_First_Letter_and_Space_Word(word: All_Lowercase_Underscore_NFTs): All_Space_NFTs
 {
     const Word_is_Spaced = word.replaceAll('_', ' ') as All_Lowercase_Space_NFTs
     
@@ -36,8 +36,6 @@ function Capitalize_First_Letter_and_Space_Word(word: All_Lowercase_Underscore_N
                                                         { 
                                                             return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
                                                         })
-                                                        .join(" ") as Space_Capitalized_Individual_NFT;
-
+                                                        .join(" ") as All_Space_NFTs;
     return Capitalized_and_Spaced_Word;
-
 }
