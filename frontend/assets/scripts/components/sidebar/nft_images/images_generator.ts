@@ -26,7 +26,6 @@ type NFT_File_Name = `${All_Lowercase_Space_NFTs}${JPEG_Extension}`
 type Website_File_Name = `${Available_NFT_Websites}${SVG_Extension}`
 type File_Names = NFT_File_Name | Website_File_Name
 
-
 type NFT_Relative_Path = Map_Images_Path<Current_Directory, All_Lowercase_Space_NFTs, JPEG_Extension>
 type Website_Relative_Path = Map_Images_Path<Current_Directory, Available_NFT_Websites, SVG_Extension>
 type All_Relative_Paths = NFT_Relative_Path | Website_Relative_Path
@@ -57,7 +56,7 @@ export const Generate_Images = <Images extends Images_Dictionary, Filename exten
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
                             { 
-                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends File_Names ? string : never;
+                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename;
 
                                 const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
 
