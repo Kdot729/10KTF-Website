@@ -13,10 +13,7 @@ type Map_Images_Path<Starting_Path extends Bundled_Images_Path | Empty_String | 
     Image extends All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs, 
     Extension extends File_Extensions> =  {[Property in Image]: `${Starting_Path}${Image}${Extension}`}
 
-export interface Emtpy_Dictionary 
-{
-    [key: string]: string;
-};
+type Dictionary_Index_Signature = {[key: string]: string}
 
 type NFT_Images = Map_Images_Path<Bundled_Images_Path, All_Lowercase_Underscore_NFTs, JPEG_Extension>
 type Website_SVG = Map_Images_Path<Bundled_Images_Path, Available_NFT_Websites, SVG_Extension>
@@ -52,7 +49,7 @@ export const Generate_Images = <Images extends Images_Dictionary, Filename exten
         Webpack_Image_Function = require.context('../../../../images/logo/', true, /\.(svg)$/);
     };
 
-    const Images_URL: Emtpy_Dictionary = {};
+    const Images_URL: Dictionary_Index_Signature = {};
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
                             { 
