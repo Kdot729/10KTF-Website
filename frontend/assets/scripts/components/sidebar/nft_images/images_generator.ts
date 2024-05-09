@@ -30,7 +30,9 @@ type NFT_Images_URL = NFT_Images[keyof NFT_Images]
 type Website_SVG_URL = Website_SVG[keyof Website_SVG]
 type URLs = NFT_Images_URL | Website_SVG_URL
 
-export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filename extends NFT_File_Name | Website_File_Name>(File_Extension_of_Image: File_Extensions): Images =>
+export const Generate_Images = <Images extends NFT_Images | Website_SVG, 
+Filename extends NFT_File_Name | Website_File_Name, 
+Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Extension_of_Image: File_Extensions): Images =>
 {
     var Webpack_Image_Function: __WebpackModuleApi.RequireContext;
     if (File_Extension_of_Image == ".jpeg")
@@ -52,7 +54,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
 
                                 //Note If it's spaced, Replace all spaces with a dash
                                 //Example "kevlar vest" would be "kevlar_vest"
-                                const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0]
+                                const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
                                 const Underscore_Image_Name = Space_Image_Name.replace(/\s+/g,"_") as keyof Images extends Images_Key ? keyof Images : never 
 
                                 //Note Create the key and value pairs
@@ -64,4 +66,4 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
         return Images_URL as Images;
 };  
 
-export const Images_URL = Generate_Images<NFT_Images, NFT_File_Name>(".jpeg");
+export const Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs>(".jpeg");
