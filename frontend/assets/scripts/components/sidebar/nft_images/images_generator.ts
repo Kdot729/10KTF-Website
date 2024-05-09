@@ -7,9 +7,9 @@ type File_Extensions = JPEG_Extension | SVG_Extension
 type Current_Dictionary = "./"
 type Empty_String = ""
 
-type Base_Path_to_Bundled_Images = `http://127.0.0.1:8000/static/`;
+type Bundled_Images_Path = `http://127.0.0.1:8000/static/`;
 
-type Map_Images_Path<Starting_Path extends Base_Path_to_Bundled_Images | Empty_String | Current_Dictionary, 
+type Map_Images_Path<Starting_Path extends Bundled_Images_Path | Empty_String | Current_Dictionary, 
     Image extends All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs, 
     Extension extends File_Extensions> =  {[Property in Image]: `${Starting_Path}${Image}${Extension}`}
 
@@ -18,8 +18,8 @@ export interface Emtpy_Dictionary
     [key: string]: string;
 };
 
-type NFT_Images = Map_Images_Path<Base_Path_to_Bundled_Images, All_Lowercase_Underscore_NFTs, JPEG_Extension>
-type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_Websites, SVG_Extension>
+type NFT_Images = Map_Images_Path<Bundled_Images_Path, All_Lowercase_Underscore_NFTs, JPEG_Extension>
+type Website_SVG = Map_Images_Path<Bundled_Images_Path, Available_NFT_Websites, SVG_Extension>
 type Images_Dictionary = NFT_Images | Website_SVG
 
 type NFT_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, JPEG_Extension>
