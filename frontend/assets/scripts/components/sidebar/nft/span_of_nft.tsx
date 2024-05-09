@@ -3,9 +3,9 @@ import { Underscore_Lowercase_NFT, Space_Capitalized_Individual_NFT, HTML_NFT_Sp
 
 export function Span_of_NFT(): JSX.Element
 {
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    const Specific_NFT = Get_Specific_NFT_in_Category();
 
-    let { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
+    const { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
 
     return  (
                 <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID }>
@@ -17,11 +17,11 @@ export function Span_of_NFT(): JSX.Element
 function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
 {
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
-    let Value_of_Alternate_Text: All_Lowercase_Dash_NFTs = NFT.replaceAll('_', '-');
+    const Value_of_Alternate_Text: All_Lowercase_Dash_NFTs = NFT.replaceAll('_', '-');
     
-    let Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
+    const Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
 
-    let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
+    const Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
     return {Value_of_ID, Capitalized_and_Spaced_Word};
 }
@@ -29,10 +29,10 @@ function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Val
 function Capitalize_First_Letter_and_Space_Word(word: Underscore_Lowercase_NFT): Space_Capitalized_Individual_NFT
 {
     //Note The NFT that is passed still has "_". Not "-"
-    let Word_is_Spaced = word.replaceAll('_', ' ') as Space_Capitalized_Individual_NFT;
-    let Array_of_Word = Word_is_Spaced.split(" ");
+    const Word_is_Spaced = word.replaceAll('_', ' ') as Space_Capitalized_Individual_NFT;
+    const Array_of_Word = Word_is_Spaced.split(" ");
 
-    let Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
+    const Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
                                                         { 
                                                             return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
                                                         })
