@@ -1,4 +1,4 @@
-import { Underscore_Lowercase_NFT } from "./nft";
+import { All_Lowercase_Underscore_NFTs } from "./nft";
 
 export type Graph_Classification_Alias = "basic" | "volume" | "transactions" | "heatmap";
 
@@ -13,7 +13,7 @@ export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_
 export type URL_Params = 
 {
     readonly Graph_Classification: Graph_Classification_Alias;
-    readonly NFT: Underscore_Lowercase_NFT;
+    readonly NFT: All_Lowercase_Underscore_NFTs;
 };
 
 export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;
