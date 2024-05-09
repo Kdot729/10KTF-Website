@@ -4,10 +4,12 @@ import { Available_NFT_Websites } from "../../../type_aliases/tooltip/website";
 type JPEG_Extension = ".jpeg"
 type SVG_Extension = ".svg"
 type File_Extensions = JPEG_Extension | SVG_Extension
+type Current_Dictionary = "./"
+type Empty_String = ""
 
 type Base_Path_to_Bundled_Images = `http://127.0.0.1:8000/static/`;
 
-type Map_Images_Path<Starting_Path extends Base_Path_to_Bundled_Images | "", 
+type Map_Images_Path<Starting_Path extends Base_Path_to_Bundled_Images | Empty_String | Current_Dictionary, 
     Image extends All_Lowercase_Underscore_NFTs | Available_NFT_Websites | All_Lowercase_Space_NFTs, 
     Extension extends File_Extensions> =  {[Property in Image]: `${Starting_Path}${Image}${Extension}`}
 
@@ -19,8 +21,8 @@ export interface Emtpy_Dictionary
 type NFT_Images = Map_Images_Path<Base_Path_to_Bundled_Images, All_Lowercase_Underscore_NFTs, JPEG_Extension>
 type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_Websites, SVG_Extension>
 
-type NFT_File_Name = Map_Images_Path<"", All_Lowercase_Space_NFTs, JPEG_Extension>
-type Website_File_Name = Map_Images_Path<"", All_Lowercase_Space_NFTs, SVG_Extension>
+type NFT_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, JPEG_Extension>
+type Website_File_Name = Map_Images_Path<Empty_String, All_Lowercase_Space_NFTs, SVG_Extension>
 
 type NFT_Images_Key = keyof NFT_Images
 type Website_SVG_Key = keyof Website_SVG
