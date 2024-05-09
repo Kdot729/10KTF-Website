@@ -7,7 +7,7 @@ export function Rotating_Image()
 {
 	let NFTs_in_Category = Get_NFTs_in_Category();
 
-    NFTs_in_Category = NFTs_in_Category.map((NFT: All_Capitalized_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
+    const Lowercased_NFTs_in_Category = NFTs_in_Category.map((NFT: All_Capitalized_Underscore_NFTs): All_Lowercase_Underscore_NFTs => NFT.toLowerCase() as All_Lowercase_Underscore_NFTs)
 
 	const [ Current_Index, Set_Current_Index ] = useState(0);
 
@@ -15,7 +15,7 @@ export function Rotating_Image()
 	{
 		const Timer_Until_Image_Changes = setInterval(() => 
 		{
-			const Length_of_Array = NFTs_in_Category.length - 1;
+			const Length_of_Array = Lowercased_NFTs_in_Category.length - 1;
 
 			const Conditional_Statement = (Previous_Index: number): number => (Previous_Index == Length_of_Array ? 0 : Previous_Index + 1);
 
@@ -31,7 +31,7 @@ export function Rotating_Image()
 	}, []);
 
 
-	const Current_NFT_in_Rotation = NFTs_in_Category[Current_Index];
+	const Current_NFT_in_Rotation = Lowercased_NFTs_in_Category[Current_Index];
 	const Rendered_Image = NFT_Images_URL[Current_NFT_in_Rotation];
 
 	return <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
