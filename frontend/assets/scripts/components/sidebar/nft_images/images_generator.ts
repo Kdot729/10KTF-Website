@@ -20,7 +20,7 @@ type NFT_Images = Map_Images_Path<Base_Path_to_Bundled_Images, All_Lowercase_Und
 type Website_SVG = Map_Images_Path<Base_Path_to_Bundled_Images, Available_NFT_Websites, SVG_Extension>
 
 type NFT_File_Name = Map_Images_Path<"", All_Lowercase_Space_NFTs, JPEG_Extension>
-type Website_File_Name = Map_Images_Path<"", All_Lowercase_Space_NFTs, JPEG_Extension>
+type Website_File_Name = Map_Images_Path<"", All_Lowercase_Space_NFTs, SVG_Extension>
 
 type NFT_Images_Key = keyof NFT_Images
 type Website_SVG_Key = keyof Website_SVG
