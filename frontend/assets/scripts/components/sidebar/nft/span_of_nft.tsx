@@ -1,5 +1,5 @@
 import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { Underscore_Lowercase_NFT, Space_Capitalized_Individual_NFT, Value_ID_Alias } from "../../../type_aliases/nft";
+import { Underscore_Lowercase_NFT, Space_Capitalized_Individual_NFT, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs } from "../../../type_aliases/nft";
 
 export function Span_of_NFT(): JSX.Element
 {
@@ -14,16 +14,16 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Value_of_ID: Value_ID_Alias, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
+function Modify_NFT_Text_for_CSS_Attributes(NFT: Underscore_Lowercase_NFT): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: Space_Capitalized_Individual_NFT}
 {
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
-    let Value_of_Alternate_Text = NFT.replaceAll('_', '-');
+    let Value_of_Alternate_Text: All_Lowercase_Dash_NFTs = NFT.replaceAll('_', '-');
     
-    let Value_of_ID = `${Value_of_Alternate_Text}-text` as Value_ID_Alias
+    let Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
 
     let Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
 
-    return { Value_of_ID, Capitalized_and_Spaced_Word};
+    return {Value_of_ID, Capitalized_and_Spaced_Word};
 }
 
 function Capitalize_First_Letter_and_Space_Word(word: Underscore_Lowercase_NFT): Space_Capitalized_Individual_NFT
