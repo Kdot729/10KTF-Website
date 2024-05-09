@@ -62,4 +62,4 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
         return Images_URL as Images;
 };  
 
-export const Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs>(".jpeg");
+export const NFT_Images_URL = Generate_Images<NFT_Images, NFT_File_Name, All_Lowercase_Space_NFTs>(".jpeg");

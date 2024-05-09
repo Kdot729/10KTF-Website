@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Get_NFTs_in_Category } from "../../../hooks/context/nft";
 import {  All_Underscore_NFTs, All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
-import { Images_URL } from "./images_generator";
+import { NFT_Images_URL } from "./images_generator";
 
 export function Rotating_Image()
 {
@@ -32,7 +32,7 @@ export function Rotating_Image()
 
 
 	let Current_NFT_in_Rotation = NFTs_in_Category[Current_Index];
-	let Rendered_Image = Images_URL[Current_NFT_in_Rotation];
+	let Rendered_Image = NFT_Images_URL[Current_NFT_in_Rotation];
 
 	return <img src={ Rendered_Image } className="stockroom-images" alt={ Current_NFT_in_Rotation } />
 }
