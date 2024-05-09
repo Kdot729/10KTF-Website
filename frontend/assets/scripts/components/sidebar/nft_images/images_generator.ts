@@ -52,15 +52,12 @@ Spaced_Word extends All_Lowercase_Space_NFTs | Available_NFT_Websites>(File_Exte
                             { 
                                 const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends string ? string : never;
 
-                                //Note If it's spaced, Replace all spaces with a dash
-                                //Example "kevlar vest" would be "kevlar_vest"
                                 const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
+
                                 const Underscore_Image_Name = Space_Image_Name.replace(/\s+/g,"_") as keyof Images extends Images_Key ? keyof Images : never 
 
-                                //Note Create the key and value pairs
-                                //Note Underscore_Image_Name is the key
-                                //Note Webpack_Image_Function(Relative_Image_Path) is the url
                                 const URL = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
+                                
                                 Images_URL[Underscore_Image_Name] = URL
 
                             });
