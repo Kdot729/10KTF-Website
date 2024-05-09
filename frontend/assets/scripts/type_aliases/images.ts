@@ -1,3 +1,4 @@
+import { Getting_Value_of_Type_Alias } from "./generic"
 import { All_Lowercase_Underscore_NFTs, All_Lowercase_Space_NFTs } from "./nft"
 import { Available_NFT_Websites } from "./tooltip/website"
 
@@ -29,8 +30,8 @@ export type All_Relative_Paths = NFT_Relative_Path | Website_Relative_Path
 
 export type Images_Key = keyof NFT_Images | keyof Website_SVG
 
-type NFT_Images_URL = NFT_Images[keyof NFT_Images]
-type Website_SVG_URL = Website_SVG[keyof Website_SVG]
+type NFT_Images_URL = Getting_Value_of_Type_Alias<NFT_Images>
+type Website_SVG_URL = Getting_Value_of_Type_Alias<Website_SVG>
 export type URLs = NFT_Images_URL | Website_SVG_URL
 
 export type All_Spaced_Words = All_Lowercase_Space_NFTs | Available_NFT_Websites
