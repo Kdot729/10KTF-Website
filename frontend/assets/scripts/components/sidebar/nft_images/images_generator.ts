@@ -52,12 +52,13 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
 
                                 //Note If it's spaced, Replace all spaces with a dash
                                 //Example "kevlar vest" would be "kevlar_vest"
-                                const Image_Name_without_File_Extension = Image_Name_with_File_Extension.split(".")[0].replace(/\s+/g,"_") as keyof Images extends Images_Key ? keyof Images : never 
+                                const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0]
+                                const Underscore_Image_Name = Space_Image_Name.replace(/\s+/g,"_") as keyof Images extends Images_Key ? keyof Images : never 
 
                                 //Note Create the key and value pairs
-                                //Note Image_Name_without_File_Extension is the key
+                                //Note Underscore_Image_Name is the key
                                 //Note Webpack_Image_Function(Relative_Image_Path) is the url
-                                Images_URL[Image_Name_without_File_Extension] = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
+                                Images_URL[Underscore_Image_Name] = Webpack_Image_Function(Relative_Image_Path) as Images[keyof Images] extends URLs ? Images[keyof Images] : never; 
 
                             });
         return Images_URL as Images;
