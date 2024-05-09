@@ -54,7 +54,7 @@ export const Generate_Images = <Images extends NFT_Images | Website_SVG, Filenam
     Webpack_Image_Function.keys()
                             .map((Relative_Image_Path: Relative_Path extends All_Relative_Paths ? string : never) => 
                             { 
-                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends string ? string : never;
+                                const Image_Name_with_File_Extension = Relative_Image_Path.split("/")[1] as Filename extends NFT_File_Name | Website_File_Name ? string : never;
 
                                 const Space_Image_Name = Image_Name_with_File_Extension.split(".")[0] as Spaced_Word
 
