@@ -8,21 +8,21 @@ import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {
-    let { graph_type, graph_navlinks } = properties;
+    const { graph_type, graph_navlinks } = properties;
 
-    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
     return graph_navlinks.map((Navlink: Capitalized_Graph_Classification_Alias, index: number) =>
     {
-        let [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
+        const [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
         
-        let Lowercase_Graph_Specificity = Navlink.toLowerCase();
-        let href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
+        const Lowercase_Graph_Specificity = Navlink.toLowerCase();
+        const href = `graph/${graph_type.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
 
         //Note Increment index because column start at 1, not 0
-        let Flex_and_Vectors = Specify_Column_in_Grid(++index);
+        const Flex_and_Vectors = Specify_Column_in_Grid(++index);
 
-        let All_Specific_Graph_Navlinks_Styles: Flex_Column_and_Row & Background_Color = {...Flex_and_Vectors, ...Background_Color};
+        const All_Specific_Graph_Navlinks_Styles: Flex_Column_and_Row & Background_Color = {...Flex_and_Vectors, ...Background_Color};
 
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Navlinks_Styles } 
