@@ -1,4 +1,4 @@
-import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
+import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
@@ -6,10 +6,11 @@ import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
     let Graph_Categories = Get_Graph_Categories();
 

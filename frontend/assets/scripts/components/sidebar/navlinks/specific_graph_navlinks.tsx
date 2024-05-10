@@ -1,15 +1,16 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
-import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
 import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
+import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {
     let { graph_type, graph_navlinks } = properties;
 
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
     return graph_navlinks.map((Navlink: Capitalized_Graph_Classification_Alias, index: number) =>
     {

@@ -1,6 +1,7 @@
+import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { useGrid } from "../../../hooks/hover_effects";
-import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Repeat_Vectors_Visible_Grid } from "../../../type_aliases/css/grid";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Div_of_Navlinks(properties: any): JSX.Element
 {
@@ -8,7 +9,7 @@ export function Div_of_Navlinks(properties: any): JSX.Element
 
     let [{Display_Grid}] = useGrid(false);
 
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
     let Amount_of_Columns_for_Graph_Specific = graph_navlinks.length;
 
