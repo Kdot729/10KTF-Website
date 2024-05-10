@@ -6,11 +6,11 @@ import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Graphs_of_NFT(): JSX.Element
 {
-    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
+    const Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
 
-    let Graph_Div_Style: Auto_Rows_Visible_Grid =   {
+    const Graph_Div_Style: Auto_Rows_Visible_Grid = {
                                                         display: "grid",
                                                         gridColumn: `1 / span ${Amount_of_Columns}`,
                                                         gridRow: `2`,
@@ -19,7 +19,7 @@ export function Graphs_of_NFT(): JSX.Element
                                                         overflow: "visible"
                                                     };
 
-    let ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
+    const ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
