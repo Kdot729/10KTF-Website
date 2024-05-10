@@ -6,9 +6,9 @@ import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
-    let Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    let Grid_of_Image_and_Span_of_NFT: Double_Column_and_Single_Row_Grid = {
+    const Grid_of_Image_and_Span_of_NFT: Double_Column_and_Single_Row_Grid = {
                                                                             display: "grid",
                                                                             gridColumn: `1 / span 1`,
                                                                             gridRow: "1 / span 1",
@@ -18,7 +18,7 @@ export function Image_and_Span_of_NFT(): JSX.Element
                                                                             gridTemplateRows: "50px"
                                                                         };
 
-    let ID_of_Div = `${Specific_NFT}-image-and-span`;
+    const ID_of_Div = `${Specific_NFT}-image-and-span`;
 
     return  (
                 <div id={ ID_of_Div } style={ Grid_of_Image_and_Span_of_NFT }>
