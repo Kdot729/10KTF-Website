@@ -17,7 +17,7 @@ export function Get_Axis_Context<X_Scale, Y_Scale>(): Generic_Axis_Info_Alias<X_
     return useContext(Axis_Info);
 };
 
-interface Graph_Categories_Alias
+export interface Graph_Categories_Alias
 {
     Scatter: Extract<Capitalized_Graph_Classification_Alias, "Basic">[];
     Bar: Extract<Capitalized_Graph_Classification_Alias, "Volume" | "Transactions">[];
