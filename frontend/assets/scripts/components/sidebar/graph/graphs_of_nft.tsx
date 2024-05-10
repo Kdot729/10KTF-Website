@@ -1,6 +1,6 @@
 import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Specific_Graph } from "./specific_graph";
-import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
+import { Graph_Categories, Graph_Categories_Alias } from "../../../hooks/context/graph_context";
 import { Auto_Rows_Visible_Grid } from "../../../type_aliases/css/grid";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
@@ -8,7 +8,7 @@ export function Graphs_of_NFT(): JSX.Element
 {
     const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    const Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
+    const Amount_of_Columns = Object.keys(Custom_Use_Context<Graph_Categories_Alias>(Graph_Categories)).length;
 
     const Graph_Div_Style: Auto_Rows_Visible_Grid = {
                                                         display: "grid",
