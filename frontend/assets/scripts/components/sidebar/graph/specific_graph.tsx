@@ -1,7 +1,7 @@
 import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
-import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
+import { Graph_Categories, Graph_Categories_Alias } from "../../../hooks/context/graph_context";
 import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
@@ -12,10 +12,10 @@ export function Specific_Graph(): JSX.Element[]
 {
     const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    const Graph_Categories = Get_Graph_Categories();
+    const Context_Graph_Categories = Custom_Use_Context<Graph_Categories_Alias>(Graph_Categories)
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
-    return Object.entries(Graph_Categories)
+    return Object.entries(Context_Graph_Categories)
     .map((Graph_Group: Graph_Groupings, index: number): JSX.Element => 
     {
         const {   values: { Boolean_of_Display, Background_Color }, 
@@ -26,7 +26,7 @@ export function Specific_Graph(): JSX.Element[]
 
         const ID_of_Div = `${Specific_NFT}-${Graph_Group[0].toLowerCase()}`;
 
-        //Note Graph_Group[0] is the key of Graph_Categories. Graph_Group[1] is the value of Graph_Categories which is an array
+        //Note Graph_Group[0] is the key of Context_Graph_Categories. Graph_Group[1] is the value of Context_Graph_Categories which is an array
         const Navlinks =  <Div_of_Navlinks graph_navlinks={Graph_Group[1]} >
                             <Specific_Graph_Navlinks graph_navlinks={Graph_Group[1]} graph_type={ Graph_Group[0] }/>  
                         </Div_of_Navlinks>;
