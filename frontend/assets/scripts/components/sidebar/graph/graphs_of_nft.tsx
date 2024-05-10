@@ -1,21 +1,18 @@
 import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Specific_Graph } from "./specific_graph";
-import { Graph_Categories, Graph_Categories_Alias } from "../../../hooks/context/graph_context";
-import { Auto_Rows_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Graphs_of_NFT(): JSX.Element
 {
     const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    const Amount_of_Columns = Object.keys(Custom_Use_Context<Graph_Categories_Alias>(Graph_Categories)).length;
-
-    const Graph_Div_Style: Auto_Rows_Visible_Grid = {
+    const Graph_Div_Style: Single_Column_and_Row_Visible_Grid = {
                                                         display: "grid",
-                                                        gridColumn: `1 / span ${Amount_of_Columns}`,
-                                                        gridRow: `2`,
+                                                        gridColumn: `1 / span 1`,
+                                                        gridRow: `2 / span -1`,
                                                         gridTemplateColumns: "150px",
-                                                        gridAutoRows: `50px`,
+                                                        gridTemplateRows: `50px`,
                                                         overflow: "visible"
                                                     };
 
