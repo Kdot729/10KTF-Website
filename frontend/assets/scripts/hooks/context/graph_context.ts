@@ -30,8 +30,3 @@ export let Graph_Categories: Context<Graph_Categories_Alias> = createContext(
     Bar: ["Volume", "Transactions"],
     Heatmap: ["Heatmap"]
 });
-
-export function Get_Graph_Categories(): Graph_Categories_Alias
-{
-    return useContext(Graph_Categories);
-};
