@@ -22,7 +22,7 @@ export function Div_of_Navlinks(properties: any): JSX.Element
                                                                     overflow: "visible"
                                                                 };
 
-    const ID_of_Div_Holding_Navlinks = `${Specific_NFT}`;
+    const ID_of_Div_Holding_Navlinks = `${Specific_NFT}-div`;
 
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
