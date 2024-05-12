@@ -1,10 +1,11 @@
-import { Custom_Use_Context, List_of_NFTs, Specific_NFT_in_Category } from "../../../hooks/context/nft";
+import { Custom_Use_Context, List_of_NFTs } from "../../../hooks/context/nft";
 import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs, Underscore_NFTs_Per_Category } from "../../../type_aliases/nft";
+import { Context_Provider } from "../../../hooks/context/context";
 
 export function Specific_NFT(): JSX.Element[]
 {
@@ -31,10 +32,10 @@ export function Specific_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } key={Lowercase_Specific_NFT} style={ All_Specific_NFT_Styles }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Specific_NFT_in_Category_Provider Specific_NFT={Lowercase_Specific_NFT}>
+                            <Context_Provider Context={Lowercase_Specific_NFT}>
                                 <Image_and_Span_of_NFT />
                                 { Boolean_of_Display ? <Graphs_of_NFT /> : null }
-                            </Specific_NFT_in_Category_Provider>
+                            </Context_Provider>
                         </div>
                     );
         });
@@ -54,15 +55,4 @@ function Create_Grid_for_Specific_NFT(index: number): Z_Index_Single_Column_and_
                 overflow: "visible"
             };
 
-};
-
-let Specific_NFT_in_Category_Provider = (properties: any): JSX.Element => 
-{
-    let { Specific_NFT } = properties;
-
-    return  (
-            <Specific_NFT_in_Category.Provider value={ Specific_NFT }>
-                {properties.children}
-            </Specific_NFT_in_Category.Provider>
-            );
 };
