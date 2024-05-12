@@ -1,13 +1,13 @@
 import { Router } from "../router";
 import { Translate_Alias } from "../../type_aliases/css/css";
 
-export let SVG_Component = (): JSX.Element =>
+export const SVG_Component = (): JSX.Element =>
 {
-    let Left_Position_for_SVG = 50;
-    let Width_of_SVG = innerWidth - Left_Position_for_SVG;
-    let Translating_SVG: Translate_Alias = `translate(${Left_Position_for_SVG}, 0)`;
+    const Left_Position_for_SVG = 50;
+    const Width_of_SVG = innerWidth - Left_Position_for_SVG;
+    const Translating_SVG: Translate_Alias = `translate(${Left_Position_for_SVG}, 0)`;
 
-    let Translating_Group_Element: Translate_Alias = `translate(0, 15)`;
+    const Translating_Group_Element: Translate_Alias = `translate(0, 15)`;
 
     return  (
                 <svg width={Width_of_SVG} height={innerHeight} transform={Translating_SVG} className={"svg-position"}>
