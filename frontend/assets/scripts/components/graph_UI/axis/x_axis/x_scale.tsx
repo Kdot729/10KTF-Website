@@ -1,4 +1,4 @@
-import { ScaleBand, ScaleLinear, ScaleTime, timeFormat } from "d3";
+import { timeFormat } from "d3";
 import { Translate_Alias } from "../../../../type_aliases/css/css";
 import { Create_X_Tick } from "./x_tick";
 import { X_Scale_Band } from "../../../../type_aliases/api/api";
@@ -17,7 +17,6 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
         let Half_of_the_Width_of_the_Rectangle: number = Function_of_X_Axis.bandwidth() / 2;
         let Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
         let Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
-        console.log("🚀 ~ Translate_X_Coordinate:", Translate_X_Coordinate);
 
         let Translate_Group_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, 70)`;
 
