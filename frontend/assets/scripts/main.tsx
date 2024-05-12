@@ -25,8 +25,7 @@ export default function App()
                                                     // overflow: "hidden"
                                                 };
 
-    return(
-        <>
+    return  (
             <BrowserRouter>
                 <Sidebar_Container />
 
@@ -37,6 +36,5 @@ export default function App()
                         </Route>
                     </Routes>
             </BrowserRouter>
-        </>
-        )
+            )
 };
