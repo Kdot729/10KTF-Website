@@ -17,7 +17,7 @@ export default function App()
                     });
 
     
-    let Cover_Leftover_Sidebar_Space_Style =    {
+    const Cover_Leftover_Sidebar_Space_Style =    {
                                                     backgroundColor: "#E4ECE8",
                                                     height: `${innerHeight}px`,
                                                     width: "50px",
@@ -25,8 +25,7 @@ export default function App()
                                                     // overflow: "hidden"
                                                 };
 
-    return(
-        <>
+    return  (
             <BrowserRouter>
                 <Sidebar_Container />
 
@@ -37,6 +36,5 @@ export default function App()
                         </Route>
                     </Routes>
             </BrowserRouter>
-        </>
-        )
+            )
 };

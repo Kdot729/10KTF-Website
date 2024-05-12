@@ -1,24 +1,22 @@
-import { Get_Specific_NFT_in_Category } from "../../../hooks/context/nft";
+import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Specific_Graph } from "./specific_graph";
-import { Get_Graph_Categories } from "../../../hooks/context/graph_context";
-import { Auto_Rows_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Graphs_of_NFT(): JSX.Element
 {
-    let Specific_NFT = Get_Specific_NFT_in_Category();
+    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
 
-    let Amount_of_Columns = Object.keys(Get_Graph_Categories()).length;
-
-    let Graph_Div_Style: Auto_Rows_Visible_Grid =   {
+    const Graph_Div_Style: Single_Column_and_Row_Visible_Grid = {
                                                         display: "grid",
-                                                        gridColumn: `1 / span ${Amount_of_Columns}`,
-                                                        gridRow: `2`,
+                                                        gridColumn: `1 / span 1`,
+                                                        gridRow: `2 / span -1`,
                                                         gridTemplateColumns: "150px",
-                                                        gridAutoRows: `50px`,
+                                                        gridTemplateRows: `50px`,
                                                         overflow: "visible"
                                                     };
 
-    let ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
+    const ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
 
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
