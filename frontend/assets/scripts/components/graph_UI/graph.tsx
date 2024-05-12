@@ -1,35 +1,48 @@
-import { Axis_Info } from "../../hooks/context/graph_context";
 import { Scale_Linear_Y_Axis } from "./axis/y_axis/scale_linear_y_axis";
-import { Setup_Axis } from "../../utilities/setup_axis";
 import { Stacked_Rectangles } from "./shape/stacked_rectangles";
 import { Nonstacked_Rectangles } from "./shape/nonstacked_rectangles";
 import { Scale_Time_X_Axis, Scale_Band_X_Axis } from "./axis/x_axis/x_scale";
+import { Context_Provider } from "../../hooks/context/context";
+import { ScaleTime, ScaleBand } from "d3";
+import { useParams } from "react-router-dom";
+import { Graph_Classification_Parmas } from "../../type_aliases/categories";
+import { Generate_Scale_Time_X_Axis, Generate_Scale_Band_X_Axis } from "../../utilities/axis/generate_x_scale";
+import { Generate_Scale_Linear_Y_Axis } from "../../utilities/axis/generate_y_axis";
 
-export function Graph(): JSX.Element
+export const Graph = (): JSX.Element =>
 {
-    let Axis_Context = Setup_Axis();
-    let {Graph_Classification} = Axis_Context;
+    const Graph_Classification = useParams<Graph_Classification_Parmas>()["Graph_Classification"];
 
-    var Axis_Scale: JSX.Element;
-    var Shape: JSX.Element;
+    var Function_of_X_Axis
+    const Function_of_Y_Axis = Generate_Scale_Linear_Y_Axis()
 
-    switch(Graph_Classification)
+    var Shift_to_the_Right: number
+    var Axis_Scale: JSX.Element
+    var Shape: JSX.Element
+
+    switch (Graph_Classification)
     {
         case "basic":
-            Axis_Scale = <Scale_Time_X_Axis />;
-            Shape = <Nonstacked_Rectangles />;
-            break;
+            Function_of_X_Axis = Generate_Scale_Time_X_Axis() as ScaleTime<number, number, never>
+            Shift_to_the_Right = 51
+            Axis_Scale = <Scale_Time_X_Axis />
+            Shape = <Nonstacked_Rectangles />
+            break
         default: 
-            Axis_Scale = <Scale_Band_X_Axis />;
-            Shape = <Stacked_Rectangles />;
-            break;
-    };
+            Axis_Scale = <Scale_Band_X_Axis />
+            Shape = <Stacked_Rectangles />
+            Function_of_X_Axis = Generate_Scale_Band_X_Axis(Graph_Classification) as ScaleBand<string>
+            const First_X_Tick = Function_of_X_Axis.domain()[0]
 
-    return  (
-            <Axis_Info.Provider value={Axis_Context}>
+            //Note Minus 50 because of the sidebar
+            Shift_to_the_Right =  innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick))
+            break
+    }
+    return (
+            <Context_Provider Context={{Graph_Classification, Shift_to_the_Right, Function_of_X_Axis, Function_of_Y_Axis}}>
                 {Axis_Scale}
                 <Scale_Linear_Y_Axis />
                 {Shape}
-            </Axis_Info.Provider>
-            );
-};
+            </Context_Provider>
+            )
+}
