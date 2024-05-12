@@ -1,8 +1,6 @@
 
-import { useContext, createContext, Context } from "react";
+import { createContext, Context } from "react";
 import { Capitalized_Graph_Classification_Alias, Graph_Classification_Alias } from "../../type_aliases/categories";
-
-export let Axis_Info = createContext(undefined);
 
 export type Generic_Axis_Info_Alias<X_Scale, Y_Scale> =  
 {
@@ -10,11 +8,6 @@ export type Generic_Axis_Info_Alias<X_Scale, Y_Scale> =
     Shift_to_the_Right: number;
     Function_of_X_Axis: X_Scale;
     Function_of_Y_Axis: Y_Scale;
-};
-
-export function Get_Axis_Context<X_Scale, Y_Scale>(): Generic_Axis_Info_Alias<X_Scale, Y_Scale>
-{
-    return useContext(Axis_Info);
 };
 
 export interface Graph_Categories_Alias
