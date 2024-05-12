@@ -25,21 +25,26 @@ export const Graph = (): JSX.Element =>
         case "basic":
             Function_of_X_Axis = Generate_Scale_Time_X_Axis() as ScaleTime<number, number, never>
             Shift_to_the_Right = 51
+
             Axis_Scale = <Scale_Time_X_Axis />
             Shape = <Nonstacked_Rectangles />
             break
         default: 
-            Axis_Scale = <Scale_Band_X_Axis />
-            Shape = <Stacked_Rectangles />
             Function_of_X_Axis = Generate_Scale_Band_X_Axis(Graph_Classification) as ScaleBand<string>
             const First_X_Tick = Function_of_X_Axis.domain()[0]
 
             //Note Minus 50 because of the sidebar
             Shift_to_the_Right =  innerWidth - (innerWidth - 50 - Function_of_X_Axis(First_X_Tick))
+
+            Axis_Scale = <Scale_Band_X_Axis />
+            Shape = <Stacked_Rectangles />
             break
     }
+
+    const Context_Data = {Graph_Classification, Shift_to_the_Right, Function_of_X_Axis, Function_of_Y_Axis}
+    
     return (
-            <Context_Provider Context={{Graph_Classification, Shift_to_the_Right, Function_of_X_Axis, Function_of_Y_Axis}}>
+            <Context_Provider Context={Context_Data}>
                 {Axis_Scale}
                 <Scale_Linear_Y_Axis />
                 {Shape}
