@@ -3,14 +3,13 @@ import { useBackground_Color } from "../../../hooks/hover_effects";
 import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
 import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
-import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
+import { Use_Context } from "../../../hooks/context/context";
 
 export function Specific_Graph_Navlinks(properties: any): JSX.Element
 {
     const { graph_type, graph_navlinks } = properties;
 
-    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Use_Context()
 
     return graph_navlinks.map((Navlink: Capitalized_Graph_Classification_Alias, index: number) =>
     {

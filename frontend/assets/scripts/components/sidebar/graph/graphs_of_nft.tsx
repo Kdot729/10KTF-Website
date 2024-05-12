@@ -1,11 +1,10 @@
-import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Specific_Graph } from "./specific_graph";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
+import { Use_Context } from "../../../hooks/context/context";
 
 export function Graphs_of_NFT(): JSX.Element
 {
-    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Use_Context()
 
     const Graph_Div_Style: Single_Column_and_Row_Visible_Grid = {
                                                         display: "grid",
