@@ -32,7 +32,7 @@ export function Specific_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } key={Lowercase_Specific_NFT} style={ All_Specific_NFT_Styles }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Context_Provider Context={Lowercase_Specific_NFT}>
+                            <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT}>
                                 <Image_and_Span_of_NFT />
                                 { Boolean_of_Display ? <Graphs_of_NFT /> : null }
                             </Context_Provider>
