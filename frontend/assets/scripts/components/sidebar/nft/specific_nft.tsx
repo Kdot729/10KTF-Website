@@ -5,7 +5,7 @@ import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs, Underscore_NFTs_Per_Category } from "../../../type_aliases/nft";
-import { Context_Provider } from "../../../hooks/context/context";
+import { Context_Provider, Undefined_Context } from "../../../hooks/context/context";
 
 export function Specific_NFT(): JSX.Element[]
 {
@@ -32,7 +32,7 @@ export function Specific_NFT(): JSX.Element[]
                         <div id={ ID_of_NFT_Div } key={Lowercase_Specific_NFT} style={ All_Specific_NFT_Styles }
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                            <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT}>
+                            <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
                                 <Image_and_Span_of_NFT />
                                 { Boolean_of_Display ? <Graphs_of_NFT /> : null }
                             </Context_Provider>
