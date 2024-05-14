@@ -2,7 +2,8 @@ import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
 import { Specific_NFT } from "./nft/specific_nft";
 import { Alter_NFT_Literals, NFT_Categories, Lowercase_NFT_Categories, HTML_Category_ID, Underscore_NFTs_Per_Category, All_Capitalized_Underscore_NFTs } from "../../type_aliases/nft";
-import { Array_Context, Context_Provider } from "../../hooks/context/context";
+import { Array_Context } from "../../hooks/context/context";
+import { Context_Provider } from "../context";
 
 export function NFT_Categories(): JSX.Element[]
 {
