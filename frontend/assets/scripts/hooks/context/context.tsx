@@ -2,8 +2,6 @@ import { createContext, useContext, Context } from "react";
 
 export const Use_Context = (Array) => {return useContext(Array)}
 
-export const Use_Context_Array = (Array) => {return useContext(Array)}
-
 export const Undefined_Context = createContext(undefined)
 
 export const Array_Context = createContext([]);
