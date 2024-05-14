@@ -2,11 +2,11 @@ import { timeFormat } from "d3";
 import { Translate_Alias } from "../../../../type_aliases/css/css";
 import { Create_X_Tick } from "./x_tick";
 import { X_Scale_Band } from "../../../../type_aliases/api/api";
-import { Use_Context } from "../../../../hooks/context/context";
+import { Undefined_Context, Use_Context } from "../../../../hooks/context/context";
 
 export let Scale_Band_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context();
+    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
 
     let Render_X_Axis = 
     Function_of_X_Axis
@@ -37,7 +37,7 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
 
 export let Scale_Time_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context();
+    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
 
     let Render_X_Axis = 
     Function_of_X_Axis

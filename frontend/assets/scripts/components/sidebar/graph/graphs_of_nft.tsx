@@ -1,10 +1,10 @@
 import { Specific_Graph } from "./specific_graph";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
-import { Use_Context } from "../../../hooks/context/context";
+import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 
 export function Graphs_of_NFT(): JSX.Element
 {
-    const Specific_NFT = Use_Context()
+    const Specific_NFT = Use_Context(Undefined_Context)
 
     const Graph_Div_Style: Single_Column_and_Row_Visible_Grid = {
                                                         display: "grid",

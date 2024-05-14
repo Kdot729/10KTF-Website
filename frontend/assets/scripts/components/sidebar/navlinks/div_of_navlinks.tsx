@@ -1,4 +1,4 @@
-import { Use_Context } from "../../../hooks/context/context";
+import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Repeat_Vectors_Visible_Grid } from "../../../type_aliases/css/grid";
 
@@ -8,7 +8,7 @@ export function Div_of_Navlinks(properties: any): JSX.Element
 
     const [{Display_Grid}] = useGrid(false);
 
-    const Specific_NFT = Use_Context()
+    const Specific_NFT = Use_Context(Undefined_Context)
 
     const Amount_of_Columns_for_Graph_Specific = graph_navlinks.length;
 

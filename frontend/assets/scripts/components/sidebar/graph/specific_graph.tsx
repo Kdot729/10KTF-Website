@@ -4,12 +4,12 @@ import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
-import { Use_Context, Use_Context_Array } from "../../../hooks/context/context";
+import { Undefined_Context, Use_Context, Use_Context_Array } from "../../../hooks/context/context";
 import { Graph_Categories } from "../../../hooks/context/graph_context";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    const Specific_NFT = Use_Context()
+    const Specific_NFT = Use_Context(Undefined_Context)
 
     const Context_Graph_Categories = Use_Context_Array(Graph_Categories)
 

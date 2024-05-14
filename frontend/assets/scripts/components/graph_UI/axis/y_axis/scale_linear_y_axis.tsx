@@ -3,7 +3,7 @@ import { ETH_Logo } from "../eth_logo";
 import { Graph_Classification_Alias } from "../../../../type_aliases/categories";
 import { Index_Signature_Abbreviated_Day_of_Week_Alias } from "../../../../type_aliases/date";
 import { Translate_Alias } from "../../../../type_aliases/css/css";
-import { Use_Context } from "../../../../hooks/context/context";
+import { Undefined_Context, Use_Context } from "../../../../hooks/context/context";
 
 type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>;};
 
@@ -11,7 +11,7 @@ let Abbreviated_Day_of_Week: Index_Signature_Abbreviated_Day_of_Week_Alias = {1:
 
 export let Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Use_Context()
+    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Use_Context(Undefined_Context)
 
     let Render_Y_Axis = 
         Function_of_Y_Axis

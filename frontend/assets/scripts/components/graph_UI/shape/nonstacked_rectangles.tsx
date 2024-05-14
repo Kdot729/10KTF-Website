@@ -4,13 +4,13 @@ import { ScaleLinear, ScaleSequential, ScaleTime } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
 import { Sequential_Scale } from "../../../type_aliases/api/api";
-import { Use_Context } from "../../../hooks/context/context";
+import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 
 export let Nonstacked_Rectangles = (): JSX.Element =>
 {
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
 
-    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context();
+    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
 
     const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<Sequential_Scale>("Ordinal Domain");
