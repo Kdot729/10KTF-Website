@@ -7,20 +7,20 @@ import { Undefined_Context, Use_Context } from "../../../../hooks/context/contex
 
 type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>;};
 
-let Abbreviated_Day_of_Week: Index_Signature_Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
+const Abbreviated_Day_of_Week: Index_Signature_Abbreviated_Day_of_Week_Alias = {1: "Mon", 2: "Tues", 3: "Wed", 4: "Thurs", 5: "Fri", 6: "Sat", 7: "Sun"};
 
-export let Scale_Linear_Y_Axis = (): JSX.Element =>
+export const Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    let {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Use_Context(Undefined_Context)
+    const {Graph_Classification, Function_of_Y_Axis}: Scale_Linear_Y_Axis_Alias = Use_Context(Undefined_Context)
 
-    let Render_Y_Axis = 
+    const Render_Y_Axis = 
         Function_of_Y_Axis
         .domain()
         .map((Y_Tick_Value: number): JSX.Element => 
         {
-            let Last_Value = Function_of_Y_Axis.domain()[0];
-            let Y_Coordinate_to_Translate: number = Function_of_Y_Axis(Y_Tick_Value) || 0;
-            let Translate_Group_Element: Translate_Alias = `translate(35, ${Y_Coordinate_to_Translate})`;
+            const Last_Value = Function_of_Y_Axis.domain()[0];
+            const Y_Coordinate_to_Translate: number = Function_of_Y_Axis(Y_Tick_Value) || 0;
+            const Translate_Group_Element: Translate_Alias = `translate(35, ${Y_Coordinate_to_Translate})`;
             
             return  (
                     <g className="y-tick" key={Y_Tick_Value} transform={Translate_Group_Element}>  
