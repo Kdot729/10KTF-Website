@@ -4,21 +4,21 @@ import { Create_X_Tick } from "./x_tick";
 import { X_Scale_Band } from "../../../../type_aliases/api/api";
 import { Undefined_Context, Use_Context } from "../../../../hooks/context/context";
 
-export let Scale_Band_X_Axis = (): JSX.Element =>
+export const Scale_Band_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
+    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
 
-    let Render_X_Axis = 
+    const Render_X_Axis = 
     Function_of_X_Axis
     .domain()
     .map((X_Tick_Value: X_Scale_Band): JSX.Element => 
     {
         
-        let Half_of_the_Width_of_the_Rectangle: number = Function_of_X_Axis.bandwidth() / 2;
-        let Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
-        let Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
+        const Half_of_the_Width_of_the_Rectangle: number = Function_of_X_Axis.bandwidth() / 2;
+        const Calculated_X_Coordinate: number = Function_of_X_Axis(X_Tick_Value) + Half_of_the_Width_of_the_Rectangle;
+        const Translate_X_Coordinate: number = Calculated_X_Coordinate + Shift_to_the_Right;
 
-        let Translate_Group_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, 70)`;
+        const Translate_Group_Element: Translate_Alias = `translate(${Translate_X_Coordinate}, 70)`;
 
         return  ( 
                 <g className="x-tick" key={X_Tick_Value} transform={Translate_Group_Element}>
@@ -35,19 +35,19 @@ export let Scale_Band_X_Axis = (): JSX.Element =>
             );
 };
 
-export let Scale_Time_X_Axis = (): JSX.Element =>
+export const Scale_Time_X_Axis = (): JSX.Element =>
 {
-    let {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
+    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
 
-    let Render_X_Axis = 
+    const Render_X_Axis = 
     Function_of_X_Axis
     .ticks()
     .map((X_Tick_Value: Date): JSX.Element => 
     {
-        let Translate_Group_Element: Translate_Alias = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right}, 70)`;
+        const Translate_Group_Element: Translate_Alias = `translate(${Function_of_X_Axis(X_Tick_Value) + Shift_to_the_Right}, 70)`;
 
         //Note X_Tick_Value needs to be a string instead of date object to use timeFormat
-        let Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value).toString();
+        const Month_and_Year_Date = timeFormat("%b-%Y")(X_Tick_Value).toString();
 
         return  ( 
                 <g className="x-tick" key={Month_and_Year_Date} transform={Translate_Group_Element}>
