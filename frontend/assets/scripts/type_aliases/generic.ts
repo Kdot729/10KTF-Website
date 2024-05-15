@@ -21,9 +21,9 @@ export type Map_to_Array<Type> =
 //Note It will have have 8 elements because of the function "Create_Linear_Y_Axis_Values"
 export type Y_Tuple = readonly [0, number, number, number, number, number, number, number];
 
-export type Map_Key_to_Value<Type> =  
+export type Map_Key_to_Value<Keys extends string, Value> =  
 {
-    [Property in keyof Type]: Y_Tuple;
+    [Property in Keys]: Value;
 };
 
 export type Index_Signature_REST_API<API> = API & {[key: string]: API[keyof API]};
