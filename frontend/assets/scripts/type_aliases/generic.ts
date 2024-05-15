@@ -21,7 +21,7 @@ export type Map_to_Array<Type> =
 //Note It will have have 8 elements because of the function "Create_Linear_Y_Axis_Values"
 export type Y_Tuple = readonly [0, number, number, number, number, number, number, number];
 
-export type Map_Y_Tuple<Type> =  
+export type Map_Key_to_Value<Type> =  
 {
     [Property in keyof Type]: Y_Tuple;
 };
