@@ -4,13 +4,13 @@ import { Graph_Classification_Alias } from "../../../../type_aliases/categories"
 import { Translate_Alias } from "../../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../../hooks/context/context";
 import { Abbreviated_Day_of_Week_Dictionary, Numbered_Day_of_Week } from "../../../../type_aliases/date";
-import { Context } from "react";
+import { Undefined_Context_Alias } from "../../../../type_aliases/context";
 
 export type Scale_Linear_Y_Axis_Alias = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number, never>}
 
 export const Scale_Linear_Y_Axis = (): JSX.Element =>
 {
-    const {Graph_Classification, Function_of_Y_Axis} = Use_Context<Context<undefined>, Scale_Linear_Y_Axis_Alias>(Undefined_Context)
+    const {Graph_Classification, Function_of_Y_Axis} = Use_Context<Undefined_Context_Alias, Scale_Linear_Y_Axis_Alias>(Undefined_Context)
 
     const Render_Y_Axis = 
         Function_of_Y_Axis

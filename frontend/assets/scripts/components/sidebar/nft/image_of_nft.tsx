@@ -1,11 +1,11 @@
 import { NFT_Images_URL } from "../nft_images/images_generator"
 import { All_Lowercase_Dash_NFTs, All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
-import { Context } from "react";
+import { Undefined_Context_Alias } from "../../../type_aliases/context";
 
 export function Image_of_NFT(): JSX.Element
 {
-    const Isolated_NFT = Use_Context<Context<undefined>, All_Lowercase_Underscore_NFTs>(Undefined_Context)
+    const Isolated_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 
     //Note Want "alt" attribute to have a "-" to be consistent with syntax in html
     const Alternatve_Value_of_NFT = Isolated_NFT.replaceAll('_', '-') as All_Lowercase_Dash_NFTs

@@ -1,10 +1,10 @@
-import { Context } from "react";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Space_NFTs, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
+import { Undefined_Context_Alias } from "../../../type_aliases/context";
 
 export function Span_of_NFT(): JSX.Element
 {
-    const Specific_NFT = Use_Context<Context<undefined>, All_Lowercase_Underscore_NFTs>(Undefined_Context)
+    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 
     const { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
 
