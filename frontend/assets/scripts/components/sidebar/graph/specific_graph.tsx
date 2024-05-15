@@ -1,18 +1,17 @@
-import { Custom_Use_Context, Specific_NFT_in_Category } from "../../../hooks/context/nft";
 import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
-import { Graph_Categories, Graph_Categories_Alias } from "../../../hooks/context/graph_context";
 import { Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
+import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
+import { Graph_Categories } from "../../../hooks/context/graph_context";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    const Specific_NFT = Custom_Use_Context<All_Lowercase_Underscore_NFTs>(Specific_NFT_in_Category)
+    const Specific_NFT = Use_Context(Undefined_Context)
 
-    const Context_Graph_Categories = Custom_Use_Context<Graph_Categories_Alias>(Graph_Categories)
+    const Context_Graph_Categories = Use_Context(Graph_Categories)
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     return Object.entries(Context_Graph_Categories)

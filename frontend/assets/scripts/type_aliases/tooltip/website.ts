@@ -1,3 +1,5 @@
+import { Map_Key_to_Value } from "../generic";
+
 type Etherscan = "etherscan";
 
 export type Available_NFT_Websites = "opensea" | "nftgo" |  "flip" | "debank" | "zapper"  | "upshot" | Etherscan ;
@@ -15,10 +17,6 @@ export type Available_URL_of_NFT_Websites_for_Address = `https://etherscan.io/to
 
 export type All_Available_URL_of_NFT_Websites = Available_URL_of_NFT_Websites_for_Hash | Available_URL_of_NFT_Websites_for_Address;
 
-export type Format_of_Address =     {
-                                        [key in Available_NFT_Websites]: Available_URL_of_NFT_Websites_for_Address;
-                                    };
+export type Format_of_Address = Map_Key_to_Value<Available_NFT_Websites, Available_URL_of_NFT_Websites_for_Address>
 
-export type Format_of_Hash =    {
-                                    [key in Etherscan]: Available_URL_of_NFT_Websites_for_Hash;
-                                };
+export type Format_of_Hash = Map_Key_to_Value<Etherscan, Available_URL_of_NFT_Websites_for_Hash>
