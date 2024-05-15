@@ -1,12 +1,11 @@
 import { useState, SetStateAction, Dispatch } from "react";
 import { Background_Color } from "../type_aliases/css/css";
 import { Hex_or_RGB } from "../type_aliases/css/color";
+import { Map_Key_to_Value } from "../type_aliases/generic";
 
 type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid";
 
-type Grid_Functions =   {
-                            [key in Name_of_Grid_Functions]: () => void;
-                        };
+type Grid_Functions = Map_Key_to_Value<Name_of_Grid_Functions, () => void>
 
 //Note Because the last index in the tuple is a boolean it means it's optional. We don't have to deconstruct the boolean when we use useGrid
 export let useGrid = (Grid_State: boolean = false): [Grid_Functions, boolean] => 
@@ -29,9 +28,7 @@ export let useGrid = (Grid_State: boolean = false): [Grid_Functions, boolean] =>
 
 type Name_of_Background_Color_Functions = "Change_Background_Color" | "Reset_Background_Color";
 
-type Background_Color_Functions_Functions = {
-                                                [key in Name_of_Background_Color_Functions]: () => void;
-                                            };
+type Background_Color_Functions_Functions = Map_Key_to_Value<Name_of_Background_Color_Functions, () => void>
 
 type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Background_Color>>;
 type Return_Type_for_useBackground_Color = [ Background_Color, Background_Color_Functions_Functions ];

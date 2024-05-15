@@ -1,3 +1,5 @@
+import { Map_Key_to_Value } from "./generic";
+
 const Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 type Abbreviated_Months = typeof Abbreviated_Months[number];
@@ -14,7 +16,7 @@ export type Non_Abbreviated_Day_of_Week_Union = typeof Non_Abbreviated_Day_of_We
 
 export type Non_Abbreviated_Day_of_Week_Tuple = typeof Non_Abbreviated_Day_of_Week;
 
-export type Day_of_Week_ETH = {[key in Non_Abbreviated_Day_of_Week_Union]: number};
+export type Day_of_Week_ETH = Map_Key_to_Value<Non_Abbreviated_Day_of_Week_Union, number>
 
 const Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"] as const;
 
@@ -33,7 +35,7 @@ export const Abbreviated_Day_of_Week_Dictionary =
 
 export type Numbered_Day_of_Week = keyof typeof Abbreviated_Day_of_Week_Dictionary
 
-export type Numbered_Day_of_Week_ETH = {[Property in Numbered_Day_of_Week]: number}
+export type Numbered_Day_of_Week_ETH = Map_Key_to_Value<Numbered_Day_of_Week, number>
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
 
