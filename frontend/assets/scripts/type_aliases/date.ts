@@ -20,7 +20,7 @@ const Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "S
 
 export type Abbreviated_Day_of_Week = typeof Abbreviated_Day_of_Week[number];
 
-export const Abbreviated_Day_of_Week_Alias = 
+export const Abbreviated_Day_of_Week_Dictionary = 
 {
     "1": "Mon",
     "2": "Tues", 
@@ -31,7 +31,7 @@ export const Abbreviated_Day_of_Week_Alias =
     "7": "Sun"
 } as const
 
-export type Numbered_Day_of_Week = keyof typeof Abbreviated_Day_of_Week_Alias
+export type Numbered_Day_of_Week = keyof typeof Abbreviated_Day_of_Week_Dictionary
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
 
