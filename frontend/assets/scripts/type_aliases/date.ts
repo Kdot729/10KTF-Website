@@ -31,12 +31,7 @@ export const Abbreviated_Day_of_Week_Alias =
     "7": "Sun"
 } as const
 
-export type Numbered_Day_of_Week = {[Numbered_Day in keyof Abbreviated_Day_of_Week_Alias]: number};
-
-export type Index_Signature_Abbreviated_Day_of_Week_Alias = 
-{
-    [key: string]: Abbreviated_Day_of_Week;
-}   & Abbreviated_Day_of_Week_Alias;
+export type Numbered_Day_of_Week = keyof typeof Abbreviated_Day_of_Week_Alias
 
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
 
