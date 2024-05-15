@@ -6,7 +6,7 @@ import { Month_Year_Format } from "../date";
 //#region ETH
 export type ETH_Dictionary = {"ETH": number};
 
-export type ETH_Tuple = Map_Key_to_Value<ETH_Dictionary>
+export type ETH_Tuple = Map_Key_to_Value<ETH_Literal, Y_Tuple>
 
 export type ETH_Literal = Getting_Key_of_Type_Alias<ETH_Dictionary, "ETH">;
 

@@ -60,7 +60,7 @@ export type Stacked_Rectangle_X_Literals = Month_Year_Literal | Transaction_X_Li
 //#region Y Axis
 export type Stacked_Rectangle_Y_Literals = ETH_Literal | Total_Transaction_Literal | Numbered_Day_of_Week_Literal;
 
-export type Transaction_Y_Dictionary = Map_Key_to_Value<Pick<Index_Signature_Transactions, Total_Transaction_Literal>>;
+export type Transaction_Y_Dictionary = Map_Key_to_Value<keyof Pick<Index_Signature_Transactions, Total_Transaction_Literal>, Y_Tuple>;
 
 //Note The tuple is 8 to 1 because we subtract 1. The y tick will render 7 to 1
 export const Heatmap_Y_Axis_Values = [8, 7, 6, 5, 4, 3, 2, 1] as const;
