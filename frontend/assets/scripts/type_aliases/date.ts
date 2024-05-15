@@ -1,14 +1,14 @@
-let Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+const Abbreviated_Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 type Abbreviated_Months = typeof Abbreviated_Months[number];
 
-let Years_Since_Trading = [2021, 2022, 2023, 2024] as const;
+const Years_Since_Trading = [2021, 2022, 2023, 2024] as const;
 
 type Years_Since_Trading = typeof Years_Since_Trading[number];
 
 export type Month_Year_Format = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
-let Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+const Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
 export type Non_Abbreviated_Day_of_Week_Union = typeof Non_Abbreviated_Day_of_Week[number];
 
@@ -16,7 +16,7 @@ export type Non_Abbreviated_Day_of_Week_Tuple = typeof Non_Abbreviated_Day_of_We
 
 export type Day_of_Week_ETH = {[key in Non_Abbreviated_Day_of_Week_Union]: number};
 
-let Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"] as const;
+const Abbreviated_Day_of_Week = ["Mon", "Tues", "Wed", "Thurs", "Fri", "Sat", "Sun"] as const;
 
 export type Abbreviated_Day_of_Week = typeof Abbreviated_Day_of_Week[number];
 
