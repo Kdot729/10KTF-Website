@@ -1,12 +1,14 @@
-import { timeFormat } from "d3";
+import { ScaleBand, ScaleTime, timeFormat } from "d3";
 import { Translate_Alias } from "../../../../type_aliases/css/css";
 import { Create_X_Tick } from "./x_tick";
 import { X_Scale_Band } from "../../../../type_aliases/api/api";
 import { Undefined_Context, Use_Context } from "../../../../hooks/context/context";
+import { Context } from "react";
+import { Month_Year_Format } from "../../../../type_aliases/date";
 
 export const Scale_Band_X_Axis = (): JSX.Element =>
 {
-    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
+    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context<Context<undefined>, {Function_of_X_Axis: ScaleBand<Month_Year_Format | string>, Shift_to_the_Right: number}>(Undefined_Context)
 
     const Render_X_Axis = 
     Function_of_X_Axis
@@ -37,7 +39,7 @@ export const Scale_Band_X_Axis = (): JSX.Element =>
 
 export const Scale_Time_X_Axis = (): JSX.Element =>
 {
-    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context(Undefined_Context)
+    const {Function_of_X_Axis, Shift_to_the_Right} = Use_Context<Context<undefined>, {Function_of_X_Axis: ScaleTime<number, number>, Shift_to_the_Right: number}>(Undefined_Context)
 
     const Render_X_Axis = 
     Function_of_X_Axis
