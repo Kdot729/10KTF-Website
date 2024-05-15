@@ -33,6 +33,8 @@ export const Abbreviated_Day_of_Week_Dictionary =
 
 export type Numbered_Day_of_Week = keyof typeof Abbreviated_Day_of_Week_Dictionary
 
+export type Numbered_Day_of_Week_ETH = {[Property in Numbered_Day_of_Week]: number}
+
 export type Year_Month_Day = `${Years_Since_Trading}-${number}-${number}`;
 
 export type Month_Year_Dictionary = {"Month Year": Month_Year_Format};
