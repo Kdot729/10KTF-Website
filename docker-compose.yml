@@ -18,7 +18,7 @@ services:
     extra_hosts:
       - host.docker.internal:${Docker_IP}
     networks:
-      app_net:
+      website_network:
         ipv4_address: 192.168.0.2
 
   pgadmin:
@@ -37,7 +37,7 @@ services:
     ports:
       - "5050:81"
     networks:
-      app_net:
+      website_network:
         ipv4_address: 192.168.0.5
     depends_on:
       - postgres
@@ -54,7 +54,7 @@ services:
     depends_on:
       - postgres
     networks:
-      - app_net
+      - website_network
 
 
   nginx:
@@ -67,12 +67,12 @@ services:
     depends_on:
       - django
     networks:
-      - app_net
+      - website_network
 
 networks:
-  app_net:
+  website_network:
     ipam:
-      driver: bridge
+      driver: default
       config:
         - subnet: "192.168.0.0/24"
           gateway: 192.168.0.1
