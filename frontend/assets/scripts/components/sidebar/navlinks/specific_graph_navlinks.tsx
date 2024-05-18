@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
-import { Capitalized_Graph_Classification_Alias } from "../../../type_aliases/categories";
+import { Capitalized_Graph_Classification } from "../../../type_aliases/categories";
 import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
@@ -11,7 +11,7 @@ export function Specific_Graph_Navlinks(properties: any): JSX.Element
 
     const Specific_NFT = Use_Context(Undefined_Context)
 
-    return graph_navlinks.map((Navlink: Capitalized_Graph_Classification_Alias, index: number) =>
+    return graph_navlinks.map((Navlink: Capitalized_Graph_Classification, index: number) =>
     {
         const [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
         
