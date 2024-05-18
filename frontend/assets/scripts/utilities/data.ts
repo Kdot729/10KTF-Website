@@ -1,8 +1,8 @@
-import { Graph_Classification_Alias } from "../type_aliases/categories";
+import { Lowercased_Graph_Classification } from "../type_aliases/categories";
 import { Index_Signature_JSON } from "../type_aliases/api/api";
 import { All_Lowercase_Underscore_NFTs } from "../type_aliases/nft";
 
-export async function Retrieve_Data_from_Django_Rest_API(Type: Graph_Classification_Alias, NFT: All_Lowercase_Underscore_NFTs): Promise<Index_Signature_JSON>
+export async function Retrieve_Data_from_Django_Rest_API(Type: Lowercased_Graph_Classification, NFT: All_Lowercase_Underscore_NFTs): Promise<Index_Signature_JSON>
 {
     
     let Domain_Name = window.location.hostname

@@ -1,6 +1,6 @@
 import { useContext, createContext, Context } from "react";
 import { Index_Signature_Scatter } from "../../type_aliases/api/nonstacked_rectangles";
-import { Graph_Classification_Alias } from "../../type_aliases/categories";
+import { Lowercased_Graph_Classification } from "../../type_aliases/categories";
 
 interface Data_Passed_to_Tooltip_Provider
 {
@@ -8,7 +8,7 @@ interface Data_Passed_to_Tooltip_Provider
     Y_Coordinate: number;
     Dataset_of_Scatter: Index_Signature_Scatter;
     Amount_of_Rows_for_Tooltip: number;
-    Graph_Classification: Graph_Classification_Alias;
+    Graph_Classification: Lowercased_Graph_Classification;
 };
 
 export let Tooltip_Info: Context<undefined | any> = createContext(undefined);

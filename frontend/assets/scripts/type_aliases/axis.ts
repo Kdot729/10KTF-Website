@@ -1,6 +1,6 @@
 import { ScaleBand, ScaleLinear, ScaleTime } from "d3";
 import { Month_Year_Format } from "./date";
-import { Graph_Classification_Alias } from "./categories";
+import { Lowercased_Graph_Classification } from "./categories";
 
 type X_Scale_Generic<X_Scale extends ScaleBand<string> | ScaleTime<number, number>> = 
 {
@@ -11,7 +11,7 @@ type X_Scale_Generic<X_Scale extends ScaleBand<string> | ScaleTime<number, numbe
 export type Desconstruct_Scale_Band_X = X_Scale_Generic<ScaleBand<Month_Year_Format | string>>
 export type Desconstruct_Scale_Time_X = X_Scale_Generic<ScaleTime<number, number>>
 
-export type Desconstruct_Scale_Linear_Y = {Graph_Classification: Graph_Classification_Alias; Function_of_Y_Axis: ScaleLinear<number, number>}
+export type Desconstruct_Scale_Linear_Y = {Graph_Classification: Lowercased_Graph_Classification; Function_of_Y_Axis: ScaleLinear<number, number>}
 
 export type Desconstruct_Non_Stacked_Rectangles = Desconstruct_Scale_Linear_Y & Desconstruct_Scale_Time_X
 export type Desconstruct_Stacked_Rectangles = Desconstruct_Scale_Linear_Y & Desconstruct_Scale_Band_X

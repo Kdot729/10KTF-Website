@@ -15,13 +15,13 @@ type Graph_Classification_Union = Getting_Value_of_Type_Alias<Graph_Categories_T
 
 export type Capitalized_Graph_Classification_Alias = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>[number]
 
-export type Graph_Classification_Alias = Lowercase<Capitalized_Graph_Classification_Alias>
+export type Lowercased_Graph_Classification = Lowercase<Capitalized_Graph_Classification_Alias>
 
 export type Graph_Groupings = [Capitalized_Graph_Categories_Keyof, Graph_Classification_Union];
 
 export type URL_Params = 
 {
-    readonly Graph_Classification: Graph_Classification_Alias;
+    readonly Graph_Classification: Lowercased_Graph_Classification;
     readonly NFT: All_Lowercase_Underscore_NFTs;
 };
 
