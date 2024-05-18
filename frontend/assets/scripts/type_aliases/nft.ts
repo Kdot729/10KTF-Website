@@ -24,7 +24,7 @@ export type All_Capitalized_Dash_NFTs = Getting_Value_of_Type_Alias<Dash_NFTs>[n
 //#endregion
 
 //#region keyof
-export type NFT_Categories = keyof Underscore_NFTs
+type NFT_Categories = keyof Underscore_NFTs
 //#endregion
 
 //#region Delimiter
@@ -50,3 +50,5 @@ export type HTML_Category_ID = Append_Literals<Lowercase_NFT_Categories, "-categ
 
 export type HTML_NFT_Span_ID = `${All_Lowercase_Dash_NFTs}-text`
 //#endregion
+
+export type NFT_Groupings = [NFT_Categories, Underscore_NFTs_Per_Category]
