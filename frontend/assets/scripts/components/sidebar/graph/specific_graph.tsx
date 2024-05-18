@@ -5,7 +5,7 @@ import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
-import { Graph_Categories } from "../../../hooks/context/graph_context";
+import { Graph_Categories } from "../../../hooks/context/context";
 
 export function Specific_Graph(): JSX.Element[]
 {
