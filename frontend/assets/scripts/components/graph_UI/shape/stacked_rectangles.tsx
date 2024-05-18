@@ -1,5 +1,4 @@
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
-import { ScaleBand } from "d3";
 import { useGrid } from "../../../hooks/hover_effects";
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
@@ -8,9 +7,8 @@ import { Slicing_if_Necessary } from "../../../utilities/data";
 import { Skipped_Stacked_Rectangles_Key, Stacked_Rectangle_X_Dictionary, Stacked_Rectangle_X_Literals, Stacked_Rectangles_Coordinate_Literals, Stacked_Rectangles_Coordinates_Data, Stacked_Rectangles_Skipped_Keys, } from "../../../type_aliases/api/stacked_rectangles";
 import { Array_Includes } from "../../../type_aliases/generic";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
-import { Month_Year_Format } from "../../../type_aliases/date";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
-import { Desconstruct_Scale_Linear_Y } from "../../../type_aliases/axis";
+import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -27,7 +25,7 @@ export function Stacked_Rectangles(): JSX.Element
     Stacked_Rectangle_Data = Slicing_if_Necessary<Stacked_Rectangles_Coordinates_Data[]>(Stacked_Rectangle_Data);
     Stacked_Rectangle_Data = Stacked_Rectangle_Data.reverse()
 
-    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Scale_Linear_Y & {Shift_to_the_Right: number, Function_of_X_Axis: ScaleBand<Month_Year_Format | string>}>(Undefined_Context)
+    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Stacked_Rectangles>(Undefined_Context)
     const Minimum_Y_Tick_Value = Function_of_Y_Axis.domain().slice(-1)[0] || 0;
     
     //Important D3 renders top-down. So's that why we're passing the y tick value that's at the "Minimum_Y_Tick_Value"
