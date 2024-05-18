@@ -6,11 +6,11 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs, Underscore_NFTs_Per_Category } from "../../../type_aliases/nft";
 import { Array_Context, Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
-import { Context } from "react";
+import { Array_Context_Alias } from "../../../type_aliases/context";
 
 export function Specific_NFT(): JSX.Element[]
 {
-    const NFTs_in_Category = Use_Context<Context<any[]>, Underscore_NFTs_Per_Category>(Array_Context)
+    const NFTs_in_Category = Use_Context<Array_Context_Alias, Underscore_NFTs_Per_Category>(Array_Context)
     
     return NFTs_in_Category.map(
         (Specific_NFT: All_Capitalized_Underscore_NFTs, index: number) =>
