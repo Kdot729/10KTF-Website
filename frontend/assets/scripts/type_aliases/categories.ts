@@ -1,4 +1,12 @@
+import { Getting_Value_of_Type_Alias } from "./generic";
 import { All_Lowercase_Underscore_NFTs } from "./nft";
+
+export const Graph_Categories = 
+{
+    Scatter: ["Basic"],
+    Bar: ["Volume", "Transactions"],
+    Heatmap: ["Heatmap"]
+} as const
 
 export interface Graph_Categories_Alias
 {
