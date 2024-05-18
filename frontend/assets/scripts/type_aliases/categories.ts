@@ -8,15 +8,15 @@ export const Graph_Categories =
     Heatmap: ["Heatmap"]
 } as const
 
-export type Graph_Classification_Alias = "basic" | "volume" | "transactions" | "heatmap";
+
+type Graph_Categories_Typeof = typeof Graph_Categories
+type Capitalized_Graph_Categories_Keyof = keyof Graph_Categories_Typeof
+
+export type Graph_Classification_Alias = Lowercase<Getting_Value_of_Type_Alias<Graph_Categories_Typeof>[number]>
 
 export type Capitalized_Graph_Classification_Alias = Capitalize<Graph_Classification_Alias>
 
-type Graph_Category = "scatter" | "bar" | "heatmap";
-
-export type Capitalized_Graph_Category = Capitalize<Graph_Category>;
-
-export type Graph_Groupings = [Capitalized_Graph_Category, Graph_Classification_Alias[]];
+export type Graph_Groupings = [Capitalized_Graph_Categories_Keyof, Graph_Classification_Alias[]];
 
 export type URL_Params = 
 {
