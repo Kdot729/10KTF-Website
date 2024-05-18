@@ -11,12 +11,13 @@ export const Graph_Categories =
 
 type Graph_Categories_Typeof = typeof Graph_Categories
 type Capitalized_Graph_Categories_Keyof = keyof Graph_Categories_Typeof
+type Graph_Classification_Union = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>
 
-export type Graph_Classification_Alias = Lowercase<Getting_Value_of_Type_Alias<Graph_Categories_Typeof>[number]>
+export type Capitalized_Graph_Classification_Alias = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>[number]
 
-export type Capitalized_Graph_Classification_Alias = Capitalize<Graph_Classification_Alias>
+export type Graph_Classification_Alias = Lowercase<Capitalized_Graph_Classification_Alias>
 
-export type Graph_Groupings = [Capitalized_Graph_Categories_Keyof, Graph_Classification_Alias[]];
+export type Graph_Groupings = [Capitalized_Graph_Categories_Keyof, Graph_Classification_Union];
 
 export type URL_Params = 
 {
