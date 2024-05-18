@@ -9,7 +9,7 @@ export const Graph_Categories =
 } as const
 
 
-type Graph_Categories_Typeof = typeof Graph_Categories
+export type Graph_Categories_Typeof = typeof Graph_Categories
 type Capitalized_Graph_Categories_Keyof = keyof Graph_Categories_Typeof
 type Graph_Classification_Union = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>
 
