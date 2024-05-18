@@ -8,13 +8,6 @@ export const Graph_Categories =
     Heatmap: ["Heatmap"]
 } as const
 
-export interface Graph_Categories_Alias
-{
-    Scatter: Extract<Capitalized_Graph_Classification_Alias, "Basic">[];
-    Bar: Extract<Capitalized_Graph_Classification_Alias, "Volume" | "Transactions">[];
-    Heatmap: Extract<Capitalized_Graph_Classification_Alias, "Heatmap">[];
-}
-
 export type Graph_Classification_Alias = "basic" | "volume" | "transactions" | "heatmap";
 
 export type Capitalized_Graph_Classification_Alias = Capitalize<Graph_Classification_Alias>
