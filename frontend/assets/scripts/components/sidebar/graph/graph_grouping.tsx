@@ -1,4 +1,4 @@
-import { Navlink_Container } from "../navlinks/div_of_navlinks";
+import { Navlink_Container } from "../navlinks/navlink_container";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Graph_Categories, Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
