@@ -24,13 +24,13 @@ export function Specific_NFT(): JSX.Element[]
             //Important In total we increment by 2
             const Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
 
-            const ID_of_NFT_Div = `${Lowercase_Specific_NFT}-nft`;
+            const ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
 
-            const All_Specific_NFT_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_of_Specific_NFT, ...Background_Color};
+            const CSS_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_of_Specific_NFT, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
-                        <div id={ ID_of_NFT_Div } key={Lowercase_Specific_NFT} style={ All_Specific_NFT_Styles }
+                        <div id={ID_Attribute} key={Lowercase_Specific_NFT} style={CSS_Styles}
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
