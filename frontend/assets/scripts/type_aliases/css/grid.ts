@@ -50,7 +50,7 @@ type Visible_Grid = Base_Grid & Visible_Overflow
 
 export type Single_Column_and_Row_Visible_Grid = Visible_Grid & Specify_Vector<Single_Pixel_Column, Single_Pixel_Row>
 
-export type Z_Index_Single_Column_and_Row_Visible_Grid = Single_Column_and_Row_Visible_Grid & Z_Index
+export type Z_Index_Double_Column_and_Single_Row_Visible_Grid = Double_Column_and_Single_Row_Grid & Z_Index & Visible_Grid
 
 export type Double_Column_and_Single_Row_Grid = Base_Grid & Specify_Vector<Double_Pixel_Column, Single_Pixel_Row>
 
