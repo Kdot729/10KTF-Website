@@ -1,7 +1,6 @@
-import { Image_and_Span_of_NFT } from "./image_and_span_of_nft";
 import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
-import { Z_Index_Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Z_Index_Double_Column_and_Single_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "../../../type_aliases/nft";
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
@@ -25,10 +24,10 @@ export function Specific_NFT(): JSX.Element[]
 
             const ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
 
-            const CSS_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_Styles, ...Background_Color};
+            const CSS_Styles: Z_Index_Double_Column_and_Single_Row_Visible_Grid & Background_Color  = {...Grid_Styles, ...Background_Color};
 
             return  (
-                	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+                	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when Z_Index_Double_Column_and_Single_Row_Visible_Grid
                         <div id={ID_Attribute} key={Lowercase_Specific_NFT} style={CSS_Styles}
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
@@ -42,7 +41,7 @@ export function Specific_NFT(): JSX.Element[]
         });
 };
 
-function Create_Grid_for_Specific_NFT(index: number): Z_Index_Single_Column_and_Row_Visible_Grid
+function Create_Grid_for_Specific_NFT(index: number): Z_Index_Double_Column_and_Single_Row_Visible_Grid
 {
     return  {
                 display: "grid",
