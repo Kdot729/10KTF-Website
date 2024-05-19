@@ -25,4 +25,10 @@ export type URL_Params =
     readonly NFT: All_Lowercase_Underscore_NFTs;
 };
 
+export type Decosntruct_Graph_Groupings = 
+{
+    Graph_Group: Capitalized_Graph_Categories_Keyof
+    Graph_Classification: Graph_Classification_Union
+}
+
 export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;
