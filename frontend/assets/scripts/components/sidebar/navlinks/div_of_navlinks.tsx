@@ -2,15 +2,13 @@ import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Repeat_Vectors_Visible_Grid } from "../../../type_aliases/css/grid";
 
-export function Div_of_Navlinks(properties: any): JSX.Element
+export function Div_of_Navlinks({children, Graph_Classification}): JSX.Element
 {
-    const { graph_navlinks } = properties;
-
     const [{Display_Grid}] = useGrid(false);
 
     const Specific_NFT = Use_Context(Undefined_Context)
 
-    const Amount_of_Columns_for_Graph_Specific = graph_navlinks.length;
+    const Amount_of_Columns_for_Graph_Specific = Graph_Classification.length;
 
     const Style_of_Div_of_Navlinks: Repeat_Vectors_Visible_Grid = {
                                                                     display: "grid",
@@ -26,7 +24,7 @@ export function Div_of_Navlinks(properties: any): JSX.Element
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <div id={ ID_of_Div_Holding_Navlinks } style={ Style_of_Div_of_Navlinks } onMouseEnter={ Display_Grid } >
-                { properties.children }
+                {children}
             </div>
             );
 };
