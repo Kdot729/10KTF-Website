@@ -5,7 +5,7 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "../../../type_aliases/nft";
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
-import { Image_of_NFT } from "./image_of_nft";
+import { Image_of_NFT } from "./nft_image";
 import { Span_of_NFT } from "./span_of_nft";
 
 export function NFT_Container(): JSX.Element[]
