@@ -9,7 +9,7 @@ import { createContext } from "react";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
-export function Specific_Graph(): JSX.Element[]
+export function Graph_Grouping(): JSX.Element[]
 {
     const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 

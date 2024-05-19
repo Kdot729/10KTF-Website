@@ -1,4 +1,4 @@
-import { Specific_Graph } from "./graph_grouping";
+import { Graph_Grouping } from "./graph_grouping";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
@@ -21,7 +21,7 @@ export function Graphs_of_NFT(): JSX.Element
     return  (
         	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
             <div id={ ID_of_Specific_NFT_Graphs } style={ Graph_Div_Style }>
-                <Specific_Graph />
+                <Graph_Grouping />
             </div>
             );
 };
