@@ -19,11 +19,11 @@ export function Specific_NFT(): JSX.Element[]
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
             //Important In total we increment by 2
-            const Grid_of_Specific_NFT = Create_Grid_for_Specific_NFT(index + 2);
+            const Grid_Styles = Create_Grid_for_Specific_NFT(index + 2);
 
             const ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
 
-            const CSS_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_of_Specific_NFT, ...Background_Color};
+            const CSS_Styles: Z_Index_Single_Column_and_Row_Visible_Grid & Background_Color  = {...Grid_Styles, ...Background_Color};
 
             return  (
                 	    //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
