@@ -5,20 +5,20 @@ import { Specific_NFT_Context } from "../../../hooks/context/context";
 
 export function Image_and_Span_of_NFT(): JSX.Element
 {
-    const Grid_of_Image_and_Span_of_NFT: Double_Column_and_Single_Row_Grid = {
-                                                                            display: "grid",
-                                                                            gridColumn: `1 / span 1`,
-                                                                            gridRow: "1 / span 1",
+    const CSS_Styles: Double_Column_and_Single_Row_Grid =   {
+                                                                display: "grid",
+                                                                gridColumn: `1 / span 1`,
+                                                                gridRow: "1 / span 1",
 
-                                                                            //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
-                                                                            gridTemplateColumns: `50px 100px`,
-                                                                            gridTemplateRows: "50px"
-                                                                        };
+                                                                //Note Make sure columns add up to 150px. Image is 50px. Text is 100px
+                                                                gridTemplateColumns: `50px 100px`,
+                                                                gridTemplateRows: "50px"
+                                                            }
 
-    const ID_of_Div = `${Specific_NFT_Context()}-image-and-span`;
+    const ID_Attribute = `${Specific_NFT_Context()}-image-and-span`
 
     return  (
-                <div id={ ID_of_Div } style={ Grid_of_Image_and_Span_of_NFT }>
+                <div id={ID_Attribute} style={CSS_Styles}>
                     <Image_of_NFT />
                     <Span_of_NFT />      
                 </div>
