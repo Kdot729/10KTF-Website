@@ -15,12 +15,12 @@ export function Graph_Classification_Navlink({Graph_Classification, Graph_Group}
         const href = `graph/${Graph_Group.toLowerCase()}/${Lowercased_Graph_Classification}/${Specific_NFT_Context()}`;
 
         //Note Increment index because column start at 1, not 0
-        const Flex_and_Vectors = Specify_Column_in_Grid(++index);
+        const Flex_Styles = Specify_Column_in_Grid(++index);
 
-        const All_Specific_Graph_Classification_Styles: Flex_Column_and_Row & Background_Color = {...Flex_and_Vectors, ...Background_Color};
+        const CSS_Styles: Flex_Column_and_Row & Background_Color = {...Flex_Styles, ...Background_Color};
 
         return  (       
-                    <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Classification_Styles } 
+                    <NavLink className="center-text border-around-text" style={CSS_Styles} 
                         onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
                         key={ Lowercased_Graph_Classification } to={ href } target="_blank">{ Navlink }</NavLink>
                 );
