@@ -1,6 +1,6 @@
 import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
-import { NFT_Container } from "./nft/specific_nft";
+import { NFT_Container } from "./nft/nft_container";
 import { Alter_NFT_Literals, Lowercase_NFT_Categories, HTML_Category_ID, NFT_Groupings } from "../../type_aliases/nft";
 import { Array_Context } from "../../hooks/context/context";
 import { Context_Provider } from "../context";
