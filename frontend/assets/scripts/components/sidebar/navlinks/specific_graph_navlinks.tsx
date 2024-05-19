@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useBackground_Color } from "../../../hooks/hover_effects";
-import { Capitalized_Graph_Classification, Decosntruct_Graph_Groupings } from "../../../type_aliases/categories";
+import { Capitalized_Graph_Classification, Decosntruct_Graph_Groupings, Lowercased_Graph_Classification } from "../../../type_aliases/categories";
 import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
@@ -15,8 +15,8 @@ export function Specific_Graph_Navlinks({Graph_Classification, Graph_Group}: Dec
     {
         const [Background_Color, { Change_Background_Color, Reset_Background_Color } ] = useBackground_Color(undefined, "#2BE6FF");
         
-        const Lowercase_Graph_Specificity = Navlink.toLowerCase();
-        const href = `graph/${Graph_Group.toLowerCase()}/${Lowercase_Graph_Specificity}/${Specific_NFT}`;
+        const Lowercased_Graph_Classification = Navlink.toLowerCase() as Lowercased_Graph_Classification
+        const href = `graph/${Graph_Group.toLowerCase()}/${Lowercased_Graph_Classification}/${Specific_NFT}`;
 
         //Note Increment index because column start at 1, not 0
         const Flex_and_Vectors = Specify_Column_in_Grid(++index);
@@ -26,7 +26,7 @@ export function Specific_Graph_Navlinks({Graph_Classification, Graph_Group}: Dec
         return  (       
                     <NavLink className="center-text border-around-text" style={ All_Specific_Graph_Classification_Styles } 
                         onMouseEnter={ Change_Background_Color } onMouseLeave={ Reset_Background_Color }
-                        key={ Lowercase_Graph_Specificity } to={ href } target="_blank">{ Navlink }</NavLink>
+                        key={ Lowercased_Graph_Classification } to={ href } target="_blank">{ Navlink }</NavLink>
                 );
     });
 };
