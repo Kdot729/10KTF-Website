@@ -6,6 +6,8 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "../../../type_aliases/nft";
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
+import { Image_of_NFT } from "./image_of_nft";
+import { Span_of_NFT } from "./span_of_nft";
 
 export function Specific_NFT(): JSX.Element[]
 {
@@ -31,7 +33,8 @@ export function Specific_NFT(): JSX.Element[]
                             onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
-                                <Image_and_Span_of_NFT />
+                                <Image_of_NFT />
+                                <Span_of_NFT />  
                                 { Boolean_of_Display ? <Graphs_of_NFT /> : null }
                             </Context_Provider>
                         </div>
@@ -45,7 +48,7 @@ function Create_Grid_for_Specific_NFT(index: number): Z_Index_Single_Column_and_
                 display: "grid",
                 gridColumn: `${index} / span 1`,
                 gridRow: "1 / span 1",
-                gridTemplateColumns: `150px`,
+                gridTemplateColumns: `50px 100px`,
                 gridTemplateRows: "50px",
 
                 //Note Need z-index of 1 because it needs to go over the graph's background color
