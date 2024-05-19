@@ -1,12 +1,9 @@
-import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
+import { Specific_NFT_Context } from "../../../hooks/context/context";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Space_NFTs, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
-import { Undefined_Context_Alias } from "../../../type_aliases/context";
 
 export function Span_of_NFT(): JSX.Element
 {
-    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
-
-    const { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes(Specific_NFT);
+    const { Value_of_ID, Capitalized_and_Spaced_Word} = Modify_NFT_Text_for_CSS_Attributes();
 
     return  (
                 <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID }>
@@ -15,8 +12,9 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(NFT: All_Lowercase_Underscore_NFTs): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: All_Capitalized_Space_NFTs}
+function Modify_NFT_Text_for_CSS_Attributes(): {Value_of_ID: HTML_NFT_Span_ID, Capitalized_and_Spaced_Word: All_Capitalized_Space_NFTs}
 {
+    const NFT = Specific_NFT_Context()
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
     const Value_of_Alternate_Text = NFT.replaceAll('_', '-') as All_Lowercase_Dash_NFTs
     
