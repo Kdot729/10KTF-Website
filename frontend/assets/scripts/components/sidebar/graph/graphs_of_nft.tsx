@@ -1,4 +1,4 @@
-import { Specific_Graph } from "./specific_graph";
+import { Specific_Graph } from "./graph_grouping";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
