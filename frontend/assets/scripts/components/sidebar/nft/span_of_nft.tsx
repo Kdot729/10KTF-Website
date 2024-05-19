@@ -14,13 +14,10 @@ export function Span_of_NFT(): JSX.Element
 
 function Modify_NFT_Text_for_CSS_Attributes(): HTML_NFT_Span_ID
 {
-    const NFT = Specific_NFT_Context()
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
-    const Value_of_Alternate_Text = NFT.replaceAll('_', '-') as All_Lowercase_Dash_NFTs
+    const Value_of_Alternate_Text = Specific_NFT_Context().replaceAll('_', '-') as All_Lowercase_Dash_NFTs
     
-    const Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
-
-    return Value_of_ID;
+    return `${Value_of_Alternate_Text}-text`
 }
 
 function Capitalize_First_Letter_and_Space_Word(): All_Capitalized_Space_NFTs
@@ -29,10 +26,8 @@ function Capitalize_First_Letter_and_Space_Word(): All_Capitalized_Space_NFTs
     
     const Spaced_NFT_Array = Spaced_NFT.split(" ");
 
-    const Capitalized_and_Spaced_Word = Spaced_NFT_Array.map((Current_Word: string) => 
-                                                        { 
-                                                            return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
-                                                        })
-                                                        .join(" ") as All_Capitalized_Space_NFTs;
-    return Capitalized_and_Spaced_Word;
+    return Spaced_NFT_Array.map((Current_Word: string) => 
+                                { 
+                                    return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
+                                }).join(" ") as All_Capitalized_Space_NFTs;
 }
