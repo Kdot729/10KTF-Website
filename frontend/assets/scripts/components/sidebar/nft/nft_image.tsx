@@ -2,7 +2,7 @@ import { NFT_Images_URL } from "../nft_images/images_generator"
 import { All_Lowercase_Dash_NFTs } from "../../../type_aliases/nft";
 import { Specific_NFT_Context } from "../../../hooks/context/context";
 
-export function Image_of_NFT(): JSX.Element
+export function NFT_Image(): JSX.Element
 {
     const Specific_NFT = Specific_NFT_Context()
 
