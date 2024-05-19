@@ -1,6 +1,6 @@
 import { useGrid } from "../../hooks/hover_effects";
 import { Rotating_Image } from "./nft_images/rotating_image";
-import { Specific_NFT } from "./nft/specific_nft";
+import { NFT_Container } from "./nft/specific_nft";
 import { Alter_NFT_Literals, Lowercase_NFT_Categories, HTML_Category_ID, NFT_Groupings } from "../../type_aliases/nft";
 import { Array_Context } from "../../hooks/context/context";
 import { Context_Provider } from "../context";
@@ -19,7 +19,7 @@ export function NFT_Categories(): JSX.Element[]
             const Dash_Category_Name = Category_Name.toLowerCase() as Lowercase_NFT_Categories
             const Category_ID: HTML_Category_ID = `${Dash_Category_Name}-category`;
 
-            const Condition_of_Specific_NFT = Boolean_of_Display ? <Specific_NFT /> : null;
+            const Condition_of_Specific_NFT = Boolean_of_Display ? <NFT_Container /> : null;
 
             //CSS Search up div[id$="category"] to see CSS affecting the div
             return  <div id={ Category_ID } key={ Category_Name }

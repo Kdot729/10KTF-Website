@@ -8,7 +8,7 @@ import { Context_Provider } from "../../context";
 import { Image_of_NFT } from "./image_of_nft";
 import { Span_of_NFT } from "./span_of_nft";
 
-export function Specific_NFT(): JSX.Element[]
+export function NFT_Container(): JSX.Element[]
 {
     return NFTs_Per_Category().map(
         (Specific_NFT: All_Capitalized_Underscore_NFTs, index: number) =>
