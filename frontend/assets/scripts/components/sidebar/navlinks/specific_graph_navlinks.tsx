@@ -7,7 +7,7 @@ import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
-export function Specific_Graph_Navlinks({Graph_Classification, Graph_Group}: Decosntruct_Graph_Groupings): JSX.Element[]
+export function Graph_Classification_Navlink({Graph_Classification, Graph_Group}: Decosntruct_Graph_Groupings): JSX.Element[]
 {
     const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 
