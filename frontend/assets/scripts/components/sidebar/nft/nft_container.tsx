@@ -6,7 +6,7 @@ import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
 import { NFT_Image } from "./nft_image";
-import { Span_of_NFT } from "./span_of_nft";
+import { Span_of_NFT } from "./nft_name";
 
 export function NFT_Container(): JSX.Element[]
 {

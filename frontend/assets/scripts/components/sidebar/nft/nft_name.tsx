@@ -6,9 +6,9 @@ export function Span_of_NFT(): JSX.Element
     const ID_Attribute = Create_ID_Attribute()
     const Capitalized_and_Spaced_NFT = Capitalize_First_Letter_and_Space_NFT()
     return  (
-                <span className="position-stockroom-text border-around-text center-text" id={ID_Attribute}>
+                <p className="position-stockroom-text border-around-text center-text" id={ID_Attribute}>
                     {Capitalized_and_Spaced_NFT}
-                </span>
+                </p>
             );
 }
 
