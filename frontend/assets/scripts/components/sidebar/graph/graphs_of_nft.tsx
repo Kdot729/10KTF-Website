@@ -1,12 +1,9 @@
 import { Graph_Grouping } from "./graph_grouping";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
-import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
-import { Undefined_Context_Alias } from "../../../type_aliases/context";
+import { Specific_NFT_Context } from "../../../hooks/context/context";
 
 export function Graphs_of_NFT(): JSX.Element
 {
-    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
     const Graph_Div_Style: Single_Column_and_Row_Visible_Grid = {
                                                         display: "grid",
                                                         gridColumn: `1 / span 1`,
@@ -16,10 +13,10 @@ export function Graphs_of_NFT(): JSX.Element
                                                         overflow: "visible"
                                                     };
 
-    const ID_of_Specific_NFT_Graphs = `${Specific_NFT}-graphs`;
+    const ID_of_Specific_NFT_Graphs = `${Specific_NFT_Context()}-graphs`;
 
     return  (
-        	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
+        	//Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when Specific_NFT_Context
             <div id={ ID_of_Specific_NFT_Graphs } style={ Graph_Div_Style }>
                 <Graph_Grouping />
             </div>

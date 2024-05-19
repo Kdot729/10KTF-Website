@@ -4,15 +4,11 @@ import { Graph_Categories, Graph_Groupings } from "../../../type_aliases/categor
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
-import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
+import { Specific_NFT_Context, Use_Context } from "../../../hooks/context/context";
 import { createContext } from "react";
-import { Undefined_Context_Alias } from "../../../type_aliases/context";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Graph_Grouping(): JSX.Element[]
 {
-    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
-
     const Context_Graph_Categories = Use_Context(createContext(Graph_Categories))
 
     const Annotating_Graph_Groups = Object.entries(Context_Graph_Categories) as Graph_Groupings[];
@@ -27,7 +23,7 @@ export function Graph_Grouping(): JSX.Element[]
         //Note Incrementing index because rows start at 1, not 0
         const Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);
 
-        const ID_of_Div = `${Specific_NFT}-${Graph_Group.toLowerCase()}`;
+        const ID_of_Div = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}`;
 
         const Navlinks = <Navlink_Container Graph_Classification={Graph_Classification} >
                             <Graph_Classification_Navlink Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
