@@ -21,18 +21,19 @@ export function Graph_Grouping(): JSX.Element[]
                 actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
-        const Grid_of_Specific_Graph = Create_Grid_for_Specific_Graph(++index);
+        const Grid_Styles = Create_Grid_for_Specific_Graph(++index);
 
-        const ID_of_Div = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}`;
+        const ID_Attribute = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}`;
 
         const Navlinks = <Navlink_Container Graph_Classification={Graph_Classification} >
                             <Graph_Classification_Navlink Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
                         </Navlink_Container>
 
-        const All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_of_Specific_Graph, ...Background_Color};
+        const All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_Styles, ...Background_Color};
 
         return  (
-                <div className="border-around-text" id={ ID_of_Div } key={ ID_of_Div } style={ All_Specific_Graph_Styles } 
+                <div className="border-around-text" id={ID_Attribute} key={ID_Attribute} 
+                    style={All_Specific_Graph_Styles} 
                     onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                     onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                     <span className="center-text">{Graph_Group}</span>
