@@ -27,9 +27,9 @@ export function Specific_Graph(): JSX.Element[]
 
         const ID_of_Div = `${Specific_NFT}-${Graph_Group.toLowerCase()}`;
 
-        const Navlinks =  <Div_of_Navlinks graph_navlinks={Graph_Classification} >
-                            <Specific_Graph_Navlinks graph_navlinks={Graph_Classification} graph_type={Graph_Group}/>  
-                        </Div_of_Navlinks>;
+        const Navlinks = <Div_of_Navlinks Graph_Classification={Graph_Classification} >
+                            <Specific_Graph_Navlinks Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
+                        </Div_of_Navlinks>
 
         const All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_of_Specific_Graph, ...Background_Color};
 
