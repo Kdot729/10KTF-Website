@@ -20,18 +20,18 @@ function Modify_NFT_Text_for_CSS_Attributes(): {Value_of_ID: HTML_NFT_Span_ID, C
     
     const Value_of_ID: HTML_NFT_Span_ID = `${Value_of_Alternate_Text}-text`
 
-    const Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word(NFT);
+    const Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word()
 
     return {Value_of_ID, Capitalized_and_Spaced_Word};
 }
 
-function Capitalize_First_Letter_and_Space_Word(word: All_Lowercase_Underscore_NFTs): All_Capitalized_Space_NFTs
+function Capitalize_First_Letter_and_Space_Word(): All_Capitalized_Space_NFTs
 {
-    const Word_is_Spaced = word.replaceAll('_', ' ') as All_Lowercase_Space_NFTs
+    const Spaced_NFT = Specific_NFT_Context().replaceAll('_', ' ') as All_Lowercase_Space_NFTs
     
-    const Array_of_Word = Word_is_Spaced.split(" ");
+    const Spaced_NFT_Array = Spaced_NFT.split(" ");
 
-    const Capitalized_and_Spaced_Word = Array_of_Word.map((Current_Word: string) => 
+    const Capitalized_and_Spaced_Word = Spaced_NFT_Array.map((Current_Word: string) => 
                                                         { 
                                                             return Current_Word[0].toUpperCase() + Current_Word.substring(1); 
                                                         })
