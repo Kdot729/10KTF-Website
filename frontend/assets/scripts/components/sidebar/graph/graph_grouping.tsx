@@ -1,5 +1,5 @@
 import { Navlink_Container } from "../navlinks/navlink_container";
-import { Graph_Classification_Navlink } from "../navlinks/specific_graph_navlinks";
+import { Graph_Classification_Navlink } from "../navlinks/graph_classification_navlink";
 import { Graph_Categories, Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/grid";
