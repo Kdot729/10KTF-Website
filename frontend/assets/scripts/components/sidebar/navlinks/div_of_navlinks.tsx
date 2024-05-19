@@ -5,7 +5,7 @@ import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Repeat_Vectors_Visible_Grid } from "../../../type_aliases/css/grid";
 import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
-export function Div_of_Navlinks({children, Graph_Classification}: Decosntruct_Navlinks): JSX.Element
+export function Navlink_Container({children, Graph_Classification}: Decosntruct_Navlinks): JSX.Element
 {
     const [{Display_Grid}] = useGrid(false);
 

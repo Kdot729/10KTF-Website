@@ -1,4 +1,4 @@
-import { Div_of_Navlinks } from "../navlinks/div_of_navlinks";
+import { Navlink_Container } from "../navlinks/div_of_navlinks";
 import { Specific_Graph_Navlinks } from "../navlinks/specific_graph_navlinks";
 import { Graph_Categories, Graph_Groupings } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
@@ -29,9 +29,9 @@ export function Graph_Grouping(): JSX.Element[]
 
         const ID_of_Div = `${Specific_NFT}-${Graph_Group.toLowerCase()}`;
 
-        const Navlinks = <Div_of_Navlinks Graph_Classification={Graph_Classification} >
+        const Navlinks = <Navlink_Container Graph_Classification={Graph_Classification} >
                             <Specific_Graph_Navlinks Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
-                        </Div_of_Navlinks>
+                        </Navlink_Container>
 
         const All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_of_Specific_Graph, ...Background_Color};
 
