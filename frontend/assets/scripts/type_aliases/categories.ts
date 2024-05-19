@@ -31,4 +31,10 @@ export type Decosntruct_Graph_Groupings =
     Graph_Classification: Graph_Classification_Union
 }
 
+export type Decosntruct_Navlinks = 
+{
+    children: JSX.Element
+    Graph_Classification: Graph_Classification_Union
+}
+
 export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;
