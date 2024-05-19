@@ -6,7 +6,7 @@ import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
 import { NFT_Image } from "./nft_image";
-import { Span_of_NFT } from "./nft_name";
+import { NFT_Name } from "./nft_name";
 
 export function NFT_Container(): JSX.Element[]
 {
@@ -33,7 +33,7 @@ export function NFT_Container(): JSX.Element[]
                             onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
                                 <NFT_Image />
-                                <Span_of_NFT />  
+                                <NFT_Name />  
                                 { Boolean_of_Display ? <Graphs_of_NFT /> : null }
                             </Context_Provider>
                         </div>

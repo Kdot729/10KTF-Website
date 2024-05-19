@@ -1,7 +1,7 @@
 import { Specific_NFT_Context } from "../../../hooks/context/context";
 import { All_Capitalized_Space_NFTs, HTML_NFT_Span_ID, All_Lowercase_Dash_NFTs, All_Lowercase_Space_NFTs } from "../../../type_aliases/nft";
 
-export function Span_of_NFT(): JSX.Element
+export function NFT_Name(): JSX.Element
 {
     const ID_Attribute = Create_ID_Attribute()
     const Capitalized_and_Spaced_NFT = Capitalize_First_Letter_and_Space_NFT()
