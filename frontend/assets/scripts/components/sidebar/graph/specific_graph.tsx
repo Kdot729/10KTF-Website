@@ -6,10 +6,12 @@ import { Single_Column_and_Row_Visible_Grid } from "../../../type_aliases/css/gr
 import { Background_Color } from "../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { createContext } from "react";
+import { Undefined_Context_Alias } from "../../../type_aliases/context";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_Graph(): JSX.Element[]
 {
-    const Specific_NFT = Use_Context(Undefined_Context)
+    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 
     const Context_Graph_Categories = Use_Context(createContext(Graph_Categories))
 

@@ -4,10 +4,12 @@ import { Capitalized_Graph_Classification, Decosntruct_Graph_Groupings } from ".
 import { Flex_Column_and_Row } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
+import { Undefined_Context_Alias } from "../../../type_aliases/context";
+import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
 
 export function Specific_Graph_Navlinks({Graph_Classification, Graph_Group}: Decosntruct_Graph_Groupings): JSX.Element[]
 {
-    const Specific_NFT = Use_Context(Undefined_Context)
+    const Specific_NFT = Use_Context<Undefined_Context_Alias, All_Lowercase_Underscore_NFTs>(Undefined_Context)
 
     return Graph_Classification.map((Navlink: Capitalized_Graph_Classification, index: number) =>
     {
