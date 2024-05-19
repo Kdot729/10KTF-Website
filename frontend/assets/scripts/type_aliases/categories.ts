@@ -25,16 +25,16 @@ export type URL_Params =
     readonly NFT: All_Lowercase_Underscore_NFTs;
 };
 
+type Graph_Classification_Dictionary = {Graph_Classification: Graph_Classification_Union}
+
 export type Decosntruct_Graph_Groupings = 
 {
     Graph_Group: Capitalized_Graph_Categories_Keyof
-    Graph_Classification: Graph_Classification_Union
-}
+} & Graph_Classification_Dictionary
 
 export type Decosntruct_Navlinks = 
 {
     children: JSX.Element
-    Graph_Classification: Graph_Classification_Union
-}
+} & Graph_Classification_Dictionary
 
 export type Graph_Classification_Parmas = Pick<URL_Params, "Graph_Classification">;
