@@ -3,7 +3,7 @@ import { All_Lowercase_Underscore_NFTs, All_Capitalized_Space_NFTs, HTML_NFT_Spa
 
 export function Span_of_NFT(): JSX.Element
 {
-    const Value_of_ID = Modify_NFT_Text_for_CSS_Attributes()
+    const Value_of_ID = Create_ID_Attribute()
     const Capitalized_and_Spaced_Word = Capitalize_First_Letter_and_Space_Word()
     return  (
                 <span className="position-stockroom-text border-around-text center-text" id={ Value_of_ID }>
@@ -12,7 +12,7 @@ export function Span_of_NFT(): JSX.Element
             );
 }
 
-function Modify_NFT_Text_for_CSS_Attributes(): HTML_NFT_Span_ID
+function Create_ID_Attribute(): HTML_NFT_Span_ID
 {
     //Note Want "id" attribute to have a "-" to be consistent with syntax in html
     const Value_of_Alternate_Text = Specific_NFT_Context().replaceAll('_', '-') as All_Lowercase_Dash_NFTs
