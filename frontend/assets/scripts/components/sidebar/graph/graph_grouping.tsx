@@ -29,11 +29,11 @@ export function Graph_Grouping(): JSX.Element[]
                             <Graph_Classification_Navlink Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
                         </Navlink_Container>
 
-        const All_Specific_Graph_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_Styles, ...Background_Color};
+        const CSS_Styles: Single_Column_and_Row_Visible_Grid & Background_Color = {...Grid_Styles, ...Background_Color};
 
         return  (
                 <div className="border-around-text" id={ID_Attribute} key={ID_Attribute} 
-                    style={All_Specific_Graph_Styles} 
+                    style={CSS_Styles} 
                     onMouseEnter={ Display_Grid_and_Change_Background_Color } 
                     onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
                     <span className="center-text">{Graph_Group}</span>
