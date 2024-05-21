@@ -21,26 +21,26 @@ services:
       website_network:
         ipv4_address: 192.168.0.2
 
-  pgadmin:
-    container_name: 10ktf_pgadmin
-    restart: on-failure
-    image: dpage/pgadmin4
-    volumes:
-      - ./volumes/pgadmin:/var/lib/pgadmin
-    env_file:
-      - ./.env
-    user: '$UID:$GID'
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${pgAdmin_Email}
-      PGADMIN_DEFAULT_PASSWORD: ${pgAdmin_Password}
-      PGADMIN_LISTEN_PORT: 81
-    ports:
-      - "5050:81"
-    networks:
-      website_network:
-        ipv4_address: 192.168.0.5
-    depends_on:
-      - postgres
+  # pgadmin:
+  #   container_name: 10ktf_pgadmin
+  #   restart: on-failure
+  #   image: dpage/pgadmin4
+  #   volumes:
+  #     - ./volumes/pgadmin:/var/lib/pgadmin
+  #   env_file:
+  #     - ./.env
+  #   user: '$UID:$GID'
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: ${pgAdmin_Email}
+  #     PGADMIN_DEFAULT_PASSWORD: ${pgAdmin_Password}
+  #     PGADMIN_LISTEN_PORT: 81
+  #   ports:
+  #     - "5050:81"
+  #   networks:
+  #     website_network:
+  #       ipv4_address: 192.168.0.5
+  #   depends_on:
+  #     - postgres
 
   django:
     container_name: 10ktf_django
