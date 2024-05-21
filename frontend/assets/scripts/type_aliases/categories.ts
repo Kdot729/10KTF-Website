@@ -13,7 +13,16 @@ export type Graph_Categories_Typeof = typeof Graph_Categories
 type Capitalized_Graph_Categories_Keyof = keyof Graph_Categories_Typeof
 type Graph_Classification_Union = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>
 
+type Lowercased_Graph_Categories = Lowercase<keyof Graph_Categories_Typeof>
 export type Capitalized_Graph_Classification = Getting_Value_of_Type_Alias<Graph_Categories_Typeof>[number]
+
+//#region Literals
+type Scatter_Literal = Extract<Lowercased_Graph_Categories, "scatter"> & Extract<Lowercased_Graph_Classification, "scatter">
+type Bar_Literal = Extract<Lowercased_Graph_Categories, "bar">
+type Transactions_Literal = Extract<Lowercased_Graph_Classification, "transactions">
+type Volume_Literal = Extract<Lowercased_Graph_Classification, "volume">
+type Heatmap_Literal = Extract<Lowercased_Graph_Categories, "heatmap"> & Extract<Lowercased_Graph_Classification, "heatmap">
+//#endregion
 
 export type Lowercased_Graph_Classification = Lowercase<Capitalized_Graph_Classification>
 
