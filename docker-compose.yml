@@ -1,5 +1,3 @@
-version: "3.12"
-
 services:
   postgres:
     container_name: 10ktf_postgres
