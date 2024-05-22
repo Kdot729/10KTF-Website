@@ -7,14 +7,14 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { Specific_NFT_Context, Use_Context } from "../../../hooks/context/context";
 import { createContext } from "react";
 
-export function Graph_Grouping(): JSX.Element[]
+export function Graph_Grouping(): JSX.Element
 {
     const Context_Graph_Categories = Use_Context(createContext(Graph_Categories))
 
     const Annotating_Graph_Groups = Object.entries(Context_Graph_Categories) as Graph_Groupings[];
     
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
-    return Annotating_Graph_Groups.map(
+    const Graph_Groups = Annotating_Graph_Groups.map(
     ([Graph_Group, Graph_Classification], index): JSX.Element => 
     { 
         const {   values: { Boolean_of_Display, Background_Color }, 
@@ -41,6 +41,7 @@ export function Graph_Grouping(): JSX.Element[]
                 </div>
                 );
     });
+    return <div>{Graph_Groups}</div>
 };
 
 function Create_Grid(Row_Number: number): Single_Column_and_Row_Visible_Grid
