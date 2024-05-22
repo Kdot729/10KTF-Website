@@ -21,7 +21,7 @@ export function Graph_Grouping(): JSX.Element[]
                 actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
-        const Grid_Styles = Create_Grid_for_Specific_Graph(++index);
+        const Grid_Styles = Create_Grid(++index);
 
         const ID_Attribute = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}`;
 
@@ -43,7 +43,7 @@ export function Graph_Grouping(): JSX.Element[]
     });
 };
 
-function Create_Grid_for_Specific_Graph(Row_Number: number): Single_Column_and_Row_Visible_Grid
+function Create_Grid(Row_Number: number): Single_Column_and_Row_Visible_Grid
 {
     return  {
                 display: "grid",
