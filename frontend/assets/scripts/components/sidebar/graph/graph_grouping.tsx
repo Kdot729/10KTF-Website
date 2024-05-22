@@ -41,7 +41,7 @@ export function Graph_Grouping(): JSX.Element
                 </div>
                 );
     });
-    return <div>{Graph_Groups}</div>
+    return <div style={Create_Grid(2)}>{Graph_Groups}</div>
 };
 
 function Create_Grid(Row_Number: number): Single_Column_and_Row_Visible_Grid
