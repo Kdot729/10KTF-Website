@@ -1,4 +1,3 @@
-import { Graphs_of_NFT } from "../graph/graphs_of_nft";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Z_Index_Double_Column_and_Single_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
@@ -7,6 +6,7 @@ import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/con
 import { Context_Provider } from "../../context";
 import { NFT_Image } from "./nft_image";
 import { NFT_Name } from "./nft_name";
+import { Graph_Grouping } from "../graph/graph_grouping";
 
 export function NFT_Container(): JSX.Element[]
 {
@@ -34,7 +34,7 @@ export function NFT_Container(): JSX.Element[]
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
                                 <NFT_Image />
                                 <NFT_Name />  
-                                { Boolean_of_Display ? <Graphs_of_NFT /> : null }
+                                { Boolean_of_Display ? <Graph_Grouping /> : null }
                             </Context_Provider>
                         </div>
                     );
