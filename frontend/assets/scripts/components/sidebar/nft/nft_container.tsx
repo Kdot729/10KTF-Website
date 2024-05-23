@@ -1,5 +1,5 @@
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
-import { Z_Index_Double_Column_and_Single_Row_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Create_Grid_Function, Z_Index_Double_Column_and_Single_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
 import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "../../../type_aliases/nft";
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
@@ -20,7 +20,7 @@ export function NFT_Container(): JSX.Element[]
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
             //Important In total we increment by 2
-            const Grid_Styles = {...Create_Grid(),
+            const Grid_Styles: Z_Index_Double_Column_and_Single_Row_Visible_Grid = {...Create_Grid(),
                                     gridColumn: `${index + 2} / span 1`, 
                                     gridTemplateColumns: `50px 100px`, 
                                     zIndex: "1",
@@ -46,7 +46,7 @@ export function NFT_Container(): JSX.Element[]
         });
 };
 
-export function Create_Grid(): Single_Column_and_Row_Visible_Grid
+export function Create_Grid(): Create_Grid_Function
 {
     return  {
                 display: "grid",
