@@ -8,7 +8,7 @@ import { NFT_Image } from "./nft_image";
 import { NFT_Name } from "./nft_name";
 import { Graph_Grouping } from "../graph/graph_grouping";
 
-export function NFT_Container(): JSX.Element[]
+export const NFT_Container = (): JSX.Element[] =>
 {
     return NFTs_Per_Category().map(
         (Specific_NFT: All_Capitalized_Underscore_NFTs, index: number) =>
@@ -46,7 +46,7 @@ export function NFT_Container(): JSX.Element[]
         });
 };
 
-export function Create_Grid(): Create_Grid_Function
+export const Create_Grid = (): Create_Grid_Function =>
 {
     return  {
                 display: "grid",
