@@ -7,12 +7,15 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { Specific_NFT_Context, Use_Context } from "../../../hooks/context/context";
 import { createContext } from "react";
 
-export function Graph_Grouping(): JSX.Element
+export function Graph_Grouping({Grid_Function}): JSX.Element
 {
     const Context_Graph_Categories = Use_Context(createContext(Graph_Categories))
 
     const Annotating_Graph_Groups = Object.entries(Context_Graph_Categories) as Graph_Groupings[];
     
+    const Template_Columns = {gridTemplateColumns: "150px"}
+    const Base_Grid_Styles = {...Grid_Function(), ...Template_Columns}
+
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     const Graph_Groups = Annotating_Graph_Groups.map(
     ([Graph_Group, Graph_Classification], index): JSX.Element => 
@@ -21,8 +24,7 @@ export function Graph_Grouping(): JSX.Element
                 actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
-        const Grid_Styles = Create_Grid(++index);
-
+        const Grid_Styles = {...Base_Grid_Styles, gridRow: `${++index} / span 1`}
         const ID_Attribute = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}`;
 
         const Navlinks = <Navlink_Container Graph_Classification={Graph_Classification} >
@@ -41,17 +43,6 @@ export function Graph_Grouping(): JSX.Element
                 </div>
                 );
     });
-    return <div style={Create_Grid(2)}>{Graph_Groups}</div>
-};
-
-function Create_Grid(Row_Number: number): Single_Column_and_Row_Visible_Grid
-{
-    return  {
-                display: "grid",
-                gridColumn: "1 / span 1",
-                gridRow: `${Row_Number} / span 1`,
-                gridTemplateRows: "50px",
-                gridTemplateColumns: "150px",
-                overflow: "visible"
-            };
+    
+    return <div style={{...Base_Grid_Styles, gridRow: `2 / span 1`}}>{Graph_Groups}</div>
 };
