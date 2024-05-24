@@ -45,7 +45,7 @@ export const NFT_Container = (): JSX.Element[] =>
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
                                 <NFT_Image />
                                 <NFT_Name />  
-                                { Boolean_of_Display ? <Graph_Grouping Grid_Function={Base_Grid}/> : null }
+                                { Boolean_of_Display ? <Graph_Grouping Base_Grid={Base_Grid}/> : null }
                             </Context_Provider>
                         </div>
                     );
