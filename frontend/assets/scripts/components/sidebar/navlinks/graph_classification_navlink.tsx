@@ -15,7 +15,11 @@ export function Graph_Classification_Navlink({Graph_Classification, Graph_Group}
         const href = `graph/${Graph_Group.toLowerCase()}/${Lowercased_Graph_Classification}/${Specific_NFT_Context()}` as Graph_URLs;
 
         //Note Increment index because column start at 1, not 0
-        const Flex_Styles = Specify_Column_in_Grid(++index);
+        const Flex_Styles: Flex_Column_and_Row ={
+                                                    display: "flex",
+                                                    gridColumn: `${++index} / span 1`,
+                                                    gridRow: `1 / span 1`,
+                                                }
 
         const CSS_Styles: Flex_Column_and_Row & Background_Color = {...Flex_Styles, ...Background_Color};
 
@@ -25,13 +29,4 @@ export function Graph_Classification_Navlink({Graph_Classification, Graph_Group}
                         key={ Lowercased_Graph_Classification } to={ href } target="_blank">{Navlink_Name}</NavLink>
                 );
     });
-};
-
-function Specify_Column_in_Grid(Column_Number: number): Flex_Column_and_Row
-{
-    return  {
-                display: "flex",
-                gridColumn: `${Column_Number} / span 1`,
-                gridRow: `1 / span 1`,
-            };
 };
