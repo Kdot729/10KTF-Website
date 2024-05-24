@@ -7,7 +7,7 @@ import { Background_Color } from "../../../type_aliases/css/css";
 import { Specific_NFT_Context, Use_Context } from "../../../hooks/context/context";
 import { Context, createContext } from "react";
 
-export function Graph_Grouping({Grid_Function}: {Grid_Function: () => {}}): JSX.Element
+export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): JSX.Element
 {
     const Context_Graph_Categories = Use_Context<Context<Graph_Categories_Typeof>, Graph_Categories_Typeof>(createContext(Graph_Categories))
 
@@ -15,7 +15,7 @@ export function Graph_Grouping({Grid_Function}: {Grid_Function: () => {}}): JSX.
     
     const Template_Columns: Single_Pixel_Column = {gridTemplateColumns: "150px"}
 
-    const Base_Grid_Styles = {...Grid_Function(), ...Template_Columns} as Create_Grid_Function & Single_Pixel_Column
+    const Base_Grid_Styles = {...Base_Grid, ...Template_Columns} as Create_Grid_Function & Single_Pixel_Column
 
     //Note Key is the text for "span" elements. Values are text for the "navlink" elements
     const Graph_Groups = Annotating_Graph_Groups.map(
