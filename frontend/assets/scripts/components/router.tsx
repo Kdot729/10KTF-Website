@@ -3,11 +3,15 @@ import { Graph } from "./graph_UI/graph"
 
 export let Router = (): JSX.Element =>
 {
+    const Graph_Category_Array = ["scatter", "bar", "heatmap"] as const
+
     return  (
-                <Routes> 
-                    <Route path="scatter/:Graph_Classification/:NFT" element={<Graph /> }/>
-                    <Route path="bar/:Graph_Classification/:NFT" element={<Graph /> }/>
-                    <Route path="heatmap/:Graph_Classification/:NFT" element={ <Graph /> }/>
+                <Routes>
+                    {Graph_Category_Array.map((Graph_Category) => 
+                    {
+                        return <Route path={`${Graph_Category}/:Graph_Classification/:NFT`} element={<Graph /> }/>
+                    }
+                    )}
                 </Routes>
             )
 }
