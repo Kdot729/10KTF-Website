@@ -28,7 +28,7 @@ type Specify_Vector<Columns extends Grid_Columns, Rows extends Grid_Rows> = Base
 //#endregion
 
 //#region Columns/Rows
-type Single_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
+export type Single_Pixel_Column = Override_CSSProperties<"gridTemplateColumns", Pixel_Number>
 
 type Single_Pixel_Row = Override_CSSProperties<"gridTemplateRows", Pixel_Number>
 
