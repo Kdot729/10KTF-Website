@@ -10,6 +10,12 @@ import { Graph_Grouping } from "../graph/graph_grouping";
 
 export const NFT_Container = (): JSX.Element[] =>
 {
+    const Base_Grid: Create_Grid_Function = {
+                                                display: "grid",
+                                                gridColumn: "1 / span 1",
+                                                gridTemplateRows: "50px",
+                                                overflow: "visible"
+                                            }
     return NFTs_Per_Category().map(
         (Specific_NFT: All_Capitalized_Underscore_NFTs, index: number) =>
         {
@@ -20,7 +26,7 @@ export const NFT_Container = (): JSX.Element[] =>
             //Note Grid columns start 1 so we incremenet by 1. 
             //Note Increment by 1 again to start at the second column because the rotating image is taking the first column
             //Important In total we increment by 2
-            const Grid_Styles: Z_Index_Double_Column_and_Single_Row_Visible_Grid = {...Create_Grid(),
+            const Grid_Styles: Z_Index_Double_Column_and_Single_Row_Visible_Grid = {...Base_Grid,
                                     gridColumn: `${index + 2} / span 1`, 
                                     gridTemplateColumns: `50px 100px`, 
                                     zIndex: "1",
@@ -39,19 +45,9 @@ export const NFT_Container = (): JSX.Element[] =>
                             <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context}>
                                 <NFT_Image />
                                 <NFT_Name />  
-                                { Boolean_of_Display ? <Graph_Grouping Grid_Function={Create_Grid}/> : null }
+                                { Boolean_of_Display ? <Graph_Grouping Grid_Function={Base_Grid}/> : null }
                             </Context_Provider>
                         </div>
                     );
         });
 };
-
-export const Create_Grid = (): Create_Grid_Function =>
-{
-    return  {
-                display: "grid",
-                gridColumn: "1 / span 1",
-                gridTemplateRows: "50px",
-                overflow: "visible"
-            }
-}
