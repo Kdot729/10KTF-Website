@@ -39,6 +39,7 @@
     "@reduxjs/toolkit": "^2.2.3",
     "@types/d3": "^7.4.3",
     "d3": "^7.9.0",
+    "react-query": "^3.39.3",
     "react-redux": "^9.1.0"
   }
 }
