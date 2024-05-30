@@ -9,7 +9,7 @@ export let Router = (): JSX.Element =>
                 <Routes>
                     {Graph_Category_Array.map((Graph_Category) => 
                     {
-                        return <Route path={`${Graph_Category}/:Graph_Classification/:NFT`} element={<Graph /> }/>
+                        return <Route key={Graph_Category} path={`${Graph_Category}/:Graph_Classification/:NFT`} element={<Graph /> }/>
                     }
                     )}
                 </Routes>

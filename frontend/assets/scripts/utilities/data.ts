@@ -1,13 +1,16 @@
 import { Lowercased_Graph_Classification } from "../type_aliases/categories";
 import { Index_Signature_JSON } from "../type_aliases/api/api";
 import { All_Lowercase_Underscore_NFTs } from "../type_aliases/nft";
+import axios from "axios";
 
 export async function Retrieve_Data_from_Django_Rest_API(Type: Lowercased_Graph_Classification, NFT: All_Lowercase_Underscore_NFTs): Promise<Index_Signature_JSON>
 {
-    
-    let Domain_Name = window.location.hostname
-    let response = await fetch(`http://${Domain_Name}/data/${Type}/${NFT}`)
-    return await response.json()
+
+    const Domain_Name = window.location.hostname
+    const {data} = await axios.get(`http://${Domain_Name}/data/${Type}/${NFT}`)
+
+    return await data
+
 }
 
 export function Slicing_if_Necessary<Array_Type_Alias extends {length: number}>(Array_of_Values: Array_Type_Alias): Array_Type_Alias
