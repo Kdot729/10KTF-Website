@@ -1,23 +1,28 @@
 services:
   postgres:
     container_name: 10ktf_postgres
-    image: postgres:16
+    build:
+      context: ./database
     volumes:
-      - ./volumes/postgres:/var/lib/postgresql/data
+      - ./database/volumes/postgres:/var/lib/postgresql/data
     env_file:
       - ./.env
     environment:
       POSTGRES_USER: ${Postgres_User}
       POSTGRES_PASSWORD: ${Postgres_Password}
       POSTGRES_DB: ${Postgres_Database_Name}
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     ports:
-      - "5432:5432"
-    restart: on-failure
+      - ${Postgres_Port}:${Postgres_Port}
     extra_hosts:
       - host.docker.internal:${Docker_IP}
     networks:
       website_network:
-        ipv4_address: 192.168.0.2
+        ipv4_address: ${Postgres_IP}
 
   # pgadmin:
   #   container_name: 10ktf_pgadmin
@@ -47,10 +52,16 @@ services:
     volumes: 
       - ./backend:/backend
     ports:
-      - 8000:8000
-    command: gunicorn backend.wsgi --bind 0.0.0.0:8000 --reload
+      - ${Django_Port}:${Django_Port}
+    command: gunicorn backend.wsgi --bind 0.0.0.0:${Django_Port} --reload
+    healthcheck:
+      test: ["CMD-SHELL", "python -V"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     depends_on:
-      - postgres
+      postgres:
+          condition: service_healthy
     networks:
       - website_network
 
@@ -59,11 +70,12 @@ services:
     container_name: 10ktf_nginx
     image: nginx:latest
     ports:
-      - 80:8080
+      - ${Nginx_Host_Port}:${Nginx_Mapped_Port}
     volumes:
       - ./nginx/nginx-setup.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      - django
+      django:
+          condition: service_healthy
     networks:
       - website_network
 
@@ -72,5 +84,5 @@ networks:
     ipam:
       driver: default
       config:
-        - subnet: "192.168.0.0/24"
-          gateway: 192.168.0.1
+        - subnet: ${Subnet}
+          gateway: ${Gateway}
