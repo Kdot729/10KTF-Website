@@ -11,9 +11,13 @@ services:
       POSTGRES_USER: ${Postgres_User}
       POSTGRES_PASSWORD: ${Postgres_Password}
       POSTGRES_DB: ${Postgres_Database_Name}
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     ports:
       - ${Postgres_Port}:${Postgres_Port}
-    restart: on-failure
     extra_hosts:
       - host.docker.internal:${Docker_IP}
     networks:
@@ -51,7 +55,8 @@ services:
       - ${Django_Port}:${Django_Port}
     command: gunicorn backend.wsgi --bind 0.0.0.0:${Django_Port} --reload
     depends_on:
-      - postgres
+      postgres:
+          condition: service_healthy
     networks:
       - website_network
 
