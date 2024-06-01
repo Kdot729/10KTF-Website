@@ -1,7 +1,7 @@
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Create_Grid_Function, Z_Index_Double_Column_and_Single_Row_Visible_Grid } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
-import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs } from "../../../type_aliases/nft";
+import { All_Lowercase_Underscore_NFTs, All_Capitalized_Underscore_NFTs, NFT_Container_ID_Attribute } from "../../../type_aliases/nft";
 import { NFTs_Per_Category, Undefined_Context } from "../../../hooks/context/context";
 import { Context_Provider } from "../../context";
 import { NFT_Image } from "./nft_image";
@@ -33,7 +33,7 @@ export const NFT_Container = (): JSX.Element[] =>
                                     gridRow: `1 / span 1`
                                 }
             
-            const ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
+            const ID_Attribute: NFT_Container_ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
 
             const CSS_Styles: Z_Index_Double_Column_and_Single_Row_Visible_Grid & Background_Color  = {...Grid_Styles, ...Background_Color};
 
