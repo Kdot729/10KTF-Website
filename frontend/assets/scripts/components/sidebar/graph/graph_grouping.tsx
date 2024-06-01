@@ -1,6 +1,6 @@
 import { Navlink_Container } from "../navlinks/navlink_container";
 import { Graph_Classification_Navlink } from "../navlinks/graph_classification_navlink";
-import { Graph_Categories, Graph_Categories_Typeof, Graph_Groupings, Lowercased_Graph_Classification } from "../../../type_aliases/categories";
+import { Graph_Categories, Graph_Categories_Typeof, Graph_Grouping_ID_Attribute, Graph_Groupings, Lowercased_Graph_Classification } from "../../../type_aliases/categories";
 import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
 import { Single_Column_and_Row_Visible_Grid, Single_Pixel_Column, Create_Grid_Function } from "../../../type_aliases/css/grid";
 import { Background_Color } from "../../../type_aliases/css/css";
@@ -27,7 +27,7 @@ export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): 
 
         //Note Incrementing index because rows start at 1, not 0
         const Grid_Styles: Single_Column_and_Row_Visible_Grid = {...Base_Grid_Styles, gridRow: `${++index} / span 1`}
-        const ID_Attribute = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}` as `${All_Lowercase_Underscore_NFTs}-${Lowercased_Graph_Classification}`;
+        const ID_Attribute = `${Specific_NFT_Context()}-${Graph_Group.toLowerCase()}` as Graph_Grouping_ID_Attribute;
 
         const Navlinks = <Navlink_Container Graph_Classification={Graph_Classification} >
                             <Graph_Classification_Navlink Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
