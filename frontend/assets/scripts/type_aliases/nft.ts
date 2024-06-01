@@ -46,8 +46,8 @@ export type All_Lowercase_Dash_NFTs = Lowercase<All_Capitalized_Dash_NFTs>
 //#endregion
 
 //#region HTML attributes
-export type HTML_Category_ID = Append_Literals<Lowercase_NFT_Categories, "-category">
-
+export type NFT_Category_ID_Attribute = Append_Literals<Lowercase_NFT_Categories, "-category">
+export type NFT_Container_ID =  Append_Literals<All_Lowercase_Underscore_NFTs, "-nft">
 export type HTML_NFT_Span_ID = `${All_Lowercase_Dash_NFTs}-text`
 //#endregion
 
