@@ -1,5 +1,4 @@
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
-import { useGrid } from "../../../hooks/hover_effects";
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
@@ -9,17 +8,12 @@ import { Array_Includes } from "../../../type_aliases/generic";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
+import { ScaleSequential } from "d3";
+import { Hex_or_RGB } from "../../../type_aliases/css/color";
+import { Rectangle } from "./rectangle";
 
-type Stacked_Bar_X_Axis = "Month Year" | "Address";
-interface Stacked_Bars_Parameters
+export const Stacked_Rectangles = (): JSX.Element =>
 {
-    Data: any;
-    X_Axis_Key: Stacked_Bar_X_Axis;
-};
-
-export function Stacked_Rectangles(): JSX.Element
-{
-    let [{Display_Grid, Hide_Grid}] = useGrid(false);
     let [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
@@ -42,12 +36,12 @@ export function Stacked_Rectangles(): JSX.Element
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
             let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;
-            const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
+            const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain) as ScaleSequential<string, never>;
 
             const X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
-            const Rectangle = Object.entries(Each_Rectangle).map(
+            const Stacked_Rectangle_Group = Object.entries(Each_Rectangle).map(
             (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Literals, Value: number]) =>
             {
                 const [Coordinate_Key, Coordinate_Value] = Coordinate_Tuple;
@@ -75,20 +69,17 @@ export function Stacked_Rectangles(): JSX.Element
                     const Element_Key = `${Coordinate_Key}-${Coordinate_Value}`;
 
                     //Note Have to type assert "Key_for_Color_Palette" as never because in heatmap it's a number and the default it's a string. Itersection of string and number isn't possible, so it's never
-                    const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as never) as string;
+                    const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as number) as Hex_or_RGB
 
                     return  (
-                                <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
-                                    width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
-                                    fill={Fill_Rectangle}
-                                    onMouseEnter={Display_Grid}
-                                    onMouseLeave={Hide_Grid}>
-                                </rect> 
+                                <Rectangle X_Coordinate={Shifted_Right_X_Coordinate} Y_Coordinate={Current_Y_Coordinate} key={Element_Key}
+                                    Width={Function_of_X_Axis.bandwidth()} Height={Bar_Height} 
+                                    Color={Fill_Rectangle} />
                             )
                 }}
                 )
             
-            return <g key={index}>{Rectangle}</g>;
+            return <g key={index}>{Stacked_Rectangle_Group}</g>;
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
