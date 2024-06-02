@@ -18,8 +18,6 @@ export type Type_Annotation_for_Descontructing_useBackground_Color = [ Backgroun
 
 export type Grid_and_Background_Color = 
 {
-    values: Record<"Background_Color", Background_Color> & 
-            Record<"Boolean_of_Display", boolean>;
-    actions:    Record<"Display_Grid_and_Change_Background_Color", () => void> &
-                Record<"Hide_Grid_and_Reset_Background_Color", () => void>;
+    values: {"Background_Color": Background_Color, "Boolean_of_Display": boolean}
+    actions: {"Display_Grid_and_Change_Background_Color": () => void, "Hide_Grid_and_Reset_Background_Color": () => void}
 };
