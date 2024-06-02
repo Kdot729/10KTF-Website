@@ -7,6 +7,7 @@ import { Sequential_Scale } from "../../../type_aliases/api/api";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Non_Stacked_Rectangles } from "../../../type_aliases/axis";
+import { Hex_or_RGB } from "../../../type_aliases/css/color";
 
 export const Nonstacked_Rectangles = (): JSX.Element =>
 {
@@ -32,11 +33,13 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
                 const X_Coordinate = Function_of_X_Axis(Date_Object) + Shift_to_the_Right|| 0;
                 const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle[ETH_Literal]) || 0;
                 
+                const Fill_Rectangle = Color_Scale(Key_for_Color_Palette) as Hex_or_RGB
+
                 return  (
                         <g key={index}>
                             <rect x={X_Coordinate} y={Y_Coordinate}
                                 width={5} height={5} 
-                                fill={Color_Scale(Key_for_Color_Palette)}
+                                fill={Fill_Rectangle}
                                 onMouseEnter={Display_Grid}
                                 onMouseLeave={Hide_Grid}>
                             </rect> 
