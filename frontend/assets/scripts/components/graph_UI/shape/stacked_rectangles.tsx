@@ -11,6 +11,7 @@ import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { ScaleSequential } from "d3";
 import { Hex_or_RGB } from "../../../type_aliases/css/color";
+import { Rectangle } from "./rectangle";
 
 export const Stacked_Rectangles = (): JSX.Element =>
 {
@@ -42,7 +43,7 @@ export const Stacked_Rectangles = (): JSX.Element =>
             const X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
             
-            const Rectangle = Object.entries(Each_Rectangle).map(
+            const Stacked_Rectangle_Group = Object.entries(Each_Rectangle).map(
             (Coordinate_Tuple: [Key: Stacked_Rectangles_Coordinate_Literals, Value: number]) =>
             {
                 const [Coordinate_Key, Coordinate_Value] = Coordinate_Tuple;
@@ -73,17 +74,15 @@ export const Stacked_Rectangles = (): JSX.Element =>
                     const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as number) as Hex_or_RGB
 
                     return  (
-                                <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
-                                    width={Function_of_X_Axis.bandwidth()} height={Bar_Height} 
-                                    fill={Fill_Rectangle}
-                                    onMouseEnter={Display_Grid}
-                                    onMouseLeave={Hide_Grid}>
-                                </rect> 
+                                <Rectangle X_Coordinate={Shifted_Right_X_Coordinate} Y_Coordinate={Current_Y_Coordinate} key={Element_Key}
+                                    Width={Function_of_X_Axis.bandwidth()} Height={Bar_Height} 
+                                    Color={Fill_Rectangle} 
+                                    Mouse_Enter={Display_Grid} Mouse_Leave={Hide_Grid} />
                             )
                 }}
                 )
             
-            return <g key={index}>{Rectangle}</g>;
+            return <g key={index}>{Stacked_Rectangle_Group}</g>;
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
