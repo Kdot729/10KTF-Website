@@ -2,15 +2,11 @@ import { Dispatch, SetStateAction } from "react";
 import { Background_Color } from "./css/css";
 import { Map_Key_to_Value } from "./generic";
 
-type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid"
-
-type Grid_Functions = Map_Key_to_Value<Name_of_Grid_Functions, () => void>
+type Grid_Functions = Map_Key_to_Value<`${"Display" | "Hide"}_Grid`, () => void>
 
 export type useGrid_Tuple = [Grid_Functions, boolean]
 
-type Name_of_Background_Color_Functions = "Change_Background_Color" | "Reset_Background_Color";
-
-type Background_Color_Functions_Functions = Map_Key_to_Value<Name_of_Background_Color_Functions, () => void>
+type Background_Color_Functions_Functions = Map_Key_to_Value<`${"Change" | "Reset"}_Background_Color`, () => void>
 
 type Dispatch_Background_Color = Dispatch<SetStateAction<Background_Color>>
 export type Return_Type_for_useBackground_Color = [Background_Color, Background_Color_Functions_Functions]
