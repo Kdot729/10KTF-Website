@@ -10,13 +10,7 @@ export const useGrid = (Grid_State: boolean = false): useGrid_Tuple =>
     const Display_Grid= () => Set_Grid_State(true);
     const Hide_Grid = () => Set_Grid_State(false);
 
-    return  [
-                {
-                    Display_Grid,
-                    Hide_Grid
-                },
-                Current_Grid_State,
-            ];
+    return  [{Display_Grid, Hide_Grid}, Current_Grid_State];
 };
 
 export const useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c7c5", New_Background_Color: Hex_or_RGB = "#2B75FF"): Return_Type_for_useBackground_Color => 
@@ -27,12 +21,7 @@ export const useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c
     const Change_Background_Color = () => Background_Color_Function(New_Background_Color)
     const Reset_Background_Color = () => Background_Color_Function(Default_Background_Color)
 
-    return  [ Background_Color,
-                {
-                    Change_Background_Color,
-                    Reset_Background_Color
-                },
-            ];
+    return  [Background_Color, {Change_Background_Color, Reset_Background_Color}]
 };
 
 export const Use_Grid_and_Background_Color = (): Grid_and_Background_Color =>
@@ -53,15 +42,7 @@ export const Use_Grid_and_Background_Color = (): Grid_and_Background_Color =>
     };
 
     return  {
-                values: 
-                {
-                    Boolean_of_Display,
-                    Background_Color
-                },
-                actions: 
-                {
-                    Display_Grid_and_Change_Background_Color,
-                    Hide_Grid_and_Reset_Background_Color
-                }
+                values: {Boolean_of_Display, Background_Color},
+                actions: {Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color}
             };
 };
