@@ -12,9 +12,9 @@ type Name_of_Background_Color_Functions = "Change_Background_Color" | "Reset_Bac
 
 type Background_Color_Functions_Functions = Map_Key_to_Value<Name_of_Background_Color_Functions, () => void>
 
-type Type_Annotation_for_Set_Background_Color = Dispatch<SetStateAction<Background_Color>>
+type Dispatch_Background_Color = Dispatch<SetStateAction<Background_Color>>
 export type Return_Type_for_useBackground_Color = [Background_Color, Background_Color_Functions_Functions]
-export type Type_Annotation_for_Descontructing_useBackground_Color = [ Background_Color: Background_Color, Set_Background_Color: Type_Annotation_for_Set_Background_Color]
+export type Type_Annotation_for_Descontructing_useBackground_Color = [Background_Color: Background_Color, Set_Background_Color: Dispatch_Background_Color]
 
 export type Grid_and_Background_Color = 
 {
