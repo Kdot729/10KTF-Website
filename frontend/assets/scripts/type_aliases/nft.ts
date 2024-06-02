@@ -35,7 +35,7 @@ type NFT_Delimiters = Underscore | Space | Dash
 //#endregion
 
 //#region Generic
-export type Append_Literals<Type_Alias extends All_Lowercase_Underscore_NFTs | Lowercase_NFT_Categories, Appended_String extends string> = `${Type_Alias}${Appended_String}`
+export type HTML_Attribute<Type_Alias extends All_Lowercase_Underscore_NFTs | Lowercase_NFT_Categories, Appended_String extends `-${string}`> = `${Type_Alias}${Appended_String}`
 //#endregion
 
 //#region Lowercase
@@ -46,9 +46,10 @@ export type All_Lowercase_Dash_NFTs = Lowercase<All_Capitalized_Dash_NFTs>
 //#endregion
 
 //#region HTML attributes
-export type HTML_Category_ID = Append_Literals<Lowercase_NFT_Categories, "-category">
-
+export type NFT_Category_ID_Attribute = HTML_Attribute<Lowercase_NFT_Categories, "-category">
+export type NFT_Container_ID_Attribute =  HTML_Attribute<All_Lowercase_Underscore_NFTs, "-nft">
 export type HTML_NFT_Span_ID = `${All_Lowercase_Dash_NFTs}-text`
+export type Navlink_ID_Attribute = HTML_Attribute<All_Lowercase_Underscore_NFTs, "-div">
 //#endregion
 
 export type NFT_Groupings = [NFT_Categories, Underscore_NFTs_Per_Category]

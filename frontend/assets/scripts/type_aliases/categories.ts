@@ -64,3 +64,5 @@ type Heatmap_URLs = Map_Graph_URLs<Heatmap_Literal, Heatmap_Literal>
 
 export type Graph_URLs = Scatter_URLs | Bar_URLs | Heatmap_URLs
 //#endregion
+
+export type Graph_Grouping_ID_Attribute = `${All_Lowercase_Underscore_NFTs}-${Lowercased_Graph_Classification}`

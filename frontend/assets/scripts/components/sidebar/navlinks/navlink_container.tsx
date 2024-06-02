@@ -2,6 +2,7 @@ import { Specific_NFT_Context } from "../../../hooks/context/context";
 import { useGrid } from "../../../hooks/hover_effects";
 import { Decosntruct_Navlinks } from "../../../type_aliases/categories";
 import { Repeat_Vectors_Visible_Grid } from "../../../type_aliases/css/grid";
+import { Navlink_ID_Attribute } from "../../../type_aliases/nft";
 
 export function Navlink_Container({children, Graph_Classification}: Decosntruct_Navlinks): JSX.Element
 {
@@ -18,7 +19,7 @@ export function Navlink_Container({children, Graph_Classification}: Decosntruct_
                                                         overflow: "visible"
                                                     }
 
-    const ID_Attribute = `${Specific_NFT_Context()}-div`
+    const ID_Attribute: Navlink_ID_Attribute = `${Specific_NFT_Context()}-div`
 
     return  (
             //Delete? ID for div doesn't have any CSS affecting it. It's just useful to help identify the element when testing
