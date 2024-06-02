@@ -9,6 +9,7 @@ import { Array_Includes } from "../../../type_aliases/generic";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
+import { ScaleSequential } from "d3";
 
 export function Stacked_Rectangles(): JSX.Element
 {
@@ -35,7 +36,7 @@ export function Stacked_Rectangles(): JSX.Element
         (Each_Rectangle: Stacked_Rectangles_Coordinates_Data, index: number): JSX.Element =>
         {
             let Current_Y_Coordinate: number = Starting_Y_Coordinate || 0;
-            const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain);
+            const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain) as ScaleSequential<string, never>;
 
             const X_Coordinate: number = Function_of_X_Axis(Each_Rectangle[Key_of_Axis] as string);
             const Shifted_Right_X_Coordinate: number = X_Coordinate + Shift_to_the_Right || 0;
