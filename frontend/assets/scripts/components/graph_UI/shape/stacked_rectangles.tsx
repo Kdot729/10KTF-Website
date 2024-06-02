@@ -10,6 +10,7 @@ import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { ScaleSequential } from "d3";
+import { Hex_or_RGB } from "../../../type_aliases/css/color";
 
 export const Stacked_Rectangles = (): JSX.Element =>
 {
@@ -69,7 +70,7 @@ export const Stacked_Rectangles = (): JSX.Element =>
                     const Element_Key = `${Coordinate_Key}-${Coordinate_Value}`;
 
                     //Note Have to type assert "Key_for_Color_Palette" as never because in heatmap it's a number and the default it's a string. Itersection of string and number isn't possible, so it's never
-                    const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as never) as string;
+                    const Fill_Rectangle = Color_Scale(Key_for_Color_Palette as number) as Hex_or_RGB
 
                     return  (
                                 <rect x={Shifted_Right_X_Coordinate} y={Current_Y_Coordinate} key={Element_Key}
