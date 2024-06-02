@@ -10,6 +10,8 @@ import { Desconstruct_Non_Stacked_Rectangles } from "../../../type_aliases/axis"
 
 export let Nonstacked_Rectangles = (): JSX.Element =>
 {
+    const ETH_Literal = "ETH"
+
     let [{Display_Grid, Hide_Grid}] = useGrid(false);
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
@@ -23,12 +25,12 @@ export let Nonstacked_Rectangles = (): JSX.Element =>
         (Each_Rectangle: Index_Signature_Scatter, index: number): JSX.Element => 
             {
 
-                const Key_for_Color_Palette: number = Each_Rectangle["ETH"];
+                const Key_for_Color_Palette: number = Each_Rectangle[ETH_Literal];
                 const Date_Object = new Date(Each_Rectangle["Date"]);  
                 
                 //Note If falsey, use 0 as default
                 const X_Coordinate = Function_of_X_Axis(Date_Object) + Shift_to_the_Right|| 0;
-                const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle["ETH"]) || 0;
+                const Y_Coordinate = Function_of_Y_Axis(Each_Rectangle[ETH_Literal]) || 0;
                 
                 return  (
                         <g key={index}>
