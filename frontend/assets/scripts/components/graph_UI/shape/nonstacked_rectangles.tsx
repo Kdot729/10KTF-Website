@@ -8,11 +8,11 @@ import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Non_Stacked_Rectangles } from "../../../type_aliases/axis";
 
-export let Nonstacked_Rectangles = (): JSX.Element =>
+export const Nonstacked_Rectangles = (): JSX.Element =>
 {
     const ETH_Literal = "ETH"
 
-    let [{Display_Grid, Hide_Grid}] = useGrid(false);
+    const [{Display_Grid, Hide_Grid}] = useGrid(false);
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
 
