@@ -39,7 +39,7 @@ export const useBackground_Color = (Default_Background_Color: Hex_or_RGB = "#c9c
 
 export const Use_Grid_and_Background_Color = (): Grid_and_Background_Color =>
 {
-    const [{Display_Grid, Hide_Grid, Set_Grid}, Boolean_of_Display] = useGrid(false);
+    const [{Display_Grid, Hide_Grid}, Boolean_of_Display] = useGrid(false);
     const [Background_Color, {Change_Background_Color, Reset_Background_Color}] = useBackground_Color(undefined, "#1E3EB1");
 
     const Display_Grid_and_Change_Background_Color = (): void =>
