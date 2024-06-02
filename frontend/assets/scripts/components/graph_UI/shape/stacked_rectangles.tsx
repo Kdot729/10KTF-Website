@@ -11,9 +11,9 @@ import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { ScaleSequential } from "d3";
 
-export function Stacked_Rectangles(): JSX.Element
+export const Stacked_Rectangles = (): JSX.Element =>
 {
-    let [{Display_Grid, Hide_Grid}] = useGrid(false);
+    const [{Display_Grid, Hide_Grid}] = useGrid(false);
     let [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
