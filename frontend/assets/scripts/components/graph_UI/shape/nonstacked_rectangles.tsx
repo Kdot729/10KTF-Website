@@ -1,7 +1,6 @@
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { Index_Signature_Scatter } from "../../../type_aliases/api/nonstacked_rectangles";
 import { ScaleSequential } from "d3";
-import { useGrid } from "../../../hooks/hover_effects";
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
 import { Sequential_Scale } from "../../../type_aliases/api/api";
 import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
@@ -14,7 +13,6 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
 {
     const ETH_Literal = "ETH"
     const Diameter = 5
-    const [{Display_Grid, Hide_Grid}] = useGrid(false);
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
 
@@ -39,9 +37,8 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
                 return  (
                         <g key={index}>
                             <Rectangle X_Coordinate={X_Coordinate} Y_Coordinate={Y_Coordinate} 
-                            Width={Diameter} Height={Diameter} 
-                            Color={Fill_Rectangle} 
-                            Mouse_Enter={Display_Grid} Mouse_Leave={Hide_Grid} />
+                                Width={Diameter} Height={Diameter} 
+                                Color={Fill_Rectangle} />
                         </g>
                         );  
             });

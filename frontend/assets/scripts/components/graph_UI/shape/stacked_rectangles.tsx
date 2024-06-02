@@ -1,5 +1,4 @@
 import { Determine_Color_Scale } from "../../../utilities/color_scale";
-import { useGrid } from "../../../hooks/hover_effects";
 import { useFetch_Array_of_Values } from "../../../hooks/fetch";
 import { All_Ordinal_Domain } from "../../../type_aliases/api/api";
 import { Get_Axis_Key_and_Values } from "../../../utilities/axis/axis";
@@ -15,7 +14,6 @@ import { Rectangle } from "./rectangle";
 
 export const Stacked_Rectangles = (): JSX.Element =>
 {
-    const [{Display_Grid, Hide_Grid}] = useGrid(false);
     let [Stacked_Rectangle_Data] = useFetch_Array_of_Values<Stacked_Rectangles_Coordinates_Data[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<All_Ordinal_Domain>("Ordinal Domain");
     const [Skip_Key] = useFetch_Array_of_Values<Stacked_Rectangles_Skipped_Keys>("Skip Key");
@@ -76,8 +74,7 @@ export const Stacked_Rectangles = (): JSX.Element =>
                     return  (
                                 <Rectangle X_Coordinate={Shifted_Right_X_Coordinate} Y_Coordinate={Current_Y_Coordinate} key={Element_Key}
                                     Width={Function_of_X_Axis.bandwidth()} Height={Bar_Height} 
-                                    Color={Fill_Rectangle} 
-                                    Mouse_Enter={Display_Grid} Mouse_Leave={Hide_Grid} />
+                                    Color={Fill_Rectangle} />
                             )
                 }}
                 )
