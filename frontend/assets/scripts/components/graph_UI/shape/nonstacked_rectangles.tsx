@@ -8,11 +8,12 @@ import { Undefined_Context, Use_Context } from "../../../hooks/context/context";
 import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Non_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { Hex_or_RGB } from "../../../type_aliases/css/color";
+import { Rectangle } from "./rectangle";
 
 export const Nonstacked_Rectangles = (): JSX.Element =>
 {
     const ETH_Literal = "ETH"
-
+    const Diameter = 5
     const [{Display_Grid, Hide_Grid}] = useGrid(false);
 
     const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
@@ -37,12 +38,10 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
 
                 return  (
                         <g key={index}>
-                            <rect x={X_Coordinate} y={Y_Coordinate}
-                                width={5} height={5} 
-                                fill={Fill_Rectangle}
-                                onMouseEnter={Display_Grid}
-                                onMouseLeave={Hide_Grid}>
-                            </rect> 
+                            <Rectangle X_Coordinate={X_Coordinate} Y_Coordinate={Y_Coordinate} 
+                            Width={Diameter} Height={Diameter} 
+                            Color={Fill_Rectangle} 
+                            Mouse_Enter={Display_Grid} Mouse_Leave={Hide_Grid} />
                         </g>
                         );  
             });
