@@ -21,6 +21,6 @@ export type Type_Annotation_for_Descontructing_useBackground_Color = [Background
 
 export type Grid_and_Background_Color = 
 {
-    values: {"Background_Color": Background_Color, "Boolean_of_Display": boolean}
+    values: Record<Background_Color_Literal, Background_Color> & {"Boolean_of_Display": boolean}
     actions: Map_Key_to_Void<`Display_${Capitalized_Grid_Literal}_and_Change_${Background_Color_Literal}` | `Hide_${Capitalized_Grid_Literal}_and_Reset_${Background_Color_Literal}`>
 };
