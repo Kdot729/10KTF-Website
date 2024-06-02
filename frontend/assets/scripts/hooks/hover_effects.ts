@@ -9,13 +9,11 @@ export const useGrid = (Grid_State: boolean = false): useGrid_Tuple =>
 
     const Display_Grid= () => Set_Grid_State(true);
     const Hide_Grid = () => Set_Grid_State(false);
-    const Set_Grid = () => Set_Grid_State(!Current_Grid_State);
 
     return  [
                 {
                     Display_Grid,
-                    Hide_Grid,
-                    Set_Grid
+                    Hide_Grid
                 },
                 Current_Grid_State,
             ];

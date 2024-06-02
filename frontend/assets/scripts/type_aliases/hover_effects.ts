@@ -2,7 +2,7 @@ import { Dispatch, SetStateAction } from "react";
 import { Background_Color } from "./css/css";
 import { Map_Key_to_Value } from "./generic";
 
-type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid" | "Set_Grid"
+type Name_of_Grid_Functions = "Display_Grid" | "Hide_Grid"
 
 type Grid_Functions = Map_Key_to_Value<Name_of_Grid_Functions, () => void>
 
