@@ -13,13 +13,13 @@ export let Determine_Color_Scale = (Ordinal_Domain: All_Ordinal_Domain | []) =>
     {
 
         const First_Index = Ordinal_Domain[0]
-        if (typeof First_Index == 'number') 
+        if (typeof First_Index === 'number') 
         {
             return scaleSequential()
             .interpolator(interpolatePuBu)
             .domain(Ordinal_Domain);
         }
-        else if (typeof First_Index == 'string') 
+        else if (typeof First_Index === 'string') 
         {   
             const Ordinal_Scale = scaleOrdinal().domain(Ordinal_Domain)
             if (First_Index == Monday_Literal)
