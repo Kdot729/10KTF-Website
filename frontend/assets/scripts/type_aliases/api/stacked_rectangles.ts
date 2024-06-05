@@ -91,7 +91,7 @@ export type Stacked_Rectangles_Coordinates_Data = Index_Signature_Monthly_Volume
 //#endregion
 
 //#region Ordinal
-let Transaction_Ordinal_Domain = ["Sold", "Bought"] as const;
+export const Transaction_Ordinal_Domain = ["Sold", "Bought"] as const;
 
 export type Transaction_Ordinal_Domain_Tuple = typeof Transaction_Ordinal_Domain;
 

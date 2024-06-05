@@ -10,7 +10,7 @@ type Years_Since_Trading = typeof Years_Since_Trading[number];
 
 export type Month_Year_Format = `${Abbreviated_Months}-${Years_Since_Trading}`;
 
-const Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+export const Non_Abbreviated_Day_of_Week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
 export type Non_Abbreviated_Day_of_Week_Union = typeof Non_Abbreviated_Day_of_Week[number];
 

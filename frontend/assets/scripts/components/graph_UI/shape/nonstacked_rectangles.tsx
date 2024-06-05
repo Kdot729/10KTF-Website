@@ -19,13 +19,13 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
     const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<Sequential_Scale>("Ordinal Domain");
 
-    const Color_Scale = Determine_Color_Scale(Graph_Classification, Ordinal_Domain) as ScaleSequential<string, never>;
+    const Color_Scale = Determine_Color_Scale(Ordinal_Domain) as ScaleSequential<string, never>
 
     const Non_Stacked_Rectangles = Non_Stacked_Rectangle_Data.map(
         (Each_Rectangle: Index_Signature_Scatter, index: number): JSX.Element => 
             {
 
-                const Key_for_Color_Palette: number = Each_Rectangle[ETH_Literal];
+                const Key_for_Color_Palette = Each_Rectangle[ETH_Literal]
                 const Date_Object = new Date(Each_Rectangle["Date"]);  
                 
                 //Note If falsey, use 0 as default
