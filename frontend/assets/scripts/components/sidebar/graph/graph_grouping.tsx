@@ -1,12 +1,10 @@
 import { Navlink_Container } from "../navlinks/navlink_container";
 import { Graph_Classification_Navlink } from "../navlinks/graph_classification_navlink";
-import { Graph_Categories, Graph_Categories_Typeof, Graph_Grouping_ID_Attribute, Graph_Groupings, Lowercased_Graph_Classification } from "../../../type_aliases/categories";
-import { Use_Grid_and_Background_Color } from "../../../hooks/hover_effects";
+import { Graph_Categories, Graph_Categories_Typeof, Graph_Grouping_ID_Attribute, Graph_Groupings } from "../../../type_aliases/categories";
 import { Single_Column_and_Row_Visible_Grid, Single_Pixel_Column, Create_Grid_Function } from "../../../type_aliases/css/grid";
-import { Background_Color } from "../../../type_aliases/css/css";
 import { Specific_NFT_Context, Use_Context } from "../../../hooks/context/context";
 import { Context, createContext } from "react";
-import { All_Lowercase_Underscore_NFTs } from "../../../type_aliases/nft";
+import { Background_Grid } from "../nft/background_grid";
 
 export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): JSX.Element
 {
@@ -22,8 +20,6 @@ export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): 
     const Graph_Groups = Annotating_Graph_Groups.map(
     ([Graph_Group, Graph_Classification], index): JSX.Element => 
     { 
-        const {   values: { Boolean_of_Display, Background_Color }, 
-                actions: { Display_Grid_and_Change_Background_Color, Hide_Grid_and_Reset_Background_Color } } = Use_Grid_and_Background_Color();
 
         //Note Incrementing index because rows start at 1, not 0
         const Grid_Styles: Single_Column_and_Row_Visible_Grid = {...Base_Grid_Styles, gridRow: `${++index} / span 1`}
@@ -33,16 +29,12 @@ export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): 
                             <Graph_Classification_Navlink Graph_Classification={Graph_Classification} Graph_Group={Graph_Group}/>  
                         </Navlink_Container>
 
-        const CSS_Styles = {...Grid_Styles, ...Background_Color} as Single_Column_and_Row_Visible_Grid & Background_Color
-
         return  (
-                <div className="border-around-text" id={ID_Attribute} key={ID_Attribute} 
-                    style={CSS_Styles} 
-                    onMouseEnter={ Display_Grid_and_Change_Background_Color } 
-                    onMouseLeave={ Hide_Grid_and_Reset_Background_Color }>
-                    <span className="center-text">{Graph_Group}</span>
-                    { Boolean_of_Display ? Navlinks : null }
-                </div>
+                    <Background_Grid Class_Name={"border-around-text"} ID={ID_Attribute} key={ID_Attribute}
+                        Grid_Styles={Grid_Styles} 
+                        Conditional_Component={Navlinks}>
+                        <span className="center-text">{Graph_Group}</span>
+                    </Background_Grid>
                 );
     });
     
