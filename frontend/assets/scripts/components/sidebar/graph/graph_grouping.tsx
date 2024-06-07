@@ -30,7 +30,7 @@ export function Graph_Grouping({Base_Grid}: {Base_Grid: Create_Grid_Function}): 
                         </Navlink_Container>
 
         return  (
-                    <Background_Grid Class_Name={"border-around-text"} ID={ID_Attribute} key={ID_Attribute}
+                    <Background_Grid<JSX.Element, Single_Column_and_Row_Visible_Grid> Class_Name={"border-around-text"} ID={ID_Attribute} key={ID_Attribute}
                         Grid_Styles={Grid_Styles} 
                         Conditional_Component={Navlinks}>
                         <span className="center-text">{Graph_Group}</span>
