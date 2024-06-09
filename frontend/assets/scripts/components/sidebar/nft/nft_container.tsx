@@ -33,7 +33,7 @@ export const NFT_Container = (): JSX.Element[] =>
             const ID_Attribute: NFT_Container_ID_Attribute = `${Lowercase_Specific_NFT}-nft`;
 
             return  (
-                        <Context_Provider<All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context} key={ID_Attribute}>
+                        <Context_Provider<JSX.Element, All_Lowercase_Underscore_NFTs> Context={Lowercase_Specific_NFT} Create_Context={Undefined_Context} key={ID_Attribute}>
                             <Background_Grid<JSX.Element[], Z_Index_Double_Column_and_Single_Row_Visible_Grid> Class_Name={""} ID={ID_Attribute}
                                 Grid_Styles={Grid_Styles} Conditional_Component={<Graph_Grouping Base_Grid={Base_Grid}/>}>
                                     <NFT_Image />

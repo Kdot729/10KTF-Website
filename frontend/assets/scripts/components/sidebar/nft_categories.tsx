@@ -25,7 +25,7 @@ export function NFT_Categories(): JSX.Element[]
             return  (
                     <div id={ Category_ID } key={ Category_Name }
                         onMouseEnter={ Display_Grid } onMouseLeave={ Hide_Grid }>
-                        <Context_Provider<Underscore_NFTs_Per_Category> Context={NFTs_in_Category} Create_Context={Array_Context}>
+                        <Context_Provider<JSX.Element[], Underscore_NFTs_Per_Category> Context={NFTs_in_Category} Create_Context={Array_Context}>
                             <Rotating_Image />
                             { Condition_of_Specific_NFT }           
                         </Context_Provider>
