@@ -11,6 +11,7 @@ import { Desconstruct_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { ScaleOrdinal, ScaleSequential } from "d3";
 import { Hex_or_RGB } from "../../../type_aliases/css/color";
 import { Rectangle } from "./rectangle";
+import { Wait_for_Data } from "../spinner";
 
 export const Stacked_Rectangles = (): JSX.Element =>
 {
@@ -87,5 +88,5 @@ export const Stacked_Rectangles = (): JSX.Element =>
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
-    return <g className={Class_Name}>{Stacked_Rectangles}</g>;
+    return <Wait_for_Data Data={Stacked_Rectangle_Data} Component={Stacked_Rectangles} Class_Name={Class_Name} />
 }

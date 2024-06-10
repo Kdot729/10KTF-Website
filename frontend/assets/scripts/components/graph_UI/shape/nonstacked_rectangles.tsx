@@ -8,6 +8,7 @@ import { Undefined_Context_Alias } from "../../../type_aliases/context";
 import { Desconstruct_Non_Stacked_Rectangles } from "../../../type_aliases/axis";
 import { Hex_or_RGB } from "../../../type_aliases/css/color";
 import { Rectangle } from "./rectangle";
+import { Wait_for_Data } from "../spinner";
 
 export const Nonstacked_Rectangles = (): JSX.Element =>
 {
@@ -42,6 +43,6 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
                         </g>
                         );  
             });
-            
-    return <g id="coordinates-container">{Non_Stacked_Rectangles}</g>;
+
+    return <Wait_for_Data Data={Non_Stacked_Rectangle_Data} Component={Non_Stacked_Rectangles} Class_Name={"scatter-container"} />
 };
