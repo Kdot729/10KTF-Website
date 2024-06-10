@@ -1,6 +1,11 @@
 import { interpolatePuBu } from "d3";
 import { SVGProps } from "react";
 
+export const Wait_for_Data = ({Data, Component, Class_Name}): JSX.Element =>
+{
+    return Data.length == 0 ? <Spinner /> : <g className={Class_Name}>{Component}</g>
+}
+
 export const Spinner = (props: SVGProps<SVGSVGElement>): JSX.Element =>
 {
 	return (
