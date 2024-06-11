@@ -1,7 +1,7 @@
 import { interpolatePuBu } from "d3";
 import { SVGProps } from "react";
 
-export const Wait_for_Data = ({Data, Component, Class_Name}): JSX.Element =>
+export function Wait_for_Data<JSON_Data extends {length: number}>({Data, Component, Class_Name}: {Data: JSON_Data, Component: JSX.Element[], Class_Name: string}): JSX.Element
 {
     return Data.length == 0 ? <Spinner /> : <g className={Class_Name}>{Component}</g>
 }
