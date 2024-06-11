@@ -88,5 +88,5 @@ export const Stacked_Rectangles = (): JSX.Element =>
         });
 
     const Class_Name = `${Graph_Classification}-stacked-bars`;
-    return <Wait_for_Data Data={Stacked_Rectangle_Data} Component={Stacked_Rectangles} Class_Name={Class_Name} />
+    return <Wait_for_Data<Stacked_Rectangles_Coordinates_Data[]> Data={Stacked_Rectangle_Data} Component={Stacked_Rectangles} Class_Name={Class_Name} />
 }

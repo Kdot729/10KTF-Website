@@ -44,5 +44,5 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
                         );  
             });
 
-    return <Wait_for_Data Data={Non_Stacked_Rectangle_Data} Component={Non_Stacked_Rectangles} Class_Name={"scatter-container"} />
+    return <Wait_for_Data<Index_Signature_Scatter[]> Data={Non_Stacked_Rectangle_Data} Component={Non_Stacked_Rectangles} Class_Name={"scatter-container"} />
 };
