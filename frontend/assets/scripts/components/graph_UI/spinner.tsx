@@ -6,7 +6,7 @@ export function Wait_for_Data<JSON_Data extends {length: number}>({Data, Compone
     return Data.length == 0 ? <Spinner /> : <g className={Class_Name}>{Component}</g>
 }
 
-export const Spinner = (props: SVGProps<SVGSVGElement>): JSX.Element =>
+const Spinner = (props: SVGProps<SVGSVGElement>): JSX.Element =>
 {
 	return (
             <svg xmlns="http://www.w3.org/2000/svg" x={innerWidth / 5.63} y={innerHeight / 5.3} viewBox="0 0 50 50" {...props}>
