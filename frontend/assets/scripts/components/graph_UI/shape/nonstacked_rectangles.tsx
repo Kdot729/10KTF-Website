@@ -15,7 +15,7 @@ export const Nonstacked_Rectangles = (): JSX.Element =>
     const ETH_Literal = "ETH"
     const Diameter = 5
 
-    const {Graph_Classification, Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
+    const {Function_of_X_Axis, Function_of_Y_Axis, Shift_to_the_Right} = Use_Context<Undefined_Context_Alias, Desconstruct_Non_Stacked_Rectangles>(Undefined_Context)
 
     const [Non_Stacked_Rectangle_Data] = useFetch_Array_of_Values<Index_Signature_Scatter[]>("Data to Create Coordinates");
     const [Ordinal_Domain] = useFetch_Array_of_Values<Sequential_Scale>("Ordinal Domain");
